@@ -7218,8 +7218,8 @@
             "reason": "hide the verb (esconderse, ocultar): after a modal, \"to\" or a subject, or before \"out\" or \"behind\"; not the Hide spell or the animal-skin Piel (DEC-0214)."
           },
           {
-            "pattern": "(?i)(?<!\\ba )(?<!\\bthe )(?<!\\bof )(?<!\\bnetch )(?<!\\bguar )\\bhide\\b(?!s)",
-            "reason": "the verb and \"save my hide\" (pellejo); a hide of an animal follows an article",
+            "pattern": "(?i)\\b(?:my|your|his|her|our|their) (?:(?:own|sorry|wretched|worthless) )?hide\\b|\\b(?:I|we|she|it|or|could|would|should|might|shall|'ll|'d|didn't|don't|won't|never|ever|best|better|and|try|tried|trying|go|went|time to|place to|then|also|easily|indeed|wizards|stronghold|Gethan|Shadow) hide\\b|\\bhide (?:from|in|inside|under|underwater|away|it|them|him|her|me|us|you|themselves|yourself|himself|herself|myself|ourselves|my|your|his|their|the|a|great|like|there|here|among|amongst|until|till)\\b|\\bhide-hissing\\b",
+            "reason": "hide the verb (esconderse, ocultar) in its clear contexts, and \"save my hide\" (pellejo); an animal hide or the Hide spell stays the term.",
             "scope": "tamriel-data"
           }
         ]
@@ -10743,9 +10743,9 @@
               "reason": "\"the outlands\" are the lands of outlanders, \"tierras forasteras\" (T_Bk_CaseHumanEdiblesTR)."
             },
             {
-              "form": "outlandish",
+              "form": "outlandish heresy",
               "scope": "tamriel-rebuilt",
-              "reason": "the quest \"Outlandish Heresy\" puns on the outlander: \"herejía forastera\", as TR's topics row explains."
+              "reason": "the quest \"Outlandish Heresy\" puns on the outlander: \"herejía forastera\", as TR's topics row explains; elsewhere \"outlandish\" is \"exótico\" or \"extraño\"."
             }
           ]
         }
@@ -11078,7 +11078,7 @@
         ],
         "excluded_english": [
           {
-            "pattern": "(?<!resistance )(?<!weakness )(?<!immune )(?<!aversion )\\b(?:[Tt]o|'ll|will|would|could|can|might|shall) poison\\b|\\band poison (?=(?:the|their|his|her|water)\\b)",
+            "pattern": "(?<![Rr]esistance )(?<![Ww]eakness )(?<![Ii]mmune )(?<![Aa]version )\\b(?:[Tt]o|'ll|will|would|could|can|might|shall) poison\\b|\\band poison (?=(?:the|their|his|her|water)\\b)",
             "reason": "poison the verb (to poison someone or something), not the Veneno substance; \"resistance/weakness to poison\" stays the term."
           },
           {
