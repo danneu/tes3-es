@@ -1148,6 +1148,20 @@ class ReachTest(Fixture):
                              "text": "Begin trScript\nshort TR_Map\nEnd"})
         self.assertEqual(self.check(), [])
 
+    def test_a_not_cell_over_the_line_s_cell_is_unreachable_unplaced(self) -> None:
+        """Codex's review: with placement left out, a line said in Balmora
+        and an answer barring Balmora still meet no actor."""
+        not_cell = {"filter_type": "NotCell", "function": "NotCell", "comparison": "Equal",
+                    "id": "Balmora", "value": {"type": "Integer", "data": 0}}
+        self.answered_by("s1", filters=[not_cell])
+        self.greeting("g1", "Go there.", "El @contrabando# está por todas partes.",
+                      speaker_cell="Balmora")
+        self.edit_map(lambda r: False, [
+            L.Row("link", "g1", "", "contrabando", "", "the smuggling")])
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        self.answered_by("g1", speaker_cell="Caldera")
+        self.assertEqual(self.check(), [])
+
     def test_a_tree_without_the_game_s_scripts_reads_no_reach(self) -> None:
         """A core batch reads the translation's plugins alone, which hold
         only the scripts they change (`Spoken.whole`): its walk keeps the

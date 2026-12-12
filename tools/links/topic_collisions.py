@@ -946,6 +946,10 @@ class Actors:
         bars = Bars(a.not_id | b.not_id, a.locals | b.locals, a.dead | b.dead,
                     a.short | b.short, a.long | b.long, max(a.cell, b.cell, key=len),
                     a.banned | b.banned, a.outside or b.outside)
+        # A NotCell naming a prefix of the cell required bars every cell
+        # that cell names: no placement is needed to prove it.
+        if any(ban and bars.cell.startswith(ban) for ban in bars.banned):
+            return False
         ids = {line["speaker_id"], resp["speaker_id"]} - {""}
         if len(ids) > 1:
             return False
