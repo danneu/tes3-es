@@ -1364,6 +1364,20 @@ class DeadMarkerTest(Fixture):
                              "data": {"rank": 0}})
         self.assertNotIn(L.DEAD, [p.problem for p in self.run_check()])
 
+    def test_an_unjudged_line_with_the_same_text_saves_no_other_line(self) -> None:
+        """Codex's review: a copy no modelled actor says proves no link here,
+        but a game above still keeps the marker by it."""
+        self.dead_tree()
+        self.greeting("g2", "Go there.", "Ve a @Vas#.", speaker="",
+                      speaker_faction="T_Sky_ImperialCult")
+        self.write_tree()
+        manifest = L.Manifest(L.read_map(self.map))
+        problems = L.check_views(L.load_tree(self.aligned, [self.plugin], [self.en_path], None),
+                                 manifest)
+        [dead] = [p for p in problems if p.problem == L.DEAD]
+        self.assertEqual(dead.view.where if dead.view else "", "g1")
+        self.assertIn(dead.marker, L.below_of(manifest).markers)
+
     def test_a_mod_layer_owns_only_the_texts_it_writes(self) -> None:
         strings = [{"type": "DialogueInfo", "field": "text", "id": "A", "status": "own"},
                    {"type": "DialogueInfo", "field": "text", "id": "B", "status": "core"},

@@ -232,6 +232,11 @@ class Manifest:
         # The `marker_key` of each marker this game shows that is not dead
         # (`check_views` rule 6): a game above reads them (`Below.markers`).
         self.live_markers: set[str] = set()
+        # ... of those, the ones only on lines no modelled actor says: no
+        # evidence that another line of this game links the same text, but
+        # a game above keeps them, since its line's text may be the one
+        # shown here (`marker_verdicts`).
+        self.unjudged_markers: set[str] = set()
 
     def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
@@ -890,7 +895,8 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             for beg, form, phrase, live in marker_verdicts(tree, view, intent, spoken):
                 key = marker_key(line.text, beg)
                 if live:
-                    manifest.live_markers.add(key)
+                    (manifest.live_markers if spoken
+                     else manifest.unjudged_markers).add(key)
                     continue
                 problems.append(Problem(
                     DEAD, view, names_es.get(phrase or "", phrase or ""), form,
@@ -933,7 +939,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
 
     problems += [p for key, p in unreached.items() if key not in manifest.reached]
     # A marker is judged by its text: where another line of the game says
-    # the same text and links it, neither is dead.
+    # the same text and links it, neither is dead. A line no modelled actor
+    # says proves no link, so it saves no other line here (it still does
+    # for a game above, `Below.add`).
     problems = [p for p in problems if p.problem != DEAD or p.marker not in manifest.live_markers]
     # en rows whose English topic the line still links but the Spanish now
     # carries are unused, hence stale, like any row that excuses nothing.
@@ -1014,7 +1022,7 @@ class Below:
         self.needed |= needed(manifest)
         self.seen |= {row_key(r) for r in manifest.rows if id(r) in manifest.seen}
         self.spoken |= {row_key(r) for r in manifest.rows if id(r) in manifest.spoken}
-        self.markers |= manifest.live_markers
+        self.markers |= manifest.live_markers | manifest.unjudged_markers
 
 
 def unjudged(row: Row, manifest: Manifest, below: Below) -> bool:
