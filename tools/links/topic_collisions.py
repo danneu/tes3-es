@@ -450,6 +450,8 @@ MOVE = re.compile(
     r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\b(positioncell|aifollowcell|aifollow'
     r'|aiescortcell|aiescort|position|setpos|moveworld|move|aitravel)\b', re.I)
 OUTDOOR_MOVES = frozenset({"position", "setpos", "moveworld", "move", "aitravel"})
+# A quoted string that names no `->` target: text, not code, to `MOVE`.
+LITERAL = re.compile(r'"[^"]*"(\s*->)?')
 # A call that places a new reference of the id it names wherever the
 # script says: that actor stands anywhere.
 SPAWN = re.compile(r'\b(?:placeatpc|placeatme|placeitemcell|placeitem)\b[\s,]*'
@@ -498,7 +500,8 @@ def calls(code: str) -> Calls:
                 out.raised.append(target.strip().translate(ASCII_LOWER))
             else:
                 out.raises_self = True
-        for m in MOVE.finditer(line):
+        for m in MOVE.finditer(LITERAL.sub(
+                lambda q: q.group(0) if q.group(1) else '""', line)):
             target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
             reach = OUTDOORS if m.group(3).lower() in OUTDOOR_MOVES else ANYWHERE
             if target:
@@ -589,6 +592,9 @@ class Actors:
         # the player may stand to talk to it; and every exterior's name
         # (`place`, `may_stand`).
         self.near: dict[str, set[str]] = {}
+        # Actor id -> the ordinary interiors among its cells: a Weather
+        # filter fails there, though an exterior may share the name.
+        self.inner: dict[str, set[str]] = {}
         self.outdoors: frozenset[str] = frozenset()
         self._rising: tuple[set[str], set[str], bool] | None = None
         self._roaming: dict[str, int] | None = None
@@ -619,6 +625,7 @@ class Actors:
         out.lists, out.packaged = dict(self.lists), dict(self.packaged)
         out.placed = None if self.placed is None else dict(self.placed)
         out.near, out.outdoors = dict(self.near), self.outdoors
+        out.inner = dict(self.inner)
         return out
 
     def add(self, rec: dict[str, Any]) -> None:
@@ -710,6 +717,7 @@ class Actors:
         placed: dict[str, set[str]] = {}
         indoor: set[str] = set()
         near: dict[str, set[str]] = {}
+        inner: dict[str, set[str]] = {}
         names = exteriors or {}
         for ref in refs:
             cell, rid, inside = ref[0], ref[1], ref[2]
@@ -718,6 +726,7 @@ class Actors:
                 placed.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
                 if inside:
                     indoor.add(cell.strip().translate(ASCII_LOWER))
+                    inner.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
                 grid = ref[3] if len(ref) > 3 else None  # type: ignore[misc]
                 if grid is not None and names:
                     x, y = grid
@@ -725,6 +734,7 @@ class Actors:
                         names[(x + dx, y + dy)].strip().translate(ASCII_LOWER)
                         for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (x + dx, y + dy) in names)
         self.placed, self.indoor, self.near = placed, indoor, near
+        self.inner = inner
         self.outdoors = frozenset(n.strip().translate(ASCII_LOWER) for n in names.values())
         self._changed()
 
@@ -1059,7 +1069,12 @@ class Actors:
         far = self.roaming().get(key, 0)
         if cells is None or far >= ANYWHERE:
             return True
-        if self._stands(cells | self.near.get(key, set()), bars):
+        inner = self.inner.get(key, set())
+        outer = (cells - inner) | self.near.get(key, set())
+        if any(name.startswith(bars.cell)
+               and not any(name.startswith(b) for b in bars.banned)
+               and not (bars.outside and name in inner and name not in outer)
+               for name in cells | outer):
             return True
         return far >= OUTDOORS and key in self.near and self._outside(bars)
 

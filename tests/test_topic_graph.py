@@ -693,6 +693,20 @@ class MayAnswerTest(unittest.TestCase):
         # The line's cell, named in another language, is not compared.
         self.assertTrue(self.actors.may_answer(here, line(speaker_id="tr_npc"), cells=False))
 
+    def test_a_quoted_word_moves_no_one(self) -> None:
+        self.assertEqual(topic_collisions.calls('MessageBox "Please move closer."').moves_self, 0)
+        found = topic_collisions.calls('"tr_npc"->AiTravel 0 0 0\nPlaceAtPC "tr_npc" 1 128 1')
+        self.assertEqual(found.moved, {"tr_npc": topic_collisions.ANYWHERE})
+
+    def test_a_weather_filter_fails_only_in_the_actor_s_own_interior(self) -> None:
+        """An interior and an exterior may share a name: only the actor
+        standing inside fails Weather."""
+        weather = line(filters=[select("Function", "", "Equal", 0, "Weather")])
+        self.actors.place([("Town", "eno", True), ("Town", "tr_npc", False, (0, 0))],
+                          {(0, 0): "Town"})
+        self.assertFalse(self.actors.may_answer(line(speaker_id="eno"), weather))
+        self.assertTrue(self.actors.may_answer(line(speaker_id="tr_npc"), weather))
+
     def test_an_ai_package_on_the_record_moves_its_actor(self) -> None:
         """A Follow or Escort package takes the actor anywhere, a Travel one
         across the exteriors."""
