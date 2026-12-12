@@ -2958,9 +2958,9 @@ Rejected: a `lint` term (it folds case); reading every quote as a start, as `STA
 
 ## TOOL-0824. `typography` holds a Book series to its English numbering (2026-12-11)
 
-Rule: the name rule `series` (`tools/checks/name_forms.py#series_problems`) reads Book names. One whose English ends in a numbering must end as `english_numbering` says, with the English numeral: bare stays bare, with a comma only where the English has one; v, v. or Vol. is ", vol. N"; Volume is ", volumen N" or the "vol." rung; Part, Chapter, Book, Act, Sermon or Entry goes in Spanish after a comma ("cap." too). Dates, ranges, fragments, numbered references and capitals are no numbering. Book names sharing a Spanish stem, ancestors' included, take one word and comma; an own title of a minority shape is reported.
+Rule: the name rule `series` (`tools/checks/name_forms.py#series_problems`) reads Book names. One whose English ends in a numbering must end as `english_numbering` says, with the English numeral: bare stays bare, with a comma only where the English has one; v, v. or Vol. is ", vol. N"; Volume is ", volumen N"; Part, Chapter, Book, Act, Sermon or Entry goes in Spanish after a comma. A width rung ("vol." for Volume, "cap.") needs a `series` keep row naming the DEC-0025 list the name is over. Dates, ranges, fragments, numbered references and capitals are no numbering. Book names sharing a Spanish stem, ancestors' included, take one word and comma; an own title of a minority shape is reported.
 
-Why: DEC-0157 as amended (owner, 2026-12-11). The quality sample found "v1".."v5" beside core's other volumes.
+Why: DEC-0157 as amended (owner, 2026-12-11: strict mirroring). The quality sample found "v1".."v5" beside core's other volumes.
 
 Rejected: a `lint` rule (`tools/terms/glossary.py`), which judges term forms, folds case and keeps no record-level exceptions.
 

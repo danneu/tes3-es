@@ -34,9 +34,11 @@ Five rules over the texts `tools/checks/typography.py#texts` yields:
                Spanish does not write it as DEC-0157 says
                (`english_numbering`, `follows`): a bare numeral stays
                bare, with a comma only where the English has one; v, v.
-               or Vol. is ", vol. N"; Volume is ", volumen N" (or the
-               "vol." rung); another numbering word goes in Spanish
-               after a comma; the numeral is the English one. And Book
+               or Vol. is ", vol. N"; Volume is ", volumen N"; another
+               numbering word goes in Spanish after a comma; the numeral
+               is the English one. A name over a DEC-0025 budget that
+               takes a width rung ("vol." for Volume, "cap.") needs a
+               keep row naming the list. And Book
                names, the ancestors' too, that share a Spanish stem but
                end in another word or comma: each own title of a
                minority shape (`series_problems`).
@@ -397,19 +399,17 @@ def shown(numbering: Numbering) -> str:
         part for part in (numbering.word, numbering.numeral) if part)
 
 
-SHORTENED: frozenset[tuple[str, str]] = frozenset({('vol.', 'volumen'), ('cap.', 'capítulo')})
-
-
 def follows(es: Numbering | None, en: Numbering) -> bool:
     """Whether a Spanish numbering writes the English one: the same
-    numeral, comma and word, where "Volume" may also take the "vol." and
-    "Chapter" the "cap." of DEC-0157's width rungs."""
+    numeral, comma and word. DEC-0157's width rungs ("vol." for Volume,
+    "cap." for Chapter) apply only to a name over a DEC-0025 budget, which
+    this module cannot measure: such a name takes a `series` keep row
+    naming its list."""
     if es is None or (es.comma, es.numeral) != (en.comma, en.numeral):
         return False
     if es.mark not in ('', ','):
         return False  # "Canción: II", "Crónica - 4"
-
-    return es.word == en.word or (es.word, en.word) in SHORTENED
+    return es.word == en.word
 
 
 def series_key(stem: str) -> str:

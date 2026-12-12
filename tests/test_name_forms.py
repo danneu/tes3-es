@@ -152,9 +152,9 @@ class SeriesTest(unittest.TestCase):
                                 ('Tácticas, vol. 2', 'Tactics v2'),
                                 ('Tácticas, vol. 3', 'Tactics Vol. 3'),
                                 ('La flecha negra, volumen II', 'The Black Arrow, Volume II'),
-                                ('Redención, vol. I', 'Redemption Volume I'),
+                                ('Redención, volumen I', 'Redemption Volume I'),
                                 ('Fragmentos, parte 2', 'Fragments, Part 2'),
-                                ('Crónica, cap. 4', 'Chronicle, Chapter 4'),
+                                ('Crónica, capítulo 4', 'Chronicle, Chapter 4'),
                                 ('Historia de Odral, 3', "Odral's History, 3")), [])
 
     def test_a_title_that_breaks_its_english(self) -> None:
@@ -166,6 +166,13 @@ class SeriesTest(unittest.TestCase):
                                 ('Canción: II', 'Song II'),
                                 ('Tácticas, Vol. 1', 'Tactics v1')),
                          [f'Book:{i}' for i in range(7)])
+
+    def test_a_width_rung_needs_a_budget(self) -> None:
+        # The owner, 2026-12-11: "Volume" mirrors as "volumen"; "vol." and
+        # "cap." are DEC-0157's width rungs, kept only by a keep row.
+        self.assertEqual(series(('Redención, vol. I', 'Redemption Volume I'),
+                                ('Crónica, cap. 4', 'Chronicle, Chapter 4')),
+                         ['Book:0', 'Book:1'])
 
     def test_no_numbering(self) -> None:
         self.assertEqual(series(('Diario, 3E 426', 'Journal, 3E 426'),
