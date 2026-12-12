@@ -204,6 +204,7 @@ cites.
 - Glyphs reads a quest name and a Voice subtitle with their marks too, a mod layer's through the store's `Shown`; readers of aligned rows keep `markers.shown`, since phrase-forms reports any marker in a quest name. (TOOL-0816)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - A mod twin also reads its male line's English cell, so two English lines sharing a text do not leave it cell-blind. (TOOL-0826)
+- A marker that links in no game showing its text fails `linkmap check`; one a game below links, one naming no topic, one under a `link` row and one on a line no modelled actor says pass. Each layer's `links-baseline.tsv` holds the existing ones. (TOOL-XXXX)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 
 ## Dialogue

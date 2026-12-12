@@ -1056,14 +1056,20 @@ def one_count(pattern: str, text: str) -> int:
 
 
 def baseline_metrics(output: str) -> dict[str, int]:
-    """A draft layer's `linkmap-baseline` line (tools/links/linkmap.py#baseline_report)
-    as metrics: the findings outside its baseline and the baseline rows the
-    run no longer reports, which its ratchet holds at 0. None for a layer
-    with no baseline line."""
+    """A draft layer's `linkmap-baseline` line and any layer's
+    `linkmap-dead` line (tools/links/linkmap.py#baseline_report) as
+    metrics: the findings outside its baseline and the baseline rows the
+    run no longer reports, which a draft's ratchet and any other layer's
+    gate hold at 0. None for a line the output lacks."""
+    out: dict[str, int] = {}
     found = re.search(r'^linkmap-baseline: (\d+) new, (\d+) gone ', output, re.MULTILINE)
-    if found is None:
-        return {}
-    return {'baseline_new': int(found.group(1)), 'baseline_gone': int(found.group(2))}
+    if found is not None:
+        out.update(baseline_new=int(found.group(1)), baseline_gone=int(found.group(2)))
+    # Every layer's dead markers against its baseline (TOOL-XXXX).
+    found = re.search(r'^linkmap-dead: (\d+) new, (\d+) gone ', output, re.MULTILINE)
+    if found is not None:
+        out.update(dead_new=int(found.group(1)), dead_gone=int(found.group(2)))
+    return out
 
 
 def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:

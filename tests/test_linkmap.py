@@ -1280,14 +1280,101 @@ class SpeaksTest(unittest.TestCase):
             self.assertFalse(L.speaks("texture"))
 
 
+class DeadMarkerTest(Fixture):
+    """Rule 6 (TOOL-XXXX): a marker that links in no game showing its text
+    is a finding; one a game below links is not."""
+
+    def dead_tree(self, text: str = "Ve a @Vas#.") -> None:
+        """Greeting g1 says `text` to the player; only "otro", whom no
+        line here names, answers "Vas"."""
+        self.greeting("g1", "Go there.", "Ve allí.")
+        self.seed()
+        self.answered_by("v1", speaker_id="otro")
+        self.rewrite("g1", text)
+
+    def test_a_marker_no_speaker_of_its_line_can_answer_is_dead(self) -> None:
+        self.dead_tree()
+        [problem] = self.run_check()
+        self.assertEqual((problem.problem, problem.view.where if problem.view else "",
+                          problem.topic, problem.word), (L.DEAD, "g1", "Vas", "Vas"))
+        self.assertEqual(problem.marker, L.marker_key("Ve a @Vas#.", 5))
+        self.assertEqual(L.dead_identity(problem), (L.DEAD, "g1", "Greeting 1", "@Vas#", ""))
+
+    def test_a_marker_its_speaker_answers_is_live(self) -> None:
+        self.greeting("g1", "Go there.", "Ve allí.")
+        self.seed()
+        self.rewrite("g1", "Ve a @Vas#.")
+        self.assertEqual([p.problem for p in self.run_check()], ["undeclared"])
+
+    def test_a_declared_dead_marker_is_rule_1_s_alone(self) -> None:
+        self.dead_tree()
+        self.edit_map(lambda r: True, [L.Row("link", "g1", "", "Vas", "", "the ruin")])
+        self.assertEqual([p.problem for p in self.run_check()], ["unreachable"])
+
+    def test_a_marker_naming_no_topic_is_a_conditional_target(self) -> None:
+        """DEC-0814: a child layer's topic shows plain where the child is
+        absent; the marker-resolution gate judges that marker."""
+        self.dead_tree("Ve a @Narsis#.")
+        self.assertEqual(self.run_check(), [])
+
+    def test_a_line_no_modelled_actor_says_is_unjudged(self) -> None:
+        self.dead_tree()
+        self.answered_by("g1", speaker_faction="T_Sky_ImperialCult")
+        self.assertEqual(self.run_check(), [])
+
+    def test_a_marker_dead_here_but_live_in_a_game_below_passes(self) -> None:
+        """Intent: judge a marker in every game that shows its text.
+        Why it exists: owner ruling of 2026-12-12; 27 core markers, such as
+        "@maestra Dratha#", are dead in core's game and live in PfP's.
+        Scenario: the game below records the marker's key live."""
+        self.dead_tree()
+        self.write_tree()
+        tree = L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
+        manifest = L.Manifest(L.read_map(self.map))
+        problems = L.check_views(tree, manifest)
+        [dead] = [p for p in problems if p.problem == L.DEAD]
+        live_below = L.Below(markers={dead.marker})
+        with patch.object(L, "needed_below", lambda layer: {"pfp": live_below}):
+            self.assertEqual(L.layer_findings("core", problems, manifest), [])
+        # A game below that does not show the text, or shows it dead, saves
+        # nothing.
+        with patch.object(L, "needed_below", lambda layer: {"pfp": L.Below()}):
+            self.assertEqual(L.layer_findings("core", problems, manifest), [dead])
+
+    def test_a_game_records_its_live_markers_for_the_game_above(self) -> None:
+        self.greeting("g1", "Go there.", "Ve a @Vas#.")
+        self.seed()
+        self.write_tree()
+        manifest = L.Manifest(L.read_map(self.map))
+        L.check_views(L.load_tree(self.aligned, [self.plugin], [self.en_path], None),
+                      manifest)
+        self.assertEqual(L.below_of(manifest).markers, {L.marker_key("Ve a @Vas#.", 5)})
+
+    def test_another_line_with_the_same_text_that_links_keeps_the_marker(self) -> None:
+        """A key names a text, so a mod that moves a line keeps its verdict."""
+        self.dead_tree()
+        self.greeting("g2", "Go there.", "Ve a @Vas#.", speaker="otro")
+        self.english.append({"type": "Npc", "id": "otro", "flags": "", "race": "Dark Elf",
+                             "class": "Agent", "faction": "", "npc_flags": "",
+                             "data": {"rank": 0}})
+        self.assertNotIn(L.DEAD, [p.problem for p in self.run_check()])
+
+    def test_a_mod_layer_owns_only_the_texts_it_writes(self) -> None:
+        strings = [{"type": "DialogueInfo", "field": "text", "id": "A", "status": "own"},
+                   {"type": "DialogueInfo", "field": "text", "id": "B", "status": "core"},
+                   {"type": "DialogueInfo", "field": "script_text:literal", "id": "C",
+                    "status": "own"}]
+        self.assertEqual(L.own_texts(strings), {"a"})
+
+
 class DraftBaselineTest(unittest.TestCase):
     """A draft layer's PO3 baseline holds its not-carried rows and lost
     topics by identity (`baseline_report`)."""
 
     def report(self, path: str, kind: str, found: set[tuple[str, ...]],
-               write: bool = False) -> tuple[str, str]:
+               write: bool = False, draft: bool = True) -> tuple[str, str]:
         from pathlib import Path
-        layout = SimpleNamespace(layer=lambda _l: SimpleNamespace(draft=True),
+        layout = SimpleNamespace(layer=lambda _l: SimpleNamespace(draft=draft),
                                  place=lambda _l, _p: Path(path))
         out, err = io.StringIO(), io.StringIO()
         with patch.object(L, "layout_tree", return_value=layout), \
@@ -1320,6 +1407,25 @@ class DraftBaselineTest(unittest.TestCase):
         self.assertEqual((counts["baseline_new"], counts["baseline_gone"]), (1, 0))
         counts, _ok = runner.metrics("linkmap", "", line.split("\n")[0])
         self.assertNotIn("baseline_new", counts)
+        counts, ok = runner.metrics("linkmap", "", line.split("\n")[0].replace(" 2 not", " 0 not")
+                                    + "\nlinkmap-dead: 0 new, 1 gone (3 dead-marker rows) -> y\n")
+        self.assertEqual((counts["dead_new"], counts["dead_gone"], ok), (0, 1, False))
+
+    def test_every_layer_holds_its_dead_markers_by_identity(self) -> None:
+        """A layer that is no draft keeps a dead-marker baseline: the rule
+        came in with markers no pass has stripped yet (owner, 2026-12-12)."""
+        path = os.path.join(tempfile.mkdtemp(), "keep", "links-baseline.tsv")
+        a = (L.DEAD, "1", "Greeting 1", "@Vas#", "")
+        b = (L.DEAD, "2", "Greeting 1", "@Vas#", "")
+        self.report(path, L.DEAD, {a, b}, write=True, draft=False)
+        out, err = self.report(path, L.DEAD, {a}, draft=False)
+        self.assertIn("linkmap-dead: 0 new, 1 gone (2 dead-marker rows)", err)
+        self.assertIn("baseline dead-marker the run no longer reports: 2 Greeting 1 @Vas#", out)
+        # The not-carried kind stays a draft's.
+        self.assertEqual(self.report(path, "not-carried", set(), draft=False), ("", ""))
+        # Recording a run with none left deletes the file.
+        self.report(path, L.DEAD, set(), write=True, draft=False)
+        self.assertFalse(os.path.exists(path))
 
 
 if __name__ == "__main__":

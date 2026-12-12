@@ -2995,3 +2995,11 @@ Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `li
 Why: the TR not-carried pass found two gaps. A twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id alone, so apply refused 9 core twins, and the check refused a speaker-sex copy's marker that `linkmap` asked for. The mod path never asked the gate, so it refused all 66 TD lines that mark a TR topic which TR's row declares.
 
 Rejected: a TR `link` row on each twin or copy. That is a second row for one link, and `linkmap` judges a copy's own row by its own speakers, so it fails there as unreachable.
+
+## TOOL-XXXX. A marker dead in every game that shows it fails (2026-12-12, extends TOOL-0765)
+
+Rule: `linkmap check` rule 6 reports a marker that names a topic no speaker of its line may see link (`tools/links/linkmap.py#marker_verdicts`), unless a game below the layer that shows the same text links it (`Below.markers`, keyed by text, `#marker_key`). A marker naming no topic (DEC-0814), on its own topic, under a `link` row, or on a line no modelled actor says stays unjudged. A mod layer judges only its own texts; a set's whole install is no game here, as in TOOL-0765. `keep/links-baseline.tsv` holds the existing ones on every layer (`linkmap-dead: N new, M gone`).
+
+Why: a dead marker shows as plain text, and stripping by one layer's view would lose links PfP and TR owe (owner, 2026-12-12).
+
+Rejected: stripping by each layer's own view; only reporting them.

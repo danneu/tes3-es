@@ -1,6 +1,7 @@
-# A draft layer's PO3 baseline (docs/links.md#the-draft-baseline): the
-# not-carried rows and lost topics its linkmap may report, by identity.
+# A layer's linkmap baseline (docs/links.md#the-draft-baseline): a draft's
+# not-carried rows and lost topics, and any layer's dead markers, that its
+# linkmap may report, by identity.
 # `python3 -m tools.links.linkmap check|learnable --layer L --baseline`
-# rewrites one kind from the run.
+# rewrites the run's kinds from the run.
 # kind	id	dialogue	topic	speaker	note
 lost			nine-holes		a finding the draft carries until its link pass after C11 of the markup plan (owner, 2026-12-11)

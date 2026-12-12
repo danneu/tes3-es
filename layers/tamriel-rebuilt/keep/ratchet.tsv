@@ -26,5 +26,7 @@ linkmap-learnable	lost	14	Topics the English makes learnable that the Spanish do
 linkmap-learnable	dead_addtopic	0	Live AddTopics in the Spanish game that name no live Spanish topic.
 linkmap	baseline_new	0	not-carried rows outside keep/links-baseline.tsv: a loss the flip or a later edit made (PO3 by identity). Carry the link, or add an en-* row with its note.
 linkmap	baseline_gone	0	keep/links-baseline.tsv not-carried rows the run no longer reports: a repair. `python3 -m tools.links.linkmap check --layer L --baseline` records it.
+linkmap	dead_new	0	dead markers outside keep/links-baseline.tsv: a marker that links in no game showing its text (TOOL-XXXX). Strip the marker, keeping the prose, or give its speaker the topic.
+linkmap	dead_gone	0	keep/links-baseline.tsv dead markers the run no longer reports: stripped, or a game now links them. `python3 -m tools.links.linkmap check --layer L --baseline` records it.
 linkmap-learnable	baseline_new	0	lost topics outside keep/links-baseline.tsv (PO3 by identity). A reword that links the topic lowers it.
 linkmap-learnable	baseline_gone	0	keep/links-baseline.tsv lost topics the run no longer reports. `python3 -m tools.links.linkmap learnable --layer L --baseline` records it.

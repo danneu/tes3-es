@@ -248,6 +248,18 @@ sex-copy sibling's), and reports these classes, one line each on stdout:
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
 | `unnoted` | 5 | an `en-*` row with an empty note, or a `link` row whose topic the English line does not link, with an empty note |
+| `dead-marker` | 6 | a marker names a topic no speaker of its line may see link, in this game and in every game below that shows the same text (TOOL-XXXX) |
+
+Rule 6 follows TOOL-0765: the layer that owns a line's text judges its
+markers, in its own game and in every game below it that shows that text
+(`tools/links/linkmap.py#marker_verdicts`, `#layer_findings`). A game
+below records the markers it links in its `below.json`, by a hash of the
+line's text and the marker's place (`#marker_key`), so a line a mod moves
+or carries as a twin keeps its verdict. A marker naming no topic (a child
+layer's, DEC-0814), one naming the line's own topic, one a `link` row
+declares (rule 1 judges it) and one on a line no modelled actor says are
+never dead. A dead marker shows as plain text: strip `@` and `#`, keeping
+the prose.
 
 Rule 3, a new accidental word, went with the `accident` kind. Rule 5 holds
 even when the Spanish happens to link the paired topic: a translator
@@ -272,10 +284,15 @@ id):
     linkmap: unnoted <where> <topic_en> -- an en-accident row needs a note
     linkmap: unnoted <where> <topic_en> -- an en-drop row needs a note
     linkmap: stale links.tsv:<line> <kind> <where> <topic>[ -- <note>]
+    linkmap: dead-marker <where> <topic_es> "<form>" -- the marker at <offset> links in no game: no speaker of the line answers its topic
 
 Summary on stderr, so a JSON stdout stays possible later:
 
     linkmap: N unreachable, N undeclared, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
+    linkmap-dead: N new, M gone (R dead-marker rows) -> layers/<layer>/keep/links-baseline.tsv
+
+The summary leaves dead markers out: they answer to the baseline alone
+(see below), and the report lists every one.
 
 The report `tmp/core/linkmap/check.tsv` has the columns `problem, id, dialogue,
 topic, word, detail, speaker, en, es`, with `en` and `es` escaped like
@@ -351,7 +368,15 @@ draft compare the run with it and print
 with one line per difference. The layer's ratchet holds both counts at 0
 (`baseline_new`, `baseline_gone`), so a new finding fails, and so does a
 repair until `--baseline` records the run. A layer that is no draft has
-no baseline: its counts gate at 0.
+no baseline of these: its counts gate at 0.
+
+Dead markers (rule 6) came in with some still in the tree, so every
+layer's baseline holds them by identity: line, the line's topic and the
+marker as written (`#dead_identity`). `check` prints
+`linkmap-dead: N new, M gone` on every layer; the runner reads it as
+`dead_new` and `dead_gone`, which a draft's ratchet and any other
+layer's gate hold at 0. `--baseline` records the run; a baseline left
+with no row is deleted.
 
 ## The engine model and its limits
 

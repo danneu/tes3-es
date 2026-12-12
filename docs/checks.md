@@ -386,6 +386,9 @@ and **Rule** (the log entry that holds the why).
   the not-carried rows and lost topics are also compared by identity
   with its `keep/links-baseline.tsv` (docs/links.md#the-draft-baseline):
   a new one and a gone one each count, and its ratchet holds both at 0.
+  On every layer it also fails a marker that links in no game showing its
+  text (rule 6, `tools/links/linkmap.py#marker_verdicts`), outside the
+  dead markers its `keep/links-baseline.tsv` holds.
   A mod layer's batch dry run also fails a
   marker, in a spoken line or a journal entry, whose topic neither the
   line's speaker nor its quest offers (`tools/links/reach.py`): such a
@@ -400,14 +403,15 @@ and **Rule** (the log entry that holds the why).
   makes stays a finding for the text (`#text_fault`). A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
-  declares its English link `en-accident`. A draft's repair is recorded
+  declares its English link `en-accident`. A dead marker is stripped to its plain word,
+  the prose unchanged, or its speaker given the topic. A draft's repair is recorded
   with `python3 -m tools.links.linkmap check --layer <layer> --baseline`.
 - Keep: a `links.tsv` row: `link`, or `en-accident`/`en-drop` (note
   required); a draft's `keep/links-baseline.tsv`. An unoffered marker the line
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-XXXX.
 
 ### `linkmap-learnable`
 

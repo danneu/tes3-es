@@ -397,14 +397,19 @@ class Side:
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
                     if i not in hidden and self.answers(phrase, who, cells)]
-        if "@" in text:
-            for beg, end, form in markers.explicit(text):
-                phrase = protect.explicit_topic(markers.standard_form(form, self.forms),
-                                                self.trie())
-                if phrase is not None and self.answers(phrase, who, cells):
-                    out.append((beg, end, phrase))
+        out += [(beg, end, phrase) for beg, end, _form, phrase in self.marker_topics(text)
+                if phrase is not None and self.answers(phrase, who, cells)]
         out.sort(key=lambda m: (m[0], m[1]))
         return out
+
+    def marker_topics(self, text: str) -> list[tuple[int, int, str, str | None]]:
+        """Each explicit `@form#` of `text`: (start, end, form, the topic
+        it names through the phrase forms, or None when it names none)."""
+        if "@" not in text:
+            return []
+        return [(beg, end, form,
+                 protect.explicit_topic(markers.standard_form(form, self.forms), self.trie()))
+                for beg, end, form in markers.explicit(text)]
 
     def always(self, phrase: str) -> bool:
         """Whether the topic has a response the engine gives any NPC in any
