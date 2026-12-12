@@ -1,6 +1,7 @@
 """Whether a marker opens a topic the line's speaker or quest offers
 (tools/links/reach.py, TOOL-0733)."""
 import unittest
+from types import SimpleNamespace
 from typing import Any
 
 from tools.links import reach
@@ -86,6 +87,9 @@ class ReachProblemsTests(unittest.TestCase):
         state.maps = type('Maps', (), {'es_to_en': {'ayudarnos': {'help us'}}})()
         state.reach = game({'help us': [info('llandesa', 'J_Roadblock')],
                             'tribu': [info('musa')]})
+        # The English owes no link here; tests/test_mod_lines.py runs the
+        # owed path over a real game.
+        state.english_links = SimpleNamespace(owed=lambda *_args: set())
         return state
 
     def found(self, record: str, kind: str) -> generate.Resolved:

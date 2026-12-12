@@ -3011,3 +3011,11 @@ Rule: an English spoken line makes a topic learnable only where some actor may p
 Why: five of TR's lost topics ("herne", "leaving" and three more) have answerers only in other towns. The engine links a topic only for a speaker who has an answer, so those lines teach nothing in either language.
 
 Rejected: baseline rows for each (they call a topic lost that the English never teaches); the field test alone, as before.
+
+## TOOL-XXXX. The batch's reach check passes a marker the English owes (2026-12-12, extends TOOL-0733)
+
+Rule: a mod layer's batch dry run fails a marker that reach does not offer only when the line's English does not owe that topic either (`tools/links/linkmap.py#EnglishLinks.owed`, the whole-word links `not-carried` demands). It reads the English links only for a marker reach refuses (`tools/mods/batch.py#Loaded.reach_problems`).
+
+Why: TR's animal products answers are said by any Alchemist, and "dreugh wax" is answered by NPC ids. Reach's rules see no speaker on such a line, so they refused `@cera de dreugh#`, though an Alchemist who says the line answers it. Dropping it fails `not-carried`, so no text passed both checks.
+
+Rejected: a class rule in `reach.py` (it would copy `Side.reaches` without Locals or placement); a note on each such line (the link is the English's, not a meant exception).

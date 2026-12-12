@@ -35,7 +35,9 @@ no cell placement. linkmap and link-oracle decide what a line links;
 topic_collisions.compatible decides whether a plain match links for a
 speaker, which a marker never asks. What none of them models is whether
 the marked topic belongs to the line, so this module adds that, measured
-on wave w01 of C17 (TOOL-0733).
+on wave w01 of C17 (TOOL-0733). Its rules see no actor behind a line said
+by class or faction, so the batch also passes a marker the line's English
+owes (tools/mods/batch.py#Loaded.reach_problems).
 """
 from __future__ import annotations
 

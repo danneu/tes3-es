@@ -248,6 +248,35 @@ class LineBatchTests(Fixture):
         self.assertIn('opens no live topic (a form other than a topic id takes a '
                       'phrase-forms row): @maldita#', said)
 
+    def test_a_marker_the_english_owes_passes_reach_on_a_line_said_by_class(self) -> None:
+        """TR's animal products answers: a line said by any Alchemist marks
+        "@cera de dreugh#", whose topic only named NPCs answer. Reach's
+        rules see no speaker on the line and refused the marker that
+        linkmap owes (EnglishLinks.owed); the owed link now passes, and a
+        marker no actor of the line can show still fails."""
+        for answerer, owed in (('Scout', True), ('Guard', False)):
+            with self.subTest(answerer=answerer):
+                records = source()
+                records[13]['text'] = 'Unrelated, cursed.'
+                records += [fx.npc('hunter', 'Hunter', **{'class': answerer}),
+                            fx.topic('cursed'),
+                            fx.info('n1', '', 'The cursed ones.', speaker_id='hunter')]
+                self.make(records)
+                write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\t'
+                      'note\nMod\tTopic\tcursed\tmaldito\t\n')
+                item = {i['id']: i for i in self.extract('--topic', 'kept')
+                        if 'links' in i}['k5']
+                batch = self.root / 'one.json'
+                batch.write_text(json.dumps([dict(
+                    {k: item[k] for k in ('type', 'id', 'field', 'meta')},
+                    es_new='Nada que ver, @maldito#.', links_new={'link': ['maldito']})]))
+                code, out, err = self.run_quiet(core_batch.main, [
+                    'apply', str(batch), '--layer', 'ed', '--dry-run'])
+                said = out + err
+                self.assertEqual("@maldito# opens the topic 'cursed'" in said, not owed, said)
+                if owed:
+                    self.assertEqual(code, 0, said)
+
     def test_a_journal_entry_marks_the_layer_s_own_topic_and_a_quest_name_does_not(
             self) -> None:
         """The owner, 2026-12-02: a journal entry parses markers

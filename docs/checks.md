@@ -392,7 +392,8 @@ and **Rule** (the log entry that holds the why).
   A mod layer's batch dry run also fails a
   marker, in a spoken line or a journal entry, whose topic neither the
   line's speaker nor its quest offers (`tools/links/reach.py`): such a
-  marker usually opens another quest's topic.
+  marker usually opens another quest's topic. A marker of a topic the
+  line's English owes passes it (`tools/links/linkmap.py#EnglishLinks.owed`).
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: follow the note at the top of `docs/links.md`: reword, or edit the
   rows of `layers/<layer>/links.tsv` by hand; never reseed. For many
@@ -411,7 +412,7 @@ and **Rule** (the log entry that holds the why).
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830, TOOL-XXXX.
 
 ### `linkmap-learnable`
 

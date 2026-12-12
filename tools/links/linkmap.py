@@ -1217,6 +1217,18 @@ class EnglishLinks:
             out["english_prefix"] = [self.side.names.get(t, t) for t in sorted(linked - whole)]
         return out
 
+    def owed(self, iid: str, topic: str, en_text: str) -> set[str]:
+        """The English topics (engine_fold) a batch item's English owes:
+        its whole-word links some actor who may say the line may answer
+        (`english_links`), as `not_carried` holds the Spanish to them; none
+        for a line the game lacks."""
+        lines = self.spoken.find(iid, topic)
+        if not lines:
+            return set()
+        own = {engine_fold(name) for name in
+               self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
+        return english_links(lines[0], en_text, self.side, own)[0]
+
     def unnamed(self, iid: str, topic: str, en_text: str) -> list[str]:
         """The topics the English of a line links as a whole word that
         have no Spanish id yet: `not_carried` does not owe them, but once

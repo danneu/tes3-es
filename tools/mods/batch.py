@@ -1677,14 +1677,25 @@ class Loaded:
                                               self.made.source.records)
         return self.english_state
 
-    def english_of(self, links: Links) -> linkmap.EnglishLinks:
+    def english_of(self, links: Links | None = None) -> linkmap.EnglishLinks:
+        """The links the English lines make (`english_links`), read against
+        the Spanish game of `links`, else the layer's as `links_of` reads it."""
         if self.english_links is None:
+            spoken = links.game if links is not None else linkmap.mod_spoken(
+                self.layer, self.made.placed, spoken_strings(self.made), self.maps)
             game = self.english_game()
             if self.reach is None:
                 self.reach = link_reach.Reach.of_state(game)
-            self.english_links = english_links(self.layout, self.maps, game, links.game)
+            self.english_links = english_links(self.layout, self.maps, game, spoken)
             self.english_state = None
         return self.english_links
+
+    def owed(self, found: generate.Resolved) -> set[str]:
+        """The English topics (engine_fold) a spoken line's English owes
+        (linkmap.py#EnglishLinks.owed); none for a journal entry."""
+        if not is_spoken(found):
+            return set()
+        return self.english_of().owed(found.where.id, found.where.topic, found.english)
 
     def reach_of(self) -> link_reach.Reach:
         if self.reach is None:
@@ -1712,7 +1723,10 @@ class Loaded:
         """Each marker of `es` whose mod topic neither the line's speaker
         nor its quest offers (tools/links/reach.py), unless the record's
         `note` names the marker `@form#`: a line that means another quest's
-        topic says why there (TOOL-0733)."""
+        topic says why there (TOOL-0733). A marker of a topic the line's
+        English owes (`owed`) passes too: linkmap fails the line without
+        it, and reach's rules cannot see an actor who says a line by its
+        class and answers the topic by its id (TOOL-XXXX)."""
         where = found.where
         if where.type != 'DialogueInfo' or found.field != 'text' or '@' not in es:
             return []
@@ -1721,6 +1735,7 @@ class Loaded:
             return []
         out: list[str] = []
         line = link_reach.line_of(rec, where.topic, where.dialogue_type)
+        owed: set[str] | None = None   # read only for a marker reach refuses
         for _beg, _end, form in markers.explicit(es):
             spanish = engine_fold(markers.standard_form(form, self.forms))
             if spanish not in self.marked or f'@{form}#' in note:
@@ -1728,6 +1743,10 @@ class Loaded:
             english = sorted(self.maps.es_to_en.get(spanish) or {spanish})
             reach = self.reach_of()
             if any(reach.offered(topic, line) for topic in english):
+                continue
+            if owed is None:
+                owed = self.owed(found)
+            if any(engine_fold(topic) in owed for topic in english):
                 continue
             topic = english[0]
             out.append(f'@{form}# opens the topic {reach.names.get(topic, topic)!r}, which '
