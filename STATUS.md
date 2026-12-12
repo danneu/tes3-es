@@ -151,7 +151,7 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
-on every layer; C25 is open, its twins and spell
+on every layer; C25 is open, its twins, spell and TD typography
 done. PO10's playtest
 proves the warning in game; PO6 decides what the notes say of the
 Firemoth remover.
