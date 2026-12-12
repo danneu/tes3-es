@@ -230,17 +230,13 @@ earlier owner call go to the owner.
 - **Mod batch gate skips sex copies** (TOOL-0829):
   `tools/mods/batch.py#marker_problems` lacks `with_copies`.
 
-- **TR lost topics**: "beetle shell", "skyrender venom" and "horned
-  beetle". The batch reach check no longer refuses an owed marker
-  (TOOL-0832). The markers are drafted in
-  `docs/briefs/20261212-tr-lost-topics-draft.md` (owner, 2026-12-12:
-  `@cornudos#`, no reword); they wait for a batch apply.
 - **`linkmap` passes a link row no speaker shows**: rule 1 judges a
-  `link` row by the field test, which reads no Locals, so TR's animal
+  `link` row by the field test, which reads no Locals. So TR's animal
   products answers kept nine markers whose only answerers lack `TR_Map`
-  and never say the line (the draft above). Judging it by
-  `Side.reaches` would catch them; its count over every layer is not
-  measured.
+  and never say the line, until the lost-topics batch dropped them
+  (`docs/briefs/20261212-tr-lost-topics-draft.md`). Judging rule 1 by
+  `Side.reaches` would catch such rows; how many it finds on each layer
+  is not measured.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so

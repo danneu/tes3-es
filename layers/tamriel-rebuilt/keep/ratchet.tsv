@@ -22,7 +22,7 @@ linkmap	not_carried	0	English links no `link` row carries into a paired Spanish 
 linkmap	unnoted	0	en-* rows, and `link` rows the English line does not make, with an empty note (rule 5). Writing the note lowers it.
 linkmap	stale	0	Rows nothing uses (rule 4). Prune deletes them (TOOL-0771).
 linkmap-learnable	unpaired	0	English-learnable topics with no live Spanish partner.
-linkmap-learnable	lost	4	Topics the English makes learnable that the Spanish does not. A reword that links the topic lowers it (DEC-0300).
+linkmap-learnable	lost	1	Topics the English makes learnable that the Spanish does not. A reword that links the topic lowers it (DEC-0300).
 linkmap-learnable	dead_addtopic	0	Live AddTopics in the Spanish game that name no live Spanish topic.
 linkmap	baseline_new	0	not-carried rows outside keep/links-baseline.tsv: a loss the flip or a later edit made (PO3 by identity). Carry the link, or add an en-* row with its note.
 linkmap	baseline_gone	0	keep/links-baseline.tsv not-carried rows the run no longer reports: a repair. `python3 -m tools.links.linkmap check --layer L --baseline` records it.
