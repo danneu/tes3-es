@@ -3004,7 +3004,7 @@ Why: a dead marker shows as plain text, and stripping by one layer's view would 
 
 Rejected: stripping by each layer's own view; only reporting them.
 
-## TOOL-XXXX. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
+## TOOL-0831. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
 
 Rule: an English spoken line makes a topic learnable only where some actor may pass the line and one of the topic's responses at once, placement and Locals included (`tools/links/topic_graph.py#Side.reaches`), as an owed link does (TOOL-0821). `tools/links/linkmap.py#learnable` applies it, and its command now loads the game's placements as `check` does (`placements`): the masters' cells for core, the world's for a mod layer. AddTopic paths are unchanged.
 

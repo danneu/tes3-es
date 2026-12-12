@@ -1714,7 +1714,7 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
         for topic in linked:
             # The engine links the topic only for a speaker who has an
             # answer to it, so the line teaches it only where some actor
-            # who may say the line may also give that answer (TOOL-XXXX).
+            # who may say the line may also give that answer (TOOL-0831).
             if english.reaches(topic, line.who, True):
                 en_lines[topic] = en_lines.get(topic, 0) + 1
 
