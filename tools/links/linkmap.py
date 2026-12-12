@@ -1125,9 +1125,10 @@ class EnglishLinks:
             return {"english": []}
         own = {engine_fold(name) for name in
                self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
-        whole, linked = english_links(lines[0], en_text, self.side, own)
+        broad, linked = english_links(lines[0], en_text, self.side, own, reach=False)
+        who, cells = topic_graph.english_who(self.side, lines[0], en_text)
+        whole = {t for t in broad if self.side.reaches(t, who, cells)}
         # A whole word no speaker reaches is no prefix match either.
-        broad, _linked = english_links(lines[0], en_text, self.side, own, reach=False)
         return self.shape(whole, linked - (broad - whole))
 
     def of_journal(self, en_text: str) -> dict[str, list[object]]:
@@ -2125,7 +2126,7 @@ ORPHAN = "a drop naming no parent link row"
 # The record types whose records can change a game's dialogue or who passes
 # a line's or a response's speaker filters (`speaks`).
 SPEAKING = ("Dialogue", "DialogueInfo", "Npc", "Creature", "Class", "Faction", "Race",
-            "Script", "Cell", "Region")
+            "Script", "Cell", "Region", "LeveledCreature")
 
 
 def speaks(layer: str) -> bool:
