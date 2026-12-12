@@ -2980,7 +2980,7 @@ Why: the mod build gives a twin the male's predecessor as its prev_id (`tools/mo
 
 Rejected: passing the sibling through `english_links` and its callers (more arguments, the same counts); changing the build's order (the engine needs it to keep a moved split together).
 
-## TOOL-XXXX. `player-sex` fails a twin that rewords beyond its gendered words (2026-12-12)
+## TOOL-0828. `player-sex` fails a twin that rewords beyond its gendered words (2026-12-12)
 
 Rule: an accepted female twin keeps its male line's %PC tags (counted) and number of sentences, and adds or drops fewer than three words beyond gender swaps, a `twins-sex-words` row and the rewording a rank or race tag needs, capped (`tools/checks/player_sex.py#divergence`). A pair that must stray more takes a note starting "reworded:": its `player-sex-pairs.tsv` row, a mod layer's own twin's store `_note`, or a donor row's for a donor split. A stale excuse fails.
 

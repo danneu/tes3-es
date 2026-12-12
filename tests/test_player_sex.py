@@ -954,7 +954,7 @@ def say(text: str) -> Record:
 
 
 class DivergenceTests(unittest.TestCase):
-    """TOOL-XXXX: a twin rewords no more than her sex asks."""
+    """TOOL-0828: a twin rewords no more than her sex asks."""
 
     def drift(self, male: str, twin: str,
               rows: player_sex.SexWordRows = ()) -> list[str]:

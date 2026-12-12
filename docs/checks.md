@@ -543,7 +543,7 @@ and **Rule** (the log entry that holds the why).
   twin must reword more takes a note starting `reworded:` there, or, for a
   pair a mod layer splits itself, as its twin's store `_note`. A note that
   no longer applies fails.
-- Rule: DEC-0388, TOOL-0389, TOOL-XXXX.
+- Rule: DEC-0388, TOOL-0389, TOOL-0828.
 
 ### `player-sex-scan`
 
