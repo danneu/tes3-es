@@ -883,13 +883,17 @@ DRIFT_LIMIT = 3
 # The tags whose neighbours a twin must reword, since the tag prints one
 # masculine name (DEC-0393(4), DEC-0398(1), DEC-0444(2)), and the most
 # words a span next to one may hold on the male side and the twin's.
-REWORDED_TAGS: frozenset[str] = frozenset({"%pcrank", "%pcrace", "%nextpcrank"})
+REWORDED_TAGS: frozenset[str] = frozenset({"%pcrank", "%pcrace", "%nextpcrank", "%pcnextrank"})
 TAG_SPAN_MALE, TAG_SPAN_TWIN = 3, 6
-# The %PC tags a twin keeps as its male line has them, counted.
-PC_TAG = re.compile(r"%(?:PCRace|PCRank|PCName|PCClass|NextPCRank)\b", re.IGNORECASE)
-DRIFT_TOKENS = re.compile(r"%\w+|[^\W\d_]+")
+# The player's tags a twin keeps as its male line has them, counted: every
+# %PC tag (%PCName, %PCCrimeLevel...) and %NextPCRank.
+PC_TAG = re.compile(r"%(?:PC\w+|NextPCRank)\b", re.IGNORECASE)
 # A sentence end: ".", "!", "?" or an ellipsis, before a space or the end.
 SENTENCE_END = re.compile(r"(?:\.\.\.|…|[.!?])+(?=\s|$)")
+DRIFT_TOKENS = re.compile(r"%\w+|[^\W\d_]+|" + SENTENCE_END.pattern)
+# The token `drift_words` gives a sentence end: never a word, and no tag's
+# allowance crosses it.
+STOP = "|"
 CONTRACTION = re.compile(r"\b(a|de)l\b", re.IGNORECASE)
 # Words whose feminine is not a change of ending (`feminine_of`), folded.
 GENDER_PAIRS: frozenset[frozenset[str]] = frozenset(frozenset(pair) for pair in (
@@ -903,8 +907,10 @@ SexWordRows = Collection[tuple[tuple[str, ...], tuple[str, ...]]]
 
 def drift_words(text: str) -> list[str]:
     """The shown words and tags of `text`, folded, with "al" and "del"
-    opened ("a el"), so "al lobo" / "a la loba" is one article swap."""
-    return [fold(t) for t in DRIFT_TOKENS.findall(CONTRACTION.sub(r"\1 el", markers.shown(text)))]
+    opened ("a el"), so "al lobo" / "a la loba" is one article swap, and
+    each sentence end as STOP."""
+    return [STOP if SENTENCE_END.fullmatch(t) else fold(t)
+            for t in DRIFT_TOKENS.findall(CONTRACTION.sub(r"\1 el", markers.shown(text)))]
 
 
 def gender_swap(male: str, female: str) -> bool:
@@ -929,6 +935,7 @@ def gendered_matches(male: list[str], twin: list[str]) -> int:
     """How many words of `male` the in-order words of `twin` match, a word
     matching its feminine (`gender_swap`): the longest common run, so
     "amigo" / "querida amiga" adds one word, not two."""
+    male, twin = [w for w in male if w != STOP], [w for w in twin if w != STOP]
     best = [0] * (len(twin) + 1)
     for a in male:
         prev = 0
@@ -956,8 +963,9 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
     - it adds or drops DRIFT_LIMIT words or more, on difflib over the
       folded words (`drift_words`). A span counts nothing that is a
       same-length run of gender swaps (`gender_swap`), a `twins-sex-words`
-      row both sides say (applied first), or the rewording next to or around a %PCRank,
-      %PCRace or %NextPCRank tag, up to TAG_SPAN_MALE and TAG_SPAN_TWIN
+      row both sides say (applied first, at every place), or the rewording
+      next to or around a REWORDED_TAGS tag within its sentence, up to
+      TAG_SPAN_MALE and TAG_SPAN_TWIN
       words in all, the words past them counting ("el primer %PCRank" /
       "la primera con el rango de %PCRank"); spans one word apart count as
       one there. Elsewhere a word that only changes gender matches its
@@ -974,14 +982,25 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
     if m_ends != f_ends:
         out.append(f"it has {f_ends} sentence ends, the male line {m_ends}")
     m, f = drift_words(m_text), drift_words(f_text)
-    # A `twins-sex-words` row the two sides say is applied to the male
-    # words first, longest first, as twin_drift.py#SexWords.agree does.
+    # A `twins-sex-words` row the two sides say is applied to every place
+    # the male words say it, longest first, as twin_drift.py#SexWords.agree
+    # does.
     for masc, fem in sorted(sex_words, key=lambda row: -len(row[0])):
-        at, there = find_run(m, masc), find_run(f, fem)
-        if masc and at >= 0 and there >= 0:
-            m = m[:at] + list(fem) + m[at + len(masc):]
+        if not masc or find_run(f, fem) < 0:
+            continue
+        done: list[str] = []
+        at = find_run(m, masc)
+        while at >= 0:
+            done += m[:at] + list(fem)
+            m = m[at + len(masc):]
+            at = find_run(m, masc)
+        m = done + m
 
     def at_tag(i1: int, i2: int, j1: int, j2: int) -> bool:
+        """Whether the spans touch a tag within one sentence: a span that
+        holds a sentence end takes no allowance."""
+        if STOP in m[i1:i2] or STOP in f[j1:j2]:
+            return False
         near = set(m[max(i1 - 1, 0):i2 + 1]) | set(f[max(j1 - 1, 0):j2 + 1])
         return bool(near & REWORDED_TAGS)
 
@@ -992,7 +1011,9 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
     # apart are judged at a tag as one.
     groups: list[list[tuple[str, int, int, int, int]]] = []
     for op in ops:
-        if groups and op[1] - groups[-1][-1][2] <= 1 and op[3] - groups[-1][-1][4] <= 1:
+        last = groups[-1][-1] if groups else None
+        if (last and op[1] - last[2] <= 1 and op[3] - last[4] <= 1
+                and STOP not in m[last[2]:op[1]] and STOP not in f[last[4]:op[3]]):
             groups[-1].append(op)
         else:
             groups.append([op])
@@ -1001,8 +1022,8 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
         more = less = 0
         for _op, i1, i2, j1, j2 in group:
             kept = gendered_matches(m[i1:i2], f[j1:j2])
-            more += j2 - j1 - kept
-            less += i2 - i1 - kept
+            more += sum(1 for w in f[j1:j2] if w != STOP) - kept
+            less += sum(1 for w in m[i1:i2] if w != STOP) - kept
         if at_tag(group[0][1], group[-1][2], group[0][3], group[-1][4]):
             # The allowance holds once for all the rewording at a tag; the
             # words past it count.

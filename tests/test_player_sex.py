@@ -1001,6 +1001,23 @@ class DivergenceTests(unittest.TestCase):
         self.assertTrue(self.drift("Hola %PCRank.", "Hola uno dos tres cuatro cinco seis %PCRank "
                                                     "siete ocho nueve diez once doce."))
 
+    def test_every_player_tag_counts(self) -> None:
+        # Codex review: %PCCrimeLevel and %PCNextRank were plain words.
+        self.assertTrue(self.drift("Debes %PCCrimeLevel monedas, amigo.", "Debes monedas, amiga."))
+        self.assertTrue(self.drift("Eres %PCNextRank.", "Eres una más."))
+
+    def test_a_tag_allowance_stops_at_its_sentence(self) -> None:
+        self.assertTrue(self.drift("Hola, %PCRace. Eres amigo.",
+                                   "Hola, %PCRace. Ahora me debes dinero, amiga."))
+
+    def test_a_sex_words_row_applies_at_every_place(self) -> None:
+        rows = [(tuple(player_sex.drift_words("sin armas y desprotegido")),
+                 tuple(player_sex.drift_words("sin armas y con el cuerpo desprotegido")))]
+        self.assertEqual(self.drift(
+            "Lucho sin armas y desprotegido, y entreno sin armas y desprotegido.",
+            "Lucho sin armas y con el cuerpo desprotegido, y entreno sin armas y con el cuerpo "
+            "desprotegido.", rows), [])
+
     def test_a_word_added_beside_a_gendered_one_counts_once(self) -> None:
         self.assertEqual(self.drift("Bienvenido, amigo.", "Bienvenida, querida amiga."), [])
         self.assertEqual(player_sex.gendered_matches(["bienvenido", "amigo"],
