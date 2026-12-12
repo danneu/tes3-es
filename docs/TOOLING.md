@@ -2988,10 +2988,10 @@ Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, an
 
 Rejected: a diff threshold with no tag allowance (45 core hits, nearly all required rewording); a word list of twin wording.
 
-## TOOL-XXXX. A link row on a male line also declares its twin for `phrase-forms` (2026-12-12, extends TOOL-0813)
+## TOOL-XXXX. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
-Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin. The twin's marker for the child's topic then passes the gate in `phrase-forms` and in `batch apply`.
+Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin. A mod layer's `batch apply` passes a marker for a topic that `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` already did.
 
-Why: a twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate keyed rows by id alone. The TR not-carried pass marked 9 core twins with the TR topic their male line marks, and apply refused every twin. Without the fix, each twin would have needed a row that `linkmap` reads as a copy of its male line's row.
+Why: the TR not-carried pass found two gaps. A twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id alone, so apply refused 9 core twins. The mod path never asked the gate, so it refused all 66 TD lines that mark a TR topic which TR's row declares.
 
-Rejected: a TR `link` row on each twin (duplicate rows for one link).
+Rejected: a TR `link` row on each twin, a second row for one link.

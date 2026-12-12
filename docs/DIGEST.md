@@ -200,7 +200,7 @@ cites.
 - `post-flip-links` passes a speaker-sex copy gone with its undone pair while its line is still spoken. (TOOL-0820)
 - A draft's not-carried rows and lost topics are held by identity in `keep/links-baseline.tsv`; a new one or a gone one fails through the ratchet until `--baseline` records it. (TOOL-0811)
 - `phrase-forms` lets a marker or row name no topic of its game only for a topic a layer outside its game declares that line links, in an order that holds both and defines it; one topic in every order still holds. (TOOL-0813)
-- A child's `link` row on a male line declares its female twin too, as `linkmap` reads it. (TOOL-XXXX)
+- A child's `link` row on a male line declares its female twin too, as `linkmap` reads it, and a mod layer's batch apply honours such rows as core's does. (TOOL-XXXX)
 - Glyphs reads a quest name and a Voice subtitle with their marks too, a mod layer's through the store's `Shown`; readers of aligned rows keep `markers.shown`, since phrase-forms reports any marker in a quest name. (TOOL-0816)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - A mod twin also reads its male line's English cell, so two English lines sharing a text do not leave it cell-blind. (TOOL-0826)

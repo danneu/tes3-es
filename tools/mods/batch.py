@@ -1345,7 +1345,9 @@ def width_problems(budgets: mod_widths.Budgets | None, es: str,
 
 def marker_problems(found: generate.Resolved, es: str, marked: set[str],
                     forms: Mapping[str, str], rec: Record | None = None,
-                    live: Callable[[], set[str]] | None = None) -> list[str]:
+                    live: Callable[[], set[str]] | None = None,
+                    declared: Callable[[], Mapping[str, set[str]]] | None = None
+                    ) -> list[str]:
     """Where `es` carries an explicit link `@form#` the engine would show or
     that opens no live topic of the game. A spoken line's text and a
     journal entry's may carry one, a quest name's none (`journal_entry`
@@ -1355,8 +1357,11 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
     tools/links/markup.py#topics) or any other live one, which `live`
     gives (engine_fold) and is asked only for a form no mod layer's topic
     takes. Every topic takes the same rule (plan
-    docs/plans/impl/261210-2200-core-markup-links.md, C1). Whether a spoken
-    line declares its markers is `linkmap`'s to judge (`links_of`)."""
+    docs/plans/impl/261210-2200-core-markup-links.md, C1). A topic of a
+    layer outside the game that `declared` (where -> engine_fold topics,
+    phrase_forms.py#conditional_targets) gives for this line passes too
+    (DEC-0814). Whether a spoken line declares its markers is `linkmap`'s
+    to judge (`links_of`)."""
     found_forms = [form for _beg, _end, form in markers.explicit(es)]
     if not found_forms:
         return []
@@ -1369,6 +1374,10 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
         known = live()
         other = [form for form in other
                  if engine_fold(markers.standard_form(form, forms)) not in known]
+    if other and declared is not None:
+        allowed = declared().get(f'DialogueInfo {found.where.id}', set())
+        other = [form for form in other
+                 if engine_fold(markers.standard_form(form, forms)) not in allowed]
     if not other:
         return []
     return ['an explicit link that opens no live topic (a form other than a topic id takes '
@@ -1630,6 +1639,9 @@ class Loaded:
     # The live Topic ids of the layer's Spanish game (engine_fold), read
     # once, only for a marker no mod layer's topic takes (`live`).
     live_topics: set[str] | None = None
+    # The topics of layers outside the game that their links.tsv declares
+    # a line links (phrase_forms.py#conditional_targets), read once.
+    declared_topics: dict[str, set[str]] | None = None
     english_links: linkmap.EnglishLinks | None = None
     # Who offers each topic, read from the English game (tools/links/reach.py).
     reach: link_reach.Reach | None = None
@@ -1649,6 +1661,14 @@ class Loaded:
                                       spoken_strings(self.made), self.maps)
             self.live_topics = set(game.spoken.spanish.names)
         return self.live_topics
+
+    def declared(self) -> dict[str, set[str]]:
+        """where -> the topics a layer outside the game declares that line
+        links (phrase_forms.py#conditional_targets), by engine_fold."""
+        if self.declared_topics is None:
+            self.declared_topics = phrase_forms.conditional_targets(
+                self.layer, self.live(), self.layout)
+        return self.declared_topics
 
     def english_game(self) -> merge.State:
         if self.english_state is None:
@@ -2070,7 +2090,8 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace,
                                source.get(found.where.record) if found else None, state.kept)
         if found is not None and isinstance(item.get('es_new'), str):
             problems += marker_problems(found, item['es_new'], state.marked, state.forms,
-                                       source.get(found.where.record), state.live)
+                                       source.get(found.where.record), state.live,
+                                       state.declared)
             note = (item['rationale'] if 'rationale' in item
                     else store.notes.get(found.where.key))
             problems += state.reach_problems(found, item['es_new'],

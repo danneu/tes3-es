@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 import unittest
 from unittest.mock import patch
@@ -397,6 +398,29 @@ class AddMarkupTest(unittest.TestCase):
         mod_batch.add_markup(item, side)
         self.assertEqual(item['links']['markup'],
                          [['precio a su cabeza', ['precio a su cabeza', 'recompensa\x7f']]])
+
+
+class DeclaredMarkerTest(unittest.TestCase):
+    """DEC-0814 on a mod layer: a line's marker may name a topic of a layer
+    outside its game only where that layer's links.tsv declares the line
+    links it (tools/links/phrase_forms.py#conditional_targets)."""
+
+    def test_only_the_declared_line_passes(self) -> None:
+        def found(iid: str) -> Any:
+            where = SimpleNamespace(id=iid, type='DialogueInfo', dialogue_type='Topic')
+            return SimpleNamespace(where=where, field='text')
+
+        declared = {'DialogueInfo 10': {'punavit'}}
+        es = 'Ese @punavit#.'
+        self.assertEqual(mod_batch.marker_problems(found('10'), es, set(), {}, None,
+                                                   lambda: set(), lambda: declared), [])
+        for iid, chain in (('11', lambda: declared), ('10', None)):
+            with self.subTest(iid=iid, declared=chain is not None):
+                self.assertEqual(
+                    mod_batch.marker_problems(found(iid), es, set(), {}, None,
+                                              lambda: set(), chain),
+                    ['an explicit link that opens no live topic (a form other than a '
+                     'topic id takes a phrase-forms row): @punavit#'])
 
 
 if __name__ == '__main__':
