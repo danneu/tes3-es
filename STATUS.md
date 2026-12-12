@@ -102,8 +102,6 @@ lines of those topics are translated. "pilgrimage" takes
 "peregrinaje" in the mod layers (TOOL-0730). For TR: its line
 6398485168604393 ("access your accounts"), still English, marks
 `@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
-C14's names are done across the chain: TD's, Mainland's and Factions'
-(RUN-A430 to RUN-A437, RUN-A470, RUN-A471).
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. Almalexia's is a woman too: lines
 108225223843320129 and 8333139441512538 take "la archimaga"; the
@@ -174,6 +172,9 @@ earlier owner call go to the owner.
   `not_carried` in the Tamriel drafts (TR 344, TOOL-0821, TOOL-0826) need rewording.
   After C11 of the markup plan, with the owner's go (TOOL-0811 holds them).
 
+- **Lint batch asks** (owner): keep the English "Tongs" in TR
+  368220815281515352 (its note)? Is Nerus Lalrav, the Karthwasten
+  books' author, a man?
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes
   230 of the header's 256 bytes, so the address fits only if it shrinks.

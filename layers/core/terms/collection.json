@@ -399,7 +399,41 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "assassin.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "23905116125978081",
+          "field": "text",
+          "topic": "greeting 1",
+          "reason": "\"Are you another assassin\", said to the player on a line with no female twin: \"¿Vienes tú también a...?\" keeps the player's sex unsaid; \"otro asesino/otra asesina\" would set it."
+        },
+        {
+          "term_id": "assassin.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1462459422814412780",
+          "field": "text",
+          "topic": "greeting 4",
+          "reason": "\"You're that Morag Tong assassin\", said to the player on a line with no female twin: \"Te envió la Morag Tong a matarme\" keeps the player's sex unsaid; \"asesino/asesina\" would set it."
+        },
+        {
+          "term_id": "assassin.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "20287174151822927764",
+          "field": "text",
+          "topic": "greeting 7",
+          "reason": "\"you probably aren't an assassin\", said to the player on a line with no female twin: the verb \"no vienes a asesinarme\" keeps the player's sex unsaid; \"asesino/asesina\" would set it."
+        }
+      ],
       "legacy_notes": [
         "Asesino a Sueldo is the Class; rest are plurals."
       ],
@@ -3523,7 +3557,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "councilman.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2506541821196432195",
+          "field": "text",
+          "topic": "negocio",
+          "reason": "\"if you were a Councilman\", said to the player on a line with no female twin: \"si tuvieras un puesto en el Consejo\" keeps the player's sex unsaid; \"consejero/consejera\" would set it."
+        }
+      ],
       "legacy_notes": [
         "Great House rank and prose alike (DECISIONS 60); Concejal was the rank label only, prose said consejero 38 times."
       ],
@@ -3624,6 +3670,39 @@
           "topic": "pequeño consejo",
           "reason": "\"a crate of gold\" as a figure of quantity, not the container record",
           "status": "accepted"
+        },
+        {
+          "term_id": "crate.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2098422359131426621",
+          "field": "text",
+          "topic": "levantar este cofre",
+          "reason": "\"I'll lift this crate\" is the chest of the topic \"levantar este cofre\", of the quest's start 238409916192559081 and of its failure entry 29345278822357714344: the English \"crate\" is a slip, and \"caja\" would break the topic it answers (DEC-0067)."
+        },
+        {
+          "term_id": "crate.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2194920555267546601",
+          "field": "text",
+          "topic": "levantar este cofre",
+          "reason": "\"I'll lift this crate\" is the chest of the topic \"levantar este cofre\", of the quest's start 238409916192559081 and of its failure entry 29345278822357714344: the English \"crate\" is a slip, and \"caja\" would break the topic it answers (DEC-0067)."
+        },
+        {
+          "term_id": "crate.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1200784222956220342",
+          "field": "text",
+          "topic": "tr_m4_and_tmm",
+          "reason": "\"After I lifted the crate\" is the chest of the topic \"levantar este cofre\", of the quest's start 238409916192559081 and of its failure entry 29345278822357714344: the English \"crate\" is a slip, and \"caja\" would break the topic it answers (DEC-0067)."
         }
       ],
       "legacy_notes": [
@@ -5917,7 +5996,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "gallant.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "12106154021362813920",
+          "field": "text",
+          "topic": "acompañarla a casa",
+          "reason": "\"the gallant %PCClass\", said to the player on a line with no female twin: \"con tanta caballerosidad\" keeps the player's sex unsaid; \"gallardo/gallarda\" would set it."
+        }
+      ],
       "legacy_notes": [
         "Imperial Knights rank 3, DECISIONS 72; the rank label only. \"Gallant\" as an adjective stays gallardo (\"el caballero más gallardo\"); Galán is a ladies' man."
       ],
@@ -7918,6 +8009,17 @@
           "field": "name",
           "topic": "",
           "reason": "One who tends hounds (class Herder), a \"cuidador\", not a guardian or a shopkeeper."
+        },
+        {
+          "term_id": "keeper.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "29589222951017318071",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "\"I am a keeper of history\", said by any Clever-Man (filtered on the class T_Sky_Clever-Man alone, so either sex): \"conservo la memoria\" keeps the speaker's sex unsaid; \"custodio/custodia\" or \"guardián/guardiana\" would set it."
         }
       ],
       "legacy_notes": [
@@ -9589,6 +9691,39 @@
           "field": "text",
           "topic": "greeting 1",
           "reason": "Jeela's master is a woman, Sevra Andules: \"ama\", not the Maestro title."
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2442930247116202636",
+          "field": "text",
+          "topic": "alguien en particular",
+          "reason": "\"the master librarian\" is the head of the library, \"el bibliotecario mayor\", not the Maestro title; \"maestro bibliotecario\" is a calque."
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "104211939512427503",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "\"a merchant-lord and master\", said by any Dres noble (filtered on the class Noble and House Dres alone, so either sex): \"el señorío\" keeps the speaker's sex unsaid; \"señor\" or \"amo\" would set it."
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2142457232765915514",
+          "field": "text",
+          "topic": "pequeño secreto",
+          "reason": "\"a difficult master\" is the man who pays the guard: \"su jefe\", not the Maestro title; \"amo\" would make the guard a servant."
         }
       ],
       "legacy_notes": [
@@ -10763,6 +10898,17 @@
           "topic": "",
           "reason": "\"outlander-hating\" compressed into the adjective xenófobo.",
           "status": "accepted"
+        },
+        {
+          "term_id": "outlander.person",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_AffairsOfWizardsTR",
+          "field": "text",
+          "topic": "",
+          "reason": "\"outlander-hating\" compressed into the adjective xenófobo. TD's copy of core's bk_AffairsOfWizards keeps core's wording, so the copies never drift."
         }
       ],
       "legacy_notes": [
@@ -11741,6 +11887,17 @@
           "topic": "regreso a la Ciudad Imperial",
           "reason": "recall the verb (recordar, hacer volver), not the Retorno spell; the female twin of 20813494252707603 (DEC-0388).",
           "status": "accepted"
+        },
+        {
+          "term_id": "recall.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1282580731188915649",
+          "field": "text",
+          "topic": "tr_m2_wil_pestilent_b",
+          "reason": "the journal's \"Scroll of Recall\" is a slip: Varden Alvis asks for and takes a Scroll of Leaguestep (2346619393710329617, 1080726056936517108), so the Spanish says \"tragaleguas\" (DEC-0067(2)); the record's _note gives the evidence."
         }
       ],
       "legacy_notes": [
@@ -11961,6 +12118,28 @@
           "topic": "Servicios",
           "reason": "six filters leave no PcSex slot, so the line is reworded neutrally (DEC-0390(4), STATUS ps-p13): \"Si sirves a la Casa Hlaalu\" keeps the sense without the rank.",
           "status": "accepted"
+        },
+        {
+          "term_id": "retainer.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "538020864321149640",
+          "field": "text",
+          "topic": "ayuda de un hereje",
+          "reason": "\"And you, my retainer?\", said to the player on a line with no female twin: \"a mi servicio\" keeps the player's sex unsaid; \"servidor/servidora\" would set it."
+        },
+        {
+          "term_id": "retainer.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "25997130807569214",
+          "field": "text",
+          "topic": "trasfondo",
+          "reason": "\"%Class and retainer to Lady Noebelle\", said by any Warrior (filtered on the class Warrior alone, so either sex): \"al servicio de\" keeps the speaker's sex unsaid; \"servidor/servidora\" would set it."
         }
       ],
       "legacy_notes": [
@@ -13575,7 +13754,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "steward.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_HistoryKarthwasten1SHOTN",
+          "field": "text",
+          "topic": "",
+          "reason": "the byline \"Nerus Lalrav, Steward of ... Jarl Jona\": neither volume gives the author's sex, so \"a cargo de la administración de la jarl\" keeps it unsaid; \"administrador/administradora\" would guess it."
+        },
+        {
+          "term_id": "steward.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_HistoryKarthwasten2SHOTN",
+          "field": "text",
+          "topic": "",
+          "reason": "the byline \"Nerus Lalrav, Steward of ... Jarl Jona\": neither volume gives the author's sex, so \"a cargo de la administración de la jarl\" keeps it unsaid; \"administrador/administradora\" would guess it."
+        }
+      ],
       "legacy_notes": [
         "Rank and office word; Sobrecargo (ship's purser) dropped. Mayordomo stays for the household steward of a castle or manor."
       ],
@@ -13971,8 +14173,19 @@
           "id": "bookskill_mystery5",
           "field": "text",
           "topic": "",
-          "reason": "the hired thug of a murder plot; the Spanish says \"el secuaz\", the hireling word, not a Camonna Tong rank.",
+          "reason": "the hired thug of a murder plot; the Spanish says \"El rufián\", the hired tough, not a Camonna Tong rank.",
           "status": "accepted"
+        },
+        {
+          "term_id": "thug.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_MysteryOfTalaraHR_V5",
+          "field": "text",
+          "topic": "",
+          "reason": "the hired thug of a murder plot; the Spanish says \"El rufián\", the hired tough, not a Camonna Tong rank. TD's copy of core's bookskill_mystery5 keeps core's wording, so the copies never drift."
         }
       ],
       "legacy_notes": [
@@ -14660,7 +14873,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "vampire.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2065530870156115251",
+          "field": "text",
+          "topic": "dormir de día",
+          "reason": "\"fellow vampire\", said to the player on a line with no female twin: \"somos de la misma sangre\" keeps the player's sex unsaid; \"vampiro/vampira\" would set it."
+        }
+      ],
       "legacy_notes": [
         "Gendered pair; the rest are plural/adjective forms. \"vampire hunter\" is the compound cazavampiros."
       ],
@@ -15502,6 +15727,17 @@
           "topic": "ayudarnos a luchar",
           "reason": "verbal rendering: \"adora a Clavicus Vile\"",
           "status": "accepted"
+        },
+        {
+          "term_id": "worshipper.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "5493802836410741",
+          "field": "text",
+          "topic": "caballero de la lámpara",
+          "reason": "\"A worshipper of Mehrunes Dagon\": the English hides the suspect's sex, and \"alguien que adora\" keeps it hidden; \"un adorador\" would give it away."
         }
       ],
       "legacy_notes": [
@@ -48798,7 +49034,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "imperial-legion.faction",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "5861305216247717",
+          "field": "text",
+          "topic": "tr_m7_shisha_hh_4",
+          "reason": "\"Imperial Legion troops in Ussiran\" is the marker of the topic \"tropas de la Legión en Ussiran\" (English \"Legion troops in Ussiran\"), whose id keeps the short name; renaming the topic for one journal line was rejected."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

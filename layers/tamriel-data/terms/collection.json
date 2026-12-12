@@ -2972,7 +2972,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "oyster.creature",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_HowOrsiniumPassedToOrcsHR",
+          "field": "text",
+          "topic": "",
+          "reason": "\"oyster gravy\" on a feast menu: \"salsa de ostras\" is the dish's plain Spanish. TD's copy of core's bookskill_heavy armor4 keeps core's wording, so the copies never drift."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -5261,7 +5273,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "cudgel.weapon",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_TheMirrorHF",
+          "field": "text",
+          "topic": "",
+          "reason": "\"raising his cudgel\" in a duel: \"el garrote\" is the plain club. TD's copy of core's bookskill_block2 keeps core's wording, so the copies never drift."
+        },
+        {
+          "term_id": "cudgel.weapon",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_TheMirrorHR",
+          "field": "text",
+          "topic": "",
+          "reason": "\"raising his cudgel\" in a duel: \"el garrote\" is the plain club. TD's copy of core's bookskill_block2 keeps core's wording, so the copies never drift."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -22204,7 +22239,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "undead.creature",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1928824327476012873",
+          "field": "text",
+          "topic": "greeting 2",
+          "reason": "\"for an undead\", said to the player on a line with no female twin: \"para alguien de ultratumba\" keeps the player's sex unsaid; \"no-muerto/no-muerta\" would set it."
+        }
+      ],
       "legacy_notes": [],
       "limitations": [
         "The Script message \"Your undead blood is refused, vampire.\" writes \"sangre no muerta\" today."
