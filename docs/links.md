@@ -311,7 +311,7 @@ id):
 Summary on stderr, so a JSON stdout stays possible later:
 
     linkmap: N unreachable, N undeclared, N miscounted, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
-    linkmap-dead: N new, M gone (R dead-marker rows) -> layers/<layer>/keep/links-baseline.tsv
+    linkmap-dead: N new, M gone (R dead-marker rows) -> <path>
 
 The summary leaves dead markers out: they answer to the baseline alone
 (see below), and the report lists every one.

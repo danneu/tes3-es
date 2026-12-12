@@ -150,12 +150,10 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
-on every layer. C25 is open: run as live layers (the three `draft =
-true` lines deleted), TD, Mainland and Factions fail no check and leave no
-stale ratchet row. What still blocks it: the owner's go to delete those
-lines; the 29 `SameSex` and 20 voiced lines under the player-sex split
-below; PO6 (what the notes say of the Firemoth remover), PO10's and
-PO11's in-game checks, and PO9's cost of the TR set.
+on every layer. C25 is open: run live, TD, TR and Factions fail no
+check. It waits on the owner's go, the 29 `SameSex` and 20 voiced lines
+(player-sex split, below), PO6 (Firemoth remover notes), PO10 and PO11
+in game, and PO9.
 
 ## Open owner calls
 
