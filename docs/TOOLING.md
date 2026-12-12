@@ -3012,7 +3012,7 @@ Why: post-flip-links held each line's link counts to the commit after C7, with a
 
 Rejected: reusing `undeclared` and `unreachable` (prune and `layer_findings` read `unreachable` as a row fault); counts derived from the English (finding #2).
 
-## TOOL-XXXX. `linkmap` rule 1 needs an actor whose records let it say the line and answer the topic (2026-12-12, extends TOOL-0821)
+## TOOL-0834. `linkmap` rule 1 needs an actor whose records let it say the line and answer the topic (2026-12-12, extends TOOL-0821)
 
 Rule: a `link` row is reachable only where some actor's records pass both the line's filters and one response's: the Locals both read on its script, and the Not filters (`tools/links/linkmap.py#Tree.reached`, `Side.reaches` with `stand=False`). Where it stands is not read. A core batch keeps the field test: its plugins lack most scripts (`Spoken.whole`).
 

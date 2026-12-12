@@ -1460,10 +1460,15 @@ class CountTest(Fixture):
         return {r.id: r.count for r in L.read_map(self.map) if r.topic == "contrabando"}
 
     def split(self, female: str) -> None:
-        """g1 and its sex copy g1f, aligned as one (TOOL-0276)."""
+        """g1 and its sex copy g1f, aligned as one (TOOL-0276), said by
+        anyone of their sex: npc and npcf. A named male npc could not say
+        the copy (`Tree.reached`)."""
         en = "Smuggling brings smuggling."
-        self.english.extend(topic("Greeting 1", "Greeting", info("g1", "Greeting", en, "npc")))
-        male = info("g1", "Greeting", self.TWICE, "npc", prev_id="", next_id="g1f")
+        self.english.append({"type": "Npc", "id": "npcf", "flags": "", "race": "Dark Elf",
+                             "class": "Agent", "faction": "", "npc_flags": "FEMALE",
+                             "data": {"rank": 0}})
+        self.english.extend(topic("Greeting 1", "Greeting", info("g1", "Greeting", en, "")))
+        male = info("g1", "Greeting", self.TWICE, "", prev_id="", next_id="g1f")
         male["data"] = {"dialogue_type": "Greeting", "speaker_sex": "Male"}
         copy = dict(male, id="g1f", prev_id="g1", next_id="", text=female,
                     data={"dialogue_type": "Greeting", "speaker_sex": "Female"})

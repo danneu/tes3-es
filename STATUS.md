@@ -229,12 +229,12 @@ earlier owner call go to the owner.
 - **Mod batch gate skips sex copies** (TOOL-0829):
   `tools/mods/batch.py#marker_problems` lacks `with_copies`.
 
-- **`linkmap` rule 1 reads Locals now** (TOOL-XXXX): the rows it newly
+- **`linkmap` rule 1 reads Locals now** (TOOL-0834): the rows it newly
   fails are markers no actor says; drop each marker and its row where no
   game below needs it. Core's probe (stale builds, no game below read)
   found 189 rows on 180 lines; the mod layers need fresh builds to count.
 
-- **Spanish side lacks the exterior grid** (TOOL-XXXX):
+- **Spanish side lacks the exterior grid** (TOOL-0834):
   `tools/links/linkmap.py#load_files_tree` passes `placed.exteriors` only to
   the English actors, so a Spanish exterior actor never reaches the cells
   next to its own (`Actors.near`). No check reads Spanish placement through
