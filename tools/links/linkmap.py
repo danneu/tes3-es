@@ -2665,6 +2665,12 @@ def run_main(argv: list[str]) -> int:
               + f" ({rows} rows) -> {out}", file=sys.stderr)
         baseline_report(layer, "not-carried", {baseline_identity(p) for p in problems
                                                if p.problem == "not-carried"}, args.baseline)
+        # A dead marker outside the baseline prints its finding too, with
+        # its topic and place; `--baseline` takes every one in.
+        held = set() if args.baseline else read_baseline(layout.place(layer, "links-baseline"))
+        for prob in dead:
+            if not args.baseline and dead_identity(prob) not in held:
+                print(prob.message())
         changed = baseline_report(layer, DEAD, {dead_identity(p) for p in dead}, args.baseline)
         return 1 if problems or changed else 0
 
