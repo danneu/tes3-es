@@ -2972,7 +2972,7 @@ Why: books take the raya for speech and lines straight double quotes (DEC-0049, 
 
 Rejected: landing the rule first with a keep row per pending book (a keep row marks a no-fault finding, never unfinished work, TOOL-0555); waiting for a later pass.
 
-## TOOL-XXXX. A mod twin reads its male line's English cell (2026-12-12, extends TOOL-0276)
+## TOOL-0826. A mod twin reads its male line's English cell (2026-12-12, extends TOOL-0276)
 
 Rule: when `tools/links/linkmap.py#with_twins` pairs a mod layer's twin with its male line, it also sets the twin's empty `copy_of` to the male id. `tools/links/topic_graph.py#english_who` then finds the male's English cell by id when the English text alone names none.
 

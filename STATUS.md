@@ -171,7 +171,7 @@ earlier owner call go to the owner.
 ### Waiting on the owner (from 2026-10-15)
 
 - **Draft not-carried links** (needs owner go; DEC-0727): `linkmap`'s
-  `not_carried` in the Tamriel drafts (TR 344, TOOL-0821, TOOL-XXXX) need rewording.
+  `not_carried` in the Tamriel drafts (TR 344, TOOL-0821, TOOL-0826) need rewording.
   After C11 of the markup plan, with the owner's go (TOOL-0811 holds them).
 
 - **Expansion Delay's header names no page** (2026-11-12). Every other
