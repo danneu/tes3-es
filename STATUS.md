@@ -217,7 +217,7 @@ earlier owner call go to the owner.
   with `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run
   per layer. Done on all three (RUN-A472, RUN-A475, RUN-A477).
   The 38 lines with all six filter slots taken (37 TR, 1 TD) are
-  reworded neutrally (DEC-0826); their "none" verdicts wait for a
+  reworded neutrally (DEC-0827); their "none" verdicts wait for a
   build. Still open: 29 TR lines a `SameSex`
   filter gives to a female player only, whose Spanish is feminine
   already. Twenty voiced lines (9 TR "ciudadano" greetings, 11 TD Hello

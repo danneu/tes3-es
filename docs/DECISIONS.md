@@ -1798,7 +1798,7 @@ Why: A child owns only records its pinned English holds; OpenMW 0.51 shows a mar
 
 Rejected: child copies of unpinned lines; whole-line overrides; leaving it plain.
 
-## DEC-0826. A six-slot line calls the player "de fuera", marked to "forastero" (2026-12-11, extends DEC-0390(4) and DEC-0727)
+## DEC-0827. A six-slot line calls the player "de fuera", marked to "forastero" (2026-12-11, extends DEC-0390(4) and DEC-0727)
 
 Rule: Where a line with all six filter slots used translates "outlander" said of the player, it uses a neutral "de fuera" ("eres de fuera", "a ti, que eres de fuera", "alguien de fuera") and marks it `@de fuera#`. A `phrase-forms.tsv` row in the lowest layer that uses the form maps it to "forastero". The alias is used for this word only. An English plural keeps "forasteros" unless it counts her (DEC-0443). Each line takes a forward exception to `outlander.person`.
 
