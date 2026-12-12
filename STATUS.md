@@ -238,11 +238,6 @@ earlier owner call go to the owner.
   the fix. Not checked: what a 0.0.9 save that already learned
   "Órdenes" does with the new id.
 
-- **Release note: "asistentes" is "limosneros"** (owner, 2026-12-11;
-  term `almoner.role`). A save that already learned the topic
-  "asistentes" keeps it under the old name. Say so in the next release's
-  notes.
-
 - **Engine comparison check** (2026-11-13; plan/261113-1855, TOOL-0641).
   `link-oracle` runs in every layer's check set, with no difference.
   Left: showing its Linux build, and FU1, a scripted OpenMW run that asserts
