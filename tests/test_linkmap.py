@@ -710,6 +710,10 @@ class LearnableTest(Fixture):
         # An en-drop row is no accident: the English means the link.
         rows(L.EN_DROP, "g1")
         self.assertEqual(self.learn()["smuggling"], "lost")
+        # The line's own en-drop wins over a `*` en-accident, as in check.
+        L.write_map(self.map, [L.Row(L.EN_DROP, "g1", "", "smuggling", "", "gender"),
+                               L.Row(L.EN_ACCIDENT, "*", "", "smuggling", "", "a name")])
+        self.assertEqual(self.learn()["smuggling"], "lost")
         rows(L.EN_ACCIDENT, "g1")
         self.greeting("g2", "Smuggling pays.", "El trapicheo paga.")
         self.assertEqual(self.learn()["smuggling"], "lost")

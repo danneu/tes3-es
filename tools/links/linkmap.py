@@ -1823,13 +1823,12 @@ def dead_in_english(arg: str, en_args: Iterable[str], en_names: Mapping[str, str
 def en_accident(manifest: Manifest, line: topic_graph.Line, topic: str) -> bool:
     """Whether the manifest calls the English line's link of `topic` (an
     engine_fold English id) an accident: an `en-accident` row of the line,
-    or a `*` one. Such a link teaches nothing the Spanish owes (TOOL-XXXX)."""
-    rows = [r for r in manifest.for_line(line.id, line.topic)
-            if engine_fold(r.topic) == topic]
-    rule = manifest.en_rules.get(topic)
-    if rule is not None:
-        rows.append(rule)
-    return any(r.kind == EN_ACCIDENT for r in rows)
+    or a `*` one. The line's own en-* row wins over a `*` row, as in
+    `check_views`. Such a link teaches nothing the Spanish owes (TOOL-XXXX)."""
+    own = next((r for r in manifest.for_line(line.id, line.topic)
+                if r.kind in EN_KINDS and engine_fold(r.topic) == topic), None)
+    row = own or manifest.en_rules.get(topic)
+    return row is not None and row.kind == EN_ACCIDENT
 
 
 def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
