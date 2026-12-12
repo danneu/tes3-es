@@ -2990,7 +2990,7 @@ Rejected: a diff threshold with no tag allowance (45 core hits, nearly all requi
 
 ## TOOL-XXXX. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
-Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin, and the `phrase-forms` check gives every speaker-sex copy its sibling's declared topics (`with_copies`). A mod layer's `batch apply` passes a marker for a topic that `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` already did.
+Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin, and core's `phrase-forms` check and batch apply give a sex copy its sibling's declared topics (`with_copies`), for a copy that aligned.tsv pairs as one, as `linkmap` reads it. A mod layer's `batch apply` passes a marker for a topic that `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` already did.
 
 Why: the TR not-carried pass found two gaps. A twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id alone, so apply refused 9 core twins, and the check refused a speaker-sex copy's marker that `linkmap` asked for. The mod path never asked the gate, so it refused all 66 TD lines that mark a TR topic which TR's row declares.
 

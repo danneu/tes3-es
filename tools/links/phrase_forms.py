@@ -474,12 +474,22 @@ def conditional_targets(layer: str | None, live: set[str],
     return out
 
 
-def with_copies(conditional: Mapping[str, set[str]],
-                records: Iterable[Record]) -> dict[str, set[str]]:
-    """`conditional` with each speaker- or player-sex copy among `records`
-    (in plugin order) given the topics declared for the line it copies,
-    followed down a chain of copies: a copy shares its sibling's rows
-    (TOOL-0276, tools/links/linkmap.py#Manifest.for_line)."""
+def aligned_copies(layer: str | None, layout: Tree | None = None) -> set[str]:
+    """The ids (engine_fold) the layer's aligned.tsv pairs as speaker- or
+    player-sex copies, which share their sibling's rows (TOOL-0276); none
+    when the layer has no aligned table."""
+    from tools.links import topic_graph  # topic_graph reads this module's table
+    path = (layout or tree()).aligned(layer)
+    return topic_graph.read_english_text(str(path))[2] if path.exists() else set()
+
+
+def with_copies(conditional: Mapping[str, set[str]], records: Iterable[Record],
+                copies: set[str]) -> dict[str, set[str]]:
+    """`conditional` with each line among `records` (in plugin order) that
+    `copies` (engine_fold ids, `aligned_copies`) names and that copies the
+    line before it (align.sex_copy_of) given the topics declared for that
+    line, followed down a chain of copies, as linkmap gives a copy its
+    sibling's rows (TOOL-0276, topic_collisions.py#copy_owners)."""
     out = {where: set(topics) for where, topics in conditional.items()}
     owner: dict[str, str] = {}
     prev: Record | None = None
@@ -489,7 +499,7 @@ def with_copies(conditional: Mapping[str, set[str]],
             prev = before = None
             continue
         copied = align.sex_copy_of(rec, prev, before)
-        if copied:
+        if copied and protect.engine_fold(str(rec.get("id") or "")) in copies:
             iid = str(rec.get("id") or "")
             owner[iid] = owner.get(copied, copied)
             declared = out.get(f"DialogueInfo {owner[iid]}")
@@ -547,8 +557,7 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live,
-                            with_copies(conditional_targets(layer, live, layout), built))
+    problems, stale = check(rows, built, live, conditional_targets(layer, live, layout))
     problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
@@ -596,7 +605,8 @@ def main(argv: list[str] | None = None) -> int:
         records = [rec for recs in parsed.values() for rec in recs]
         live = live_topics(layer, parsed)
         problems, stale = check(rows, records, live,
-                                with_copies(conditional_targets(layer, live), records))
+                                with_copies(conditional_targets(layer, live), records,
+                                            aligned_copies(layer)))
         problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())

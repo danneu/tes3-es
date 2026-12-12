@@ -280,12 +280,19 @@ class ConditionalTest(unittest.TestCase):
 
         male, copy = info("40", "", "Male"), info("41", "40", "Female")
         stray = info("42", "", "Female")
-        conditional = pf.with_copies({"DialogueInfo 40": {"guar de carga"}},
-                                     [{"type": "Dialogue", "id": "t"}, male, copy, stray])
+        # 44 follows 43 as 41 follows 40, but aligned.tsv gives it English of
+        # its own, so it holds its own rows, as in linkmap.
+        other_male, own = info("43", "", "Male"), info("44", "43", "Female")
+        records = [{"type": "Dialogue", "id": "t"}, male, copy, stray,
+                   {"type": "Dialogue", "id": "u"}, other_male, own]
+        conditional = pf.with_copies({"DialogueInfo 40": {"guar de carga"},
+                                      "DialogueInfo 43": {"guar de carga"}},
+                                     records, {"41"})
         self.assertEqual(conditional, {"DialogueInfo 40": {"guar de carga"},
-                                       "DialogueInfo 41": {"guar de carga"}})
-        found, _stale = pf.check([], [male, copy, stray], set(), conditional)
-        self.assertEqual([p.where for p in found], ["DialogueInfo 42"])
+                                       "DialogueInfo 41": {"guar de carga"},
+                                       "DialogueInfo 43": {"guar de carga"}})
+        found, _stale = pf.check([], [male, copy, stray, other_male, own], set(), conditional)
+        self.assertEqual([p.where for p in found], ["DialogueInfo 42", "DialogueInfo 44"])
 
     def test_a_male_lines_row_excuses_its_twin_and_no_other_line(self) -> None:
         self.links("tr", "link\t30\t\tguar de carga")

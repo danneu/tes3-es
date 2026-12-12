@@ -1172,13 +1172,17 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
 
 def conditional_for_dirs(src_dirs: Iterable[str], live: set[str]) -> dict[str, set[str]]:
     """`phrase_forms.conditional_targets` for the layer that declares the
-    first of `src_dirs` a layer declares; none for fixture folders."""
-    for directory in src_dirs:
+    first of `src_dirs` a layer declares, a sex copy given its sibling's
+    (`phrase_forms.with_copies`); none for fixture folders."""
+    dirs = list(src_dirs)
+    for directory in dirs:
         try:
             layer = layout_tree().plugin_layer(directory)
         except LayoutError:
             continue
-        return phrase_forms.conditional_targets(layer, live)
+        return phrase_forms.with_copies(phrase_forms.conditional_targets(layer, live),
+                                        align.load_src_dirs(dirs),
+                                        phrase_forms.aligned_copies(layer))
     return {}
 
 
