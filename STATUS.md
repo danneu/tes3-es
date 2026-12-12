@@ -233,7 +233,12 @@ earlier owner call go to the owner.
   fails are markers no actor says; drop each marker and its row where no
   game below needs it. Core's probe (stale builds, no game below read)
   found 189 rows on 180 lines; the mod layers need fresh builds to count.
-  Owner call: whether rule 1 should also read where the actor stands.
+
+- **Spanish side lacks the exterior grid** (TOOL-XXXX):
+  `tools/links/linkmap.py#load_files_tree` passes `placed.exteriors` only to
+  the English actors, so a Spanish exterior actor never reaches the cells
+  next to its own (`Actors.near`). No check reads Spanish placement through
+  `may_answer` today; fix it before one does.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so

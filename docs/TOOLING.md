@@ -3014,8 +3014,8 @@ Rejected: reusing `undeclared` and `unreachable` (prune and `layer_findings` rea
 
 ## TOOL-XXXX. `linkmap` rule 1 needs an actor whose records let it say the line and answer the topic (2026-12-12, extends TOOL-0821)
 
-Rule: a `link` row is reachable only where some actor may pass both the line's filters and one of the topic's responses by its records: the Locals both read on its script, and the Not filters (`tools/links/linkmap.py#Tree.reached`, `tools/links/topic_graph.py#Side.reaches` with `stand=False`). Where it stands is not read. A core batch keeps the field test: the translation's plugins hold only the scripts they change (`Spoken.whole`).
+Rule: a `link` row is reachable only where some actor's records pass both the line's filters and one response's: the Locals both read on its script, and the Not filters (`tools/links/linkmap.py#Tree.reached`, `Side.reaches` with `stand=False`). Where it stands is not read. A core batch keeps the field test: its plugins lack most scripts (`Spoken.whole`).
 
 Why: rule 1 passed TR's `@resina de shalk#`, which only Anarenen and Tendris Vedran answer, though their scripts lack the line's `TR_Map` (filter.cpp#matchesStaticFilters).
 
-Rejected: full `Side.reaches` (placement fails thousands of core rows whose answers are filtered to another cell: an owner call); a baseline of the new failures.
+Rejected: full `Side.reaches`: it failed 3,016 core rows, 2,824 only on placement. A strip needs proof from the records, and mods move actors; the Spanish side also lacks the exterior grid (`load_files_tree`). A baseline of the failures.
