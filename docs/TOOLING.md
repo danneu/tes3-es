@@ -2988,7 +2988,7 @@ Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, an
 
 Rejected: a diff threshold with no tag allowance (45 core hits, nearly all required rewording); a word list of twin wording.
 
-## TOOL-XXXX. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
+## TOOL-0829. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
 Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin, and core's `phrase-forms` check and batch apply give a sex copy its sibling's declared topics (`with_copies`), for a copy that aligned.tsv pairs as one, as `linkmap` reads it. A mod layer's `batch apply` passes a marker for a topic that `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` already did.
 
