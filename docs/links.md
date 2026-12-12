@@ -355,7 +355,7 @@ learnable when either of these holds:
   some actor may pass it and one of the topic's responses together,
   placement and Locals included (`tools/links/topic_graph.py#Side.reaches`,
   TOOL-0831), as an owed link needs. A link under an `en-accident` row
-  counts for nothing (`tools/links/linkmap.py#en_accident`, TOOL-XXXX):
+  counts for nothing (`tools/links/linkmap.py#en_accident`, TOOL-0835):
   the English teaches the topic by accident, so the Spanish owes
   nothing. An `en-drop` link still counts.
 - An `AddTopic` names it, in a Script record or a live info's result script
@@ -409,7 +409,7 @@ layer's gate hold at 0. A new marker fails, and so does a repair until
 
 A draft once held its not-carried rows and lost topics here too. Its
 ratchet now holds those counts at 0, as a live layer's gate does, so a
-draft and a live layer judge links alike (TOOL-XXXX).
+draft and a live layer judge links alike (TOOL-0835).
 
 ## The engine model and its limits
 

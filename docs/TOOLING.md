@@ -3012,7 +3012,7 @@ Why: rule 1 passed TR's `@resina de shalk#`, which only Anarenen and Tendris Ved
 
 Rejected: full `Side.reaches`: it failed 3,016 core rows, 2,824 only on placement. A strip needs proof from the records, and mods move actors; the Spanish side also lacks the exterior grid (`load_files_tree`). A baseline of the failures.
 
-## TOOL-XXXX. An `en-accident` link teaches nothing; a draft holds its link and note counts at 0 (2026-12-12)
+## TOOL-0835. An `en-accident` link teaches nothing; a draft holds its link and note counts at 0 (2026-12-12)
 
 Rule: `linkmap learnable` counts no English link under an `en-accident` row as a learn path (`tools/links/linkmap.py#en_accident`); an `en-drop` link still counts. `keep/links-baseline.tsv` holds dead markers only. A draft's ratchet holds its `linkmap`, `linkmap-learnable` and `notes` counts at 0, as a live layer's gate does.
 

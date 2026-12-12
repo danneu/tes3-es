@@ -1824,7 +1824,7 @@ def en_accident(manifest: Manifest, line: topic_graph.Line, topic: str) -> bool:
     """Whether the manifest calls the English line's link of `topic` (an
     engine_fold English id) an accident: an `en-accident` row of the line,
     or a `*` one. The line's own en-* row wins over a `*` row, as in
-    `check_views`. Such a link teaches nothing the Spanish owes (TOOL-XXXX)."""
+    `check_views`. Such a link teaches nothing the Spanish owes (TOOL-0835)."""
     own = next((r for r in manifest.for_line(line.id, line.topic)
                 if r.kind in EN_KINDS and engine_fold(r.topic) == topic), None)
     row = own or manifest.en_rules.get(topic)
@@ -2754,7 +2754,7 @@ class MissingGame(Exception):
 # The findings a layer's baseline holds by identity: the dead markers
 # (rule 6) the rule found when it came in. A draft's not-carried rows and
 # lost topics are counts its ratchet holds at 0, as a live layer's gate
-# does (TOOL-XXXX).
+# does (TOOL-0835).
 BASELINE_KINDS = (DEAD,)
 # The identity, then a free `note` the identity leaves out.
 BASELINE_COLUMNS = ("kind", "id", "dialogue", "topic", "speaker", "note")

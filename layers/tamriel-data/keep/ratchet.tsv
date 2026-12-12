@@ -1,6 +1,6 @@
 # The tamriel-data link and note counts. The layer is a draft, so none of its
 # checks gates; this file holds these counts down as a live layer's gate
-# would (TOOL-0778, TOOL-XXXX).
+# would (TOOL-0778, TOOL-0835).
 # `tools/checks/runner.py#ratchet_files` reads it in every run that holds
 # this layer's checks.
 #
@@ -24,6 +24,6 @@ linkmap	stale	0	Rows nothing uses (rule 4). Prune deletes them (TOOL-0771).
 linkmap	dead_new	0	dead markers outside keep/links-baseline.tsv: a marker that links in no game showing its text (TOOL-0830). Strip the marker, keeping the prose, or give its speaker the topic.
 linkmap	dead_gone	0	keep/links-baseline.tsv dead markers the run no longer reports: stripped, or a game now links them. `python3 -m tools.links.linkmap check --layer L --baseline` records it.
 linkmap-learnable	unpaired	0	English-learnable topics with no live Spanish partner.
-linkmap-learnable	lost	0	Topics the English makes learnable that the Spanish does not. A reword that links the topic lowers it (DEC-0300); a link the English makes by accident is an en-accident row and teaches nothing (TOOL-XXXX).
+linkmap-learnable	lost	0	Topics the English makes learnable that the Spanish does not. A reword that links the topic lowers it (DEC-0300); a link the English makes by accident is an en-accident row and teaches nothing (TOOL-0835).
 linkmap-learnable	dead_addtopic	0	Live AddTopics in the Spanish game that name no live Spanish topic.
-notes	problems	0	Record notes that are stale, unpinned, on a copy, too long or a keep row's repeat (tools/checks/notes.py), held at 0 on a draft too (TOOL-XXXX). Re-pinning or shortening the note, or moving a reason that covers more than one record to a wider scope, lowers it.
+notes	problems	0	Record notes that are stale, unpinned, on a copy, too long or a keep row's repeat (tools/checks/notes.py), held at 0 on a draft too (TOOL-0835). Re-pinning or shortening the note, or moving a reason that covers more than one record to a wider scope, lowers it.

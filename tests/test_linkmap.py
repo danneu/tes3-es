@@ -695,7 +695,7 @@ class LearnableTest(Fixture):
         learn path, on a draft and a live layer alike.
         Why it exists: TR's "amber" is taught only by the name Jorna
         Amber-Throat; the owner ruled it stays lost (2026-12-12), and only
-        a draft-only baseline held that (TOOL-XXXX).
+        a draft-only baseline held that (TOOL-0835).
         Scenario: the one English line is an accident, by its own row and
         by a `*` row; a second, plain line still teaches the topic."""
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
@@ -1635,7 +1635,7 @@ class DeadBaselineTest(unittest.TestCase):
         """Intent: a draft's not-carried rows and lost topics are counts,
         held at 0 by its ratchet as a live layer's gate holds them.
         Why it exists: the draft-only identity baseline went once its
-        last row did (TOOL-XXXX); its metrics would hold nothing."""
+        last row did (TOOL-0835); its metrics would hold nothing."""
         from tools.checks import runner
         counts, _ok = runner.metrics(
             "linkmap-learnable", "",
