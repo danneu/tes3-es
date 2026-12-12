@@ -713,7 +713,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
 # --- check ------------------------------------------------------------------
 
 PROBLEMS = ("unreachable", "undeclared", "not-carried", "unnoted", "stale")
-# A marker that links in no game showing its text (rule 6, TOOL-XXXX). It
+# A marker that links in no game showing its text (rule 6, TOOL-0830). It
 # has its own summary line and baseline (`baseline_report`), so the
 # `linkmap:` summary does not count it.
 DEAD = "dead-marker"

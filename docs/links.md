@@ -248,7 +248,7 @@ sex-copy sibling's), and reports these classes, one line each on stdout:
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
 | `unnoted` | 5 | an `en-*` row with an empty note, or a `link` row whose topic the English line does not link, with an empty note |
-| `dead-marker` | 6 | a marker names a topic no speaker of its line may see link, in this game and in every game below that shows the same text (TOOL-XXXX) |
+| `dead-marker` | 6 | a marker names a topic no speaker of its line may see link, in this game and in every game below that shows the same text (TOOL-0830) |
 
 Rule 6 follows TOOL-0765: the layer that owns a line's text judges its
 markers, in its own game and in every game below it that shows that text

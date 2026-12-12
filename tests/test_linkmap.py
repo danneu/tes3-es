@@ -1281,7 +1281,7 @@ class SpeaksTest(unittest.TestCase):
 
 
 class DeadMarkerTest(Fixture):
-    """Rule 6 (TOOL-XXXX): a marker that links in no game showing its text
+    """Rule 6 (TOOL-0830): a marker that links in no game showing its text
     is a finding; one a game below links is not."""
 
     def dead_tree(self, text: str = "Ve a @Vas#.") -> None:

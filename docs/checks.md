@@ -411,7 +411,7 @@ and **Rule** (the log entry that holds the why).
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-XXXX.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830.
 
 ### `linkmap-learnable`
 

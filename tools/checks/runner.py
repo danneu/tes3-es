@@ -1065,7 +1065,7 @@ def baseline_metrics(output: str) -> dict[str, int]:
     found = re.search(r'^linkmap-baseline: (\d+) new, (\d+) gone ', output, re.MULTILINE)
     if found is not None:
         out.update(baseline_new=int(found.group(1)), baseline_gone=int(found.group(2)))
-    # Every layer's dead markers against its baseline (TOOL-XXXX).
+    # Every layer's dead markers against its baseline (TOOL-0830).
     found = re.search(r'^linkmap-dead: (\d+) new, (\d+) gone ', output, re.MULTILINE)
     if found is not None:
         out.update(dead_new=int(found.group(1)), dead_gone=int(found.group(2)))
