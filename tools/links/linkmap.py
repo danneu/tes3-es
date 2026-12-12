@@ -915,14 +915,16 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     "an intentional link the English line does not make needs a note"))
 
         # M. each declared topic has as many markers as its row says, on
-        # every line the game shows, whoever says it: a line of no marker
-        # of it is rule 1's.
+        # every line the game shows that some speaker of it sees link the
+        # topic, as post-flip-links counted the displayed links: a line of
+        # no marker of it, or one no speaker sees link it, is rule 1's.
         if line.live and intent:
             counts = marker_counts(tree.spanish, line.text)
             own = engine_fold(line.topic) if line.dialogue_type == "Topic" else ""
             for topic, row in intent.items():
                 found = counts[topic]
-                if found and found != row.n and topic != own:
+                if (found and found != row.n and topic != own
+                        and tree.links(view, topic, free=False)):
                     problems.append(Problem(
                         MISCOUNTED, view, row.topic, "",
                         f"{found} markers of it; the row {row.shown()} declares {row.n}: "
@@ -2598,9 +2600,10 @@ class CountFixes:
 def count_fixes(tree: Tree, manifest: Manifest, own_path: str) -> CountFixes:
     """The counts that make every live line of the game hold as many
     markers of each declared topic as its row says (rule M), the tree's
-    markers taken as right. The row's own line sets its count: an own row
-    takes it, a parent's row gets an own row of its key, which replaces it
-    (`layer_rows`). A line that reads another line's row (a sex copy, a
+    markers taken as right, on the lines rule M judges. The row's own line
+    sets its count: an own row takes it from the line's text, linked or not
+    (a game below may link it); a parent's row gets an own row of its key,
+    which replaces it (`layer_rows`), only where the line links. A line that reads another line's row (a sex copy, a
     twin) and differs from it gets an own row with the row's note. Lines of
     one id that disagree on one row (plugin copies, a reused id under one
     row) are listed in `clashes` and left to a hand edit."""
@@ -2619,7 +2622,13 @@ def count_fixes(tree: Tree, manifest: Manifest, own_path: str) -> CountFixes:
         counts = marker_counts(tree.spanish, line.text)
         own = engine_fold(line.topic) if line.dialogue_type == "Topic" else ""
         for topic, row in intent.items():
-            if counts[topic] and topic != own:
+            # A line of the row's own id in the row's own file sets its
+            # count from its text, linked or not, so the row holds where a
+            # game below links it; any other line only where it links.
+            mine = (engine_fold(line.id) == engine_fold(row.id)
+                    and os.path.realpath(row.path or own_path) == real)
+            if counts[topic] and topic != own and (
+                    mine or tree.links(view, topic, free=False)):
                 reads.setdefault(id(row), (row, []))[1].append((view, counts[topic]))
     fixes = CountFixes({}, [], [])
     added: dict[tuple[str, str, str, str, str], Row] = {}
@@ -2675,8 +2684,9 @@ def counts_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list
     clash = [row for row in fixes.added if row.key() in have]
     for row in clash:
         fixes.clashes.append(f"{row.shown()}: the file already holds its key")
-    write_map(map_path, rows + [row for row in fixes.added if row.key() not in have],
-              layered=is_mod)
+    new = [row for row in fixes.added if row.key() not in have]
+    if fixes.counts or new:
+        write_map(map_path, rows + new, layered=is_mod)
     for message in fixes.clashes:
         print(f"linkmap counts: clash {message}")
     print(f"linkmap counts: {len(fixes.counts)} rows recounted, "

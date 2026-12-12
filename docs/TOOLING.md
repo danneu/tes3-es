@@ -3004,9 +3004,9 @@ Why: TR's animal products answers are said by any Alchemist, and "dreugh wax" is
 
 Rejected: a class rule in `reach.py` (it would copy `Side.reaches` without Locals or placement); a note on each such line (the link is the English's, not a meant exception).
 
-## TOOL-XXXX. `linkmap` rule M: a line marks each declared topic as often as its row's count says (2026-12-12, supersedes TOOL-0818)
+## TOOL-0833. `linkmap` rule M: a line marks each declared topic as often as its row's count says (2026-12-12)
 
-Rule: links.tsv's empty `word` column is `count`: on a `link` row, the line's markers of the topic, empty for one, else at least 2. `linkmap check` counts each live line's markers by topic in its game (`tools/links/linkmap.py#marker_counts`) and reports a line holding some but not that many `miscounted`; none is rule 1's. A line reads its own row before a sex sibling's. A batch declares a count in `links_new` "count"; `linkmap counts` wrote the migration's counts. `post-flip-links` is gone.
+Rule: links.tsv's empty `word` column is `count`: on a `link` row, the line's markers of the topic, empty for one, else at least 2. `linkmap check` counts each live line's markers by topic in its game (`tools/links/linkmap.py#marker_counts`) and reports a line that some speaker sees link the topic, holding some but not that many, `miscounted`; the rest is rule 1's. A line reads its own row before a sex sibling's. A batch declares a count in `links_new` "count"; `linkmap counts` wrote the migration's counts. `post-flip-links` is gone.
 
 Why: post-flip-links held each line's link counts to the commit after C7, with a frozen build and no decision on the row: a changed note declared any count.
 

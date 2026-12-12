@@ -248,7 +248,7 @@ sex-copy sibling's), and reports these classes, one line each on stdout:
 |---|---|---|
 | `unreachable` | 1 | a `link` row's topic does not link in the line |
 | `undeclared` | 2 | a marker links a topic no `link` row declares |
-| `miscounted` | M | the line holds some markers of a topic its `link` row declares, but not as many as the row's `count` says |
+| `miscounted` | M | the line links a topic its `link` row declares for some speaker, but holds not as many markers of it as the row's `count` says |
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
 | `unnoted` | 5 | an `en-*` row with an empty note, or a `link` row whose topic the English line does not link, with an empty note |
@@ -270,14 +270,16 @@ the text that name the topic in the game (`tools/links/linkmap.py#marker_counts`
 whoever says the line: markers never overlap, and a window links a topic
 for its speaker or not at all, so in a line that links the topic every
 marker of it links. It judges every live plugin copy by its own text,
-with no `needless` or `unjudged` exemption. A line that holds no marker
-of the topic is rule 1's. A speaker-sex copy or twin reads its own row
+with no `needless` or `unjudged` exemption, where some speaker of the
+line may see the topic link (`Tree.links`), as `post-flip-links` counted
+only displayed links. A line that holds no marker of the topic, or whose
+speakers never see it link, is rule 1's. A speaker-sex copy or twin reads its own row
 before its sibling's, so a copy that marks a topic another number of
 times has its own row. The class is apart from `unreachable` because
 `prune` and `layer_findings` read that one as a fault of its row, and a
 miscounted line's row is right. It replaced `post-flip-links`, which
 held the counts to the commit after C7: the count is now a decision
-written on the row, not a history (TOOL-XXXX).
+written on the row, not a history (TOOL-0833).
 
 Rule 3, a new accidental word, went with the `accident` kind. Rule 5 holds
 even when the Spanish happens to link the paired topic: a translator

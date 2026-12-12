@@ -137,7 +137,7 @@ recommendation unless the owner objects):
   and keyed by the C7 commit. A check compares each line a C8 to C10
   batch rewrites with it: the links must be equal unless the batch's
   `links_new` or `unprotect` declares the change. As built, `post-flip-links`
-  (`tools/links/post_flip.py`) compares every line: a span's text may
+  compared every line (until linkmap's rule M replaced it, TOOL-0833): a span's text may
   change (un-bending moves it), how often a line links each target may
   not unless its `link` or `drop` rows for that target changed.
 

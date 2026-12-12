@@ -1452,6 +1452,21 @@ class CountTest(Fixture):
         self.rewrite("g1", "Nada.")
         self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
 
+    def test_a_line_whose_speakers_never_see_the_topic_link_is_rule_1_s(self) -> None:
+        # As post-flip-links counted only displayed links: a topic no
+        # speaker of the line answers shows no link to count.
+        self.greeting("g1", "Smuggling is bad.", "El @contrabando# es malo.")
+        self.seed()
+        self.answered_by("s1", speaker_id="otro")
+        self.rewrite("g1", self.TWICE)
+        found = self.check()
+        self.assertNotIn(L.MISCOUNTED, [p[0] for p in found])
+        self.assertIn(("unreachable", "g1", "contrabando", ""), found)
+        # Its own row still takes the text's count, for a game below that
+        # links it; a line reading another's row would not.
+        fixes = L.count_fixes(self.tree(), L.Manifest(L.read_map(self.map)), self.map)
+        self.assertEqual(fixes.counts, {("es", "g1", "", "contrabando", ""): "2"})
+
     def test_a_count_is_a_link_row_s_and_at_least_two(self) -> None:
         for bad in ("link\tg1\t\tcontrabando\t1\t", "link\tg1\t\tcontrabando\t0\t",
                     "link\tg1\t\tcontrabando\t02\t", "link\tg1\t\tcontrabando\tx\t",
