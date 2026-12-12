@@ -18,7 +18,7 @@
 # check	metric	value	note
 linkmap	unreachable	0	`link` rows whose topic does not link in their line (rule 1). A reword, an en-* row, or `python3 -m tools.links.linkmap prune --layer tamriel-rebuilt` for a row no game makes (TOOL-0771) lowers it.
 linkmap	undeclared	0	Links the Spanish game makes with no `link` row for the topic (rule 2). A row, or a reword, lowers it.
-linkmap	not_carried	356	English links no `link` row carries into a paired Spanish topic, with no en-* row (rule 5). A reword, or an en-accident or en-drop row with its note, lowers it.
+linkmap	not_carried	344	English links no `link` row carries into a paired Spanish topic, with no en-* row (rule 5). A reword, or an en-accident or en-drop row with its note, lowers it.
 linkmap	unnoted	67	en-* rows, and `link` rows the English line does not make, with an empty note (rule 5). Writing the note lowers it.
 linkmap	stale	0	Rows nothing uses (rule 4). Prune deletes them (TOOL-0771).
 linkmap-learnable	unpaired	0	English-learnable topics with no live Spanish partner.
