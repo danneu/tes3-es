@@ -889,6 +889,12 @@ class RaceAgreementTests(unittest.TestCase):
                      "para %PCRace como tú", "%PCRace, lista ya", "la gente %PCRace que viene"):
             self.assertEqual(player_sex.race_agreement(text), [], text)
 
+    def test_the_race_named_after_raza_is_fine(self) -> None:
+        # "raza" ends in -a but names the race, so it agrees with nothing
+        # (TR 2873727469782519940F).
+        self.assertEqual(player_sex.race_agreement(
+            "¡Te dije que arrestaras a esta mujer de raza %PCRace!"), [])
+
     def test_the_gate_reports_it_on_the_twin_only(self) -> None:
         gate = PairGateTests("test_split_makes_the_p2_shape_and_passes")
         gate.setUp()

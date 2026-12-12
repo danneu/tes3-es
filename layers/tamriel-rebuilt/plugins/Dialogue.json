@@ -58220,6 +58220,14 @@
     }
   },
   {
+    "type": "DialogueInfo",
+    "id": "808279001952813376F",
+    "text": "%Name lo entiende, amable %PCRace. Espera que esta regrese si algún día quiere volver a oír esta bella historia.",
+    "_english": {
+      "text": "2acd7432316129f9"
+    }
+  },
+  {
     "type": "Dialogue",
     "id": "bares de mala fama",
     "dialogue_type": "Topic"
@@ -58506,7 +58514,7 @@
   {
     "type": "DialogueInfo",
     "id": "19619229823195410995F",
-    "text": "Sí, es un lagarto, como tú eres una lagarta. Se llama Lagarto-Tremendamente-Veloz. Es esclavo en la plantación de serjo @Atran Oran#. Me tocaba vigilarlo, pero me dio con una piedra en la cabeza y se escapó. Todavía estoy algo mareado, así que no creo que pueda rastrearlo yo solo. ¿Me ayudas a encontrar a ese animal estúpido? Hay dinero de por medio.",
+    "text": "Sí, es un lagarto, como tú una lagarta. Se llama Lagarto-Tremendamente-Veloz. Es esclavo en la plantación de serjo @Atran Oran#. Me tocaba vigilarlo, pero me dio con una piedra en la cabeza y se escapó. Todavía estoy algo mareado, así que no creo que pueda rastrearlo yo solo. ¿Me ayudas a encontrar a ese animal estúpido? Hay dinero de por medio.",
     "_english": {
       "text": "9f08788b407d4586"
     },
@@ -147684,6 +147692,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "19988330112685663F",
+    "text": "Qa'Jarsha no derrama lágrimas por quienes no las derramarían por Qa'Jarsha. Qa'Jarsha ha oído historias sobre las @Lámparas Gemelas#. Si existen, Qa'Jarsha les contará que esta ayudó a @Khajiita#.",
+    "_english": {
+      "text": "76034b6179b1aea6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "20057172902119929092",
     "text": "Tienes la llave. ¿Me dejarás en libertad?",
     "_english": {
@@ -150340,6 +150356,20 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "31271132212567529804F",
+    "text": "Esta tiene la llave. Qa'Jarsha no puede volver con el amo.",
+    "_english": {
+      "text": "0b69340e3fb0c549"
+    },
+    "literals": {
+      "script_text": {
+        "Nevermind.": "Olvídalo.",
+        "Unlock the slaves' bracers.": "Abrir las esposas de esclavo."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "312714662592013106",
     "text": "Tienes la llave. ¿Me dejarás en libertad?",
     "_english": {
@@ -150356,6 +150386,14 @@
     "type": "DialogueInfo",
     "id": "31294297872639721132",
     "text": "Este no tiene la llave. La tiene el amo.",
+    "_english": {
+      "text": "3e61a7324feb0b28"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "31294297872639721132F",
+    "text": "Esta no tiene la llave. La tiene el amo.",
     "_english": {
       "text": "3e61a7324feb0b28"
     }
@@ -150658,6 +150696,14 @@
     "type": "DialogueInfo",
     "id": "325063230261685283",
     "text": "Si este no va a ayudar a Qa'Jarsha, este debería irse.",
+    "_english": {
+      "text": "0e916b39a0f6463b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "325063230261685283F",
+    "text": "Si esta no va a ayudar a Qa'Jarsha, esta debería irse.",
     "_english": {
       "text": "0e916b39a0f6463b"
     }
@@ -151665,6 +151711,14 @@
     "type": "DialogueInfo",
     "id": "653516369108908047",
     "text": "Que las lunas te sonrían, %PCRace. @Khajiita# espera que lo hayas hecho por bondad y no por deber. A @Khajiita# ya no le queda tiempo en esta vida para hablar del deber. Qa'Jarsha ha oído historias sobre las @Lámparas Gemelas#. Si existen, Qa'Jarsha les contará que este ayudó a @Khajiita#.",
+    "_english": {
+      "text": "2d55b031db30fdeb"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "653516369108908047F",
+    "text": "Que las lunas te sonrían, %PCRace. @Khajiita# espera que lo hayas hecho por bondad y no por deber. A @Khajiita# ya no le queda tiempo en esta vida para hablar del deber. Qa'Jarsha ha oído historias sobre las @Lámparas Gemelas#. Si existen, Qa'Jarsha les contará que esta ayudó a @Khajiita#.",
     "_english": {
       "text": "2d55b031db30fdeb"
     }
@@ -214075,7 +214129,7 @@
   {
     "type": "DialogueInfo",
     "id": "2873727469782519940F",
-    "text": "¿Qué? ¡Te dije que arrestaras a esta mujer! Sí, a ti, %PCRace.",
+    "text": "¿Qué? ¡Te dije que arrestaras a esta mujer de raza %PCRace!",
     "_english": {
       "text": "55cdd6f691fbf4b9"
     },
@@ -247543,6 +247597,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "2162817301146014181F",
+    "text": "¿Y esta quién es? %Name no quiere hablar con nadie ahora mismo.",
+    "_english": {
+      "text": "c7fc1e9e980315f7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "21631197782366414817",
     "text": "Hoy es un gran día para la @Compañía del Imperio del Este#, %PCName. Por fin Aetia Nemesia responderá ante la justicia, allá en @Cyrodiil#. Y fuiste tú quien encontró las @evidencias de corrupción# que la meterán tras las rejas.",
     "_english": {
@@ -253025,6 +253087,14 @@
     "type": "DialogueInfo",
     "id": "25165169002498929490",
     "text": "Ahora que ya no hace falta tirar del carro, este ya no necesita a Qa'Jarsha.",
+    "_english": {
+      "text": "301928bd0916352a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25165169002498929490F",
+    "text": "Ahora que ya no hace falta tirar del carro, esta ya no necesita a Qa'Jarsha.",
     "_english": {
       "text": "301928bd0916352a"
     }
@@ -272323,6 +272393,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "8261205912010013143F",
+    "text": "¿Quién es esta para llamar a Qa'Jarsha @sirviente fugitivo#?",
+    "_english": {
+      "text": "bee24df6a16adfc6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "828087772808725478",
     "text": "Saludos, %PCName. ¡Por fin liberaron mis caravanas! ¿Me explicarías cómo lo resolviste?",
     "_english": {
@@ -279361,6 +279439,14 @@
     "type": "DialogueInfo",
     "id": "1353411402689130239",
     "text": "%Name le da a este la bienvenida a la sede del gremio. No hay lugar más seguro en Telvannis.",
+    "_english": {
+      "text": "54bc0dee906f9633"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1353411402689130239F",
+    "text": "%Name le da a esta la bienvenida a la sede del gremio. No hay lugar más seguro en Telvannis.",
     "_english": {
       "text": "54bc0dee906f9633"
     }
@@ -502584,6 +502670,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "17805254742029331601F",
+    "text": "¿Esta cambió de opinión? ¿Ayudará a %Name a quedar @en libertad#?",
+    "_english": {
+      "text": "3d48d34c36b68c2b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "1895327123258325660",
     "text": "Veo que encontraste a alguien que lo sustituya. ¡En marcha, imperial, que tenemos buenas obras por hacer! Gracias, %PCRace. Por favor, toma algunas de estas pociones, por si tú también enfermas al cruzar la Cicatriz. Me temo que viajo con poco equipaje, así que no tengo nada más que ofrecerte. Pero si alguna vez pasas por la capilla de @Gorne#, búscame y te mostraré la generosidad que corresponde a los Indoril.",
     "_english": {
@@ -502700,6 +502794,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "25429163243130612433F",
+    "text": "Esta no tiene por qué ayudar a @Khajiita#, pero @Khajiita# quedará @en libertad#, de una forma u otra.",
+    "_english": {
+      "text": "37d999805534fa43"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "2572856112447744",
     "text": "Buen trabajo. Es una lástima que no encontráramos a mi sirviente, pero te agradezco que hicieras lo que pudiste por ayudarme a poner orden de nuevo en mis asuntos.",
     "_english": {
@@ -502710,6 +502812,14 @@
     "type": "DialogueInfo",
     "id": "27325109832186415090",
     "text": "%Name no derrama lágrimas por quienes no las derramarían por %Name. %Name ha oído historias sobre las @Lámparas Gemelas#. Si existen, %Name les contará que este ayudó a @Khajiita#.",
+    "_english": {
+      "text": "9ff2ade2ddd98ef7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27325109832186415090F",
+    "text": "%Name no derrama lágrimas por quienes no las derramarían por %Name. %Name ha oído historias sobre las @Lámparas Gemelas#. Si existen, %Name les contará que esta ayudó a @Khajiita#.",
     "_english": {
       "text": "9ff2ade2ddd98ef7"
     }
@@ -511833,6 +511943,14 @@
     "type": "DialogueInfo",
     "id": "18618231691919219483",
     "text": "No tengo más tareas por ahora, %PCRank. Vuelve cuando tengas el rango de conjurador. Mientras tanto, quizá deberías visitar las sedes del gremio de @Firewatch#, @Vieja Ebonheart# o @Bal Foyen#.",
+    "_english": {
+      "text": "c2a94be27b47a4c1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "18618231691919219483F",
+    "text": "No tengo más tareas por ahora, %PCRank. Vuelve cuando tengas el rango de conjuradora. Mientras tanto, quizá deberías visitar las sedes del gremio de @Firewatch#, @Vieja Ebonheart# o @Bal Foyen#.",
     "_english": {
       "text": "c2a94be27b47a4c1"
     }
@@ -630185,6 +630303,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "4655194482789820424F",
+    "text": "%Name está orgullosa de haber alcanzado el rango de %Rank. Si esta necesita pergaminos o @encantamientos#, %Name se los proporcionará con gusto.",
+    "_english": {
+      "text": "0c10b0d6f498b2be"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "4682418926963957",
     "text": "Soy %Name, esclavo de @Yontus Kushummu#. Exesclavo. Un hombre libre.",
     "_english": {
@@ -675857,6 +675983,14 @@
     "type": "DialogueInfo",
     "id": "2300924847105889161",
     "text": "Algunos estamos aquí por culpa de gente que iba difundiendo rumores, amigo. Aquí no nos tomamos los chismes a la ligera.",
+    "_english": {
+      "text": "562dde6feafa5732"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2300924847105889161F",
+    "text": "Algunos estamos aquí por culpa de gente que iba difundiendo rumores, amiga. Aquí no nos tomamos los chismes a la ligera.",
     "_english": {
       "text": "562dde6feafa5732"
     }

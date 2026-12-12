@@ -752,10 +752,11 @@ RACE_DETERMINERS: frozenset[str] = frozenset({
     "mala", "gran", "todo", "toda", "nuestro", "nuestra", "vuestro", "vuestra", "tanto",
     "tanta", "mucho", "mucha", "cierto", "cierta", "del", "al"})
 # Words in -o or -a next to %PCRace that agree with nothing: prepositions,
-# adverbs and pronouns.
+# adverbs and pronouns, and the noun "raza" that the tag names ("de raza
+# %PCRace").
 RACE_FUNCTION: frozenset[str] = frozenset({
     "para", "como", "contra", "hasta", "nada", "ahora", "cada", "algo", "eso", "esto",
-    "aquello", "nunca", "pero", "tampoco", "luego", "solo", "sola"})
+    "aquello", "nunca", "pero", "tampoco", "luego", "solo", "sola", "raza"})
 RACE_BEFORE = re.compile(r"(?<![\w%])(\w+)\s+(?=%PCRace\b)", re.IGNORECASE)
 RACE_AFTER = re.compile(r"(?<=%PCRace)\s+(\w+)\b", re.IGNORECASE)
 
