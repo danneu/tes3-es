@@ -606,15 +606,13 @@ Why: the English keeps these senses and families apart, and the upstream collaps
 Rejected: "Divisor" for Sunder (the arithmetic word).
 Rejected: moving every Flame rung to "de fuego" (it erases the English's Flame/Fire split).
 
-## DEC-0157. Book titles: sense from the book, one shape per kind; Oblivion is Oblivion (2026-09-10)
+## DEC-0157. Book titles: sense from the book, one shape per kind; Oblivion is Oblivion (2026-09-10, amended 2026-12-11)
 
-Rule: A book title takes its sense from the book. A series takes a comma and a lower-case numbering word ("vol.", "cap.", "parte"). Each document kind has one shape ("Nota de X", "Carta de X", "Diario de X", "Escritura de X"). A scroll whose enchantment is a Spell carries that spell's name. Titles are sentence case with proper and decided names capitalized; a title the English leaves lower case stays so. Over its width budget (DEC-0025), a title shortens in order: "vol."/"cap.", no article, no comma, "Pergamino: X", "Perg." or one abbreviated word, no "de" before the owner. Oblivion the plane is "Oblivion"; the mental state stays "inconsciencia".
+Rule: A book title takes its sense from the book. A series numbers as its English does, with the English numeral: a bare numeral stays bare, with a comma only where the English has one; v, v. or Vol. is ", vol. N"; Volume is ", volumen N"; another numbering word goes lower case in Spanish after a comma (", parte N", ", capítulo N"). A series keeps one shape. Each document kind has one ("Nota de X", "Carta de X"). A Spell scroll carries its spell's name. Titles take sentence case; one the English leaves lower case stays so. Over its width budget (DEC-0025), and only then, a title shortens in order: "vol." for "volumen" and "cap." for "capítulo", no article, no comma, "Pergamino: X", one abbreviated word, no "de" before the owner. Oblivion the plane is "Oblivion"; the mental state, "inconsciencia".
 
-Why: the inherited titles mixed senses, calques and numbering shapes.
+Why: the English already tells a numbered series from volumes, and "v" from "Volume"; the Spanish mirrors it (owner, 2026-12-11). The inherited titles mixed senses and calques.
 
-Rejected: "la Inconsciencia" for the plane (an old edition's word for a mental state).
-Rejected: a coined non-word ("Contrasol" for Withershins).
-Rejected: abbreviating a title word before dropping the comma ("serm.", "Biog.").
+Rejected: ", vol." on every series, and for "Volume" without a width budget (owner, 2026-12-11); "la Inconsciencia"; coined non-words ("Contrasol"); abbreviating a title word before dropping the comma.
 
 ## DEC-0158. The 36 Lessons speak in one voice; archaic address in other kept records (2026-09-10)
 
