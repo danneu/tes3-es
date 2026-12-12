@@ -1182,7 +1182,7 @@ def conditional_for_dirs(src_dirs: Iterable[str], live: set[str]) -> dict[str, s
             continue
         return phrase_forms.with_copies(phrase_forms.conditional_targets(layer, live),
                                         align.load_src_dirs(dirs),
-                                        phrase_forms.aligned_copies(layer))
+                                        topic_graph.aligned_copies(layer))
     return {}
 
 

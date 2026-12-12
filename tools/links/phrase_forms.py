@@ -474,22 +474,14 @@ def conditional_targets(layer: str | None, live: set[str],
     return out
 
 
-def aligned_copies(layer: str | None, layout: Tree | None = None) -> set[str]:
-    """The ids (engine_fold) the layer's aligned.tsv pairs as speaker- or
-    player-sex copies, which share their sibling's rows (TOOL-0276); none
-    when the layer has no aligned table."""
-    from tools.links import topic_graph  # topic_graph reads this module's table
-    path = (layout or tree()).aligned(layer)
-    return topic_graph.read_english_text(str(path))[2] if path.exists() else set()
-
-
 def with_copies(conditional: Mapping[str, set[str]], records: Iterable[Record],
                 copies: set[str]) -> dict[str, set[str]]:
     """`conditional` with each line among `records` (in plugin order) that
-    `copies` (engine_fold ids, `aligned_copies`) names and that copies the
-    line before it (align.sex_copy_of) given the topics declared for that
-    line, followed down a chain of copies, as linkmap gives a copy its
-    sibling's rows (TOOL-0276, topic_collisions.py#copy_owners)."""
+    `copies` (engine_fold ids, topic_graph.py#aligned_copies) names and
+    that copies the line before it (align.sex_copy_of) given the topics
+    declared for that line, followed down a chain of copies, as linkmap
+    gives a copy its sibling's rows (TOOL-0276,
+    topic_collisions.py#copy_owners)."""
     out = {where: set(topics) for where, topics in conditional.items()}
     owner: dict[str, str] = {}
     prev: Record | None = None
@@ -601,12 +593,13 @@ def main(argv: list[str] | None = None) -> int:
     if tree().layer(layer).mod is not None:
         problems, stale = mod_check(layer, rows)
     else:
+        from tools.links import topic_graph  # topic_graph reads this module's table
         parsed = layer_records(layer)
         records = [rec for recs in parsed.values() for rec in recs]
         live = live_topics(layer, parsed)
         problems, stale = check(rows, records, live,
                                 with_copies(conditional_targets(layer, live), records,
-                                            aligned_copies(layer)))
+                                            topic_graph.aligned_copies(layer)))
         problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())

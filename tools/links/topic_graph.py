@@ -746,6 +746,15 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
     return by_key, by_id, copies
 
 
+def aligned_copies(layer: str | None) -> set[str]:
+    """The ids (engine_fold) the layer's aligned.tsv pairs as speaker- or
+    player-sex copies, which share their sibling's rows (TOOL-0276); none
+    when the layer has no aligned table."""
+    from tools.layout import tree
+    path = tree().aligned(layer)
+    return read_english_text(str(path))[2] if path.exists() else set()
+
+
 def unescape(text: str) -> str:
     """aligned.tsv escaping back to the text the engine walks."""
     if "\\" not in text:
