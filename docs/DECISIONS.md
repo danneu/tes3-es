@@ -1797,3 +1797,11 @@ Rule: The layer owning a line's text marks each mention the English links for a 
 Why: A child owns only records its pinned English holds; OpenMW 0.51 shows a marker naming no topic as plain text. Owner, 2026-12-11.
 
 Rejected: child copies of unpinned lines; whole-line overrides; leaving it plain.
+
+## DEC-0826. A six-slot line calls the player "de fuera", marked to "forastero" (2026-12-11, extends DEC-0390(4) and DEC-0727)
+
+Rule: Where a line with all six filter slots used translates "outlander" said of the player, it uses a neutral "de fuera" ("eres de fuera", "a ti, que eres de fuera", "alguien de fuera") and marks it `@de fuera#`. A `phrase-forms.tsv` row in the lowest layer that uses the form maps it to "forastero". The alias is used for this word only. An English plural keeps "forasteros" unless it counts her (DEC-0443). Each line takes a forward exception to `outlander.person`.
+
+Why: The line cannot split, and DEC-0727 keeps every owed link. DEC-0265 already gives "Eres de fuera" as neutral. Owner, 2026-12-11, with Codex agreeing.
+
+Rejected: a generic plural remark ("Los forasteros no suelen traer otra cosa"), which adds claims. An `en-drop` row, since no check proves another line teaches the topic on that path. "de fuera" as a term form, which would allow it on every line.
