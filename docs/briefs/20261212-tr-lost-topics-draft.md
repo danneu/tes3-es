@@ -1,7 +1,7 @@
 # Draft: TR's lost topics "beetle shell", "skyrender venom", "horned beetle"
 
 A draft for one batch on `tamriel-rebuilt`, applied after the reach fix
-(`tools/mods/batch.py#Loaded.reach_problems`, TOOL-XXXX). It closes the three
+(`tools/mods/batch.py#Loaded.reach_problems`, TOOL-0832). It closes the three
 `lost` rows of `layers/tamriel-rebuilt/keep/links-baseline.tsv` named in
 STATUS.md ("TR lost topics").
 

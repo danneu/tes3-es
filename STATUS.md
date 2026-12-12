@@ -232,7 +232,7 @@ earlier owner call go to the owner.
 
 - **TR lost topics**: "beetle shell", "skyrender venom" and "horned
   beetle". The batch reach check no longer refuses an owed marker
-  (TOOL-XXXX). The markers are drafted in
+  (TOOL-0832). The markers are drafted in
   `docs/briefs/20261212-tr-lost-topics-draft.md` (owner, 2026-12-12:
   `@cornudos#`, no reword); they wait for a batch apply.
 - **`linkmap` passes a link row no speaker shows**: rule 1 judges a

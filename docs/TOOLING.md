@@ -3012,7 +3012,7 @@ Why: five of TR's lost topics ("herne", "leaving" and three more) have answerers
 
 Rejected: baseline rows for each (they call a topic lost that the English never teaches); the field test alone, as before.
 
-## TOOL-XXXX. The batch's reach check passes a marker the English owes (2026-12-12, extends TOOL-0733)
+## TOOL-0832. The batch's reach check passes a marker the English owes (2026-12-12, extends TOOL-0733)
 
 Rule: a mod layer's batch dry run fails a marker that reach does not offer only when the line's English does not owe that topic either (`tools/links/linkmap.py#EnglishLinks.owed`, the whole-word links `not-carried` demands). It reads the English links only for a marker reach refuses (`tools/mods/batch.py#Loaded.reach_problems`).
 

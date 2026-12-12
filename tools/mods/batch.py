@@ -1726,7 +1726,7 @@ class Loaded:
         topic says why there (TOOL-0733). A marker of a topic the line's
         English owes (`owed`) passes too: linkmap fails the line without
         it, and reach's rules cannot see an actor who says a line by its
-        class and answers the topic by its id (TOOL-XXXX)."""
+        class and answers the topic by its id (TOOL-0832)."""
         where = found.where
         if where.type != 'DialogueInfo' or found.field != 'text' or '@' not in es:
             return []
