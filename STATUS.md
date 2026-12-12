@@ -211,7 +211,7 @@ earlier owner call go to the owner.
   DEV-TD-1, DEV-TR-1 and DEV-TRF-1 and their `split` rows split every
   candidate of each layer's player-sex-scan; the run writes the twins
   with `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run
-  per layer. Done on all three (RUN-A472, RUN-A475, RUN-A477).
+  per layer. Done on all three.
   The 38 lines with all six filter slots taken (37 TR, 1 TD) are
   reworded neutrally (DEC-0827); their "none" verdicts wait for a
   build. Still open: 29 TR lines a `SameSex`
@@ -227,30 +227,11 @@ earlier owner call go to the owner.
   another's sentences is never compared with it: TR_m7_HO_TT_05 entries
   120 to 132 against 110 and 111.
 
-- **A mod layer's batch gate gives no speaker-sex copy its sibling's
-  topics** (TOOL-0829). `tools/mods/batch.py#marker_problems` asks
-  `tools/links/phrase_forms.py#conditional_targets`, so a female twin
-  passes on its male line's child `link` rows. It does not apply
-  `phrase_forms.with_copies`, as core's apply and `phrase-forms` do, so a
-  mod batch still refuses a sex copy's marker for a topic only its
-  sibling's row declares. Fix: wrap the `declared` map in `with_copies`
-  in `tools/mods/batch.py`, with a test.
+- **Mod batch gate skips sex copies** (TOOL-0829):
+  `tools/mods/batch.py#marker_problems` lacks `with_copies`.
 
-- **TR's 9 lost topics** (`linkmap-learnable`; TR's ratchet and the
-  TR and Factions baselines hold them). Four are no loss: "adventurers
-  like you", "controversial", "herne" and "my home" are answered only by
-  named NPCs who stand in another town than every line that teaches them
-  (Bahrammu, Helnim, Firewatch, Port Telvannis), so the English never
-  teaches them there either, and the batch's reach check refuses the
-  marker (TOOL-0733). `learnable` counts such a line because its English
-  side reads no NPC placement: a tool gap. "beetle shell" and "skyrender
-  venom" wait on the animal products answers, whose older markers
-  (`@cera de dreugh#` and others) the reach check refuses, so no batch can
-  mark them yet. "horned beetle" needs a reword of the six beetle resin
-  copies ("escarabajos azules, pardos, verdes y cornudos"), two of which
-  carry a refused `@resina de shalk#`. "amber" and "leaving" the English
-  teaches only by accident (Jorna Amber-Throat's name, the plain verb):
-  owner call.
+- **TR lost topics**: "beetle shell", "skyrender venom" (the animal
+  products answers' markers fail reach); "horned beetle" (a reword).
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
