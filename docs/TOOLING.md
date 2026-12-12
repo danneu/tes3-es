@@ -2868,14 +2868,6 @@ Why: C7 of docs/plans/impl/261210-2200-core-markup-links.md. A topic links only 
 
 Rejected: matching plain words and filtering markup topics afterwards (a game the engine never plays); keeping the accident kind (git holds it).
 
-## TOOL-0811. A draft's not-carried rows and lost topics are held by identity (2026-12-11)
-
-Rule: a draft layer's `keep/links-baseline.tsv` lists its not-carried rows (line, dialogue, English topic, speaker) and lost topics (English topic). `linkmap check` and `learnable` on a draft print `linkmap-baseline: N new, M gone` (`tools/links/linkmap.py#baseline_report`), the runner reads both as metrics, and the layer's ratchet holds them at 0. `--baseline` records the run.
-
-Why: the owner, 2026-12-11, for PO3 on the drafts: a count ratchet lets a link lost here hide behind one repaired there. Identity makes a loss fail and a repair visible.
-
-Rejected: the count alone; a baseline in tmp/ (no review would see it change); a keyed detail column (a reworded line's detail changes while the finding stays).
-
 ## TOOL-0813. A marker for a child layer's topic may name nothing in the parent's game (2026-12-11, extends TOOL-0801)
 
 Rule: `phrase-forms` passes a marker or `.top` row whose topic the layer's game lacks only when a layer outside that game, loaded with it in some supported order, declares a `link` row for that line and topic, and that order defines the topic (`tools/links/phrase_forms.py#conditional_targets`). An alias marker is held to its line too. A mod layer's topics come from its `.mrk` rows, needing no build; a deleted topic counts for none. One topic in every order still holds.
@@ -3019,3 +3011,11 @@ Rule: a `link` row is reachable only where some actor's records pass both the li
 Why: rule 1 passed TR's `@resina de shalk#`, which only Anarenen and Tendris Vedran answer, though their scripts lack the line's `TR_Map` (filter.cpp#matchesStaticFilters).
 
 Rejected: full `Side.reaches`: it failed 3,016 core rows, 2,824 only on placement. A strip needs proof from the records, and mods move actors; the Spanish side also lacks the exterior grid (`load_files_tree`). A baseline of the failures.
+
+## TOOL-XXXX. An `en-accident` link teaches nothing; a draft holds its link and note counts at 0 (2026-12-12, supersedes TOOL-0811)
+
+Rule: `linkmap learnable` counts no English link under an `en-accident` row as a learn path (`tools/links/linkmap.py#en_accident`); an `en-drop` link still counts. `keep/links-baseline.tsv` holds dead markers only. A draft's ratchet holds its `linkmap`, `linkmap-learnable` and `notes` counts at 0, as a live layer's gate does.
+
+Why: TR's "amber" is taught only by the name Jorna Amber-Throat, and the owner ruled it stays lost (2026-12-12). Only the draft baseline, which a live layer ignores, held that. With amber gone, no draft held a not-carried row or lost topic, and a ratchet at 0 lets no loss hide behind a repair. Three TR notes grew too long unseen on a draft.
+
+Rejected: a learnable keep file (the `en-accident` row already says it); keeping the draft baseline (a draft-only rule holding nothing).

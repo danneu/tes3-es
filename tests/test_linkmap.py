@@ -690,6 +690,30 @@ class LearnableTest(Fixture):
         self.english[-1] = cell("Sadrith Mora, Hall", ["tr_npc"])
         self.assertEqual(self.learn()["smuggling"], "lost")
 
+    def test_an_english_accident_teaches_nothing(self) -> None:
+        """Intent: an English link the manifest calls an accident is no
+        learn path, on a draft and a live layer alike.
+        Why it exists: TR's "amber" is taught only by the name Jorna
+        Amber-Throat; the owner ruled it stays lost (2026-12-12), and only
+        a draft-only baseline held that (TOOL-XXXX).
+        Scenario: the one English line is an accident, by its own row and
+        by a `*` row; a second, plain line still teaches the topic."""
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+
+        def rows(kind: str, iid: str) -> None:
+            L.write_map(self.map, [L.Row(kind, iid, "", "smuggling", "", "a name, not the trade")])
+
+        rows(L.EN_ACCIDENT, "g1")
+        self.assertNotIn("smuggling", self.learn())
+        rows(L.EN_ACCIDENT, "*")
+        self.assertNotIn("smuggling", self.learn())
+        # An en-drop row is no accident: the English means the link.
+        rows(L.EN_DROP, "g1")
+        self.assertEqual(self.learn()["smuggling"], "lost")
+        rows(L.EN_ACCIDENT, "g1")
+        self.greeting("g2", "Smuggling pays.", "El trapicheo paga.")
+        self.assertEqual(self.learn()["smuggling"], "lost")
+
     def test_a_spanish_addtopic_keeps_it_learnable(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
         self.spanish["Greeting 1"][1]["script_text"] = 'AddTopic "contrabando"'  # type: ignore[index]
@@ -1579,65 +1603,62 @@ class CountTest(Fixture):
         self.assertNotIn("count", L.links_object(rows[:1]))
 
 
-class DraftBaselineTest(unittest.TestCase):
-    """A draft layer's PO3 baseline holds its not-carried rows and lost
-    topics by identity (`baseline_report`)."""
+class DeadBaselineTest(unittest.TestCase):
+    """A layer's baseline holds its dead markers by identity
+    (`baseline_report`), a draft's and a live layer's alike."""
 
-    def report(self, path: str, kind: str, found: set[tuple[str, ...]],
-               write: bool = False, draft: bool = True) -> tuple[str, str]:
+    def report(self, path: str, found: set[tuple[str, ...]],
+               write: bool = False) -> tuple[str, str]:
         from pathlib import Path
-        layout = SimpleNamespace(layer=lambda _l: SimpleNamespace(draft=draft),
-                                 place=lambda _l, _p: Path(path))
+        layout = SimpleNamespace(place=lambda _l, _p: Path(path))
         out, err = io.StringIO(), io.StringIO()
         with patch.object(L, "layout_tree", return_value=layout), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            L.baseline_report("tr", kind, found, write)
+            L.baseline_report("tr", found, write)
         return out.getvalue(), err.getvalue()
-
-    def test_a_repair_cannot_hide_a_loss(self) -> None:
-        """Intent: PO3 for a draft compares findings, not counts.
-        Why it exists: owner ruling of 2026-12-11; a link lost here and one
-        repaired there leave the count at its ratchet value.
-        Scenario: the baseline holds rows a and b; the run reports b and c."""
-        path = os.path.join(tempfile.mkdtemp(), "keep", "links-baseline.tsv")
-        a = ("not-carried", "1", "", "alchemy", "Ama")
-        b = ("not-carried", "2", "", "guar", "")
-        c = ("not-carried", "3", "", "guar", "")
-        self.report(path, "not-carried", {a, b}, write=True)
-        out, err = self.report(path, "not-carried", {b, c})
-        self.assertIn("linkmap-baseline: 1 new, 1 gone (2 not-carried rows)", err)
-        self.assertIn("new not-carried outside the baseline: 3 guar", out)
-        # Recording one kind keeps the other's rows.
-        self.report(path, "lost", {("lost", "", "", "Cursed People", "")}, write=True)
-        self.assertEqual(len(L.read_baseline(L.Path(path))), 3)
 
     def test_the_runner_reads_the_line_as_metrics(self) -> None:
         from tools.checks import runner
-        line = ("linkmap: 0 unreachable, 0 undeclared, 0 miscounted, 2 not-carried, 0 unnoted, "
-                "0 stale "
-                "(5 rows) -> x\nlinkmap-baseline: 1 new, 0 gone (2 not-carried rows) -> y\n")
+        line = ("linkmap: 0 unreachable, 0 undeclared, 0 miscounted, 0 not-carried, 0 unnoted, "
+                "0 stale (5 rows) -> x")
         counts, _ok = runner.metrics("linkmap", "", line)
-        self.assertEqual((counts["baseline_new"], counts["baseline_gone"]), (1, 0))
-        counts, _ok = runner.metrics("linkmap", "", line.split("\n")[0])
-        self.assertNotIn("baseline_new", counts)
-        counts, ok = runner.metrics("linkmap", "", line.split("\n")[0].replace(" 2 not", " 0 not")
+        self.assertNotIn("dead_new", counts)
+        counts, ok = runner.metrics("linkmap", "", line
                                     + "\nlinkmap-dead: 0 new, 1 gone (3 dead-marker rows) -> y\n")
         self.assertEqual((counts["dead_new"], counts["dead_gone"], ok), (0, 1, False))
 
+    def test_a_draft_s_old_baseline_line_is_no_metric(self) -> None:
+        """Intent: a draft's not-carried rows and lost topics are counts,
+        held at 0 by its ratchet as a live layer's gate holds them.
+        Why it exists: the draft-only identity baseline went once its
+        last row did (TOOL-XXXX); its metrics would hold nothing."""
+        from tools.checks import runner
+        counts, _ok = runner.metrics(
+            "linkmap-learnable", "",
+            "linkmap-learnable: 5 ok, 0 unpaired, 0 lost, 0 dead-addtopic "
+            "(5 English-learnable topics) -> x\n"
+            "linkmap-baseline: 0 new, 0 gone (0 lost rows) -> y\n")
+        self.assertEqual(set(counts), {"ok", "unpaired", "lost", "dead_addtopic"})
+
     def test_every_layer_holds_its_dead_markers_by_identity(self) -> None:
-        """A layer that is no draft keeps a dead-marker baseline: the rule
-        came in with markers no pass has stripped yet (owner, 2026-12-12)."""
+        """A layer keeps a dead-marker baseline: the rule came in with
+        markers no pass has stripped yet (owner, 2026-12-12)."""
         path = os.path.join(tempfile.mkdtemp(), "keep", "links-baseline.tsv")
         a = (L.DEAD, "1", "Greeting 1", "@Vas#", "")
         b = (L.DEAD, "2", "Greeting 1", "@Vas#", "")
-        self.report(path, L.DEAD, {a, b}, write=True, draft=False)
-        out, err = self.report(path, L.DEAD, {a}, draft=False)
-        self.assertIn("linkmap-dead: 0 new, 1 gone (2 dead-marker rows)", err)
+        c = (L.DEAD, "3", "Greeting 1", "@Vas#", "")
+        self.report(path, {a, b}, write=True)
+        out, err = self.report(path, {a, c})
+        self.assertIn("linkmap-dead: 1 new, 1 gone (2 dead-marker rows)", err)
         self.assertIn("baseline dead-marker the run no longer reports: 2 Greeting 1 @Vas#", out)
-        # The not-carried kind stays a draft's.
-        self.assertEqual(self.report(path, "not-carried", set(), draft=False), ("", ""))
+        self.assertIn("new dead-marker outside the baseline: 3 Greeting 1 @Vas#", out)
+        # A row of a retired kind is refused, not silently held.
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("lost\t\t\tamber\t\tnote\n")
+        with self.assertRaises(ValueError):
+            L.read_baseline(L.Path(path))
         # Recording a run with none left deletes the file.
-        self.report(path, L.DEAD, set(), write=True, draft=False)
+        self.report(path, set(), write=True)
         self.assertFalse(os.path.exists(path))
 
 

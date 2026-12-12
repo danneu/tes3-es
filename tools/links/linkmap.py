@@ -1820,6 +1820,18 @@ def dead_in_english(arg: str, en_args: Iterable[str], en_names: Mapping[str, str
     return fold not in en_names and any(engine_fold(a) == fold for a in en_args)
 
 
+def en_accident(manifest: Manifest, line: topic_graph.Line, topic: str) -> bool:
+    """Whether the manifest calls the English line's link of `topic` (an
+    engine_fold English id) an accident: an `en-accident` row of the line,
+    or a `*` one. Such a link teaches nothing the Spanish owes (TOOL-XXXX)."""
+    rows = [r for r in manifest.for_line(line.id, line.topic)
+            if engine_fold(r.topic) == topic]
+    rule = manifest.en_rules.get(topic)
+    if rule is not None:
+        rows.append(rule)
+    return any(r.kind == EN_ACCIDENT for r in rows)
+
+
 def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
               src_dirs: list[str], manifest: Manifest,
               es_script_files: Iterable[list[Record]] | None = None) -> list[Learn]:
@@ -1828,7 +1840,8 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     English learn paths: an English spoken line whose engine walk links the
     topic for its own speaker (not a self-echo) where some actor may pass
     the line and one of the topic's responses, placement included
-    (`topic_graph.Side.reaches`), or an AddTopic naming it in
+    (`topic_graph.Side.reaches`) and the manifest does not call the link
+    an accident (`en_accident`), or an AddTopic naming it in
     an English Script record or a live info's result script. Spanish learn
     paths: the same over the Spanish tree, where the scripts are the built
     game's -- a Spanish record, else the English master's record it does not
@@ -1846,7 +1859,7 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
             # The engine links the topic only for a speaker who has an
             # answer to it, so the line teaches it only where some actor
             # who may say the line may also give that answer (TOOL-0831).
-            if english.reaches(topic, line.who, True):
+            if english.reaches(topic, line.who, True) and not en_accident(manifest, line, topic):
                 en_lines[topic] = en_lines.get(topic, 0) + 1
 
     es_lines: dict[str, int] = {}
@@ -2737,24 +2750,15 @@ class MissingGame(Exception):
     check must read (`needed_below`): `main` says so in one line."""
 
 
-# --- the draft baseline (PO3 by identity) ----------------------------------
+# --- the dead-marker baseline -------------------------------------------------
 
-# The findings a layer's baseline holds by identity: a draft's rule 5
-# not-carried rows and learnable's lost topics, the two PO3 judges, and
-# any layer's dead markers (rule 6) the rule found when it came in.
-BASELINE_KINDS = ("not-carried", "lost", DEAD)
-# The kinds every layer's baseline holds, a draft's or not.
-EVERY_LAYER = (DEAD,)
+# The findings a layer's baseline holds by identity: the dead markers
+# (rule 6) the rule found when it came in. A draft's not-carried rows and
+# lost topics are counts its ratchet holds at 0, as a live layer's gate
+# does (TOOL-XXXX).
+BASELINE_KINDS = (DEAD,)
 # The identity, then a free `note` the identity leaves out.
 BASELINE_COLUMNS = ("kind", "id", "dialogue", "topic", "speaker", "note")
-
-
-def baseline_identity(problem: Problem) -> tuple[str, ...]:
-    """A not-carried row as the baseline names it: its line, dialogue,
-    English topic and speaker (`Problem.fields`), the detail left out, since
-    the Spanish around it may change while the finding stays."""
-    fields = problem.fields()
-    return (problem.problem, fields[1], fields[2], fields[3], fields[6])
 
 
 def dead_identity(problem: Problem) -> tuple[str, ...]:
@@ -2768,11 +2772,6 @@ def dead_identity(problem: Problem) -> tuple[str, ...]:
     nth = sum(1 for at, _end, form in markers.explicit(line.text)
               if form == problem.word and at <= beg)
     return (DEAD, line.id, line.topic, f"@{problem.word}#", str(nth))
-
-
-def learn_identity(item: Learn) -> tuple[str, ...]:
-    """A lost topic as the baseline names it: its English topic."""
-    return ("lost", "", "", item.topic_en, "")
 
 
 def read_baseline(path: Path) -> set[tuple[str, ...]]:
@@ -2792,57 +2791,46 @@ def read_baseline(path: Path) -> set[tuple[str, ...]]:
 
 
 # Every row's reason (tools/tree/reasons.py): why the finding may stand.
-BASELINE_NOTE = ("a finding the draft carries until its link pass after C11 of the "
-                 "markup plan (owner, 2026-12-11)")
 DEAD_NOTE = ("a marker dead in every game when the dead-marker rule came in "
              "(owner, 2026-12-12): strip it, or let a game link it")
 BASELINE_HEAD = [
-    "# A layer's linkmap baseline (docs/links.md#the-draft-baseline): a draft's",
-    "# not-carried rows and lost topics, and any layer's dead markers, that its",
-    "# linkmap may report, by identity.",
-    "# `python3 -m tools.links.linkmap check|learnable --layer L --baseline`",
-    "# rewrites the run's kinds from the run.",
+    "# A layer's linkmap baseline (docs/links.md#the-dead-marker-baseline): the",
+    "# dead markers its linkmap may report, by identity.",
+    "# `python3 -m tools.links.linkmap check --layer L --baseline` rewrites it",
+    "# from the run.",
     "# " + "\t".join(BASELINE_COLUMNS)]
 
 
-def write_baseline(path: Path, kind: str, found: set[tuple[str, ...]]) -> None:
-    """Replace the baseline's rows of `kind` by `found`, keeping its others.
-    A baseline left with no row is deleted."""
-    kept = {row for row in read_baseline(path) if row[0] != kind}
-    if not kept | found:
+def write_baseline(path: Path, found: set[tuple[str, ...]]) -> None:
+    """Replace the baseline's rows by `found`. A baseline left with no row
+    is deleted."""
+    if not found:
         path.unlink(missing_ok=True)
         return
-    lines = BASELINE_HEAD + ["\t".join(row + (DEAD_NOTE if row[0] == DEAD else BASELINE_NOTE,))
-                             for row in sorted(kept | found)]
+    lines = BASELINE_HEAD + ["\t".join(row + (DEAD_NOTE,)) for row in sorted(found)]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def baseline_report(layer: str, kind: str, found: set[tuple[str, ...]],
-                    write: bool) -> int:
-    """Compare a layer's `kind` findings with its baseline by identity and
-    print `linkmap-baseline: N new, M gone`, or `linkmap-dead:` for dead
-    markers: a new finding is a loss, a gone one a repair the baseline
-    must record, so a repair cannot hide a loss in a count (owner,
-    2026-12-11). A draft's ratchet holds both at 0, and the gate does on
-    any other layer. Only a draft has a baseline of the kinds outside
-    `EVERY_LAYER`. `write` records the run first. Returns N + M."""
-    layout = layout_tree()
-    if kind not in EVERY_LAYER and not layout.layer(layer).draft:
-        return 0
-    path = layout.place(layer, "links-baseline")
+def baseline_report(layer: str, found: set[tuple[str, ...]], write: bool) -> int:
+    """Compare a layer's dead markers with its baseline by identity and
+    print `linkmap-dead: N new, M gone`: a new one is a loss, a gone one a
+    repair the baseline must record, so a repair cannot hide a loss in a
+    count (owner, 2026-12-11). A draft's ratchet holds both at 0, and the
+    gate does on any other layer. `write` records the run first. Returns
+    N + M."""
+    path = layout_tree().place(layer, "links-baseline")
     if write:
-        write_baseline(path, kind, found)
-    held = {row for row in read_baseline(path) if row[0] == kind}
+        write_baseline(path, found)
+    held = read_baseline(path)
     new, gone = sorted(found - held), sorted(held - found)
     for row in new:
-        print(f"linkmap: new {kind} outside the baseline: "
+        print(f"linkmap: new {DEAD} outside the baseline: "
               + " ".join(part for part in row[1:] if part))
     for row in gone:
-        print(f"linkmap: baseline {kind} the run no longer reports: "
+        print(f"linkmap: baseline {DEAD} the run no longer reports: "
               + " ".join(part for part in row[1:] if part))
-    label = "linkmap-dead" if kind == DEAD else "linkmap-baseline"
-    print(f"{label}: {len(new)} new, {len(gone)} gone ({len(held)} {kind} rows) "
+    print(f"linkmap-dead: {len(new)} new, {len(gone)} gone ({len(held)} {DEAD} rows) "
           f"-> {path}", file=sys.stderr)
     return len(new) + len(gone)
 
@@ -2865,9 +2853,7 @@ def run_main(argv: list[str]) -> int:
     p.add_argument("--en", nargs="+", help="English master JSON")
     p.add_argument("--out", default=None, help="TSV report")
     p.add_argument("--baseline", action="store_true",
-                   help="check, learnable: record the run's not-carried rows or lost "
-                        "topics as a draft layer's baseline, and check's dead markers "
-                        "as any layer's")
+                   help="check: record the run's dead markers as the layer's baseline")
     p.add_argument("--log", default=None,
                    help="prune: a TSV the deleted rows are appended to")
     args = p.parse_args(argv)
@@ -2924,15 +2910,13 @@ def run_main(argv: list[str]) -> int:
         counts = {k: sum(1 for x in problems if x.problem == k) for k in PROBLEMS}
         print("linkmap: " + ", ".join(f"{n} {k}" for k, n in counts.items())
               + f" ({rows} rows) -> {out}", file=sys.stderr)
-        baseline_report(layer, "not-carried", {baseline_identity(p) for p in problems
-                                               if p.problem == "not-carried"}, args.baseline)
         # A dead marker outside the baseline prints its finding too, with
         # its topic and place; `--baseline` takes every one in.
         held = set() if args.baseline else read_baseline(layout.place(layer, "links-baseline"))
         for prob in dead:
             if not args.baseline and dead_identity(prob) not in held:
                 print(prob.message())
-        changed = baseline_report(layer, DEAD, {dead_identity(p) for p in dead}, args.baseline)
+        changed = baseline_report(layer, {dead_identity(p) for p in dead}, args.baseline)
         return 1 if problems or changed else 0
 
     out = args.out or os.path.join(reports, "learnable.tsv")
@@ -2963,8 +2947,6 @@ def run_main(argv: list[str]) -> int:
     print("linkmap-learnable: " + ", ".join(f"{counts.get(k, 0)} {k}"
                                             for k in LEARN_STATUSES)
           + f" ({topics} English-learnable topics) -> {out}", file=sys.stderr)
-    baseline_report(layer, "lost", {learn_identity(item) for item in result
-                                    if item.status == "lost"}, args.baseline)
     return 1 if any(counts.get(k, 0) for k in LEARN_FAILS) else 0
 
 

@@ -354,7 +354,10 @@ learnable when either of these holds:
   `:479` (choice) and `:608` (service refusal). The line counts only where
   some actor may pass it and one of the topic's responses together,
   placement and Locals included (`tools/links/topic_graph.py#Side.reaches`,
-  TOOL-0831), as an owed link needs.
+  TOOL-0831), as an owed link needs. A link under an `en-accident` row
+  counts for nothing (`tools/links/linkmap.py#en_accident`, TOOL-XXXX):
+  the English teaches the topic by accident, so the Spanish owes
+  nothing. An `en-drop` link still counts.
 - An `AddTopic` names it, in a Script record or a live info's result script
   (`apps/openmw/mwscript/dialogueextensions.cpp:118-134`; `addTopic` just
   inserts into the known topics, `dialoguemanagerimp.cpp:84-87`). An
@@ -392,30 +395,21 @@ The `accident-only` status, a partner learnable only through undeclared
 lines, went with the `accident` kind: every Spanish link is now declared
 or a finding.
 
-### The draft baseline
-
-PO3 asks that the flip leaves no new not-carried row and no lost topic.
-A draft layer (TD, TR, Factions) still reports some, so a count could hide
-a new loss behind a repair. Its `keep/links-baseline.tsv` therefore lists
-them by identity (owner, 2026-12-11): a not-carried row by its line,
-dialogue, English topic and speaker, a lost topic by its English topic
-(`tools/links/linkmap.py#baseline_identity`). `check` and `learnable` on a
-draft compare the run with it and print
-
-    linkmap-baseline: N new, M gone (R <kind> rows) -> <path>
-
-with one line per difference. The layer's ratchet holds both counts at 0
-(`baseline_new`, `baseline_gone`), so a new finding fails, and so does a
-repair until `--baseline` records the run. A layer that is no draft has
-no baseline of these: its counts gate at 0.
+### The dead-marker baseline
 
 Dead markers (rule 6) came in with some still in the tree, so every
-layer's baseline holds them by identity: line, the line's topic and the
-marker as written, and which of the line's markers of that form it is (`#dead_identity`). `check` prints
-`linkmap-dead: N new, M gone` on every layer; the runner reads it as
-`dead_new` and `dead_gone`, which a draft's ratchet and any other
-layer's gate hold at 0. `--baseline` records the run; a baseline left
-with no row is deleted.
+layer's `keep/links-baseline.tsv` holds them by identity: line, the
+line's topic and the marker as written, and which of the line's markers
+of that form it is (`tools/links/linkmap.py#dead_identity`). `check`
+prints `linkmap-dead: N new, M gone` on every layer; the runner reads it
+as `dead_new` and `dead_gone`, which a draft's ratchet and any other
+layer's gate hold at 0. A new marker fails, and so does a repair until
+`--baseline` records the run, so a repair cannot hide a loss in a count
+(owner, 2026-12-11). A baseline left with no row is deleted.
+
+A draft once held its not-carried rows and lost topics here too. Its
+ratchet now holds those counts at 0, as a live layer's gate does, so a
+draft and a live layer judge links alike (TOOL-XXXX).
 
 ## The engine model and its limits
 

@@ -1041,16 +1041,11 @@ def one_count(pattern: str, text: str) -> int:
 
 
 def baseline_metrics(output: str) -> dict[str, int]:
-    """A draft layer's `linkmap-baseline` line and any layer's
-    `linkmap-dead` line (tools/links/linkmap.py#baseline_report) as
-    metrics: the findings outside its baseline and the baseline rows the
-    run no longer reports, which a draft's ratchet and any other layer's
-    gate hold at 0. None for a line the output lacks."""
+    """A layer's `linkmap-dead` line (tools/links/linkmap.py#baseline_report)
+    as metrics: the dead markers outside its baseline and the baseline rows
+    the run no longer reports, which a draft's ratchet and any other
+    layer's gate hold at 0 (TOOL-0830). None when the output lacks it."""
     out: dict[str, int] = {}
-    found = re.search(r'^linkmap-baseline: (\d+) new, (\d+) gone ', output, re.MULTILINE)
-    if found is not None:
-        out.update(baseline_new=int(found.group(1)), baseline_gone=int(found.group(2)))
-    # Every layer's dead markers against its baseline (TOOL-0830).
     found = re.search(r'^linkmap-dead: (\d+) new, (\d+) gone ', output, re.MULTILINE)
     if found is not None:
         out.update(dead_new=int(found.group(1)), dead_gone=int(found.group(2)))
@@ -1130,7 +1125,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('linkmap-learnable summary line not found')
         counts = {key: int(found.group(n)) for n, key in
                   enumerate(('ok', 'unpaired', 'lost', 'dead_addtopic'), 1)}
-        counts.update(baseline_metrics(stdout + '\n' + stderr))
         return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
                         and counts['dead_addtopic'] == 0)
     if name == 'variety':

@@ -384,13 +384,12 @@ and **Rule** (the log entry that holds the why).
   line marks it `@form#` (DEC-0720, C7): a link row with no marker is
   unreachable, and a marker with no link row undeclared. A line marks
   each declared topic as many times as its row's `count` says (rule M,
-  `tools/links/linkmap.py#marker_counts`), else it is miscounted. On a draft layer
-  the not-carried rows and lost topics are also compared by identity
-  with its `keep/links-baseline.tsv` (docs/links.md#the-draft-baseline):
-  a new one and a gone one each count, and its ratchet holds both at 0.
-  On every layer it also fails a marker that links in no game showing its
+  `tools/links/linkmap.py#marker_counts`), else it is miscounted. A
+  draft's ratchet holds its counts at 0 as a live layer's gate does
+  (TOOL-XXXX). On every layer it also fails a marker that links in no game showing its
   text (rule 6, `tools/links/linkmap.py#marker_verdicts`), outside the
-  dead markers its `keep/links-baseline.tsv` holds.
+  dead markers its `keep/links-baseline.tsv` holds
+  (docs/links.md#the-dead-marker-baseline).
   A mod layer's batch dry run also fails a
   marker, in a spoken line or a journal entry, whose topic neither the
   line's speaker nor its quest offers (`tools/links/reach.py`): such a
@@ -409,27 +408,31 @@ and **Rule** (the log entry that holds the why).
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
   declares its English link `en-accident`. A dead marker is stripped to its plain word,
-  the prose unchanged, or its speaker given the topic. A draft's repair is recorded
-  with `python3 -m tools.links.linkmap check --layer <layer> --baseline`.
+  the prose unchanged, or its speaker given the topic, and the repair
+  recorded with `python3 -m tools.links.linkmap check --layer <layer> --baseline`.
 - Keep: a `links.tsv` row: `link`, or `en-accident`/`en-drop` (note
-  required); a draft's `keep/links-baseline.tsv`. An unoffered marker the line
+  required); for a dead marker, `keep/links-baseline.tsv`. An unoffered marker the line
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830, TOOL-0832,
-  TOOL-0833.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0830, TOOL-0832,
+  TOOL-0833, TOOL-XXXX.
 
 ### `linkmap-learnable`
 
 - Guards: every topic the English makes learnable stays learnable in
   Spanish: some line or AddTopic teaches it. It does not check that the
-  teaching line is the one the English uses, which DEC-0300 asks.
+  teaching line is the one the English uses, which DEC-0300 asks. An
+  English link under an `en-accident` row of `links.tsv` teaches
+  nothing (`tools/links/linkmap.py#en_accident`), on a draft and a live
+  layer alike.
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: mark the topic in the line the English uses. An AddTopic or a
-  keep row is no fix; a draft's repair is recorded with `--baseline`.
-- Keep: none. An AddTopic its English record writes for an id no English
-  topic has is no finding (TOOL-0781).
-- Rule: DEC-0300, TOOL-0778, TOOL-0781, TOOL-0811.
+  keep row is no fix. A topic the English teaches only by accident (a
+  name, say) takes an `en-accident` row on each such line, with its note.
+- Keep: an `en-accident` row of `links.tsv`. An AddTopic its English
+  record writes for an id no English topic has is no finding (TOOL-0781).
+- Rule: DEC-0300, TOOL-0778, TOOL-0781, TOOL-XXXX.
 
 ### `topics`
 
@@ -841,13 +844,14 @@ and **Rule** (the log entry that holds the why).
 - Guards: every record note is pinned to the text of the lines that show
   it (a dialogue line's as shown, so a marker is no edit, TOOL-0804), sits
   on its chain's original line, stays short and does not repeat a
-  keep row's reason.
+  keep row's reason. A draft's ratchet holds its count at 0, as a live
+  layer's gate does.
 - Report: none.
 - Fix: re-read a stale note against the text, then
   `just note pin <type> <id> [--topic T]`, `just note set <type> <id>
   <text>` or `just note drop <type> <id>`.
 - Keep: none.
-- Rule: DEC-0006.
+- Rule: DEC-0006, TOOL-XXXX.
 
 ### `digest`
 

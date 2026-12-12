@@ -87,7 +87,7 @@ KEEPS: dict[str, KeepShape | None] = {
     'variety-lexicon': None,
     'twins-sex-words': None,
     'ratchet': None,
-    # A layer's link findings by identity, recorded by `linkmap --baseline`
+    # A layer's dead markers by identity, recorded by `linkmap check --baseline`
     # (tools/links/linkmap.py#baseline_report): no row gives a reason.
     'links-baseline': None,
     # A row names a cell by its English name, and the cell's Spanish is a
