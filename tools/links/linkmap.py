@@ -2491,11 +2491,16 @@ def baseline_identity(problem: Problem) -> tuple[str, ...]:
 
 
 def dead_identity(problem: Problem) -> tuple[str, ...]:
-    """A dead marker as the baseline names it: its line, the line's topic
-    and the marker as written."""
+    """A dead marker as the baseline names it: its line, the line's topic,
+    the marker as written and which of its line's markers of that form it
+    is, counted from 1 in the speaker column, so a second dead `@bebida#`
+    on a line is a new finding."""
     assert problem.view is not None
     line = problem.view.line
-    return (DEAD, line.id, line.topic, f"@{problem.word}#", "")
+    beg = int(problem.marker.rsplit(":", 1)[1])
+    nth = sum(1 for at, _end, form in markers.explicit(line.text)
+              if form == problem.word and at <= beg)
+    return (DEAD, line.id, line.topic, f"@{problem.word}#", str(nth))
 
 
 def learn_identity(item: Learn) -> tuple[str, ...]:

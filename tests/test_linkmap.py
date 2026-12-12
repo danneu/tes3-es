@@ -1298,7 +1298,12 @@ class DeadMarkerTest(Fixture):
         self.assertEqual((problem.problem, problem.view.where if problem.view else "",
                           problem.topic, problem.word), (L.DEAD, "g1", "Vas", "Vas"))
         self.assertEqual(problem.marker, L.marker_key("Ve a @Vas#.", 5))
-        self.assertEqual(L.dead_identity(problem), (L.DEAD, "g1", "Greeting 1", "@Vas#", ""))
+        self.assertEqual(L.dead_identity(problem), (L.DEAD, "g1", "Greeting 1", "@Vas#", "1"))
+
+    def test_a_second_dead_marker_of_one_form_has_its_own_identity(self) -> None:
+        """A baseline holding the first must still see a second added."""
+        self.dead_tree("Ve a @Vas# y vuelve de @Vas#.")
+        self.assertEqual(sorted(L.dead_identity(p)[4] for p in self.run_check()), ["1", "2"])
 
     def test_a_marker_its_speaker_answers_is_live(self) -> None:
         self.greeting("g1", "Go there.", "Ve allí.")

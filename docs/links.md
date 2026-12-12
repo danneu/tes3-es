@@ -372,7 +372,7 @@ no baseline of these: its counts gate at 0.
 
 Dead markers (rule 6) came in with some still in the tree, so every
 layer's baseline holds them by identity: line, the line's topic and the
-marker as written (`#dead_identity`). `check` prints
+marker as written, and which of the line's markers of that form it is (`#dead_identity`). `check` prints
 `linkmap-dead: N new, M gone` on every layer; the runner reads it as
 `dead_new` and `dead_gone`, which a draft's ratchet and any other
 layer's gate hold at 0. `--baseline` records the run; a baseline left
