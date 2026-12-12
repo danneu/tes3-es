@@ -2990,11 +2990,11 @@ Rejected: a diff threshold with no tag allowance (45 core hits, nearly all requi
 
 ## TOOL-0829. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
-Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin, and core's `phrase-forms` check and batch apply give a sex copy its sibling's declared topics (`with_copies`), for a copy that aligned.tsv pairs as one, as `linkmap` reads it. A mod layer's `batch apply` passes a marker for a topic that `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` already did.
+Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child's `link` row on a male line also declare its female twin, and core's `phrase-forms` check and batch apply give a sex copy that aligned.tsv pairs its sibling's declared topics (`with_copies`), as `linkmap` reads them. A mod layer's `batch apply` passes a marker for a topic `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` did.
 
-Why: the TR not-carried pass found two gaps. A twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id alone, so apply refused 9 core twins, and the check refused a speaker-sex copy's marker that `linkmap` asked for. The mod path never asked the gate, so it refused all 66 TD lines that mark a TR topic which TR's row declares.
+Why: the TR not-carried pass found two gaps. `linkmap` gives a twin its male line's rows (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id, so apply refused 9 core twins and the check refused a copy's marker `linkmap` asked for. The mod path never asked the gate, so it refused all 66 TD lines marking a TR topic TR's row declares.
 
-Rejected: a TR `link` row on each twin or copy. That is a second row for one link, and `linkmap` judges a copy's own row by its own speakers, so it fails there as unreachable.
+Rejected: a TR `link` row on each twin or copy: a second row for one link, which `linkmap` judges by the copy's own speakers, so unreachable.
 
 ## TOOL-0830. A marker dead in every game that shows it fails (2026-12-12, extends TOOL-0765)
 
