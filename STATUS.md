@@ -230,13 +230,8 @@ earlier owner call go to the owner.
 - **Mod batch gate skips sex copies** (TOOL-0829):
   `tools/mods/batch.py#marker_problems` lacks `with_copies`.
 
-- **`linkmap` passes a link row no speaker shows**: rule 1 judges a
-  `link` row by the field test, which reads no Locals. So TR's animal
-  products answers kept nine markers whose only answerers lack `TR_Map`
-  and never say the line, until the lost-topics batch dropped them
-  (`docs/briefs/20261212-tr-lost-topics-draft.md`). Judging rule 1 by
-  `Side.reaches` would catch such rows; how many it finds on each layer
-  is not measured.
+- **`linkmap` rule 1 reads no Locals**: it passed dead markers
+  (`docs/briefs/20261212-tr-lost-topics-draft.md`); try `Side.reaches`.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
