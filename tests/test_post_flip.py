@@ -184,6 +184,30 @@ class CompareTest(unittest.TestCase):
         problems = {change.key: change.problems for change in pf.compare(two, after, NONE)}
         self.assertEqual(problems[new], ['culto 0 -> 1'])
 
+    def test_a_rename_is_one_to_one(self) -> None:
+        old, kept, new = ('1', 'asistentes'), ('1', 'otro'), ('1', 'limosneros')
+        linked = [line('1', 'Ve al @culto#.', ('culto', 'culto'))]
+        # The id's other dialogue stays: the new key is a new line.
+        before = {old: linked, kept: [line('1', 'Hola.')]}
+        after = {kept: before[kept], new: linked}
+        problems = {change.key: change.problems for change in pf.compare(before, after, NONE)}
+        self.assertEqual(problems[new], ['culto 0 -> 1'])
+        # Two new dialogues cannot both inherit one old line.
+        split = {new: linked, ('1', 'tercero'): linked}
+        problems = {change.key: change.problems for change in pf.compare({old: linked}, split, NONE)}
+        self.assertEqual(problems[new], ['culto 0 -> 1'])
+
+    def test_a_renamed_line_reads_its_old_dialogues_rows(self) -> None:
+        old, new = ('1', 'asistentes'), ('1', 'limosneros')
+        before = {old: [line('1', 'Ve al @culto#.', ('culto', 'culto'))]}
+        after = {new: [line('1', 'Ve.')]}
+        # The old dialogue's link row is gone: the loss is declared.
+        removed = declared({('1', 'asistentes', 'culto'): LINK}, {})
+        self.assertEqual(pf.compare(before, after, removed)[0].problems, [])
+        copy = {('1f', 'limosneros'): [line('1F', 'Ve.')], new: before[old]}
+        problems = {change.key: change.problems for change in pf.compare(before, copy, removed)}
+        self.assertEqual(problems[('1f', 'limosneros')], [])
+
 
 if __name__ == '__main__':
     unittest.main()

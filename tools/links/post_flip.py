@@ -34,9 +34,9 @@ one; a line that links a kept target more or less often than before
 declares it by changing the row's note. A row with a dialogue applies to
 that dialogue's line alone. A speaker-sex copy (`<id>F`) shares its line's rows
 (`family`); one gone with its pair undone, its line still spoken, changes
-nothing; a new copy is held to its line's baseline (`held_to`). A line
-whose dialogue was renamed, its id in no other dialogue at the baseline,
-is held to its old key's (`renamed_keys`). A mod that moves a parent's text to another INFO takes the
+nothing; a new copy is held to its line's baseline and rows (`baseline_key`). A line
+whose dialogue was renamed one to one, its id in one dialogue at the baseline,
+is held to its old key's baseline and rows (`renamed_keys`). A mod that moves a parent's text to another INFO takes the
 text's rows with it, as its build does (`moved_rows`). Every line whose text or links changed is listed in
 tmp/<layer>/post-flip-links/report.tsv.
 
@@ -318,12 +318,14 @@ class Declared:
         return table.get((fam, '', target), frozenset()) | table.get((fam, key[1], target),
                                                                        frozenset())
 
-    def allows(self, key: Key, target: str, was: int, now: int) -> bool:
+    def allows(self, key: Key, target: str, was: int, now: int, held: Key | None = None) -> bool:
         """Whether the line's rows declare its change from `was` to `now`
-        links of `target`. A row that starts or stops declaring a link
-        allows only that: from no link, or to none. A row that keeps its
-        state but changes its note allows any count."""
-        old, new = self.rows(self.before, key, target), self.rows(self.after, key, target)
+        links of `target`; its old rows are those of `held`, the key it is
+        held to (`baseline_key`), when given. A row that starts or stops
+        declaring a link allows only that: from no link, or to none. A row
+        that keeps its state but changes its note allows any count."""
+        old = self.rows(self.before, held or key, target)
+        new = self.rows(self.after, key, target)
         if old == new:
             return False
         linked_before = any(kind == 'link' for kind, _ in old) and not any(
@@ -397,26 +399,33 @@ def counts(lines: Iterable[Line]) -> collections.Counter[str]:
 
 def renamed_keys(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]]
                  ) -> dict[Key, Key]:
-    """Each new key whose id held one other dialogue at the baseline, a key
-    now gone, to that old key: the line's dialogue was renamed, and its
-    rows, which name no dialogue or name the old one, came with it."""
-    gone: dict[str, list[Key]] = collections.defaultdict(list)
-    for key in before.keys() - after.keys():
-        gone[key[0]].append(key)
-    return {key: gone[key[0]][0] for key in after.keys() - before.keys()
-            if len(gone.get(key[0], [])) == 1}
+    """Each new key to its old one where the line's dialogue was renamed:
+    its id held one dialogue at the baseline, that key is gone, and the id
+    has one new key. Any other shape is no rename."""
+    def by_id(keys: Iterable[Key]) -> dict[str, list[Key]]:
+        out: dict[str, list[Key]] = collections.defaultdict(list)
+        for key in keys:
+            out[key[0]].append(key)
+        return out
+    was, new = by_id(before), by_id(after.keys() - before.keys())
+    return {keys[0]: was[iid][0] for iid, keys in new.items()
+            if len(keys) == 1 and len(was.get(iid, [])) == 1 and was[iid][0] not in after}
 
 
-def held_to(key: Key, before: Mapping[Key, list[Line]], renamed: Mapping[Key, Key]
-            ) -> list[Line]:
-    """The baseline of a line new to the tree: its old key's under a
-    renamed dialogue, or a new speaker-sex copy's line's (`family`)."""
+def baseline_key(key: Key, before: Mapping[Key, list[Line]], renamed: Mapping[Key, Key]
+                 ) -> Key | None:
+    """The key whose baseline and rows a line is held to: its own, its old
+    key under a renamed dialogue, or for a new speaker-sex copy its line's
+    (`family`), itself perhaps renamed. None for a line new to the tree."""
+    if key in before:
+        return key
     if key in renamed:
-        return before[renamed[key]]
+        return renamed[key]
     fam = (family(key[0]), key[1])
     if fam[0] == key[0]:
-        return []
-    return before.get(renamed.get(fam, fam), [])
+        return None
+    old = renamed.get(fam, fam)
+    return old if old in before else None
 
 
 def compare(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]],
@@ -426,7 +435,8 @@ def compare(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]],
     renamed = renamed_keys(before, after)
     out: list[Change] = []
     for key in sorted((before.keys() - renamed.values()) | after.keys()):
-        old, new = before.get(key) or held_to(key, before, renamed), after.get(key, [])
+        held = baseline_key(key, before, renamed)
+        old, new = (before[held] if held else []), after.get(key, [])
         if old == new:
             continue
         was, now = counts(old), counts(new)
@@ -437,7 +447,7 @@ def compare(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]],
             f'{target} {was[target]} -> {now[target]}'
             for target in sorted(was.keys() | now.keys())
             if was[target] != now[target]
-            and not declared.allows(key, target, was[target], now[target])]
+            and not declared.allows(key, target, was[target], now[target], held)]
         out.append(Change(key, old, new, problems))
     return out
 
