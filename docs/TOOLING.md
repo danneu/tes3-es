@@ -3003,3 +3003,11 @@ Rule: `linkmap check` rule 6 reports a marker that names a topic no speaker of i
 Why: a dead marker shows as plain text, and stripping by one layer's view would lose links PfP and TR owe (owner, 2026-12-12).
 
 Rejected: stripping by each layer's own view; only reporting them.
+
+## TOOL-XXXX. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
+
+Rule: an English spoken line makes a topic learnable only where some actor may pass the line and one of the topic's responses at once, placement and Locals included (`tools/links/topic_graph.py#Side.reaches`), as an owed link does (TOOL-0821). `tools/links/linkmap.py#learnable` applies it, and its command now loads the game's placements as `check` does (`placements`): the masters' cells for core, the world's for a mod layer. AddTopic paths are unchanged.
+
+Why: five of TR's lost topics ("herne", "leaving" and three more) have answerers only in other towns. The engine links a topic only for a speaker who has an answer, so those lines teach nothing in either language.
+
+Rejected: baseline rows for each (they call a topic lost that the English never teaches); the field test alone, as before.

@@ -1695,7 +1695,9 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     """Per English topic the English makes learnable, the Spanish answer.
 
     English learn paths: an English spoken line whose engine walk links the
-    topic for its own speaker (not a self-echo), or an AddTopic naming it in
+    topic for its own speaker (not a self-echo) where some actor may pass
+    the line and one of the topic's responses, placement included
+    (`topic_graph.Side.reaches`), or an AddTopic naming it in
     an English Script record or a live info's result script. Spanish learn
     paths: the same over the Spanish tree, where the scripts are the built
     game's -- a Spanish record, else the English master's record it does not
@@ -1710,7 +1712,11 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
         if line.dialogue_type == "Topic":
             linked.discard(engine_fold(line.topic))
         for topic in linked:
-            en_lines[topic] = en_lines.get(topic, 0) + 1
+            # The engine links the topic only for a speaker who has an
+            # answer to it, so the line teaches it only where some actor
+            # who may say the line may also give that answer (TOOL-XXXX).
+            if english.reaches(topic, line.who, True):
+                en_lines[topic] = en_lines.get(topic, 0) + 1
 
     es_lines: dict[str, int] = {}
     es_declared: dict[str, int] = {}
@@ -2231,11 +2237,13 @@ def speaks(layer: str) -> bool:
 
 
 def mod_learnable(layer: str) -> list[Learn]:
-    """`learnable` over a mod layer's game (`mod_game`)."""
+    """`learnable` over a mod layer's game (`mod_game`), its world's
+    cells placing the actors (`placements`)."""
     game = mod_game(layer)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry, keywords=game.keywords,
-                           forms=game.forms, respell=True)
+                           forms=game.forms, placed=placements(world_files(layer)),
+                           respell=True)
     return learnable(tree, game.en_files, game.es_files, game.src_dirs, game.manifest,
                      game.es_scripts)
 
@@ -2684,7 +2692,8 @@ def run_main(argv: list[str]) -> int:
         es_files = list(align.json_files(topic_graph.actor_files(src)
                                          + topic_graph.spanish_dialogue_files(src)))
         tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry,
-                               keywords=markup.keywords_for_dirs(src), respell=True)
+                               keywords=markup.keywords_for_dirs(src),
+                               placed=placements(master_files(args.en)), respell=True)
         result = learnable(tree, en_files, es_files, src, manifest)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:

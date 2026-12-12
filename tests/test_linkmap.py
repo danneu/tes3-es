@@ -672,6 +672,24 @@ class LearnableTest(Fixture):
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
         self.assertEqual(self.learn()["smuggling"], "lost")
 
+    def test_a_line_where_no_answerer_stands_teaches_nothing(self) -> None:
+        # Intent: an English line teaches a topic only where some actor who
+        # may say it may also answer the topic, placement included
+        # (Side.reaches), as ReachTest does for an owed link.
+        # Why it exists: TR's "herne" and four more showed as lost though
+        # their only answerers stand in other towns.
+        self.english.append({"type": "Npc", "id": "tr_npc", "flags": "", "race": "Dark Elf",
+                             "class": "Agent", "faction": "", "npc_flags": "",
+                             "data": {"rank": 0}})
+        self.answered_by("s1", speaker_id="tr_npc")
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.", speaker="",
+                      speaker_cell="Sadrith Mora")
+        self.english += [cell("Sadrith Mora, Inn", ["npc"]),
+                         cell("Port Telvannis, Hall", ["tr_npc"])]
+        self.assertNotIn("smuggling", self.learn())
+        self.english[-1] = cell("Sadrith Mora, Hall", ["tr_npc"])
+        self.assertEqual(self.learn()["smuggling"], "lost")
+
     def test_a_spanish_addtopic_keeps_it_learnable(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
         self.spanish["Greeting 1"][1]["script_text"] = 'AddTopic "contrabando"'  # type: ignore[index]

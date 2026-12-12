@@ -315,7 +315,10 @@ learnable when either of these holds:
   (`references/openmw` f4bec41444214a7903bebd178389ca22ca13f646,
   `apps/openmw/mwdialogue/dialoguemanagerimp.cpp:117-126` and `:344-374`).
   The response texts go through it at `:190` (greeting), `:330` (topic),
-  `:479` (choice) and `:608` (service refusal).
+  `:479` (choice) and `:608` (service refusal). The line counts only where
+  some actor may pass it and one of the topic's responses together,
+  placement and Locals included (`tools/links/topic_graph.py#Side.reaches`,
+  TOOL-XXXX), as an owed link needs.
 - An `AddTopic` names it, in a Script record or a live info's result script
   (`apps/openmw/mwscript/dialogueextensions.cpp:118-134`; `addTopic` just
   inserts into the known topics, `dialoguemanagerimp.cpp:84-87`). An
