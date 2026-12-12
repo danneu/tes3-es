@@ -34,7 +34,9 @@ one; a line that links a kept target more or less often than before
 declares it by changing the row's note. A row with a dialogue applies to
 that dialogue's line alone. A speaker-sex copy (`<id>F`) shares its line's rows
 (`family`); one gone with its pair undone, its line still spoken, changes
-nothing. A mod that moves a parent's text to another INFO takes the
+nothing; a new copy is held to its line's baseline (`held_to`). A line
+whose dialogue was renamed, its id in no other dialogue at the baseline,
+is held to its old key's (`renamed_keys`). A mod that moves a parent's text to another INFO takes the
 text's rows with it, as its build does (`moved_rows`). Every line whose text or links changed is listed in
 tmp/<layer>/post-flip-links/report.tsv.
 
@@ -393,13 +395,38 @@ def counts(lines: Iterable[Line]) -> collections.Counter[str]:
     return out
 
 
+def renamed_keys(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]]
+                 ) -> dict[Key, Key]:
+    """Each new key whose id held one other dialogue at the baseline, a key
+    now gone, to that old key: the line's dialogue was renamed, and its
+    rows, which name no dialogue or name the old one, came with it."""
+    gone: dict[str, list[Key]] = collections.defaultdict(list)
+    for key in before.keys() - after.keys():
+        gone[key[0]].append(key)
+    return {key: gone[key[0]][0] for key in after.keys() - before.keys()
+            if len(gone.get(key[0], [])) == 1}
+
+
+def held_to(key: Key, before: Mapping[Key, list[Line]], renamed: Mapping[Key, Key]
+            ) -> list[Line]:
+    """The baseline of a line new to the tree: its old key's under a
+    renamed dialogue, or a new speaker-sex copy's line's (`family`)."""
+    if key in renamed:
+        return before[renamed[key]]
+    fam = (family(key[0]), key[1])
+    if fam[0] == key[0]:
+        return []
+    return before.get(renamed.get(fam, fam), [])
+
+
 def compare(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]],
             declared: Declared) -> list[Change]:
     """Each line whose shown text or links changed, with a problem per
     target it links a changed number of times undeclared (module doc)."""
+    renamed = renamed_keys(before, after)
     out: list[Change] = []
-    for key in sorted(before.keys() | after.keys()):
-        old, new = before.get(key, []), after.get(key, [])
+    for key in sorted((before.keys() - renamed.values()) | after.keys()):
+        old, new = before.get(key) or held_to(key, before, renamed), after.get(key, [])
         if old == new:
             continue
         was, now = counts(old), counts(new)

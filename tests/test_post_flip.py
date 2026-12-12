@@ -157,6 +157,33 @@ class CompareTest(unittest.TestCase):
         new_row = declared({}, {('1', '', 'forastero'): LINK})
         self.assertEqual(pf.compare(before, after, new_row)[0].problems, [])
 
+    def test_a_new_copy_is_held_to_its_lines_baseline(self) -> None:
+        male, female = ('1', 'saludo'), ('1f', 'saludo')
+        before = {male: [line('1', 'Hola, @forastero#.', ('forastero', 'forastero'))]}
+        split = {**before, female: [line('1F', 'Hola, @forastera#.', ('forastera', 'forastero'))]}
+        [change] = pf.compare(before, split, NONE)
+        self.assertEqual((change.key, change.problems), (female, []))
+        bare = {**before, female: [line('1F', 'Hola.')]}
+        self.assertEqual(pf.compare(before, bare, NONE)[0].problems, ['forastero 1 -> 0'])
+
+    def test_a_renamed_dialogue_keeps_its_lines_baseline(self) -> None:
+        old, new = ('1', 'asistentes'), ('1', 'limosneros')
+        before = {old: [line('1', 'Ve al @culto#.', ('culto', 'culto'))]}
+        self.assertEqual(pf.compare(before, {new: before[old]}, NONE), [])
+        after = {new: [line('1', 'Ve ya al @culto#.', ('culto', 'culto'))]}
+        [change] = pf.compare(before, after, NONE)
+        self.assertEqual((change.key, change.problems), (new, []))
+        lost = {new: [line('1', 'Ve.')]}
+        self.assertEqual(pf.compare(before, lost, NONE)[0].problems, ['culto 1 -> 0'])
+        # A copy of a renamed line is held to the line's old baseline.
+        copy = {**after, ('1f', 'limosneros'): [line('1F', 'Ve, @culto#.', ('culto', 'culto'))]}
+        problems = {change.key: change.problems for change in pf.compare(before, copy, NONE)}
+        self.assertEqual(problems, {new: [], ('1f', 'limosneros'): []})
+        # An id in two dialogues, both gone, has no single old key.
+        two = {old: before[old], ('1', 'otro'): before[old]}
+        problems = {change.key: change.problems for change in pf.compare(two, after, NONE)}
+        self.assertEqual(problems[new], ['culto 0 -> 1'])
+
 
 if __name__ == '__main__':
     unittest.main()
