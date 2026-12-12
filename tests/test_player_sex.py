@@ -837,7 +837,7 @@ class PlaceTests(unittest.TestCase):
         self.accepted_neighbour()
         records = self.records()[1:]
         records[0]["text"] = "Hola, forastero. Pasa."
-        records[1]["text"] = "Bienvenido. Pasa."   # 20 edited, its twin not
+        records[1]["text"] = "Bienvenido, pasa."   # 20 edited, its twin not
         self.write(records)
         self.step(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
         self.assertEqual(self.problems(), [
@@ -947,6 +947,101 @@ class ArticleAgreementTests(unittest.TestCase):
         self.assertIn("article", gate.kinds())
         gate.edit("10F", text="Bienvenida, una @forastera#.")
         self.assertNotIn("article", gate.kinds())
+
+
+def say(text: str) -> Record:
+    return {"text": text}
+
+
+class DivergenceTests(unittest.TestCase):
+    """TOOL-XXXX: a twin rewords no more than her sex asks."""
+
+    def drift(self, male: str, twin: str,
+              rows: player_sex.SexWordRows = ()) -> list[str]:
+        return player_sex.divergence(say(male), say(twin), rows)
+
+    def test_the_three_tr_twins_fail_before_and_pass_after(self) -> None:
+        male = "¿Qué? ¡Te dije que arrestaras a este %PCRace!"
+        self.assertTrue(self.drift(male, "¿Qué? ¡Te dije que arrestaras a esta mujer! "
+                                         "Sí, a ti, %PCRace."))
+        self.assertEqual(self.drift(male, "¿Qué? ¡Te dije que arrestaras a esta mujer de raza "
+                                          "%PCRace!"), [])
+        male = "Sí, es un lagarto como tú. Se llama Lagarto-Tremendamente-Veloz."
+        self.assertTrue(self.drift(male, "Sí, es un lagarto, como tú eres una lagarta. "
+                                         "Se llama Lagarto-Tremendamente-Veloz."))
+        self.assertEqual(self.drift(male, "Sí, es un lagarto, como tú una lagarta. "
+                                          "Se llama Lagarto-Tremendamente-Veloz."), [])
+        self.assertTrue(self.drift("Vaya, pero si es otro ejemplar de esa raza de mestizos "
+                                   "medio lelos.", "Vaya, pero si es otra de esas mestizas "
+                                                   "medio lelas."))
+
+    def test_gender_swaps_and_markers_count_nothing(self) -> None:
+        self.assertEqual(self.drift("Bienvenido al templo, @forastero#. Eres un buen amigo.",
+                                    "Bienvenida a la templo, @forastera#. Eres una buena "
+                                    "amiga."), [])
+
+    def test_a_tag_may_move_but_not_go(self) -> None:
+        self.assertEqual(self.drift("Hola, %PCName. Pasa.", "Pasa, %PCName. Hola."), [])
+        found = self.drift("Hola, %PCName. Pasa.", "Hola. Pasa.")
+        self.assertEqual(found, ["its tags are none, the male line's %pcname"])
+        self.assertTrue(self.drift("Hola, %PCName.", "Hola, %PCName, %PCName."))
+
+    def test_the_rewording_around_a_rank_tag_passes(self) -> None:
+        self.assertEqual(self.drift("No tengo tareas para un %PCRank.",
+                                    "No tengo tareas para alguien con el rango de %PCRank."), [])
+        self.assertEqual(self.drift("Eres el primer %PCRank que lo logra.",
+                                    "Eres la primera con el rango de %PCRank que lo logra."), [])
+        # Past the cap the words count.
+        self.assertTrue(self.drift("Eres un %PCRank.",
+                                   "Eres sin duda alguna la mejor de todas con el rango de "
+                                   "%PCRank."))
+
+    def test_a_new_sentence_fails(self) -> None:
+        self.assertEqual(self.drift("Ven aquí.", "Ven aquí, amiga."), [])
+        self.assertEqual(self.drift("Ven aquí.", "Ven aquí... ¡Ya!"),
+                         ["it has 2 sentence ends, the male line 1"])
+
+    def test_a_sex_words_row_counts_nothing(self) -> None:
+        male, twin = "Yo soy mi propio armero en el campo.", "De las labores de armero me " \
+                                                             "encargo yo misma en el campo."
+        self.assertTrue(self.drift(male, twin))
+        rows = [(tuple(player_sex.drift_words("soy mi propio armero")),
+                 tuple(player_sex.drift_words("de las labores de armero me encargo yo misma")))]
+        self.assertEqual(self.drift(male, twin, rows), [])
+        self.assertTrue(self.drift(male, twin.replace("en el campo", "en la ciudad del sur"),
+                                   rows))
+
+    def test_a_donor_split_carries_its_donor_rows_excuse(self) -> None:
+        rows = [player_sex.PairRow(PLUGIN, "34", "", "", "", "accepted", "reworded: why"),
+                player_sex.PairRow(PLUGIN, "56", "", "", "", "accepted", "DEC-0388")]
+        self.assertEqual(player_sex.donor_excuse("Torre:56, Torre:34", rows), "reworded: why")
+        self.assertEqual(player_sex.donor_excuse("Torre:56", rows), "")
+
+
+class RewordedGateTests(PairFixture):
+    def drifted(self) -> player_sex.PairRow:
+        self.edit("10F", text="Bienvenida, @forastera#, a esta casa tan humilde y tan nuestra.")
+        row = self.table.rows[0]
+        row.state = "accepted"
+        return row
+
+    def test_an_accepted_twin_that_rewords_fails_unless_the_note_says_why(self) -> None:
+        row = self.drifted()
+        self.assertIn("reworded", self.kinds())
+        row.note = "reworded: the speaker shows her the house"
+        self.assertNotIn("reworded", self.kinds())
+
+    def test_a_reworded_note_on_a_twin_that_follows_is_stale(self) -> None:
+        row = self.table.rows[0]
+        row.state = "accepted"
+        row.note = "reworded: once"
+        self.assertEqual([d for k, d in self.problems() if k == "reworded"],
+                         ['the note starts "reworded:" but the twin follows its male line; '
+                          "drop the excuse"])
+
+    def test_a_draft_is_exempt(self) -> None:
+        self.edit("10F", text="Bienvenida, @forastera#, a esta casa tan humilde y tan nuestra.")
+        self.assertNotIn("reworded", self.kinds())
 
 
 class DonorFoldTests(unittest.TestCase):

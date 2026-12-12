@@ -530,14 +530,20 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: each line split by player sex has its twin `<id>F` in place, with
   the right filters and order, and neither half changed since the pair was
-  accepted.
+  accepted. An accepted twin rewords only what her sex asks: the same %PC
+  tags and sentences as its male line, and fewer than three words added
+  or dropped beyond the gendered ones, a `twins-sex-words` row and the
+  rewording around a rank or race tag (`player_sex.py#divergence`).
 - Report: none.
 - Fix: edit the other half to follow, then accept the pair with
   `python3 -m tools.checks.player_sex sync <id>...`; `reslot` moves a
   clashing PcSex slot; `unsplit` undoes a pair.
 - Keep: a pair whose halves must read the same takes a note starting
-  `identical:` in `layers/<layer>/tables/player-sex-pairs.tsv`.
-- Rule: DEC-0388, TOOL-0389.
+  `identical:` in `layers/<layer>/tables/player-sex-pairs.tsv`; one whose
+  twin must reword more takes a note starting `reworded:` there, or, for a
+  pair a mod layer splits itself, as its twin's store `_note`. A note that
+  no longer applies fails.
+- Rule: DEC-0388, TOOL-0389, TOOL-XXXX.
 
 ### `player-sex-scan`
 

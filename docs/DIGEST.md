@@ -35,6 +35,7 @@ cites.
 - A rank written out about her takes her sex, reworded where Spanish lacks a feminine; "un %PCRank" meaning her counts; words around the tag are reworded. (DEC-0444, DEC-0445)
 - A split male line takes `PcSex` 0 last, in the highest free slot, its twin `<M>F` PcSex 1 there; `player-sex-pairs.tsv` and the `player-sex` gate hold the halves by hash, a row `draft` until `sync`. (TOOL-0389)
 - The gate fails an accepted twin equal to its male line (unless noted "identical:"), agreeing across %PCRace, or with a masculine article before a word it made feminine; the scan fails one whose verdict's Choice labels went unchanged. (TOOL-0389)
+- The gate fails an accepted twin with other %PC tags or sentences than its male line, or three words added or dropped beyond gender swaps, `twins-sex-words` rows and tag rewording, unless its note (a mod's own twin: its store `_note`) starts "reworded:"; a stale excuse fails. (TOOL-XXXX)
 - `split` and `unsplit` follow the engine's prev_id order, relinking only the male line's file outside a renamed topic; `split` refuses a shape a later plugin or file order would break. (TOOL-0395)
 - On a mod layer, `player_sex unsplit` deletes the line's `split` row and its twin's store record; an id listed twice counts once. (TOOL-0763)
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)

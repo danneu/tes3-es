@@ -67,6 +67,14 @@ edit to one half during a run is still a half that moved (`changed`).
               (text and result script, `identical`), unless the note starts
               "identical:" and says why; or a note that starts so on a pair
               that differs. A draft is exempt until its sync;
+  reworded    an accepted pair whose twin says more or less than its male
+              line beyond the words that follow her sex: other %PC tags,
+              another number of sentences, or words added or dropped
+              (`divergence`), unless the note starts "reworded:" and says
+              why; or a note that starts so on a pair that no longer
+              drifts. On a mod layer the excuse of a pair it splits itself
+              is the twin's store `_note`, and a donor split carries its
+              donor row's (`mod_pairs`);
   unlisted    a female twin (an id ending in "F") no row names;
   duplicate   two rows for one line.
 Summary:
@@ -78,9 +86,10 @@ layer's plugin writes, as the engine holds them after the plugin loads
 (`mod_pairs`). `unsplit` there undoes the lines the layer splits itself
 (`mod_unsplit_rows`); no other command applies.
 
-No word list holds a twin to its male line, as the `twins-sex-words` list
-holds speaker-sex halves (tools/checks/twin_drift.py): no list predicts a
-twin's free wording.
+No word list says how a twin words her sex, as the `twins-sex-words` list
+does for speaker-sex halves (tools/checks/twin_drift.py): no list predicts
+a twin's free wording. `reworded` only bounds how far it may stray, and
+counts a `twins-sex-words` row as gendered.
 
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
 (or of the rows the ids given name) whose pair has no problem but `changed`,
@@ -862,7 +871,149 @@ def twin_articles(male: Record, twin: Record) -> list[str]:
             for found in article_agreement(str(male.get(name) or ""), str(twin.get(name) or ""))]
 
 
-def check(table: Table, index: Index) -> list[Problem]:
+# --- reworded ----------------------------------------------------------------
+
+# A note that starts so excuses an accepted twin that rewords beyond its
+# gendered words (`divergence`); the rest of the note says why.
+REWORDED_NOTE = "reworded:"
+# The words a twin may add, or drop, beyond the gendered ones before the
+# gate fails it: two words cover "es"/"eres" and an ellipsis, three is a
+# clause.
+DRIFT_LIMIT = 3
+# The tags whose neighbours a twin must reword, since the tag prints one
+# masculine name (DEC-0393(4), DEC-0398(1), DEC-0444(2)), and the most
+# words a span next to one may hold on the male side and the twin's.
+REWORDED_TAGS: frozenset[str] = frozenset({"%pcrank", "%pcrace", "%nextpcrank"})
+TAG_SPAN_MALE, TAG_SPAN_TWIN = 3, 6
+# The %PC tags a twin keeps as its male line has them, counted.
+PC_TAG = re.compile(r"%(?:PCRace|PCRank|PCName|PCClass|NextPCRank)\b", re.IGNORECASE)
+DRIFT_TOKENS = re.compile(r"%\w+|[^\W\d_]+")
+# A sentence end: ".", "!", "?" or an ellipsis, before a space or the end.
+SENTENCE_END = re.compile(r"(?:\.\.\.|…|[.!?])+(?=\s|$)")
+CONTRACTION = re.compile(r"\b(a|de)l\b", re.IGNORECASE)
+# Words whose feminine is not a change of ending (`feminine_of`), folded.
+GENDER_PAIRS: frozenset[frozenset[str]] = frozenset(frozenset(pair) for pair in (
+    ("el", "la"), ("los", "las"), ("un", "una"), ("unos", "unas"), ("este", "esta"),
+    ("ese", "esa"), ("aquel", "aquella"), ("ningun", "ninguna"), ("algun", "alguna"),
+    ("buen", "buena"), ("mal", "mala"), ("lo", "la"), ("el", "ella"), ("le", "la"),
+    ("ellos", "ellas"), ("nosotros", "nosotras"), ("vosotros", "vosotras")))
+
+SexWordRows = Collection[tuple[tuple[str, ...], tuple[str, ...]]]
+
+
+def drift_words(text: str) -> list[str]:
+    """The shown words and tags of `text`, folded, with "al" and "del"
+    opened ("a el"), so "al lobo" / "a la loba" is one article swap."""
+    return [fold(t) for t in DRIFT_TOKENS.findall(CONTRACTION.sub(r"\1 el", markers.shown(text)))]
+
+
+def gender_swap(male: str, female: str) -> bool:
+    """Whether folded `female` is folded `male` or its feminine."""
+    return (male == female or frozenset((male, female)) in GENDER_PAIRS
+            or female == male + "a" or feminine_of(male, female))
+
+
+def sex_word_rows(layer: str) -> SexWordRows:
+    """The rows of the layer's `twins-sex-words` lists as word tuples
+    (tools/checks/twin_drift.py#SexWords). They are read, not used, so
+    the twins check's stale count stays its own."""
+    from tools.checks import twin_drift  # noqa: E402
+    rows: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
+    for path in tree().chain(layer, "twins-sex-words"):
+        for row in twin_drift.read_sex_words(str(path)).keep.rows.values():
+            rows.append((tuple(drift_words(row.values[0])), tuple(drift_words(row.values[1]))))
+    return rows
+
+
+def find_run(words: list[str], run: tuple[str, ...]) -> int:
+    """Where `run` starts in `words`, or -1."""
+    for n in range(len(words) - len(run) + 1):
+        if tuple(words[n:n + len(run)]) == run:
+            return n
+    return -1
+
+
+def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[str]:
+    """How a female twin's text says more or less than its male line's
+    beyond the words that follow her sex, or nothing:
+    - its %PC tags differ, counted: moving one passes, adding, dropping or
+      doubling one does not;
+    - it has another number of sentences;
+    - it adds or drops DRIFT_LIMIT words or more, on difflib over the
+      folded words (`drift_words`). A span counts nothing that is a
+      same-length run of gender swaps (`gender_swap`), a `twins-sex-words`
+      row both sides say (applied first), or the rewording next to or around a %PCRank,
+      %PCRace or %NextPCRank tag, up to TAG_SPAN_MALE and TAG_SPAN_TWIN
+      words ("el primer %PCRank" / "la primera con el rango de %PCRank");
+      spans one word apart count as one there."""
+    m_text, f_text = str(male.get("text") or ""), str(twin.get("text") or "")
+    out: list[str] = []
+    m_tags = sorted(t.lower() for t in PC_TAG.findall(m_text))
+    f_tags = sorted(t.lower() for t in PC_TAG.findall(f_text))
+    if m_tags != f_tags:
+        out.append(f"its tags are {', '.join(f_tags) or 'none'}, the male line's "
+                   f"{', '.join(m_tags) or 'none'}")
+    m_ends = len(SENTENCE_END.findall(markers.shown(m_text).strip()))
+    f_ends = len(SENTENCE_END.findall(markers.shown(f_text).strip()))
+    if m_ends != f_ends:
+        out.append(f"it has {f_ends} sentence ends, the male line {m_ends}")
+    m, f = drift_words(m_text), drift_words(f_text)
+    # A `twins-sex-words` row the two sides say is applied to the male
+    # words first, longest first, as twin_drift.py#SexWords.agree does.
+    for masc, fem in sorted(sex_words, key=lambda row: -len(row[0])):
+        at, there = find_run(m, masc), find_run(f, fem)
+        if masc and at >= 0 and there >= 0:
+            m = m[:at] + list(fem) + m[at + len(masc):]
+
+    def at_tag(i1: int, i2: int, j1: int, j2: int) -> bool:
+        near = set(m[max(i1 - 1, 0):i2 + 1]) | set(f[max(j1 - 1, 0):j2 + 1])
+        return bool(near & REWORDED_TAGS) and i2 - i1 <= TAG_SPAN_MALE and j2 - j1 <= TAG_SPAN_TWIN
+
+    ops = [op for op in difflib.SequenceMatcher(None, m, f, autojunk=False).get_opcodes()
+           if op[0] != "equal"]
+    # difflib may match a word of the rewording ("el primer %PCRank" / "la
+    # primera con el rango de %PCRank" keeps "el"), so spans one word
+    # apart are judged at a tag as one.
+    groups: list[list[tuple[str, int, int, int, int]]] = []
+    for op in ops:
+        if groups and op[1] - groups[-1][-1][2] <= 1 and op[3] - groups[-1][-1][4] <= 1:
+            groups[-1].append(op)
+        else:
+            groups.append([op])
+    added = dropped = 0
+    for group in groups:
+        if at_tag(group[0][1], group[-1][2], group[0][3], group[-1][4]):
+            continue
+        for op, i1, i2, j1, j2 in group:
+            if at_tag(i1, i2, j1, j2):
+                continue
+            if op == "replace" and i2 - i1 == j2 - j1:
+                off = sum(1 for a, b in zip(m[i1:i2], f[j1:j2]) if not gender_swap(a, b))
+                added += off
+                dropped += off
+                continue
+            added += j2 - j1
+            dropped += i2 - i1
+    if added >= DRIFT_LIMIT or dropped >= DRIFT_LIMIT:
+        out.append(f"it adds {added} and drops {dropped} words beyond the gendered ones")
+    return out
+
+
+def reworded(row: PairRow, male: Located, sex_words: SexWordRows = ()) -> str:
+    """Why an accepted pair breaks the reworded rule, or ""."""
+    twin = male.after()
+    assert twin is not None
+    excused = row.note.lower().startswith(REWORDED_NOTE)
+    found = divergence(male.rec, twin, sex_words)
+    if found and not excused:
+        return ("; ".join(found) + "; make it follow the male line, or start the note with "
+                f"\"{REWORDED_NOTE}\" and say why")
+    if excused and not found:
+        return f"the note starts \"{REWORDED_NOTE}\" but the twin follows its male line; drop the excuse"
+    return ""
+
+
+def check(table: Table, index: Index, sex_words: SexWordRows = ()) -> list[Problem]:
     problems: list[Problem] = []
     listed: set[tuple[str, str]] = set()
     view = TopicView()
@@ -896,6 +1047,9 @@ def check(table: Table, index: Index) -> list[Problem]:
             same = sameness(row, male) if row.state == ACCEPTED else ""
             if same:
                 problems.append(Problem("identical", f"{row.where()} {row.shown()}", same))
+            drift = reworded(row, male, sex_words) if row.state == ACCEPTED else ""
+            if drift:
+                problems.append(Problem("reworded", f"{row.where()} {row.shown()}", drift))
     for (plugin, iid), places in sorted(index.infos.items()):
         if not iid.endswith(align.TWIN_SUFFIX.lower()):
             continue
@@ -959,6 +1113,8 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
                             row.state, row.note, row.line))
     # The lines the layer splits itself (tools/mods/overrides.py `split`):
     # accepted pairs, so their twins are listed and held like the parent's.
+    # A twin's store `_note` that starts with an excuse is the row's note.
+    notes = own_excuses(layout, name)
     for (topic, pid), override in sorted(maps.split_lines().items()):
         found = [item for item in index.find(live.plugin, pid, "")
                  if engine_fold(item.topic) == topic]
@@ -966,9 +1122,11 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
         rows.append(PairRow(live.plugin, str(male.rec.get("id")) if male else pid, "",
                             male_hash(male.rec, male.topic) if male else "",
                             female_hash(male.after() or {}) if male else "",
-                            "accepted", f"split by {override.where} ({override.dev})"))
+                            "accepted", notes.get((topic, engine_fold(pid + align.TWIN_SUFFIX)))
+                            or f"split by {override.where} ({override.dev})"))
     # The lines split as the parent splits their donors: their twins take
-    # the donor twins' text, so the pair is the parent's, accepted there.
+    # the donor twins' text, so the pair is the parent's, accepted there,
+    # and a donor row's "reworded:" excuse is the pair's.
     for topic, pid, donors in donor_twins(strings):
         found = [item for item in index.find(live.plugin, pid, "")
                  if item.topic.lower() == topic.lower()]
@@ -976,8 +1134,32 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
         rows.append(PairRow(live.plugin, str(male.rec.get("id")) if male else pid, "",
                             male_hash(male.rec, male.topic) if male else "",
                             female_hash(male.after() or {}) if male else "",
-                            "accepted", f"split as its donors are ({donors})"))
+                            "accepted", donor_excuse(donors, pairs.rows)
+                            or f"split as its donors are ({donors})"))
     return Table(pairs.path, pairs.head, rows), index
+
+
+def donor_excuse(donors: str, rows: Iterable[PairRow]) -> str:
+    """The "reworded:" note of the first donor of `donors` (as `donor_twins`
+    shows them, "topic:id, topic:id") whose row in `rows` has one, or ""."""
+    excuses = {engine_fold(row.male_id): row.note for row in rows
+               if row.note.lower().startswith(REWORDED_NOTE)}
+    for donor in donors.split(", "):
+        note = excuses.get(engine_fold(donor.rpartition(":")[2]))
+        if note:
+            return note
+    return ""
+
+
+def own_excuses(layout: Any, layer: str) -> dict[tuple[str, str], str]:
+    """(folded Spanish topic, folded twin id) -> the `_note` of each twin
+    in a mod layer's store that starts with an excuse ("identical:",
+    "reworded:"): what a pair the layer splits itself is excused by."""
+    from tools.mods import store  # noqa: E402
+    found = store.read(layout, layer)
+    return {(key[1], key[2]): note for key, note in found.notes.items()
+            if key[0] == "DialogueInfo" and key[2].endswith(align.TWIN_SUFFIX.lower())
+            and note.lower().startswith((IDENTICAL_NOTE, REWORDED_NOTE))}
 
 
 def donor_twins(strings: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
@@ -1773,7 +1955,7 @@ def main(argv: list[str] | None = None) -> int:
         index = layer_index(layer)
         extra = []
     if args.command == "check":
-        problems = check(table, index) + extra
+        problems = check(table, index, sex_word_rows(layer)) + extra
         for problem in problems:
             print(problem.line())
         print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")

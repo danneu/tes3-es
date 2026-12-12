@@ -2979,3 +2979,11 @@ Rule: when `tools/links/linkmap.py#with_twins` pairs a mod layer's twin with its
 Why: the mod build gives a twin the male's predecessor as its prev_id (`tools/mods/generate.py#Generator.carry`), so no twin reads as a copy and `copy_of` stayed empty. Where two English INFOs of different cells share a text, the twin lost its cell and was judged cell-blind: TR reported 12 not-carried links its English never makes.
 
 Rejected: passing the sibling through `english_links` and its callers (more arguments, the same counts); changing the build's order (the engine needs it to keep a moved split together).
+
+## TOOL-XXXX. `player-sex` fails a twin that rewords beyond its gendered words (2026-12-12)
+
+Rule: an accepted female twin keeps its male line's %PC tags (counted) and number of sentences, and adds or drops fewer than three words beyond gender swaps, a `twins-sex-words` row and the rewording a rank or race tag needs, capped (`tools/checks/player_sex.py#divergence`). A pair that must stray more takes a note starting "reworded:": its `player-sex-pairs.tsv` row, a mod layer's own twin's store `_note`, or a donor row's for a donor split. A stale excuse fails.
+
+Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, and no rule held a twin to its male line. On master the rule found 6 core, 1 TD and 10 TR pairs: 6 fixed, 11 noted.
+
+Rejected: a diff threshold with no tag allowance (45 core hits, nearly all required rewording); a word list of twin wording.
