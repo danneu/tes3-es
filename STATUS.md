@@ -150,10 +150,12 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
-on every layer; C25 is open, its twins, spell and TD typography
-done. PO10's playtest
-proves the warning in game; PO6 decides what the notes say of the
-Firemoth remover.
+on every layer. C25 is open: run as live layers (the three `draft =
+true` lines deleted), TD, Mainland and Factions fail no check and leave no
+stale ratchet row. What still blocks it: the owner's go to delete those
+lines; the 29 `SameSex` and 20 voiced lines under the player-sex split
+below; PO6 (what the notes say of the Firemoth remover), PO10's and
+PO11's in-game checks, and PO9's cost of the TR set.
 
 ## Open owner calls
 
@@ -210,10 +212,8 @@ earlier owner call go to the owner.
   DEV-TD-1, DEV-TR-1 and DEV-TRF-1 and their `split` rows split every
   candidate of each layer's player-sex-scan; the run writes the twins
   with `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run
-  per layer. Done on all three.
-  The 38 lines with all six filter slots taken (37 TR, 1 TD) are
-  reworded neutrally (DEC-0827); their "none" verdicts wait for a
-  build. Still open: 29 TR lines a `SameSex`
+  per layer. Done on all three, the six-slot lines included (DEC-0827).
+  Still open: 29 TR lines a `SameSex`
   filter gives to a female player only, whose Spanish is feminine
   already. Twenty voiced lines (9 TR "ciudadano" greetings, 11 TD Hello
   lines) play a core clip whose core twin has a Spanish `F` clip; their
