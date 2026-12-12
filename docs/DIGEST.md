@@ -200,6 +200,7 @@ cites.
 - `phrase-forms` lets a marker or row name no topic of its game only for a topic a layer outside its game declares that line links, in an order that holds both and defines it; one topic in every order still holds. (TOOL-0813)
 - Glyphs reads a quest name and a Voice subtitle with their marks too, a mod layer's through the store's `Shown`; readers of aligned rows keep `markers.shown`, since phrase-forms reports any marker in a quest name. (TOOL-0816)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
+- A mod twin also reads its male line's English cell, so two English lines sharing a text do not leave it cell-blind. (TOOL-XXXX)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 
 ## Dialogue

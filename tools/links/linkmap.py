@@ -456,12 +456,18 @@ def twin_owners(strings: Iterable[dict[str, object]]) -> dict[str, str]:
 def with_twins(owners: Owners, lines: Iterable[topic_graph.Line],
                twins: dict[str, str]) -> Owners:
     """`owners` with each line `twins` names that it does not already hold,
-    owned as its male line is (TOOL-0276)."""
+    owned as its male line is (TOOL-0276). Such a line with no `copy_of`
+    gets its male line's id there too, so `topic_graph.english_who` finds
+    the male's English cell when the text alone cannot (TOOL-XXXX)."""
     for line in lines:
         key = (engine_fold(line.id), engine_fold(line.topic))
         male = twins.get(key[0])
-        if male and key not in owners:
+        if not male:
+            continue
+        if key not in owners:
             owners[key] = owners.get((engine_fold(male), key[1]), male)
+        if not line.copy_of:
+            line.copy_of = male
     return owners
 
 

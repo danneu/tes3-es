@@ -1159,6 +1159,38 @@ class ReachTest(Fixture):
         self.answered_by("s1", speaker_id="ghost")
         self.assertEqual(self.check(), owed, "no record")
 
+    def test_a_mod_twin_reads_its_male_line_s_english_cell(self) -> None:
+        """Only Balmora answers "smuggling". g1 speaks in Sadrith Mora, and
+        g2 says the same English in Balmora, so the text alone names no
+        cell. A mod's twin g1F sits before g1 with g1's predecessor as its
+        prev_id, so it reads as no copy (tools/mods/generate.py#Generator.carry):
+        only `twins` pairs it. It owes what g1 owes, which is nothing."""
+        from tools.tree import align
+        from tools.tree.english import files as english_files
+        en = "Smuggling is everywhere."
+        self.answered_by("s1", speaker_cell="Balmora")
+        self.english.extend(topic("Greeting 1", "Greeting",
+                                  info("g1", "Greeting", en, "npc",
+                                       speaker_cell="Sadrith Mora")))
+        self.english.extend(topic("Greeting 2", "Greeting",
+                                  info("g2", "Greeting", en, "npc", speaker_cell="Balmora")))
+        male = info("g1", "Greeting", "Hay trapicheo, amigo.", "npc",
+                    speaker_cell="Sadrith Mora", prev_id="g1F", next_id="")
+        twin = dict(male, id="g1F", prev_id="", next_id="g1",
+                    text="Hay trapicheo, amiga.")
+        self.spanish["Greeting 1"] = topic("Greeting 1", "Greeting", twin, male)
+        self.rows.append(("g1", "Greeting 1", en, "id"))
+        self.write_tree()
+        en_files = list(english_files([self.en_path]))
+        tree = L.load_files_tree(
+            self.aligned, [self.plugin], [self.en_path], en_files,
+            align.json_files(topic_graph.spanish_dialogue_files([self.plugin])), None,
+            L.GameEnglish(en_files), {"g1f": "g1"})
+        views = {v.line.id: v for v in tree.views if v.line.topic == "Greeting 1"}
+        self.assertEqual((set(views["g1F"].en_ref), set(views["g1F"].en_maybe)),
+                         (set(views["g1"].en_ref), set(views["g1"].en_maybe)))
+        self.assertEqual(L.check_views(tree, L.Manifest([])), [])
+
 
 def topic_graph_info(iid: str, text: str) -> Record:
     """A greeting INFO with no filter: it answers every NPC."""

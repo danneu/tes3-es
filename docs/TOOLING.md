@@ -2971,3 +2971,11 @@ Rule: the rule `single-quotes` (`tools/checks/typography.py#single_quoted`) repo
 Why: books take the raya for speech and lines straight double quotes (DEC-0049, DEC-0144), yet 146 core spans stood in single quotes, nearly all in the 36 Lessons. The hand pass fixed them; the rule keeps new ones out.
 
 Rejected: landing the rule first with a keep row per pending book (a keep row marks a no-fault finding, never unfinished work, TOOL-0555); waiting for a later pass.
+
+## TOOL-XXXX. A mod twin reads its male line's English cell (2026-12-12, extends TOOL-0276)
+
+Rule: when `tools/links/linkmap.py#with_twins` pairs a mod layer's twin with its male line, it also sets the twin's empty `copy_of` to the male id. `tools/links/topic_graph.py#english_who` then finds the male's English cell by id when the English text alone names none.
+
+Why: the mod build gives a twin the male's predecessor as its prev_id (`tools/mods/generate.py#Generator.carry`), so no twin reads as a copy and `copy_of` stayed empty. Where two English INFOs of different cells share a text, the twin lost its cell and was judged cell-blind: TR reported 12 not-carried links its English never makes.
+
+Rejected: passing the sibling through `english_links` and its callers (more arguments, the same counts); changing the build's order (the engine needs it to keep a moved split together).
