@@ -1291,7 +1291,6 @@ link	2443309481099132366		archimago
 link	24899101441471519574		archimago		
 link	27343371632434578		archimago		keeps: same concept, English says "Archmage" against the hyphenated topic "Arch-Mage"
 link	2898730559460948		archimago		keeps: same concept, English says "Archmage" against the hyphenated topic "Arch-Mage"
-link	1051627123405714789		archimagíster		keeps: same concept, the English says "Archmagister" where the topic id is the shorter "Magister"; the topic "Magister" is the Telvanni Archmagister succession itself (its infos are "You are the new Archmagister of House Telvanni", "Once you have disposed of Archmagister Gothren..."), so the Spanish links exactly what the line is about.
 link	1262718877221279099		archimagíster		
 link	1322299981438926449		archimagíster		keeps: same concept, the English says "Archmagister" where the topic id is the shorter "Magister"; the topic "Magister" is the Telvanni Archmagister succession itself (its infos are "You are the new Archmagister of House Telvanni", "Once you have disposed of Archmagister Gothren..."), so the Spanish links exactly what the line is about. A cleaner fix is a topic-level one: the Spanish topic id could be "magíster", mirroring the English, since no Spanish line spells "magíster" except Aryon's grant of the title.
 link	1414069282030221526		archimagíster		keeps: same concept, the English says "Archmagister" where the topic id is the shorter "Magister"; the topic "Magister" is the Telvanni Archmagister succession itself (its infos are "You are the new Archmagister of House Telvanni", "Once you have disposed of Archmagister Gothren..."), so the Spanish links exactly what the line is about.
@@ -4100,7 +4099,6 @@ link	9950264823186126056		Casa Redoran
 link	997241371403727396		Casa Redoran		
 link	10018164562358527356		Casa Telvanni		
 link	104078313290277623		Casa Telvanni		
-link	1051627123405714789		Casa Telvanni		
 link	1066620337269786260		Casa Telvanni		
 link	1074817505277035869		Casa Telvanni		
 link	109310311766226967		Casa Telvanni		
@@ -4115,7 +4113,6 @@ link	1262718877221279099		Casa Telvanni
 link	129062340266084658		Casa Telvanni		
 link	1304331594307123541		Casa Telvanni		
 link	13194126731042028920		Casa Telvanni		
-link	1322299981438926449		Casa Telvanni		
 link	133945032892025072		Casa Telvanni		
 link	13666451166353703		Casa Telvanni		
 link	13742319311583627988		Casa Telvanni		
@@ -4180,7 +4177,6 @@ link	2798319645206439151		Casa Telvanni
 link	2817565402017320658		Casa Telvanni		
 link	2821514075163899792		Casa Telvanni		
 link	28323314802647026673		Casa Telvanni		
-link	28413373290119565		Casa Telvanni		
 link	28962177981208222539		Casa Telvanni		
 link	289951909118602595		Casa Telvanni		
 link	2910017295121248096		Casa Telvanni		
@@ -4209,7 +4205,6 @@ link	3257335961778312336		Casa Telvanni
 link	32578150651382923996		Casa Telvanni		
 link	34033454578423036		Casa Telvanni		
 link	3470243601364710022		Casa Telvanni		
-link	36163026617241160		Casa Telvanni		
 link	36492714322234116		Casa Telvanni		
 link	3700201372314318916		Casa Telvanni		
 link	378931003059914101		Casa Telvanni		
@@ -13127,7 +13122,6 @@ link	2122632088405013352		ley
 link	2136124912127065261		ley		
 link	2246248841493426053		ley		
 link	2270729783254161801		ley		
-link	2285569511578711146		ley		
 link	24093917276228210		ley		
 link	2475845702385631107		ley		
 link	26842177092586711290		ley		
@@ -22601,7 +22595,6 @@ link	1405027892721525098		trabajos
 link	1529322178139754522		trabajos		
 link	157232741256349268		trabajos		
 link	15847243611060214429		trabajos		
-link	1921131430108332615		trabajos		
 link	2349213562990526938		trabajos		
 link	240612790302534091		trabajos		
 link	24084136422592332110		trabajos		
@@ -22612,11 +22605,9 @@ link	26120146972871926459		trabajos
 link	2741031530359710727		trabajos		
 link	28946242011561130834		trabajos		
 link	2923615262219576824		trabajos		
-link	292531804432634565	unirte al Gremio de Ladrones	trabajos		
 link	30111573026704475		trabajos		
 link	30204235622024525152		trabajos		
 link	30369157803065220973		trabajos		
-link	5275104151157219106		trabajos		
 link	633952621839018214		trabajos		
 link	902419710316431866		trabajos		
 link	916227728199305439		trabajos		
@@ -25300,7 +25291,16 @@ en-drop	3339139551992030282		Empire		the English links Empire through another qu
 en-drop	7006189001994821187		Empire		the English links Empire through another qualified name ("Cyrodilic Empire, current Empire"); 'Imperio tamriélico' names only the Tamrielic Empire
 en-drop	*		faith		keeps: the Spanish id is "fe verdadera", not "fe", because a two-letter id prefixed 227 unrelated lines ("feudo", "fel", "feroces", "feliz"); the English "faith" keeps linking every "faith" and the Spanish links only the Ordinator lines that name the True Faith.
 en-drop	262387803265125370		guar		B+ (owner, 2026-12-11): the line marks @guar de carga# for TR's topic pack guar; a marker names one topic in every order, so with core alone it shows plain and the English "guar" link is lost
+en-drop	1051627123405714789		House Telvanni		DEC-0814 exception: the line marks @archimagíster de la Casa Telvanni# for TR's topic "Archmagister of House Telvanni"; with core alone it shows plain and the English "House Telvanni" link is lost
+en-drop	1322299981438926449		House Telvanni		DEC-0814 exception: the line marks @archimagíster de la Casa Telvanni# for TR's topic "Archmagister of House Telvanni"; with core alone it shows plain and the English "House Telvanni" link is lost
+en-drop	28413373290119565		House Telvanni		DEC-0814 exception: the line marks @archimagíster de la Casa Telvanni# for TR's topic "Archmagister of House Telvanni"; with core alone it shows plain and the English "House Telvanni" link is lost
+en-drop	36163026617241160		House Telvanni		DEC-0814 exception: the line marks @archimagíster de la Casa Telvanni# for TR's topic "Archmagister of House Telvanni"; with core alone it shows plain and the English "House Telvanni" link is lost
+en-drop	1921131430108332615		jobs		DEC-0814 exception: the line marks @trabajos ocasionales# for TR's topic "odd jobs"; with core alone it shows plain and the English "jobs" link is lost
+en-drop	292531804432634565	unirte al Gremio de Ladrones	jobs		DEC-0814 exception: the line marks @trabajos sueltos# for TR's topic "odd jobs"; with core alone it shows plain and the English "jobs" link is lost
+en-drop	5275104151157219106		jobs		DEC-0814 exception: the line marks @trabajos sueltos# for TR's topic "odd jobs"; with core alone it shows plain and the English "jobs" link is lost
 en-drop	24041197452237330593		join the Imperial Cult		keeps: inflection, the Spanish topic id is the second-person "unirte al Culto Imperial" and this line speaks of the Dunmer in the third person; no natural Spanish sentence carries it. The fix is a topic-level decision, not a line rewrite.
+en-drop	2285569511578711146		law		DEC-0814 exception: the line marks @problemita con la ley# for TR's topic "trouble with the law"; with core alone it shows plain and the English "law" link is lost
+en-drop	1051627123405714789		Magister		DEC-0814 exception: the line marks @archimagíster de la Casa Telvanni# for TR's topic "Archmagister of House Telvanni"; a marker names one topic in every order, so with core alone it shows plain and the English "Archmagister" link (topic "Magister") is lost
 en-drop	*		plan		keeps: the Spanish id is "mi plan", not "plan", because "plan" prefixed 71 lines of "planta"/"plantación"/"plantaciones"; the English "plan" keeps linking every "plan" and the Spanish links only Tashpi Ashibael's, which is the topic.
 en-drop	1715821388983222209		the Dwemer		keeps: el inglés enlaza "the Dwemer" porque su tema es "Dwemer's sin", que no aparece en la línea; el tema español "pecado de los dwemer" sí aparece y se traga "los dwemer" (autoeco). No se puede soltar el id del propio tema sin perderlo del texto: es un problema de nombre de tema, no de esta línea.
 en-drop	*		to serve		keeps: the Spanish id is "servir a Lord Dagoth", not "servir", because the bare verb prefixed 232 lines of "servirte"/"serviré"; the English phrase "to serve" keeps linking and the Spanish links only Dagoth Odros's own offer, which is what the topic answers.
