@@ -168,10 +168,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **Draft not-carried links** (needs owner go; DEC-0727): `linkmap`'s
-  `not_carried` in the Tamriel drafts (TR 344, TOOL-0821, TOOL-0826) need rewording.
-  After C11 of the markup plan, with the owner's go (TOOL-0811 holds them).
-
 - **Lint batch asks** (owner): keep the English "Tongs" in TR
   368220815281515352 (its note)? Is Nerus Lalrav, the Karthwasten
   books' author, a man?
