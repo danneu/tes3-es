@@ -254,6 +254,26 @@ class BatchTests(Fixture):
         self.assertIn('links.tsv: - drop k2 rumores', out)
         self.assertEqual(linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True), [])
 
+    def test_a_line_that_links_a_dropped_parent_topic_twice_keeps_its_count(self) -> None:
+        """Rule M: taking the drop out brings back the parent's row of one
+        marker, so a new count stays the layer's own row (Codex review)."""
+        self.make(self.records())
+        manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        write(self.tree.place('core', 'links'), manifest + 'link\tk2\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line')}
+        why = "the mod's English names no rumors"
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.',
+                                                  unprotect=[['rumores', why]])])
+        self.assertEqual(code, 0, err)
+        items = {i['id']: i for i in self.extract('line', 'own')}
+        code, out, err = self.apply([self.answer(
+            items['k2'], 'Dos, @rumores# y más @rumores#.',
+            links_new={'link': ['rumores'], 'count': {'rumores': 2}})])
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv: - drop k2 rumores', out)
+        own = linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True)
+        self.assertEqual([r.shown() for r in own], ['link k2 rumores x2'])
+
     def test_a_mod_line_notes_a_parent_link_and_declares_an_en_row(self) -> None:
         """Why it exists: a mod's English can stop making a link the parent's
         line made while the Spanish keeps it on purpose, or link a topic the

@@ -1961,6 +1961,9 @@ class Layered:
     # The drop rows that name no parent `link` row (`layer_rows` with
     # strict=False); a strict read raises on the first.
     orphans: list[Row] = field(default_factory=list)
+    # The parent's `link` rows the drop rows hide, which a batch that
+    # takes a drop out brings back (tools/mods/batch.py#links_of).
+    hidden: list[Row] = field(default_factory=list)
 
 
 def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
@@ -2001,7 +2004,8 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
                                                         mine[row.key()].count,
                                                        mine[row.key()].note)]
     return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
-                   [row for row in own if row.kind != DROP], drops, repeats, orphans)
+                   [row for row in own if row.kind != DROP], drops, repeats, orphans,
+                   [row for row in placed if row.kind == LINK and row.key() in found])
 
 
 def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]],
@@ -2204,6 +2208,7 @@ class ModSpoken:
     own_path: str
     drops: list[Row]
     game: "merge.State"
+    hidden: list[Row] = field(default_factory=list)     # `Layered.hidden`
 
     def manifest(self) -> Manifest:
         return Manifest(self.parent_rows + self.own_rows)
@@ -2239,7 +2244,7 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
             twins.update(twin_owners(generate.read_strings(layout, item.id)))
     twins.update(twin_owners(strings))
     with_twins(spoken.owners, spoken.lines, twins)
-    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops, spanish)
+    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops, spanish, rows.hidden)
 
 
 def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:

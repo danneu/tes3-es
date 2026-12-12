@@ -1276,9 +1276,15 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
             added.append(linkmap.Row(linkmap.DROP, row.id, row.dialogue, row.topic, '',
                                      note))
     drops = {row.key(): row for row in game.drops}
+    hidden = {row.key(): row for row in game.hidden}
     for row in result.added:
         if row.kind == linkmap.LINK and row.key() in drops:
             dropped.append(drops.pop(row.key()))
+            # The parent's row comes back; a count it does not hold stays
+            # the layer's own row, which replaces it (rule M).
+            back = hidden.get(row.key())
+            if back is not None and back.count != row.count:
+                added.append(row)
         else:
             added.append(row)
     gone = {row.key() for row in dropped}

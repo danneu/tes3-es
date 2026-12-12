@@ -161,8 +161,10 @@ of one topic sit together (`tools/links/linkmap.py#sort_key`).
 
 - **Speaker-sex copies** (DEC-0274, TOOL-0276). A Female copy that
   `aligned.tsv` pairs as `sex-copy` shares its Male sibling's rows: a line
-  sees its own rows plus its sibling's. `seed` writes no row for a copy that
-  duplicates its sibling's row. If the copy is rewritten so that it loses a
+  sees its own rows plus its sibling's, its own first. `seed` writes no row
+  for a copy that duplicates its sibling's row, count included; a copy that
+  marks the topic another number of times gets its own. If the copy is
+  rewritten so that it loses a
   link the sibling declares, the copy is reported `unreachable`. A copy
   whose speaker answers no response of the topic is no fault while the
   other copy makes the link (`linkmap.py#check_views`). A row used by
