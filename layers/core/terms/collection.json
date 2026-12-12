@@ -1219,6 +1219,11 @@
             "pattern": "(?i)\\b(?:to|and) bolt\\b",
             "reason": "the verb bolt (flee)",
             "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\bpractice bolts\\b|\\bwild-shot bolt\\b",
+            "reason": "the Gold Ribbon of Merit story is all longbows (\"nock his first arrow\"): its bolts are arrows, \"flechas\", not the crossbow Virote.",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -1670,7 +1675,19 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "bracer.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Armor",
+          "id": "T_Imp_ColSteel1_BracerR_02",
+          "field": "name",
+          "topic": "",
+          "reason": "a gauntlet: armor type RightGauntlet, the gauntlet mesh PC_a_ColoStl_02_GtG.nif, and its pair T_Imp_ColSteel1_BracerL_02 is the Colovian Steel Left Gauntlet; the English \"Bracer\" is the mod's slip, so \"Guantelete der.\", as the record's _note says."
+        }
+      ],
       "legacy_notes": [
         "The armour piece (RAE: cubre el brazo), not the wristband Muñequera; Esposa is Slave's Bracer, a deliberate shackle pun.",
         "A muñequera is a sports wristband (DECISIONS 18)."
@@ -3703,7 +3720,9 @@
       },
       "spanish": {
         "preferred": "Taza",
-        "inflections": [],
+        "inflections": [
+          "tacita"
+        ],
         "alternatives": [],
         "unclassified": [
           "Copa"
@@ -3716,7 +3735,8 @@
         ],
         "forward_spanish_forms": [
           "Taza",
-          "Copa"
+          "Copa",
+          "tacita"
         ],
         "excluded_english": [
           {
@@ -4449,6 +4469,13 @@
         "forward_spanish_forms": [
           "Augur",
           "Augures"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bdoes not take a powerful diviner\\b",
+            "reason": "the idiom \"it does not take a diviner\" (no hace falta ser adivino), not the Temple rank Augur.",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Temple rank 8, DEC-0072; \"adivino\" is a fortune teller, augur is the priestly office.",
@@ -4589,6 +4616,13 @@
           "Cajoneras",
           "Cómoda",
           "Cómodas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bopens the drawers\\b",
+            "reason": "Alvuru \"opens the drawers\" of her window to see the statue outdoors (TR_m4_Om_Statue 10): \"abre las cortinas\", not the furniture.",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Cajonera is the container name; Cómoda is the older form kept in prose.",
@@ -5473,6 +5507,13 @@
           "Gestor",
           "Gestores",
           "Gestora"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bfixer\\b",
+            "reason": "a lowercase fixer is one who fixes problems, not the East Empire Company rank \"Gestor\".",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "East Empire Company rank 4, DEC-0072; \"arreglador\" is not a Spanish office.",
@@ -9092,6 +9133,16 @@
             "pattern": "(?i)\\bMaster of (?:Drink|the Kitchen|the Duke's Treasures)\\b",
             "reason": "a castle's household office: jefe de bodega, jefa de cocina, custodio de los tesoros",
             "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "\\bMaster Orando\\b",
+            "reason": "Golsea Orando's \"Master\" is the Dunmer honorific \"serjo\" (DEC-0299), as the other TR lines that name her say, not the Maestro title.",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bmaster of this (?:prison )?edifice\\b|\\bquarter-master\\b",
+            "reason": "the master of a hospital or prison is the official in charge, \"el responsable del edificio\", and a quarter-master the \"intendente\", not the Maestro title.",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -11086,8 +11137,8 @@
             "reason": "\"melting pot\", the figure for a mix of cultures, not the Vasija item."
           },
           {
-            "pattern": "(?i)\\bcooking pot\\b|\\b(?:in|into|within) an? (?:(?:small|large|ample lidded) )?pot\\b|\\bpot (?:on|off) (?:a )?(?:camp)?fire\\b|\\b(?:into|rinse|put) pot\\b|\\bseal the (?:top of the )?pot\\b|\\bthe pot (?:with the salt water|isn't boiling)\\b|\\ba pot of soup\\b",
-            "reason": "a cooking pot, one food is boiled, sealed or stewed in, is an \"olla\", not the Vasija item or the Puchero container."
+            "pattern": "(?i)\\bcooking pot\\b|\\b(?:in|into|within) an? (?:(?:small|large|ample lidded) )?pot\\b|\\bpot (?:on|off) (?:a )?(?:camp)?fire\\b|\\b(?:into|rinse|put) pot\\b|\\bseal the (?:top of the )?pot\\b|\\bthe pot (?:with the salt water|isn't boiling)\\b|\\ba pot of soup\\b|\\blike a pot\\b",
+            "reason": "a cooking pot, one food is boiled, sealed or stewed in, or one a head is likened to, is an \"olla\", not the Vasija item or the Puchero container."
           },
           {
             "pattern": "(?i)\\bthe pot of \\d+ septims\\b|\\b(?:wins the|won that last|into the|sweeten the|skimming the) pot\\b|\\bthe pot's pretty big\\b|\\bpot of (?:ale|ink)\\b",
@@ -11384,7 +11435,9 @@
       },
       "spanish": {
         "preferred": "Saqueador",
-        "inflections": [],
+        "inflections": [
+          "Saqueadora"
+        ],
         "alternatives": [],
         "unclassified": [
           "Saqueadores"
@@ -11397,7 +11450,8 @@
         ],
         "forward_spanish_forms": [
           "Saqueador",
-          "Saqueadores"
+          "Saqueadores",
+          "Saqueadora"
         ]
       },
       "rationale": "Riekling Raider; Riekling Saqueador keeps the head noun first.",
@@ -13955,6 +14009,13 @@
           "el Mecánico",
           "Mecánico",
           "al Mecánico"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\btinkerer\\b",
+            "reason": "a lowercase tinkerer is one who tinkers (a thief with lockpicks), not Sotha Sil's epithet \"el Mecánico\".",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Sotha Sil's short epithet, matching his own \"Rey Mecánico\"; \"Constructor\" is the Builder's word in the Temple shrine literals.",
@@ -14147,6 +14208,13 @@
           "Tabernas",
           "tabernero",
           "tabernera"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:Selvura Ireni|Aro Helseri),? (?:who )?runs the tradehouse\\b|\\bbest tradehouse in Almas Thirr\\b|\\bIndal-ruhn's tradehouse\\b",
+            "reason": "these traders keep shops, not inns: the cells \"Idathren, Selvura Ireni: General Trader\", \"Omaynis, Aro Helseri: Trader\", \"Almas Thirr, Dralas Vando: Trader\" and \"Indal-ruhn, Rolis Hlor: Trader\" have no beds or bar, so \"tienda\".",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Morrowind tradehouses are inns with a counter (beds, drink, a publican and some goods), so tienda misled; cell names, signs and prose all say Taberna de X. \"tienda\" stays for shop and store (\"Casas, tiendas y tabernas\"). Owner's call.",
@@ -36110,7 +36178,7 @@
           "Pergamino de rompecerrojos de Ekash"
         ]
       },
-      "rationale": "Verb+noun coinage like 'Trabapuertas' / 'Rompehechizos' (DEC-0152); effect Open 100. Full title: Pergamino del rompecerrojos de Ekash.",
+      "rationale": "Verb+noun coinage like 'Trabapuertas' / 'Rompehechizos' (DEC-0152); effect Open 100. Full title: Pergamino de rompecerrojos de Ekash.",
       "provenance": "documented",
       "rejected": [
         {
@@ -48264,6 +48332,39 @@
           "topic": "Tesorería Hlaalu",
           "reason": "\"the House Hlaalu Treasury\" is \"la Tesorería Hlaalu\", the natural order prose gives a canton building (DIGEST \"Cells\").",
           "status": "accepted"
+        },
+        {
+          "term_id": "house-hlaalu.faction",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "24209884197727164F",
+          "field": "text",
+          "topic": "Hello",
+          "reason": "an Imperial Legion copy plays the Legion clip tHlo_DM165, \"Recruit and Legionary\" (core 31180275861223512367): \"Recluta y legionaria\", not House Hlaalu; the female twin of 24209884197727164 (twins-keep, DEC-0538)."
+        },
+        {
+          "term_id": "house-hlaalu.faction",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "88054347185113121F",
+          "field": "text",
+          "topic": "Hello",
+          "reason": "an Imperial Legion copy plays the Legion clip tHlo_DM165, \"Recruit and Legionary\" (core 31180275861223512367): \"Recluta y legionaria\", not House Hlaalu; the female twin of 88054347185113121 (twins-keep, DEC-0538)."
+        },
+        {
+          "term_id": "house-hlaalu.faction",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "8824522757428910F",
+          "field": "text",
+          "topic": "Hello",
+          "reason": "an Imperial Legion copy plays the Legion clip tHlo_DM165, \"Recruit and Legionary\" (core 31180275861223512367): \"Recluta y legionaria\", not House Hlaalu; the female twin of 8824522757428910 (twins-keep, DEC-0538)."
         }
       ],
       "legacy_notes": [],

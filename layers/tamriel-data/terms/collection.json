@@ -18786,6 +18786,13 @@
         ],
         "forward_spanish_forms": [
           "Capitán mercader"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bmerchant captain of this ship\\b",
+            "reason": "a ship's merchant captain is the ship's captain, \"la capitana de este barco mercante\", not the Ra-Habi caravan rank.",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A captain among the caravan's merchants; keeps \"Mercader\" from the rank below.",
