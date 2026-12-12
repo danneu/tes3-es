@@ -151,9 +151,8 @@ and 3075012971680616575's "city above" is Old Ebonheart.
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
 on every layer. C25 is open: run live, TD, TR and Factions fail no
-check. It waits on the owner's go, the 29 `SameSex` and 20 voiced lines
-(player-sex split, below), PO6 (Firemoth remover notes), PO10 and PO11
-in game, and PO9.
+check. It waits on the owner's go, PO6 (Firemoth remover notes), PO10
+and PO11 in game, and PO9.
 
 ## Open owner calls
 
@@ -205,18 +204,6 @@ earlier owner call go to the owner.
   "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.
   About 23, "¿Ah, sí?" or "¿Ah, no?", need the owner. Core's spell-allow
   rows Hmph, hmph and Hmpf contradict DEC-0572.
-
-- **Tamriel Rebuilt player-sex split** (owner approved, 2026-12-09).
-  DEV-TD-1, DEV-TR-1 and DEV-TRF-1 and their `split` rows split every
-  candidate of each layer's player-sex-scan; the run writes the twins
-  with `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run
-  per layer. Done on all three, the six-slot lines included (DEC-0827).
-  Still open: 29 TR lines a `SameSex`
-  filter gives to a female player only, whose Spanish is feminine
-  already. Twenty voiced lines (9 TR "ciudadano" greetings, 11 TD Hello
-  lines) play a core clip whose core twin has a Spanish `F` clip; their
-  twins take core's twin text, but `Generator.own_split` puts the twin
-  on the male path, so she hears the masculine clip (DEC-0415 fallback).
 
 - **Copy gate misses extended journal entries**. `tools/mods/copies.py`
   groups journal entries by their whole English

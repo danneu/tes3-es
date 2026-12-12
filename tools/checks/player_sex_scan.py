@@ -23,8 +23,10 @@ exactly one class (`classify`), in this order:
                topic (`sex_paired`);
   candidate    a current twin verdict on an unsplit line: the work left;
   female only  a current twin verdict on a line a `SameSex` filter gives to
-               a female player: fixed in place, not split; the summary
-               lists those ids;
+               a female player: not split, its Spanish feminine in place.
+               The verdict is the record that a reader judged that text,
+               and its hash sends an edited line back to review; the
+               summary lists those ids;
   none         a current none verdict;
   full slots   a current full-slots verdict: the line stays one line, every
                filter slot taken, its published clip speaking for it
@@ -127,7 +129,7 @@ SPLIT = 'already tests PcSex'
 MALE_ONLY = 'male player only (SameSex)'
 VANILLA_PAIR = 'English half of a vanilla PcSex pair'
 CANDIDATE = 'candidate (current twin verdict)'
-FEMALE_ONLY = 'female player only (SameSex), fix in place'
+FEMALE_ONLY = 'female player only (SameSex), feminine in place'
 NONE = 'current none verdict'
 FULL_SLOTS = 'current full-slots verdict'
 UNREVIEWED = 'unreviewed'
@@ -896,7 +898,7 @@ def main(argv: list[str] | None = None) -> int:
     print('  classes: ' + (', '.join(f'{k} {found.classes[k]}' for k in CLASSES
                                      if found.classes[k]) or 'none'))
     if found.female_only:
-        print('  female player only, to fix in place: ' + ', '.join(found.female_only))
+        print('  female player only, feminine in place: ' + ', '.join(found.female_only))
     protected = [c for c in cands if c.protected]
     if protected:
         print('  protected (split needs --allow-protected): '
