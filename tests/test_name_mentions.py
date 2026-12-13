@@ -62,6 +62,18 @@ class IndexTest(unittest.TestCase):
                     generic={"buoyant armiger"}, hidden={("Book", "aarlen lleranoth")})
         self.assertEqual(name_mentions.index([part], set()).entries, {})
 
+    def test_an_unseen_row_hides_only_its_own_layers_record(self) -> None:
+        core = Part("core", [name("Blacklight", "Luz-Negra", record="sign")],
+                    hidden={("Activator", "blacklight")})
+        td = Part("td", [name("Blacklight", "Blacklight", layer="td", record="banner")])
+        self.assertEqual(name_mentions.index([core, td], set()).entries["blacklight"].spanish,
+                         {"Blacklight"})
+        seen = Part("core", [name("Blacklight", "Luz-Negra", record="sign")])
+        hides = Part("td", [name("Blacklight", "Blacklight", layer="td", record="banner")],
+                     hidden={("Activator", "blacklight")})
+        self.assertEqual(name_mentions.index([seen, hides], set()).entries["blacklight"].spanish,
+                         {"Luz-Negra"})
+
     def test_a_later_layer_wins_its_record(self) -> None:
         core = Part("core", [name("Blacklight", "Luz-Negra", record="sign")])
         mod = Part("td", [name("Blacklight", "Blacklight", layer="td", record="sign")])
@@ -135,6 +147,11 @@ class VerdictTest(unittest.TestCase):
                           "residen en Cyrodiil, en el Antiguo Consejo de la capital de Cyrodiil.",
                           record="2")])
         self.assertEqual(misses(run([part])), [("DialogueInfo:1", "Cyrodiil City"), ("DialogueInfo:2", "Cyrodiil City")])
+
+    def test_an_upper_case_heading_is_no_lowered_mention(self) -> None:
+        part = Part("tr", [name("Cyrodiil City", "Ciudad de Cyrodiil")],
+                    [text("CYRODIIL CITY", "Ciudad Imperial, en Cyrodiil.")])
+        self.assertEqual(misses(run([part])), [("DialogueInfo:1", "Cyrodiil City")])
 
     def test_lenient_takes_agreement_short_words_and_cell_order(self) -> None:
         part = Part("core", [name("Battlemage", "Mago de combate"),

@@ -270,20 +270,24 @@ def index(parts: list[Part], lower: set[str]) -> Index:
     """The index of a load order, its root first (`part_of`)."""
     records: dict[tuple[str, str], Name] = {}
     generic: set[str] = set()
-    hidden: set[tuple[str, str]] = set()
     topics: dict[str, str] = {}
     for part in parts:
         generic |= part.generic
-        hidden |= part.hidden
         topics.update(part.topics)
         for name in part.names:
-            records[(name.kind, name.record.casefold())] = name
+            key = (name.kind, name.record.casefold())
+            # A layer's `unseen:` row hides its own record, and so the
+            # ancestor's copy it overrides, but no other layer's record.
+            if (name.kind, " ".join(name.english.split()).casefold()) in part.hidden:
+                records.pop(key, None)
+            else:
+                records[key] = name
     generic.discard("")
     entries: dict[str, Entry] = collections.defaultdict(Entry)
     for name in records.values():
         english = " ".join(name.english.split())
         spanish = " ".join(markers.shown(name.spanish).split())
-        if not english or not spanish or (name.kind, english.casefold()) in hidden:
+        if not english or not spanish:
             continue
         if not proper(english, generic, lower):
             continue
@@ -481,7 +485,10 @@ def lowered(span: str, spellings: set[str]) -> bool:
     """Whether the text writes a word of the name in lower case: then that
     word is a common noun ("the Molag Amur region") and only the words it
     keeps capitalised are the name."""
-    return " ".join(span.split()) not in spellings
+    words = span.split()
+    return any(len(spelling.split()) == len(words) and any(
+        word[:1].islower() and own[:1].isupper()
+        for word, own in zip(words, spelling.split())) for spelling in spellings)
 
 
 def proper_word(word: str, words: list[str]) -> bool:
