@@ -1038,9 +1038,9 @@ Rejected: grouping builds by built text (a built plugin lags the edit being made
 
 ## TOOL-0549. `just changed` lists the text a commit would change (2026-10-28)
 
-Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible text (text fields, Topic ids, interior cell names, script and store literals) that the working tree changes against `ref` (default HEAD) in every layer's plugins, mod stores and ini source: plugin, record, old text, new text. Records are compared per plugin directory, so a move between files is no change. `just precommit` runs `just check-quick` (TOOL-0440) and then `just changed`, ending with a line asking the committer to confirm each listed record is in the owner's request.
+Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible text (text fields, Topic ids, interior cell names, a mod layer's object names, script and store literals) that the working tree changes against `ref` (default HEAD) in each layer's plugins, mod stores, name tables and ini source: plugin, record, old text, new text. A record that moves within one plugin's files is no change. A file it cannot read stops it (exit 2). `just precommit` runs `just check-quick` (TOOL-0440) and `just changed`, then asks the committer to confirm each listed record is in the owner's request.
 
-Why: the owner wants to see side edits before a commit, and an advisory step is easy to skip; `git diff` of the JSON buries a changed line among escapes, ids and moved records.
+Why: the owner wants to see side edits before a commit, and an advisory step is easy to skip; `git diff` of JSON buries a changed line among escapes, ids and moved records.
 
 Rejected: a check gate (a changed text is not a fault); `git diff --word-diff` (no record names, and every moved record shows).
 

@@ -9,9 +9,11 @@ plugins, a mod layer's store, tools/mods/store.py) or its ini source
 text a player can see that changed: the record, the old text and the new.
 A player sees a record's text fields (tools/tree/align.py#texts), a
 Topic's id, the literals of a script
-(tools/tree/literals.py#script_literals), a store's own literals, and a
+(tools/tree/literals.py#script_literals), a store's own literals, a
 cell's shown name, which each layer's cell-names table holds, not its Cell
-record (`table_changes`, plan/261112-1915/D8).
+record (plan/261112-1915/D8), and a mod layer's object names, which its
+names table holds, not its store (`tables`). A file of these it cannot read
+stops the run rather than drop its texts from the list.
 
 Texts are compared per plugin directory (a mod layer's store is one), so a
 record that only moves between the files of one plugin is no change. An
@@ -23,12 +25,12 @@ Output, one block per changed text, then a summary:
       + <new text>        (absent for a removed one)
     changed: N texts in M records against <ref>
 A long text shows only the words around its changes. Exit 0, or 2 when
-git cannot read the ref.
+git cannot read the ref or a file is `Unreadable`.
 """
 from __future__ import annotations
 
 import argparse
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 import difflib
 import json
@@ -200,43 +202,87 @@ def at_ref(root: Path, ref: str, paths: list[str]) -> dict[str, bytes]:
     return out
 
 
-def table_rows(data: bytes | None, name: str) -> dict[str, str]:
-    """English -> Spanish of a cell-names table's bytes, none for an absent
-    one; a row its reader cannot read is left out, as the gate names it."""
-    if data is None:
-        return {}
-    rows, _problems = cell_table.parse(data, name)
-    return {row.english: row.spanish for row in rows}
+class Unreadable(Exception):
+    """A file of a layer's records or name tables that this tool cannot
+    read. It stops the run: skipping the file would hide its texts."""
 
 
-def row_changes(label: str, old: dict[str, str], new: dict[str, str]) -> list[Change]:
-    """Every cell whose shown name differs between two versions of a
-    cell-names table, keyed by its English name."""
-    return [Change(label, ('Cell', '', key), 'name', old.get(key), new.get(key))
+# A row of a table of shown names: the record type (a mod name's kind), the
+# English name.
+RowKey = tuple[str, str]
+Reader = Callable[[bytes, str, str], dict[RowKey, str]]
+
+
+def cell_rows(data: bytes, path: str, _layer: str) -> dict[RowKey, str]:
+    """(Cell, English) -> Spanish of a cell-names table's bytes; a row its
+    reader cannot read is left out, as the gate names it."""
+    rows, _problems = cell_table.parse(data, Path(path).name)
+    return {('Cell', row.english): row.spanish for row in rows}
+
+
+def name_rows(data: bytes, path: str, layer: str) -> dict[RowKey, str]:
+    """(kind, English) -> Spanish of a mod layer's names table's bytes
+    (tools/mods/names.py#parse). The module loads only for a table that
+    changed: its imports cost more than the rest of a run."""
+    from tools.mods import names
+    try:
+        table = names.parse(data.decode('utf-8'), Path(path), layer)
+    except (UnicodeDecodeError, names.NamesError) as error:
+        raise Unreadable(f'{path}: {error}') from error
+    # The row the build takes for each name. A repeat or a row of no kind
+    # is left out: it is a fault the gate names.
+    return {key: row.spanish for key, row in table.by_key.items()}
+
+
+def row_changes(label: str, old: dict[RowKey, str], new: dict[RowKey, str]) -> list[Change]:
+    """Every name that differs between two versions of a table of shown
+    names, keyed by its record type and English name."""
+    return [Change(label, (key[0], '', key[1]), 'name', old.get(key), new.get(key))
             for key in sorted(old.keys() | new.keys()) if old.get(key) != new.get(key)]
 
 
-def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
-    """The shown cell names each layer's cell-names table changes against
-    `ref`: a cell's Spanish name lives there, not in its Cell record, which
-    goes back to English at research/2 roadmap C1 (plan/261112-1915/D8)."""
-    tables = {layer.id: layout.place(layer.id, cell_table.PART).relative_to(layout.root)
-              .as_posix() for layer in layout.ordered()}
-    old = at_ref(root, ref, list(tables.values()))
-    out: list[Change] = []
-    for layer, path in tables.items():
-        before = old.get(path)
-        after = (root / path).read_bytes() if (root / path).is_file() else None
-        if before != after:
-            name = Path(path).name
-            out += row_changes(f'{layer}/{cell_table.PART}', table_rows(before, name),
-                               table_rows(after, name))
+def tables(layout: Tree) -> list[tuple[str, str, str, Reader]]:
+    """(label, path relative to the root, layer, reader) of each table that
+    holds names a player sees in place of its records: every layer's cell
+    names, since a Cell record goes back to English at research/2 roadmap
+    C1 (plan/261112-1915/D8), and a mod layer's object names, which its
+    store does not hold (tools/mods/names.py)."""
+    out: list[tuple[str, str, str, Reader]] = []
+    for layer in layout.ordered():
+        found: list[tuple[str, Reader]] = [(cell_table.PART, cell_rows)]
+        if layer.mod is not None:
+            found.append(('names', name_rows))
+        out += [(f'{layer.id}/{part}',
+                 layout.place(layer.id, part).relative_to(layout.root).as_posix(),
+                 layer.id, reader) for part, reader in found]
     return out
 
 
-def records(data: bytes) -> list[Record]:
-    found = json.loads(data)
-    return found if isinstance(found, list) else []
+def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
+    """The shown names each table (`tables`) changes against `ref`. A table
+    whose bytes did not change is not parsed."""
+    found = tables(layout)
+    old = at_ref(root, ref, [path for _label, path, _layer, _reader in found])
+    out: list[Change] = []
+    for label, path, layer, reader in found:
+        before = old.get(path)
+        after = (root / path).read_bytes() if (root / path).is_file() else None
+        if before != after:
+            out += row_changes(label, {} if before is None else reader(before, path, layer),
+                               {} if after is None else reader(after, path, layer))
+    return out
+
+
+def records(data: bytes, path: str) -> list[Record]:
+    """The records of a plugin or store file; anything but a JSON list of
+    records is `Unreadable`."""
+    try:
+        found = json.loads(data)
+    except ValueError as error:
+        raise Unreadable(f'{path}: {error}') from error
+    if not isinstance(found, list) or not all(isinstance(rec, dict) for rec in found):
+        raise Unreadable(f'{path}: not a list of records')
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -250,12 +296,17 @@ def main(argv: list[str] | None = None) -> int:
         paths = changed_paths(ROOT, args.ref, places)
         old_files = at_ref(ROOT, args.ref, paths)
         cells = table_changes(ROOT, args.ref, layout)
+        old = texts_of(((p, records(data, f'{args.ref}:{p}')) for p, data in old_files.items()),
+                       places)
+        new = texts_of(((p, records((ROOT / p).read_bytes(), p)) for p in paths
+                        if (ROOT / p).is_file()), places)
     except RuntimeError as error:
         print(f'changed: {error or "no such ref " + args.ref}', file=sys.stderr)
         return 2
-    old = texts_of(((p, records(data)) for p, data in old_files.items()), places)
-    new = texts_of(((p, records((ROOT / p).read_bytes())) for p in paths
-                    if (ROOT / p).is_file()), places)
+    except Unreadable as error:
+        print(f'changed: cannot read {error}; fix it, or its texts go unlisted',
+              file=sys.stderr)
+        return 2
     found = changes(old, new) + cells
     for change in found:
         print('\n'.join(change.lines()))

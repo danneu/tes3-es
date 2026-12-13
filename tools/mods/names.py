@@ -223,14 +223,20 @@ def read(layout: Tree, layer: str) -> Table:
     """The layer's rows; a missing file has none. The header line names the
     columns; every field but the note is required."""
     path = layout.place(layer, 'names')
-    table = Table(path, layer=layout.layer(layer).id)
     if not path.is_file():
-        return table
-    header = '# ' + '\t'.join(COLUMNS)
+        return Table(path, layer=layout.layer(layer).id)
     try:
-        lines = path.read_text(encoding='utf-8').splitlines()
+        text = path.read_text(encoding='utf-8')
     except (OSError, UnicodeDecodeError) as error:
         raise NamesError(f'{path.name}: {error}') from error
+    return parse(text, path, layout.layer(layer).id)
+
+
+def parse(text: str, path: Path, layer: str) -> Table:
+    """The rows of a `names` file's text (`read`), named by `path`."""
+    table = Table(path, layer=layer)
+    header = '# ' + '\t'.join(COLUMNS)
+    lines = text.splitlines()
     if not lines or lines[0].rstrip() != header:
         raise NamesError(f'{path.name}: the first line must be {header!r}')
     for number, line in enumerate(lines[1:], 2):

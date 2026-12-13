@@ -289,7 +289,8 @@ en a b="" layer="":
     fi
 
 # Every player-visible text the working tree changes against a git ref
-# (default HEAD), in every layer's plugins and mod stores: record, old, new.
+# (default HEAD), in every layer's plugins, mod stores and name tables:
+# record, old, new.
 # Run it before a commit to see side edits (tools/edit/changed.py).
 changed ref="HEAD":
     @python3 -m tools.edit.changed "{{ref}}"

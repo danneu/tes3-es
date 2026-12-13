@@ -83,8 +83,10 @@ class ChangesTest(unittest.TestCase):
                                [(HELLO, [dict(cell, name='Balmora, Club Consistorial')])]), [])
 
     def test_a_cell_rename_is_one_change_of_its_table_row(self) -> None:
-        old = {'Balmora, Council Club': 'Balmora, Club del Consejo', 'Gone': 'Ido'}
-        new = {'Balmora, Council Club': 'Balmora, Club Consistorial', 'New': 'Nuevo'}
+        old = {('Cell', 'Balmora, Council Club'): 'Balmora, Club del Consejo',
+               ('Cell', 'Gone'): 'Ido'}
+        new = {('Cell', 'Balmora, Council Club'): 'Balmora, Club Consistorial',
+               ('Cell', 'New'): 'Nuevo'}
         self.assertEqual([c.lines() for c in changed.row_changes('core/cell-names', old, new)], [
             ['core/cell-names Cell Balmora, Council Club name',
              '  - Balmora, Club del Consejo', '  + Balmora, Club Consistorial'],
@@ -144,6 +146,35 @@ class GitTest(unittest.TestCase):
         found = changed.table_changes(self.root, 'HEAD', tree)
         self.assertEqual([c.lines() for c in found],
                          [['core/cell-names Cell A name', '  - A uno', '  + A dos']])
+
+    def test_a_mod_layer_name_edit_is_listed_by_layer_kind_and_name(self) -> None:
+        # A mod layer's object names live in its names table, not its store.
+        tree = build(self.root, Declared('core', masters=['M']),
+                     Declared('tamriel-rebuilt', parent='core', mod='TR_Mainland.esm'))
+        table = tree.place('tamriel-rebuilt', 'names')
+        head = '# type\tenglish\tspanish\tnote\n'
+        write(table, head + 'Book\tSupport Pillar\tPilar de soporte\t\n')
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'names')
+        write(table, head + 'Book\tSupport Pillar\tPuntal\t\nWeapon\tAxe\tHacha\t\n')
+        found = changed.table_changes(self.root, 'HEAD', tree)
+        self.assertEqual([c.lines() for c in found], [
+            ['tamriel-rebuilt/names Book Support Pillar name',
+             '  - Pilar de soporte', '  + Puntal'],
+            ['tamriel-rebuilt/names Weapon Axe name', '  + Hacha']])
+
+    def test_a_names_table_it_cannot_read_stops_the_run(self) -> None:
+        tree = build(self.root, Declared('core', masters=['M']),
+                     Declared('tamriel-rebuilt', parent='core', mod='TR_Mainland.esm'))
+        write(tree.place('tamriel-rebuilt', 'names'), 'Book\tA\tB\t\n')
+        with self.assertRaisesRegex(changed.Unreadable, 'names.tsv'):
+            changed.table_changes(self.root, 'HEAD', tree)
+
+    def test_a_store_file_that_is_no_list_of_records_stops_the_run(self) -> None:
+        with self.assertRaisesRegex(changed.Unreadable, 'not a list of records'):
+            changed.records(b'{"type": "Book"}', STORE)
+        with self.assertRaisesRegex(changed.Unreadable, STORE):
+            changed.records(b'[{"type": ', STORE)
 
 
 if __name__ == '__main__':
