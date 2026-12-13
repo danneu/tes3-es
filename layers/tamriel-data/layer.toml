@@ -13,9 +13,6 @@
 #          DEVIATIONS.md (tools/checks/deviations.py); the layers below
 #          take TR and TRF.
 # [mod]    plugin: the English mod's file.
-#          draft: the build emits what it can and reports the rest, the
-#          checks print counts without gating, and no release ships it
-#          (plan/261126-1044/D13, D15). Remove it when every check is at 0.
 #          bundle = false: this layer heads the TR set, which the bundle and
 #          core's checks leave out; Mainland and Factions join it by
 #          ancestry (plan/261126-1044/D5, D13). `just check tamriel-data`
@@ -42,7 +39,6 @@ deviations = "TD"
 [mod]
 plugin = "Tamriel_Data.esm"
 author = "TD Team, traducido por danneu"
-draft = true
 bundle = false
 after = ["pfp"]
 before = ["expansion-delay"]

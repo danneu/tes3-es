@@ -623,7 +623,10 @@ release folder names may change before the first draft.
   - Also gives the TR head's run the errata build and the checks that
     judge it (FU9): since C5 core's run builds and judges the bundle's set's
     erratas alone, so a TR zip would ship none.
-- [ ] C25. feat(mods): the three TR layers leave draft
+- [x] C25. feat(mods): the three TR layers leave draft
+  - PO6, PO9, PO10 and PO11 stay open as release gates of
+    `docs/plans/impl/261210-2200-core-markup-links.md`'s C11 (owner,
+    2026-12-12).
 - [x] C26. fix(layout): judge each install in the order its player loads it
 
 ## Implementation notes

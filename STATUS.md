@@ -72,7 +72,8 @@ use of a topic core splits by master goes where its `split-topics` row
 says (TOOL-0646). A `bundle = false`
 layer heads a set the bundle and core's checks leave out (TOOL-0647), and
 a full release skips each draft and names it (TOOL-0648). The Tamriel_Data, Mainland and Factions
-drafts are in (`layers/tamriel-data/`, `layers/tamriel-rebuilt/`,
+layers are in and live, no longer drafts (C25)
+(`layers/tamriel-data/`, `layers/tamriel-rebuilt/`,
 `layers/tamriel-rebuilt-factions/`): each builds on real data, and
 `just check tamriel-data` checks the set. `just build <layer>` writes
 each refusal to `tmp/<layer>/<plugin>.refused.tsv`. A fresh clone needs,
@@ -150,9 +151,10 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
-on every layer. C25 is open: run live, TD, TR and Factions fail no
-check. It waits on the owner's go, PO6 (Firemoth remover notes), PO10
-and PO11 in game, and PO9.
+on every layer. C25 is done (owner, 2026-12-12): the three layers are
+live, and `just check tamriel-data` passes on them. PO6 (Firemoth
+remover notes), PO9, and PO10 and PO11 in game stay open as release
+gates under the markup-links plan's C11 release.
 
 ## Open owner calls
 

@@ -7,8 +7,8 @@
 # parent   tamriel-data: TR_Mainland masters Tamriel_Data, and the layers
 #          mirror the English master graph (plan/261126-1044/D1, D2).
 # release  the name of the release folder and zip.
-# [mod]    plugin: the English mod's file. draft: as tamriel-data's
-#          (plan/261126-1044/D13). It sits in the TR set by ancestry.
+# [mod]    plugin: the English mod's file. It sits in the TR set by
+#          ancestry (plan/261126-1044/D13).
 
 id = "tamriel-rebuilt"
 parent = "tamriel-data"
@@ -20,4 +20,3 @@ deviations = "TR"
 [mod]
 plugin = "TR_Mainland.esm"
 author = "TR Team, traducido por danneu"
-draft = true

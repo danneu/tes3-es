@@ -6,7 +6,7 @@
 #
 # parent   tamriel-rebuilt: TR_Factions masters TR_Mainland
 #          (plan/261126-1044/D1).
-# [mod]    plugin: the English mod's file. draft: as tamriel-data's.
+# [mod]    plugin: the English mod's file.
 #          in_parent: it ships in Mainland's folder, switched off, as the
 #          English download's optional module (plan/261126-1044/D13); a
 #          rider may sit on a mod layer outside the bundle's set
@@ -21,5 +21,4 @@ deviations = "TRF"
 [mod]
 plugin = "TR_Factions.esp"
 author = "TR Team, traducido por danneu"
-draft = true
 in_parent = true
