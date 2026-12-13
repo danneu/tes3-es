@@ -154,7 +154,10 @@ of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
 on every layer. C25 is done (owner, 2026-12-12): the three layers are
 live, and `just check tamriel-data` passes on them. PO6 (Firemoth
 remover notes), PO9, and PO10 and PO11 in game stay open as release
-gates under the markup-links plan's C11 release.
+gates under the markup-links plan's C11 release. PO9 is measured and
+fails: once TD's run is stale, core's `linkmap` computes the three TR
+games itself, about 155 s more per precommit (the plan's PO9 result).
+Owner call: fix or accept.
 
 ## Open owner calls
 

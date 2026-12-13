@@ -256,6 +256,48 @@ unless an entry says otherwise.
   before and after tooling changes. Record machine, cache state and
   elapsed time. Measure draft TR cost separately. A draft that slows
   the checks of the other layers does not land until that is fixed.
+  - Result (2026-12-12, after C25). Apple M1 Pro, 10 cores, 32 GiB.
+    The machine was not idle: another job's game took 100 to 180% CPU
+    at times, and fseventsd about 100% throughout; one-minute load was
+    5 to 22 at run starts. Each figure is the median of the runs, with
+    the range. "Cold build" starts with no `tmp/` or `out/`, layers in
+    tree order, so each mod builds on a warm parent; "cold checks"
+    starts with every `tmp/*/checks-cache` removed and the builds warm.
+    The operating system's file cache stayed warm throughout.
+  - `just build`, two runs each, cold then warm: core 17.6 s
+    (15.8 to 19.4) and 6.5 (6.0 to 7.0); each bundle mod 13 to 17 s
+    and 2.5 to 3.0, the first of them 23.4 as it aligns core; TD 18.9
+    (18.5 to 19.2) and 2.9 (2.6 to 3.2); Mainland 72.7 (72.5 to 72.8)
+    and 4.0 (3.7 to 4.3); Factions 40.2 (37.4 to 42.9) and 5.5 (5.0 to
+    6.0). TD, Mainland and Factions in a row from clean, 132 s, against
+    C7's 134 s.
+  - `just check-quick tamriel-data`: cold 658.6 s (657.9 to 659.3, two
+    runs), warm 318.3 (304.8 to 329.7, four). C7 had 437 s with core's
+    results warm and 937 s cold. Its warm floor is the linkmap jobs:
+    Factions' `linkmap` 142 to 154 s, Mainland's `linkmap-learnable`
+    134 to 148.
+  - `just precommit`: cold 523.7 s with no TR `below.json` yet (below)
+    and 304.6 after a TD run wrote them; warm 190.9 (162.8 to 212.8, four, each
+    after a TD run). C7 had 128 to 131 s. The rise is not TR's: with
+    the three TR layers removed from the tree, warm is 190.1 (163.1 to
+    217.1, two). Its floor is the 66 jobs that rerun in every warm run,
+    each bundle mod's `linkmap`,
+    `linkmap-learnable` and `phrase-forms` among them: they read core's
+    joined plugins (`tmp/core/<plugin>.json`), which `build` rewrites in
+    every run (`tools/build/outputs.py#plugins`), without waiting for it
+    (`tools/checks/runner.py#after_of`); `phrase-forms` reads
+    `aligned.tsv` from `BESIDE_ALIGN`.
+  - TR's cost to core: core's `linkmap` reads each TR layer's game from
+    its `below.json` (TOOL-0794) and computes it in process when that
+    file cannot vouch. It cannot after any change to what TD's run
+    read: a core record, a tool, the justfile. Then core's `linkmap`
+    takes 229 to 251 s (four runs), against 16 to 19 s with fresh TR
+    files and 29 to 34 s with no TR layers, and it is the run's
+    critical path. Interleaved, warm, the files stale: precommit 345.3 s
+    (332.0 to 358.5) with TR against 190.1 without. So TR slows core's
+    checks by about 155 s after any commit that touches what TD reads,
+    which is most commits. Open: this obligation fails until that is
+    fixed or the owner accepts it (STATUS).
 - PO10. Load the packaged files in OpenMW in both orders of PO2, with
   and without Factions. Compare the surviving dialogue against its
   English source and expected Spanish mapping. Exercise both Lua
