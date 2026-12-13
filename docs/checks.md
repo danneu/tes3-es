@@ -627,7 +627,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `named-sex-keep.tsv` (record as `Type:id`, topic or `-` for a
   book, span, note) for a title that is right: a code name, a ship. span is the exact Spanish judged, and an
   edit of it leaves the row stale.
-- Rule: DEC-0013, DEC-0445, TOOL-XXXX.
+- Rule: DEC-0013, DEC-0445, TOOL-0842.
 
 ### `voice-text`
 
@@ -933,7 +933,7 @@ A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `named-sex`, `phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`,
 `typography`, `glyphs`, `variety`, `notes`, `said`, `script-compile`,
 `merge-order`, `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539,
-TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652, TOOL-XXXX).
+TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652, TOOL-0842).
 Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its

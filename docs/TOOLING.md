@@ -3052,7 +3052,7 @@ Why: `just ctx --layer tamriel-rebuilt` with no tamriel-data build ran 7h39m. `M
 
 Rejected: keeping the failure alone (the run still refused every record, then printed one line per record); building the ancestor on demand (a build is the caller's choice).
 
-## TOOL-XXXX. `named-sex` holds a title before a name to that NPC's sex (2026-12-13)
+## TOOL-0842. `named-sex` holds a title before a name to that NPC's sex (2026-12-13)
 
 Rule: `tools/checks/named_sex.py` gates at 0, on every layer, a title before a name whose sex differs from the NPC the name resolves to along the layer's own load order; an article that disagrees with its title; and, where no NPC resolves, a title the English gives that very name in the other sex. One shared word, a class or rank name and an `unseen:` row name nobody. An English title of the Spanish title's sex, or the same DEC-0013 loan, before the same person drops a finding. `named-sex-keep.tsv` rows pin the span.
 
