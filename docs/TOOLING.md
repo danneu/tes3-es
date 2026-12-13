@@ -3032,7 +3032,7 @@ Rejected: leaving TR out of core's `linkmap` (it would prune a row a TR game nee
 
 Rule: core's `build` waits for `align`, whose English dumps its markup step reads. Every check outside `BESIDE_ALIGN` waits for `align` and the build, and a mod layer's for core's build too. `phrase-forms` waits for every mod layer's `mod-source`. A run's receipt names every job whose output a check read without waiting for it (`tools/checks/runner.py#after_of`, `#remember`).
 
-Why: PO9. 66 jobs reran in every warm run: they read files a job they did not wait for rewrote, so the cache could not vouch. Since C25, a translation layer's keywords read the joined plugins the build rewrites (`tools/links/markup.py#translation_rows`).
+Why: PO9. 66 jobs reran in every warm run: they read files a job they did not wait for rewrote, so the cache could not vouch. Since TOOL-0809, a translation layer's keywords read the joined plugins the build rewrites (`tools/links/markup.py#translation_rows`).
 
 Rejected: a build that skips an unchanged write (a reader's cache still saw an unordered writer, and a changed file raced); a list of the build's readers (a new reader would race unseen).
 

@@ -55,6 +55,30 @@ class ReviewFindingTests(CacheFixture):
                 contextlib.redirect_stdout(io.StringIO()):
             return runner.execute(self.tree, 'core', out, commands, reuse=True, fork=True)
 
+    def test_a_check_names_every_writer_it_did_not_wait_for(self) -> None:
+        # TOOL-XXXB: PO9's receipts named only the first racing writer, so
+        # each missing wait took a run of its own to find.
+        write(self.root / 'tmp' / 'a.txt', 'a\n')
+        write(self.root / 'tmp' / 'b.txt', 'b\n')
+        writer = ('import pathlib, tools\n'
+                  'pathlib.Path("tmp/{0}.txt").write_text("{0}\\n")\n'
+                  'print("{1}")\n')
+        commands = {
+            'glyphs': [sys.executable, '-c', writer.format('a', 'glyphs: 0 problems')],
+            'reasons': [sys.executable, '-c', writer.format('b', 'reasons: 0 problems, 0 rows')],
+            'typecheck': [sys.executable, '-c',
+                          'import pathlib, tools\n'
+                          'pathlib.Path("tmp/a.txt").read_text()\n'
+                          'pathlib.Path("tmp/b.txt").read_text()\n'
+                          'print("typecheck: 0 kind mismatches")\n']}
+        # One at a time, in order: each writer ends before the reader starts.
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(runner, 'workers', lambda: 1):
+            receipt = runner.execute(self.tree, 'core', self.root / 'receipts' / 'race',
+                                     commands, reuse=True)
+        row = next(r for r in receipt['checks'] if r['name'] == 'typecheck')
+        self.assertEqual(row['stored'], 'read tmp/a.txt, which glyphs writes; '
+                                        'read tmp/b.txt, which reasons writes')
+
     def test_a_forked_checks_own_module_is_in_its_key(self) -> None:
         write(self.root / 'fixcheck.py', FIXCHECK)
         first = self.row(self.run_forked())
