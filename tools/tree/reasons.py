@@ -67,6 +67,8 @@ KEEPS: dict[str, KeepShape | None] = {
     'speaker-sex-keep': KeepShape((0,), topic_column=1, rtype=INFO),
     # `Type:id` names the record; a book's row has no topic (`-`).
     'named-sex-keep': KeepShape((0,)),
+    # A `record` row names its text as `Type:id`; a `sense` row (`-`) none.
+    'name-mentions-keep': KeepShape((1,)),
     'link-keep': KeepShape((0,), topic_column=1, rtype=INFO),
     'voice-text-keep': KeepShape((0,), rtype=INFO),
     'dupes-keep': KeepShape((2,), topic_column=1, rtype=INFO),

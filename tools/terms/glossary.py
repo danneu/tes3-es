@@ -93,6 +93,7 @@ from tools.edit import sentence_case
 from tools.layout import Tree, tree as layout_tree
 from tools.tree import keeps, markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
+from tools.terms import name_mentions
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Reservation, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
@@ -413,6 +414,9 @@ class CheckReport:
     stale_case_rows: list[sentence_case.NameRow] = field(default_factory=list)
     # A mod layer's `shared-names-keep` rows that excuse nothing (`shared_spanish`).
     stale_kept: list[keeps.Row] = field(default_factory=list)
+    # The name mentions (`tools/terms/name_mentions.py`): report-only, so
+    # neither their findings nor their stale keep rows count in `stale`.
+    mentions: name_mentions.Report | None = None
 
     def stale(self) -> int:
         return (len(self.stale_exceptions) + len(self.stale_rules) + len(self.stale_case_rows)
@@ -1099,21 +1103,40 @@ def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.K
     return findings, kept.stale(used)
 
 
-def names_below(layout: Tree, layer: str) -> list[AlignedRow]:
-    """The name rows of a mod layer's ancestors, nearest first: each mod
-    ancestor's own (`mod_rows`), then its translation layer's aligned table.
-    A tree not aligned yet has no such table; the check runner aligns before
-    any mod layer's lint (tools/checks/runner.py)."""
-    rows: list[AlignedRow] = []
+def rows_below(layout: Tree, layer: str) -> list[tuple[str, list[AlignedRow]]]:
+    """The rows of a mod layer's ancestors as (layer, rows), nearest first:
+    each mod ancestor's own (`mod_rows`), then its translation layer's
+    aligned table. A tree not aligned yet has no such table; the check
+    runner aligns before any mod layer's lint (tools/checks/runner.py)."""
+    out: list[tuple[str, list[AlignedRow]]] = []
     for item in reversed(layout.ancestry(layout.layer(layer).parent)):
         if item.mod is not None:
-            rows += [row for row in mod_rows(layout, item.id) if row["field"] == "name"]
+            out.append((item.id, mod_rows(layout, item.id)))
         else:
             path = layout.aligned(item.id)
             if path.is_file():
-                rows += [row for row in read_aligned(path) if row["field"] == "name"]
+                out.append((item.id, list(read_aligned(path))))
             break
-    return rows
+    return out
+
+
+def names_below(layout: Tree, layer: str,
+                below: list[tuple[str, list[AlignedRow]]] | None = None) -> list[AlignedRow]:
+    """The name rows of a mod layer's ancestors, nearest first (`rows_below`)."""
+    return [row for _layer, rows in (rows_below(layout, layer) if below is None else below)
+            for row in rows if row["field"] == "name"]
+
+
+def mention_report(store: Store, layer: str, rows: list[AlignedRow],
+                   below: list[tuple[str, list[AlignedRow]]]) -> name_mentions.Report:
+    """The layer's name mentions (`tools/terms/name_mentions.py`): its own
+    rows and its ancestors' (`rows_below`, nearest first)."""
+    layout = store.layout
+    parts = [name_mentions.part_of(layout, item, item_rows)
+             for item, item_rows in reversed(below)]
+    parts.append(name_mentions.part_of(layout, layer, rows))
+    keep = name_mentions.read_keep(str(layout.place(layer, "name-mentions-keep")))
+    return name_mentions.run(parts, name_mentions.term_forms(store, layer), keep)
 
 
 def check(aligned: str | None = None, explain: bool = False,
@@ -1130,15 +1153,20 @@ def check(aligned: str | None = None, explain: bool = False,
                          mod_masters(store, layer), {layer})
         kept = keeps.read(str(store.layout.place(layer, "shared-names-keep")),
                           SHARED_KEEP_COLUMNS, pinned=SHARED_KEEP_PINNED)
+        below = rows_below(store.layout, layer)
         shared, report.stale_kept = shared_spanish(
-            [row for row in rows if row["field"] == "name"], names_below(store.layout, layer), kept)
+            [row for row in rows if row["field"] == "name"],
+            names_below(store.layout, layer, below), kept)
         report.findings += shared
+        report.mentions = mention_report(store, layer, rows, below)
     else:
         rows = list(read_aligned(aligned or store.layout.aligned(layer)))
+        report_rows = rows
         masters = master_texts(source for row in rows for source in row["en_sources"])
         widths = load_widths(store.layout, rows)
         rows += l10n_rows(store.layout, {row["layer"] for row in rows})
         report = analyze(store, rows, widths, masters)
+        report.mentions = mention_report(store, store.layout.layer(layer).id, report_rows, [])
         if store.layout.layer(layer).id == store.layout.root_id:
             from tools.terms import ledger
             found = ledger.check(store.layout, {key: term.definition
@@ -1179,6 +1207,13 @@ def check(aligned: str | None = None, explain: bool = False,
           f"{report.rule_allowances} allowed by sense rules, "
           f"{report.stale()} stale, {len(report.absent)} absent forms, "
           f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
+    if report.mentions is not None:
+        for mention in report.mentions.mentions:
+            if mention.status == "miss" or explain:
+                print(mention.line(), file=sys.stderr)
+        for kept_row in report.mentions.stale:
+            print(kept_row.stale_line(name_mentions.LABEL), file=sys.stderr)
+        print(report.mentions.summary(), file=sys.stderr)
     shapes = collections.Counter(item.term_id for item in report.findings
                                  if item.direction == "shape")
     print(f'check: {shapes[ELIDED_DE_ID]} names with "d" for "de", '

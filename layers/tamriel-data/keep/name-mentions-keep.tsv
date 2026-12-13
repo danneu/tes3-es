@@ -1,0 +1,20 @@
+# Names in prose that rightly differ from their record's Spanish name, or a
+# name in another sense (tools/terms/name_mentions.py). A sense row's record is
+# `-` and its pin a Python pattern the text's English matches; a record row's
+# pin is the Spanish the record gives the name now, so a rename stales it.
+# kind	record	english	pin	note
+sense	-	Tart	Tart tongued	An adjective ("sharp-tongued"), not the food "Tarta".
+sense	-	Note To Self	Note to Self\s+Must buy more forks	Erna's scroll sc_erna01 heads her own note "Nota para mí misma"; TD's book "Recordatorio" is another note.
+record	Book:T_Bk_ConfessionsAndResortTR	Confessions and Last Resort	Confesiones y último recurso	The heading is the longer "Final Confessions and Last Resort", "Confesiones finales y último recurso".
+record	Book:T_Bk_OrdoClassisNorthSHOTN	East Navy	Armada del Este	The book is the North Navy's, and the four posts in Skyrim are North Navy posts; the English "East Navy" slips (DEC-0058).
+record	Book:T_Bk_ProperLockDesignPC	Proper Lock Design	Diseño correcto de cerraduras	The heading is the full title, "Proper Lock Design and Construction".
+record	Book:T_Bk_TelvanniConstructionTR	Guide to Telvanni Construction	Guía de construcción Telvanni	The heading is the longer "Basic Guide to Telvanni Construction", "Guía básica de construcción Telvanni".
+record	Book:T_News_AbMonitor_01	NAVY PATROL ATTACKED	ATAQUE A UNA PATRULLA DE LA ARMADA	The headline is the longer "NAVY PATROL ATTACKED, CAPTAIN KILLED", which the Spanish recasts as one headline.
+record	DialogueInfo:24209884197727164F	House Hlaalu	Casa Hlaalu	A voiced twin says its clip's words, core's "Recruit and Legionary" (DEC-0538), not its text's English.
+record	DialogueInfo:88054347185113121F	House Hlaalu	Casa Hlaalu	A voiced twin says its clip's words, core's "Recruit and Legionary" (DEC-0538), not its text's English.
+record	DialogueInfo:8824522757428910F	House Hlaalu	Casa Hlaalu	A voiced twin says its clip's words, core's "Recruit and Legionary" (DEC-0538), not its text's English.
+record	Book:bk_bartendersguide	Skyrim Ice	Hielo de Skyrim	Core's "hielo puro de Skyrim" renders "pure Skyrim Ice": the name with the English adjective inside it.
+record	Book:bk_bartendersguide_01	Skyrim Ice	Hielo de Skyrim	Core's "hielo puro de Skyrim" renders "pure Skyrim Ice": the name with the English adjective inside it.
+record	Book:bk_custom_armor	Ebony Helm	Casco de ébano	Core's armorer lists core's helm, "Casco integral de ébano" (ebony_closed_helm), not TD's.
+record	Book:bk_poisonsong5	House Indoril	Casa Indoril	"Raised after the War as House Indoril" is "como un Indoril": one of the house, not the house's name.
+record	DialogueInfo:541957932461430658	Cure Disease	Curar enfermedad	Core's shrines cure diseases as a service; the line names no spell of TD's.

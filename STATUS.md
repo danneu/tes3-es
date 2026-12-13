@@ -160,6 +160,19 @@ earlier owner call go to the owner.
   untranslated names. Revisit at the project's end. Cell, path grid,
   Region and cell-setting records are excepted: they are deleted
   (DEC-0634); none was a no-op before C1, so the count holds.
+- **Cross-layer place names in core prose** (owner, 2026-12-13;
+  TOOL-XXXX). `lint` name mentions on tamriel-data report core's
+  "heredero de Fuego-Vigía" (Book bk_InvocationOfAzura) and "cerca de
+  Luz-Negra" (DialogueInfo 288663578786817540) against TD's signs and books
+  "Firewatch" and "Blacklight". DEC-0769 keeps settlement names and also
+  has core keep its upstream's choices, so the two rules disagree here.
+  Either core takes the mods' names, or tamriel-data's
+  `name-mentions-keep.tsv` takes two rows.
+- **Gate the name mentions** (orchestrator; TOOL-XXXX). They report
+  without failing; `docs/checks.md#lint` says what gating takes. Left
+  besides the call above: TR's FrorkLetter "hidromiel nórdico" against
+  core's "Aguamiel nórdico" (TD's books say "hidromiel" 11 times, the rest
+  of the corpus "aguamiel"), and a review of the lenient passes.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if

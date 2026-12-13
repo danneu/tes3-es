@@ -27,6 +27,7 @@ columns and the column a `*` may stand in:
     unseen-keep               script, code, note          (pinned code)
     hold-keep                 script, code, note          (pinned code)
     shared-names-keep         family, spanish, english, note  (pinned english)
+    name-mentions-keep        kind, record, english, pin, note  (pinned pin)
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (the ratchet, read by

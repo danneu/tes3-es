@@ -1,0 +1,45 @@
+# Names in prose that rightly differ from their record's Spanish name, or a
+# name in another sense (tools/terms/name_mentions.py). A sense row's record is
+# `-` and its pin a Python pattern the text's English matches; a record row's
+# pin is the Spanish the record gives the name now, so a rename stales it.
+# kind	record	english	pin	note
+sense	-	Moonshadow	Moonshadow	In prose Moonshadow is Azura's realm, "Sombra de la Luna", not the spell "Sombra lunar".
+sense	-	Icebreaker	Icebreaker, still operative|Cracking Icebreaker	Icebreaker the Nivalis keep, which stays English (DEC-0769), not the weapon "Rompehielo".
+sense	-	Note to Self	Note to Self\s+Must buy more forks	Erna's scroll sc_erna01 heads her own note "Nota para mí misma"; TR's book "Recordatorio" is another note.
+record	Book:TR_i2_238_bk_scrollledger	Elemental Burst	Explosión elemental	The ledger names core's scroll sc_elementalburstshock, "Pergamino de explosión: electricidad", not the spell.
+record	Book:TR_m0_Firemoth_IC	Evil Eye	Mal de ojo	Developer credits: "Evil Eye" is an author's handle.
+record	Book:TR_m0_Firemoth_PlayerHome	Evil Eye	Mal de ojo	Developer credits: "Evil Eye" is an author's handle.
+record	Book:TR_m1_FW_RL_ShippingLog01	Tuition and Fees	Matrícula y cuotas	The English heading is a copy slip: the book is the Runners' League shipping log its text describes, and its Spanish heading says so.
+record	Book:TR_m1_FW_RL_ShippingLog02	Tuition and Fees	Matrícula y cuotas	The English heading is a copy slip: the book is the Runners' League shipping log its text describes, and its Spanish heading says so.
+record	Book:TR_m3_MARK_q_A7_DiremScript	Tahvel, Egg Mine	Tahvel, Mina de Huevos	A developer marker book: its text keeps the editor's English.
+record	Book:TR_m3_MARK_q_A7_DiremScript	Tahvel, Iron Mine	Tahvel, Mina de Hierro	A developer marker book: its text keeps the editor's English.
+record	Book:TR_m3_oe_sewerstashnote	Hands Off	Manos quietas	"HANDS OFF! THIS IS MY STASH" is a shouted warning, not the title of TD's book.
+record	Book:TR_m3_TEMTrem_captainbook	Captain's Log	Bitácora del capitán	Each entry's heading takes the ship's-log formula "Diario de a bordo: día N"; the book's title is the record's.
+record	Book:TR_m4_AndothDweRuinBook01	Proper Lock Design	Diseño correcto de cerraduras	The heading is the full title, "Proper Lock Design and Construction".
+record	Book:TR_m7_HH_Raran2_Schedule	Shift Schedule	Turnos de guardia	The heading of the "Warehouse Schedule", not the Second Family guards' book "Shift Schedule".
+record	Book:TR_m7_Hlaalu2_Note_02	Cleaning Schedule	Horario de limpieza	The heading is "Weekly Cleaning Schedule", "horario semanal de limpieza".
+record	DialogueInfo:302750272311323401	Reliquary of St. Nerevar	Relicario de San Nerevar	The line names the longer "Reliquary of St. Nerevar's Shield-Companion".
+record	DialogueInfo:18726145142580512717	Fortuna	Fortuna	Its topic, "bóveda del Fortuna", names the casino; "dentro del casino" does not mislead.
+record	DialogueInfo:942323648830116598	Fortuna	Fortuna	Its topic, "deuda del casino", says which casino; "ese casino" does not mislead.
+record	DialogueInfo:942323648830116598F	Fortuna	Fortuna	Its topic, "deuda del casino", says which casino; "ese casino" does not mislead.
+record	DialogueInfo:13201191432409432508	Enamor Dayn	Enamor Dayn	A greeting said in Enamor Dayn itself; its topic names the town, and "nuestro pueblo" does not mislead.
+record	DialogueInfo:14291363751813717874	Enamor Dayn	Enamor Dayn	The answer to the topic "Enamor Dayn": the topic is its subject.
+record	DialogueInfo:18143530099464473379	Enamor Dayn	Enamor Dayn	The answer to the topic "Enamor Dayn": the topic is its subject.
+record	DialogueInfo:13369128482544522326	Shade of Moraelyn	Sombra de Moraelyn	"una sombra del mismísimo Moraelyn" renders "a Shade of Moraelyn himself"; the names row's note says why "sombra".
+record	DialogueInfo:170916836237321778	Raleth	Raleth	See the record's _note: the attacker is Rathes Falveno (DEC-0058).
+record	DialogueInfo:170916836237321778F	Raleth	Raleth	See the _note of 170916836237321778: the attacker is Rathes Falveno (DEC-0058).
+record	DialogueInfo:28100187761991530796	Guild of Fighters	Gremio de Luchadores	"el Gremio" names the guild once its name is clear (DIGEST "Capitals kept").
+record	DialogueInfo:36763744710420396	Faithkeeper	Guardafé	The answer to the topic "Guardafé": the topic is its subject.
+record	DialogueInfo:7277668415422147	Faithkeeper	Guardafé	The answer to the topic "Guardafé": the topic is its subject.
+record	DialogueInfo:32093318143015919092	On Morrowind	Sobre Morrowind	"On Morrowind's mainland" starts a sentence; it names no book.
+record	DialogueInfo:53549357202129602	On Morrowind	Sobre Morrowind	"On Morrowind's mainland" starts a sentence; it names no book.
+record	DialogueInfo:250842140073983107	Marana Saruthi	Marana Saruthi	The topic names her; "por que esté a salvo ... ella" refers to her by pronoun.
+record	DialogueInfo:2272771851618114927	Milara Furam	Milara Furam	See the record's _note: the priest is Milara Orvayn.
+record	DialogueInfo:20299304201678820622	Master's Alembic	Alambique de maestro	"Master's Alembic and Retort" is "un alambique y una retorta de maestro": the two apparatus share "de maestro".
+record	DialogueInfo:5861305216247717	Imperial Legion	Legión Imperial	"la Legión" inside the topic "tropas de la Legión en Ussiran".
+record	Book:bookskill_hand to hand1	Killing Blow	Golpe mortífero	The myth's "his Killing Blow" is a blow, not TR's spell.
+record	DialogueInfo:1097729809299613143	Restless Spirit	Espíritu inquieto	Core's quest title names Julielle Aumine's ghost, not TR's creature TR_m7_LA6_VT_ghost.
+record	DialogueInfo:1186614086286601156	Restless Spirit	Espíritu inquieto	Core's quest title names Julielle Aumine's ghost, not TR's creature TR_m7_LA6_VT_ghost.
+record	DialogueInfo:16610107822997720184	Coded Message	Mensaje cifrado	Core's quest HT_FyrMessage names Galos Mathendis's coded message to Divayth Fyr, not TR's book.
+record	Book:T_Bk_LichdomTrapEscapeOpenTR	Lichdom	Condición de liche	TD's book speaks of the state of being a lich, not TR's spell.
+record	Book:T_Bk_LichdomTrapEscapeTR	Lichdom	Condición de liche	TD's book speaks of the state of being a lich, not TR's spell.

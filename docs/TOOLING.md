@@ -3059,3 +3059,12 @@ Rule: `tools/checks/named_sex.py` gates at 0, on every layer, a title before a n
 Why: "el monje An-Deesei" and "la consejera Redoran Garisa Llethri" shipped; no check read a named person's sex.
 
 Rejected: a part of `speaker-sex` (it judges reachable speakers, skips books, and its keep rows excuse a whole line); single-word matches (the wrong person in most hits); titles with no name (quest state decides who holds the office).
+
+## TOOL-XXXX. `lint` reports a record's name in prose that its Spanish lacks (2026-12-13)
+
+Rule: `lint` derives a name per English record name and `cell-names` row along the layer's load order (`tools/terms/name_mentions.py`), apart from the term store, and reports, without failing, a dialogue line or book whose English mentions it (case-insensitively, longest first) and whose Spanish holds no form of it. A mod layer's run also judges its ancestors' prose against names only it gives. `name-mentions-keep.tsv` holds sense and record rows, a record row pinned to the name's current Spanish.
+
+Why: DEC-0052 had no check; "Pata-Corta", "Grandes Religiones" and "La oda de Shezarr" shipped.
+
+Rejected: a new tool (it would read lint's texts again); terms per name (no term object to hold sense rules); gating at once (lenient passes need review first).
+

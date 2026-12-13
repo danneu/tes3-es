@@ -100,12 +100,25 @@ and **Rule** (the log entry that holds the why).
   English matches, though the text holds an accepted form. On the root
   layer, the legacy term ledger must still match its archive and name live
   terms that keep each row's English and note (`tools/terms/ledger.py`).
+  Name mentions (`tools/terms/name_mentions.py`), report-only: a record's
+  name in the layer's dialogue lines and books whose Spanish holds none of
+  its forms, the names those of the layer's load order; a mod layer's run
+  also judges its ancestors' prose against names only it gives ("an
+  ancestor's prose renders this name row otherwise").
 - Report: `just lint <layer> --explain` prints why each finding fires; on a
   mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
+  The name mentions print one `name-mentions: miss` line each and a
+  `name-mentions:` summary with their count and time, on stderr; they never
+  fail the run. `--explain` adds the `lenient` passes. To gate them, the
+  runner's `lint` metrics (`tools/checks/runner.py#metrics`) would count the
+  misses and stale keep rows from that summary, and the layers' keep files
+  would first take a row, or the text a fix, for each miss and lenient pass
+  left; the cross-layer misses wait on the owner.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
   fields to the glossary form. Read `just term <form>` first. A mod layer's
   text is fixed through `just batch-apply --layer`, a name in its `names`
-  table.
+  table. A name mention: the text, or the record's name where the record
+  holds the slip (DEC-0052).
 - Keep: an entry in the term's `exceptions` array in
   `layers/<layer>/terms/collection.json` (term, direction, record, field,
   topic), or a sense rule (`matching.excluded_english`) for a whole class;
@@ -126,8 +139,14 @@ and **Rule** (the log entry that holds the why).
   Names that share their Spanish on purpose take a
   `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
   group's English joined by ` | `, note), pinned to that English.
+  A name mention that is no fault takes a
+  `layers/<layer>/keep/name-mentions-keep.tsv` row (kind, record, english,
+  pin, note): `sense` with record `-` and a Python pattern the English
+  matches for a name in another sense, or `record` with the text as
+  `Type:id` and the name's Spanish as the miss prints it, so a rename
+  leaves the row stale.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822.
+  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822, TOOL-XXXX.
 
 ### `cell-names`
 

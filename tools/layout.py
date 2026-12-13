@@ -107,6 +107,9 @@ PARTS: dict[str, Part] = {
     'speaker-sex-keep': Part('keep/speaker-sex-keep.tsv'),
     # Titles before a name whose sex is no fault (tools/checks/named_sex.py).
     'named-sex-keep': Part('keep/named-sex-keep.tsv'),
+    # Names in prose that rightly differ from their record's, or another
+    # sense of the name (tools/terms/name_mentions.py).
+    'name-mentions-keep': Part('keep/name-mentions-keep.tsv'),
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
     'voice-text-keep': Part('keep/voice-text-keep.tsv'),
