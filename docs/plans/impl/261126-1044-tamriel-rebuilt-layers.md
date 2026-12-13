@@ -296,8 +296,35 @@ unless an entry says otherwise.
     critical path. Interleaved, warm, the files stale: precommit 345.3 s
     (332.0 to 358.5) with TR against 190.1 without. So TR slows core's
     checks by about 155 s after any commit that touches what TD reads,
-    which is most commits. Open: this obligation fails until that is
-    fixed or the owner accepts it (STATUS).
+    which is most commits.
+  - Fix (2026-12-12). Core's run writes the three TR games itself, one
+    `linkmap-below` job each, all at once, and its `linkmap` reads their
+    files (TOOL-XXXA). Core's build waits for `align`, every other check
+    for both, a mod layer's for core's build too, and `phrase-forms` for
+    every `mod-source` (TOOL-XXXB). The English voice cache keys each
+    dump by its resolved path, and a mod's `voice-text` waits for core's
+    `box-says` (TOOL-XXXC). Measured on this machine, interleaved, master
+    (f9694655) against the fix, two rounds of three cycles, each cycle a
+    one-note edit of a core line, then a precommit on each tree
+    ("changed"), then another with nothing changed ("warm"); one-minute
+    load 3.4 to 8.5 at each start but one (22.9):
+
+    | precommit | master | fix |
+    |---|---|---|
+    | changed | 318.1 s (286.8 to 350.2) | 232.5 s (187.5 to 260.1) |
+    | warm | 276.6 s (269.4 to 307.5) | 31.4 s (29.9 to 36.6) |
+
+    Core's `linkmap` takes 15 to 21 s in a changed run, against 197 to
+    237 s on master. The TR-games jobs (about 92 to 169 s each) are now
+    a changed run's critical path. Jobs that ran in a warm run: 34 to 35
+    on master, every bundle mod's `linkmap`, `linkmap-learnable` and
+    core's `linkmap` among them ("read tmp/core/Bloodmoon (es).json, which
+    build writes", "changed while the check ran"); 8 with the fix: `build`
+    and `align`, whose entries the changed run could not store, the three
+    TR-games jobs, core's `linkmap` (it keys on the stat of
+    `tmp/core/aligned.ids.tsv`, which `align` rewrites), and `digest` and
+    `cites`, which fail on the new entries' placeholder numbers. A second
+    run with nothing changed ran only those two, in 13.7 s. Done.
 - PO10. Load the packaged files in OpenMW in both orders of PO2, with
   and without Factions. Compare the surviving dialogue against its
   English source and expected Spanish mapping. Exercise both Lua
