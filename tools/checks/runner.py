@@ -2536,6 +2536,11 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                                          pool.outputs.get(name), hashes.file)
             if isinstance(found[name], cache.Manifest):
                 written[name] = found[name].outputs
+            else:
+                # A writer that cannot vouch for itself still wrote: what
+                # it left at its end (TOOL-XXXB).
+                written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
+                                 if sha is not None}
     # A check waits for its jobs' own jobs too, so it never overlaps them.
     after = {job.name: set(job.after) for job in jobs}
     for name in after:

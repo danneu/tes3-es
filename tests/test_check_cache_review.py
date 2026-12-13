@@ -79,6 +79,28 @@ class ReviewFindingTests(CacheFixture):
         self.assertEqual(row['stored'], 'read tmp/a.txt, which glyphs writes; '
                                         'read tmp/b.txt, which reasons writes')
 
+    def test_a_writer_that_cannot_vouch_still_counts_as_one(self) -> None:
+        # TOOL-XXXB: a writer whose own trace cannot vouch (it read and
+        # then rewrote its file, as `box-says` did) still wrote what the
+        # reader read.
+        write(self.root / 'tmp' / 'a.txt', 'a\n')
+        commands = {
+            'glyphs': [sys.executable, '-c',
+                       'import pathlib, tools\n'
+                       'path = pathlib.Path("tmp/a.txt")\n'
+                       'path.write_text(path.read_text())\n'
+                       'print("glyphs: 0 problems")\n'],
+            'typecheck': [sys.executable, '-c',
+                          'import pathlib, tools\n'
+                          'pathlib.Path("tmp/a.txt").read_text()\n'
+                          'print("typecheck: 0 kind mismatches")\n']}
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(runner, 'workers', lambda: 1):
+            receipt = runner.execute(self.tree, 'core', self.root / 'receipts' / 'race',
+                                     commands, reuse=True)
+        rows = {r['name']: r for r in receipt['checks']}
+        self.assertEqual(rows['glyphs']['stored'], 'read and then rewrote tmp/a.txt')
+        self.assertEqual(rows['typecheck']['stored'], 'read tmp/a.txt, which glyphs writes')
+
     def test_a_forked_checks_own_module_is_in_its_key(self) -> None:
         write(self.root / 'fixcheck.py', FIXCHECK)
         first = self.row(self.run_forked())
