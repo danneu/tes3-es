@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 from typing import Any
+from unittest import mock
 
 from fixture_layers import Declared, build, write
 
@@ -169,6 +170,19 @@ class GitTest(unittest.TestCase):
         write(tree.place('tamriel-rebuilt', 'names'), 'Book\tA\tB\t\n')
         with self.assertRaisesRegex(changed.Unreadable, 'names.tsv'):
             changed.table_changes(self.root, 'HEAD', tree)
+
+    def test_a_cell_table_the_build_would_refuse_stops_the_run(self) -> None:
+        with self.assertRaisesRegex(changed.Unreadable, 'not UTF-8'):
+            changed.cell_rows(bytes([255]), 'core/tables/cell-names.tsv', 'core')
+        with self.assertRaisesRegex(changed.Unreadable, 'empty field'):
+            changed.cell_rows(b'A\t\n', 'core/tables/cell-names.tsv', 'core')
+
+    def test_a_file_it_cannot_open_stops_the_run(self) -> None:
+        (self.root / 'dir.json').mkdir()
+        with mock.patch.object(Path, 'is_file', return_value=True), \
+                self.assertRaisesRegex(changed.Unreadable, 'dir.json'):
+            changed.current(self.root, 'dir.json')
+        self.assertIsNone(changed.current(self.root, 'absent.json'))
 
     def test_a_store_file_that_is_no_list_of_records_stops_the_run(self) -> None:
         with self.assertRaisesRegex(changed.Unreadable, 'not a list of records'):

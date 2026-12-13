@@ -214,9 +214,12 @@ Reader = Callable[[bytes, str, str], dict[RowKey, str]]
 
 
 def cell_rows(data: bytes, path: str, _layer: str) -> dict[RowKey, str]:
-    """(Cell, English) -> Spanish of a cell-names table's bytes; a row its
-    reader cannot read is left out, as the gate names it."""
-    rows, _problems = cell_table.parse(data, Path(path).name)
+    """(Cell, English) -> Spanish of a cell-names table's bytes. A table with
+    any problem is `Unreadable`, as the build refuses it
+    (tools/tree/cell_table.py#read)."""
+    rows, problems = cell_table.parse(data, Path(path).name)
+    if problems:
+        raise Unreadable(f'{path}: ' + '; '.join(problem.line() for problem in problems))
     return {('Cell', row.english): row.spanish for row in rows}
 
 
@@ -258,6 +261,17 @@ def tables(layout: Tree) -> list[tuple[str, str, str, Reader]]:
     return out
 
 
+def current(root: Path, path: str) -> bytes | None:
+    """A file's bytes in the working tree, None when it is absent; a file
+    that exists but cannot be read is `Unreadable`."""
+    if not (root / path).is_file():
+        return None
+    try:
+        return (root / path).read_bytes()
+    except OSError as error:
+        raise Unreadable(f'{path}: {error.strerror or error}') from error
+
+
 def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
     """The shown names each table (`tables`) changes against `ref`. A table
     whose bytes did not change is not parsed."""
@@ -266,7 +280,7 @@ def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
     out: list[Change] = []
     for label, path, layer, reader in found:
         before = old.get(path)
-        after = (root / path).read_bytes() if (root / path).is_file() else None
+        after = current(root, path)
         if before != after:
             out += row_changes(label, {} if before is None else reader(before, path, layer),
                                {} if after is None else reader(after, path, layer))
@@ -298,8 +312,9 @@ def main(argv: list[str] | None = None) -> int:
         cells = table_changes(ROOT, args.ref, layout)
         old = texts_of(((p, records(data, f'{args.ref}:{p}')) for p, data in old_files.items()),
                        places)
-        new = texts_of(((p, records((ROOT / p).read_bytes(), p)) for p in paths
-                        if (ROOT / p).is_file()), places)
+        now = {p: current(ROOT, p) for p in paths}
+        new = texts_of(((p, records(data, p)) for p, data in now.items() if data is not None),
+                       places)
     except RuntimeError as error:
         print(f'changed: {error or "no such ref " + args.ref}', file=sys.stderr)
         return 2
