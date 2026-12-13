@@ -24543,6 +24543,130 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "cyrodiil-city.place",
+      "english": {
+        "canonical": "Cyrodiil City",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial City, the capital of Cyrodiil, by its other English name; never the province. Core's topic \"Unrest in Cyrodiil City\" (\"Intranquilidad en Cyrodiil\") is a shipped id and stays."
+      },
+      "spanish": {
+        "preferred": "Ciudad de Cyrodiil",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cyrodiil City"
+        ],
+        "forward_spanish_forms": [
+          "Ciudad de Cyrodiil"
+        ]
+      },
+      "rationale": "\"City\" is the generic word, translated around the proper part (DEC-0769); TD's signposts (names.tsv) and TD's and TR's books already name it so, and a name cited in prose follows its record's name (DEC-0052).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la capital de Cyrodiil",
+          "reason": "describes the city but does not name it, against the signs and books"
+        },
+        {
+          "form": "Ciudad Imperial",
+          "reason": "the English chose its second name on purpose; that is the term imperial-city.place for \"Imperial City\""
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769",
+        "DEC-0052"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1075232931470830644",
+          "field": "text",
+          "topic": "influencia hlaalu",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "2988828771723613377",
+          "field": "text",
+          "topic": "últimos rumores",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "11461215122403913026",
+          "field": "text",
+          "topic": "últimos rumores",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "20079213942195314225",
+          "field": "text",
+          "topic": "arlo ajaxus",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1473425349380613655",
+          "field": "text",
+          "topic": "trasfondo",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "18070323303078826699",
+          "field": "text",
+          "topic": "imperio",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        },
+        {
+          "term_id": "cyrodiil-city.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "11963129493098312559",
+          "field": "text",
+          "topic": "imperio",
+          "reason": "\"the unrest in Cyrodiil City\" is the marker of core's shipped topic \"Intranquilidad en Cyrodiil\" (Unrest in Cyrodiil City), whose id stays (DEC-0727); renaming it for these lines was rejected."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
