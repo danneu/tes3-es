@@ -110,7 +110,12 @@ OpenMW's loader.
 "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns).
-C17 and C18, the TR set's dialogue, are done. Plan D4 keeps a line on
+C17 and C18, the TR set's dialogue, are done; a new TR version's
+dialogue takes their briefs again
+(`docs/briefs/20261201-c17-dialogue-pilot-brief.md`,
+`docs/briefs/20261201-c17-topic-ids-brief.md`,
+`docs/briefs/20261202-c17-dialogue-brief.md`,
+`docs/briefs/20261208-c18-dialogue-brief.md`). Plan D4 keeps a line on
 its clip's words, and no `overrides.tsv` change moves an INFO's clip
 (owner).
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
