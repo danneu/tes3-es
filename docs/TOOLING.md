@@ -3044,7 +3044,7 @@ Why: PO9. Each check run reaches the shared tmp folder through its own tree copy
 
 Rejected: a key relative to the tree's root (a test's dumps sit outside any tree); `align` writing the cache (each mod's records chain runs `align`, so the cache would become an input of every mod's record).
 
-## TOOL-XXXX. A missing input of a mod layer's chain stops its generator at once (2026-12-13)
+## TOOL-0839. A missing input of a mod layer's chain stops its generator at once (2026-12-13)
 
 Rule: a load of the chain that fails (an ancestor's build, an English dump, a pinned mod) raises `tools/mods/renames.py#InputError`, which `tools/mods/generate.py#Generator.emit` turns into one `GenerateError` instead of a refusal per record. Every cached map of `Maps` keeps its failure (`held_property`), so no caller loads it twice.
 
