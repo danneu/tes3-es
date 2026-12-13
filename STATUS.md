@@ -161,6 +161,10 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **Tag questions with "¿Ah, ...?"** (DEC-0049; owner): 22 core and 2
+  pfp lines open "¿Ah, sí?" or "¿Ah, no?". Is "Ah," part of the question,
+  or does it take "Ah, ¿sí?"? The other tag questions are fixed; match
+  `¿[^¿?¡!.]*?, (eh|no|verdad|sí)\?` for new ones.
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes
   230 of the header's 256 bytes, so the address fits only if it shrinks.
@@ -192,10 +196,8 @@ earlier owner call go to the owner.
 ### Open for the orchestrator
 
 
-- **Tag questions** (DEC-0049; RUN-A439): 69 core and 6 pfp lines open
-  "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.
-  About 23, "¿Ah, sí?" or "¿Ah, no?", need the owner. Core's spell-allow
-  rows Hmph, hmph and Hmpf contradict DEC-0572.
+- **Spelling Hmph** (DEC-0572): core's spell-allow rows Hmph and hmph
+  allow a spelling DEC-0572 bans.
 
 - **Copy gate misses extended journal entries**. `tools/mods/copies.py`
   groups journal entries by their whole English
