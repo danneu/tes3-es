@@ -63,6 +63,38 @@ class MapError(ValueError):
         self.reason = reason
 
 
+class InputError(MapError):
+    """An input of the whole chain is missing or broken (an ancestor's
+    build, an English dump, a pinned mod): no record is to blame, so the
+    generator stops at the first one instead of refusing every record
+    (tools/mods/generate.py#Generator.emit)."""
+
+
+class held_property(cached_property[Any]):
+    """A `cached_property` that also keeps a failure: a later read raises
+    the same error at once instead of loading again. A load that fails
+    stays failed for the run, and a caller that refuses one record per
+    failure would otherwise repeat the load once per record (Regression:
+    `just ctx --layer tamriel-rebuilt` with no tamriel-data build re-read
+    core's plugin for each of TR's records, for hours)."""
+
+    def __get__(self, instance: Any, owner: type | None = None) -> Any:  # type: ignore[override]
+        if instance is None:
+            return self
+        failed = instance.__dict__.get(FAILED, {}).get(self.attrname)
+        if failed is not None:
+            raise failed.with_traceback(None)
+        try:
+            return super().__get__(instance, owner)
+        except Exception as error:
+            instance.__dict__.setdefault(FAILED, {})[self.attrname] = error
+            raise
+
+
+# Where an instance keeps the failures of its `held_property`s.
+FAILED = '_held_failures'
+
+
 # Refusal reasons more than one lookup gives.
 PER_MASTER = 'topic core renames per master'
 NEW_TOPIC = 'new topic'
@@ -117,7 +149,7 @@ class Maps:
 
     # --- light maps ---------------------------------------------------------
 
-    @cached_property
+    @held_property
     def registries(self) -> list[topic_registry.Registry]:
         """The `topics.tsv` of each layer of the parent's ancestry, root
         first: a translation layer's renames and a mod layer's new topics
@@ -125,14 +157,14 @@ class Maps:
         return [topic_registry.read_registry(self.layout.place(item.id, 'topics'))
                 for item in self.layout.ancestry(self.parent)]
 
-    @cached_property
+    @held_property
     def registry(self) -> topic_registry.Registry:
         """The translation layer's `topics.tsv` (`translation`), whose
         rows the link tools read beside its aligned table."""
         return self.registries[[item.id for item in self.layout.ancestry(self.parent)]
                                .index(self.translation)]
 
-    @cached_property
+    @held_property
     def own_registry(self) -> topic_registry.Registry:
         """The layer's own `topics.tsv`: the Spanish id of each topic the
         mod adds, which the parent does not carry (plan G5). A layer that
@@ -152,19 +184,19 @@ class Maps:
                     out[fold(row.topic_en)].add(spanish)
         return out
 
-    @cached_property
+    @held_property
     def topic_rows(self) -> dict[str, set[str]]:
         """English Topic id (folded) -> the Spanish ids the parent's
         ancestry's topics.tsv files give it (`registries`)."""
         return self.rows_of(*self.registries)
 
-    @cached_property
+    @held_property
     def own_rows(self) -> dict[str, set[str]]:
         """English Topic id (folded) -> the Spanish id the layer's own
         topics.tsv gives a topic the parent lacks."""
         return self.rows_of(self.own_registry)
 
-    @cached_property
+    @held_property
     def es_to_en(self) -> dict[str, set[str]]:
         """Spanish topic id (folded) -> its English ids (folded), as
         `check_esm_reverts.registry_map` reads topics.tsv, a fold's rows
@@ -178,14 +210,14 @@ class Maps:
                     out[fold(spanish)].add(fold(row.topic_en))
         return out
 
-    @cached_property
+    @held_property
     def overrides(self) -> overrides_module.Overrides:
         """The layer's declared changes to the mod's logic (tools/mods/overrides.py);
         a file it cannot read raises OverrideError, which no record is to
         blame for."""
         return overrides_module.read(self.layout, self.layer.id)
 
-    @cached_property
+    @held_property
     def split_topics(self) -> split_topics.Table:
         """The layer's destinations for the topics the parent renames per
         master (tools/mods/split_topics.py); a file it cannot read is a
@@ -244,7 +276,7 @@ class Maps:
         layer splits by player sex itself."""
         return self.override_lines(overrides_module.SPLIT)
 
-    @cached_property
+    @held_property
     def speaker_split_lines(self) -> dict[tuple[str, str], overrides_module.Override]:
         """(Spanish topic, parent id), folded -> its row, for each line of
         the parent the layer splits by speaker sex (tools/mods/overrides.py
@@ -311,7 +343,7 @@ class Maps:
                            'gives it a Spanish id; the owner names a new topic', NEW_TOPIC)
         return found[0]
 
-    @cached_property
+    @held_property
     def id_pairs(self) -> list[align.IdPair]:
         """The translation layer's id pairs (`translation`): a mod layer
         keeps each INFO id it does not pair, so a mod ancestor adds none."""
@@ -322,7 +354,7 @@ class Maps:
             raise MapError(f'{os.path.relpath(path, self.layout.root)} is missing; '
                            f'run `just align` first ({error})') from error
 
-    @cached_property
+    @held_property
     def info_pairs(self) -> dict[tuple[str, str], list[tuple[str, str]]]:
         """(English topic, English id), folded -> (Spanish topic, parent id)."""
         out: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
@@ -331,7 +363,7 @@ class Maps:
                 (pair['topic'], pair['id']))
         return out
 
-    @cached_property
+    @held_property
     def info_back(self) -> dict[tuple[str, str], tuple[str, str]]:
         """(Spanish topic, parent id), folded -> (English topic, English id)."""
         return {(fold(p['topic']), fold(p['id'])): (p['en_topic'], p['en_id'])
@@ -374,7 +406,7 @@ class Maps:
         return (len(topics) > 1 and not self.info_pairs.get((fold(topic), fold(rid)))
                 and not self.holders(topics, rid))
 
-    @cached_property
+    @held_property
     def parent_dialogue(self) -> tuple[dict[str, set[str]],
                                        dict[tuple[str, str], list[tuple[Record, str]]],
                                        dict[tuple[str, str], Record]]:
@@ -450,7 +482,7 @@ class Maps:
 
     # --- the merged state ---------------------------------------------------
 
-    @cached_property
+    @held_property
     def english_files(self) -> list[merge.File]:
         """The English files of the parent's ancestry, in load order
         (tools/layout.py#Tree.english_names): each layer's masters' dumps,
@@ -460,8 +492,8 @@ class Maps:
             for master in item.masters:
                 path = self.layout.english(master)
                 if not path.is_file():
-                    raise MapError(f'{path.relative_to(self.layout.root)} is missing; '
-                                   'run `just align` first')
+                    raise InputError(f'{path.relative_to(self.layout.root)} is missing; '
+                                     'run `just align` first')
                 data = load_english(path)
                 records = data if isinstance(data, list) else [data]
                 out.append(merge.File(f'{master}.esm', header_masters(records),
@@ -471,10 +503,10 @@ class Maps:
                 try:
                     out.append(overlay.english_file(self.layout, item.id, world=self.world)[0])
                 except (overlay.OverlayError, SourceError) as error:
-                    raise MapError(f'layer {item.id}: {error}') from error
+                    raise InputError(f'layer {item.id}: {error}') from error
         return out
 
-    @cached_property
+    @held_property
     def spanish(self) -> list[tuple[Layer, merge.File]]:
         """The Spanish content of the parent's ancestry, in load order: a
         translation layer's plugins, and a mod ancestor's shipped plugin,
@@ -499,7 +531,7 @@ class Maps:
                     built = generate.read_built(self.layout, item.id, self.world)
                     shipped = generate.read_shipped(self.layout, item.id)
                 except generate.GenerateError as error:
-                    raise MapError(f'layer {item.id}: {error}') from error
+                    raise InputError(f'layer {item.id}: {error}') from error
                 where = str(generate.built_json(self.layout, item.id))
                 body = carried_in_place([r for r in built
                                          if r.get('type') not in ('Header', 'TES3')])
@@ -509,7 +541,7 @@ class Maps:
                                         if r.get('type') not in ('Header', 'TES3')])))
         return out
 
-    @cached_property
+    @held_property
     def parent_plugins(self) -> list[Layer]:
         """The parent's plugins in load order, each record with the file it
         comes from (`spanish`): the one read of the parent's content. Every
@@ -519,22 +551,22 @@ class Maps:
         (tools/tree/shared.py)."""
         return [plugin for plugin, _file in self.spanish]
 
-    @cached_property
+    @held_property
     def parent_files(self) -> list[merge.File]:
         """The parent's content, in load order, as the engine reads it
         (`spanish`): after `english_files`, the parent as the game loads
         it."""
         return [loaded for _plugin, loaded in self.spanish]
 
-    @cached_property
+    @held_property
     def english_state(self) -> merge.State:
         return merge.load(self.english_files)
 
-    @cached_property
+    @held_property
     def parent_state(self) -> merge.State:
         return merge.load(self.english_files + self.parent_files)
 
-    @cached_property
+    @held_property
     def translation_states(self) -> tuple[merge.State, merge.State]:
         """The translation layer's English and Spanish merged states
         (`translation`): the parent's own when the parent is it, else the
@@ -549,7 +581,7 @@ class Maps:
         files = self.english_files[:english]
         return merge.load(files), merge.load(files + self.parent_files[:spanish])
 
-    @cached_property
+    @held_property
     def core_names(self) -> dict[tuple[str, str], frozenset[str]]:
         """(name kind, English name) -> every Spanish name the translation
         layer's live records of that kind and English name show
@@ -579,7 +611,7 @@ class Maps:
                 lines, {fold(line.record.get('id')): n for n, line in enumerate(lines)})
         return found
 
-    @cached_property
+    @held_property
     def erased_topics(self) -> set[str]:
         """English topic ids (folded) the parent's content leaves dead: the
         renamed topics' DELETED stubs. No later file may bring one back."""
@@ -624,7 +656,7 @@ class Maps:
 
     # --- voice ----------------------------------------------------------------
 
-    @cached_property
+    @held_property
     def spanish_clips(self) -> frozenset[str]:
         """The folded clip keys (`clip_key`) of the Spanish clips the
         parent's ancestry ships under its `audio` part: a line on one of
@@ -639,7 +671,7 @@ class Maps:
                            if path.is_file() and path.suffix.lower() in AUDIO_SUFFIXES)
         return frozenset(out)
 
-    @cached_property
+    @held_property
     def own_clips(self) -> frozenset[str]:
         """The folded clip keys of the clips the layer's own `audio` holds
         (plan/261103-1304/D6). They decide where a twin plays, never a
@@ -656,7 +688,7 @@ class Maps:
         key = clip_key(sound_path)
         return key if key and key in self.spanish_clips else None
 
-    @cached_property
+    @held_property
     def clip_owners(self) -> dict[str, list[Record]]:
         """Folded clip key -> the parent's lines that own that Spanish clip,
         in load order: each live line on its path, less a female twin that
@@ -679,7 +711,7 @@ class Maps:
                 out[key].append(rec)
         return dict(out)
 
-    @cached_property
+    @held_property
     def clip_says(self) -> dict[str, list[str]]:
         """Folded clip key -> what each Say of the parent's live scripts
         that plays that Spanish clip speaks
@@ -706,13 +738,13 @@ class Maps:
                     out[key].append(say_text(str(rec.get('id') or ''), say, links))
         return dict(out)
 
-    @cached_property
+    @held_property
     def parent_said(self) -> dict[said_table.Key, said_table.Said]:
         """The parent's `said` rows (tools/tree/said.py): what the recording
         of each of its lines says; a malformed row is the `said` check's."""
         return said_table.read(self.layout, self.parent)[0]
 
-    @cached_property
+    @held_property
     def clip_partners(self) -> dict[tuple[str, str], list[ClipPartner]]:
         """(folded clip key, English) -> the parent's live lines that play
         that recording and translate that English: the donors a new mod

@@ -17,7 +17,9 @@ in the plugin that loads first, which owns the note
 belongs to its chain's original line: naming a copy (a female twin, a
 speaker-sex copy) is refused with the owner's id. The pin reads the
 English from the layer's aligned table, so run `just align` after an
-edit first.
+edit first. On a mod layer the note is the store record's `_note`
+(tools/mods/store.py), which carries no pin: `set` and `drop` write it,
+and a record the store does not hold takes none.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 
-from tools.layout import tree
+from tools.layout import Tree, tree
 from tools.tree import notes
 from tools.tree.notes import English, Record
 
@@ -99,6 +101,46 @@ def edit(dirs: Sequence[str], aligned: str, rtype: str, rid: str, topic: str | N
     return written
 
 
+def edit_store(layout: Tree, layer: str, rtype: str, rid: str, topic: str | None,
+               mode: str, text: str | None = None) -> list[str]:
+    """Apply one command to a mod layer's store record
+    (tools/mods/store.py): its `_note` sits beside our own Spanish, with no
+    pin, so `pin` has nothing to do. A record the store does not hold takes
+    no note: only our own Spanish needs one."""
+    from tools.mods import store as mod_store
+    if mode == "pin":
+        raise NoteError(f"notes: a mod layer's note carries no pin ({layer}); "
+                        "`set` rewrites it")
+    try:
+        found = mod_store.read(layout, layer)
+    except mod_store.StoreError as exc:
+        raise NoteError(f"notes: {exc}") from exc
+    hits = [(path, rec_topic, rec) for path, rec_topic, rec in found.records
+            if str(rec.get("type")).lower() == rtype.lower()
+            and str(rec.get("id") or "").lower() == rid.lower()
+            and (not topic or rec_topic.lower() == topic.lower())]
+    if not hits:
+        raise NoteError(f"notes: layer {layer}'s store holds no {rtype} {rid}"
+                        + (f" under {topic!r}" if topic else "")
+                        + "; a note needs our own Spanish of the record")
+    topics = {rec_topic for _path, rec_topic, _rec in hits}
+    if len(hits) > 1:
+        raise NoteError(f"notes: {rtype} {rid} is in {len(topics)} topics ("
+                        + ", ".join(sorted(topics)) + "); name one with --topic")
+    path, _topic, rec = hits[0]
+    if mode == "drop":
+        if mod_store.NOTE not in rec:
+            return []
+        rec.pop(mod_store.NOTE)
+    else:
+        problem = notes.text_problem(text)
+        if problem:
+            raise NoteError(f"notes: {rtype} {rid}: {problem}")
+        rec[mod_store.NOTE] = text
+    mod_store.write_file(path, mod_store.by_file(found)[path])
+    return [str(path)]
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     sub = p.add_subparsers(dest="mode", required=True)
@@ -115,9 +157,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     dirs = [str(d) for d in layout.plugin_dirs(layer)]
     try:
-        written = edit(dirs, str(layout.aligned(layer)), args.type, args.id, args.topic,
-                       args.mode, getattr(args, "text", None),
-                       [str(layout.english(m)) for m in layout.masters(layer)])
+        if layout.layer(layer).mod is not None:
+            written = edit_store(layout, layer, args.type, args.id, args.topic, args.mode,
+                                 getattr(args, "text", None))
+        else:
+            written = edit(dirs, str(layout.aligned(layer)), args.type, args.id, args.topic,
+                           args.mode, getattr(args, "text", None),
+                           [str(layout.english(m)) for m in layout.masters(layer)])
     except (NoteError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         return 1

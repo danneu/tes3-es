@@ -27,13 +27,15 @@ aside):
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 import json
 import sys
 from typing import TYPE_CHECKING, Any
 
-from tools.layout import tree
-from tools.mods import batch as mod_batch, generate, store as mod_store, \
+from tools.layout import Tree, tree
+from tools.mods import batch as mod_batch, generate, merge, overrides, store as mod_store, \
     strings as mod_strings
+from tools.tree.fold import engine_fold
 
 if TYPE_CHECKING:
     from tools.checks.audience import Hearing
@@ -70,24 +72,82 @@ def show(layer: str, wants: list[Want], full: bool) -> int:
     """Print each record asked for, in that order; every input is read once
     for them all, with the cyclic collector paused (TOOL-0685)."""
     with generate.collector_paused():
-        return show_all(layer, wants, full)
+        try:
+            return show_all(layer, wants, full)
+        except generate.GenerateError as error:
+            # The layer's strings cannot be had: say why, as one message.
+            print(f'ctx: {error}', file=sys.stderr)
+            return 1
+
+
+def held_by(key: str, want: Want) -> bool:
+    """Whether a pin key names a record asked for, by its type and id."""
+    kind, _, rest = key.partition(':')
+    return ((want[0] is None or kind.lower() == want[0].lower())
+            and rest.rpartition(':')[2].lower() == want[1].lower())
+
+
+def reported(layout: Tree, name: str) -> set[str]:
+    """The pin keys the last build's strings report holds rows of; none
+    when there is no readable report."""
+    try:
+        return {str(row.get('record')) for row in generate.read_strings(layout, name)}
+    except (generate.MissingBuild, generate.GenerateError, OSError, ValueError):
+        return set()
+
+
+def no_string(key: str, rec: dict[str, Any] | None, fresh: bool,
+              reported: Callable[[], set[str]]) -> tuple[bool, str]:
+    """Why the mod's record of pin key `key` shows no visible string, and
+    whether that is a tool fault: true only where the record owes one (the
+    last strings report held a row for it, or it is a live INFO with text).
+    Pin membership alone proves nothing: a deleted line, an empty text and
+    a cell or path grid emit none (tools/mods/generate.py#Generator.emit)."""
+    live_text = (rec is not None and rec.get('type') == 'DialogueInfo'
+                 and not merge.deleted(rec) and bool(str(rec.get('text') or '').strip()))
+    if live_text or key in reported():
+        return True, (f'ctx: the mod holds {key}, but this run gave it no visible string '
+                      f'(fresh run: {"yes" if fresh else "no"})')
+    why = ('it is a deleted line' if rec is not None and merge.deleted(rec) else
+           'its text is empty' if rec is not None and rec.get('type') == 'DialogueInfo' else
+           f'a {key.partition(":")[0]} record has no visible string of its own')
+    return False, f'ctx: the mod holds {key}, which owes no visible string: {why}'
 
 
 def show_all(layer: str, wants: list[Want], full: bool) -> int:
+    """Exit 0 when every record asked for shows, 1 when one is not the
+    mod's or owes no string, and 2 when the mod holds one that owes a
+    string this run did not give it (a tool fault)."""
     layout = tree()
     name = layout.layer(layer).id
     parent = layout.layer(name).parent or ''
     asked = {rid.lower() for _type, rid in wants}
-    found, source = mod_strings.current(layout, name, lambda row: not asked.isdisjoint(ids(row)))
+    got = mod_strings.current(layout, name, lambda row: not asked.isdisjoint(ids(row)),
+                              lambda key: any(held_by(key, want) for want in wants))
+    found, source = got.rows, got.records
     missing = [want for want in wants if not any(wanted(row, want) for row in found)]
-    for _type, rid in missing:
-        print(f'ctx: no visible string of a record matching {rid!r} in layer {name}',
-              file=sys.stderr)
+    fault = False
+    report: list[set[str]] = []
+
+    def in_report() -> set[str]:
+        if not report:
+            report.append(reported(layout, name))
+        return report[0]
+    for want in missing:
+        keys = [key for key in got.held if held_by(key, want)]
+        if not keys:
+            print(f'ctx: no visible string of a record matching {want[1]!r} in layer {name}',
+                  file=sys.stderr)
+        for key in keys:
+            owed, message = no_string(key, source.get(key), got.fresh, in_report)
+            fault = fault or owed
+            print(message, file=sys.stderr)
     if len(missing) == len(wants):
-        return 1
+        return 2 if fault else 1
     notes = {mod_store.show_key(key): note
              for key, note in mod_store.read(layout, name).notes.items()}
     twins = mod_batch.core_twins(layout, parent)
+    splits = {engine_fold(row.record): row for row in overrides.read(layout, name).speaker_splits()}
     lines = {(row['topic'].lower(), row['id'].lower()) for row in found
              if row['type'] == 'DialogueInfo' and any(wanted(row, want) for want in wants)}
     from tools.checks.audience import Hearing  # the builds load only for a line
@@ -98,13 +158,15 @@ def show_all(layer: str, wants: list[Want], full: bool) -> int:
             if wanted(row, want):
                 by_record.setdefault(shown_key(row), []).append(row)
         for shown, items in by_record.items():
-            show_record(shown, items, name, parent, source, notes, twins, hearing, full)
-    return 1 if missing else 0
+            show_record(shown, items, name, parent, source, notes, twins, hearing, full,
+                        splits)
+    return 2 if fault else 1 if missing else 0
 
 
 def show_record(shown: str, items: list[mod_strings.Row], name: str, parent: str,
                 source: dict[str, dict[str, Any]], notes: dict[str, str],
-                twins: mod_batch.Twins, hearing: Hearing | None, full: bool) -> None:
+                twins: mod_batch.Twins, hearing: Hearing | None, full: bool,
+                splits: dict[str, overrides.Override] | None = None) -> None:
     where = items[0]
     print(f'== {shown}  (layer {name}; the mod\'s record {where["record"]})')
     if where['twin_of']:
@@ -146,7 +208,12 @@ def show_record(shown: str, items: list[mod_strings.Row], name: str, parent: str
     if shown_twins:
         print('twins (core, same English words):')
         print('\n'.join(dict.fromkeys(shown_twins)))
-    context = mod_batch.context_of(source.get(where['record'])).get('source')
+    split = (splits or {}).get(engine_fold(where['record']))
+    context = (None if split is not None and where['record'] not in source
+               else mod_batch.context_of(source.get(where['record'])).get('source'))
+    if split is not None and context is None:
+        print(f'source: the parent\'s line {where["record"]} (speaker-split, {split.dev}); '
+              f'see `just ctx DialogueInfo {where["twin_of"]}`')
     if context:
         print('source:')
         print('  ' + body(json.dumps(context, ensure_ascii=False), full))

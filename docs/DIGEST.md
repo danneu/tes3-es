@@ -471,6 +471,7 @@ cites.
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks README and Nexus; `just release` checks Nexus's example load order. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file its Say N plays. (TOOL-0610)
 - A parent line a mod lets a woman reach is split in the mod layer by a `speaker-split` row of `overrides.tsv`, pinned to the parent's line: the line filtered Male, then a Female copy `<id>W` with the layer's own Spanish. (TOOL-0783)
+- A missing input of a mod layer's chain (an ancestor's build, an English dump, a pinned mod) stops its generator with one error naming it, not a refusal per record; a failed map load is kept, never retried. (TOOL-XXXX)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - A twin of a layer's own `split` plays its line's path plus F where a clip is there, saying a Spanish clip's words. (TOOL-0749)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s or core's. (TOOL-0486, TOOL-0491, TOOL-0492, TOOL-0619)

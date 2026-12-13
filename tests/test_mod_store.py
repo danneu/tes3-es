@@ -81,6 +81,29 @@ class StoreTests(Fixture):
                     mod_store.read(self.tree, 'ed')
                 self.assertIn(message, str(raised.exception))
 
+    def test_the_note_command_writes_a_store_record_s_note(self) -> None:
+        """Regression: `notes set --layer <mod layer>` looked for the line in
+        the layer's plugin directories, which a mod layer has none of, and
+        answered "no DialogueInfo" for every line its store holds."""
+        from tools.edit import notes as edit_notes
+        records = self.records()
+        self.make(records, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k2', {'text': 'Kept two, fixed.'}, text='Dos.', _topic='kept')])
+        topic, rid = 'kept', 'k2'
+        code, _out, err = self.run_quiet(edit_notes.main, [
+            'set', 'DialogueInfo', rid, 'Why it reads so.', '--topic', topic.upper(),
+            '--layer', 'ed'])
+        self.assertEqual((code, err), (0, ''))
+        key = ('DialogueInfo', topic.lower(), rid.lower())
+        self.assertEqual(mod_store.read(self.tree, 'ed').notes[key], 'Why it reads so.')
+        self.assertEqual(self.run_quiet(edit_notes.main, [
+            'drop', 'DialogueInfo', rid, '--layer', 'ed'])[0], 0)
+        self.assertNotIn(key, mod_store.read(self.tree, 'ed').notes)
+        code, _out, err = self.run_quiet(edit_notes.main, [
+            'set', 'DialogueInfo', 'nobody', 'x', '--layer', 'ed'])
+        self.assertEqual(code, 1)
+        self.assertIn("store holds no DialogueInfo nobody", err)
+
     def test_the_strings_report_lists_how_each_string_resolves(self) -> None:
         self.make(self.records())
         found = {(r.where.shown, r.field, r.english): r.status
@@ -934,6 +957,33 @@ class CtxTests(Fixture):
         self.assertIn("matching 'nobody' in layer ed", err)
         self.assertIn("matching 'ann' in layer ed", err)
         self.assertIn('read as the pairs Npc nobody, Npc ann, Book ann; quote an id', err)
+
+    def test_a_held_line_that_got_no_string_is_a_tool_fault(self) -> None:
+        """A line the mod holds and that owes a string, but which this run
+        gave none, exits 2 and says so; it is no "no record" miss."""
+        self.make(self.records())
+        real = mod_strings.current
+
+        def current(*args: Any, **kwargs: Any) -> mod_strings.Current:
+            got = real(*args, **kwargs)
+            return mod_strings.Current([row for row in got.rows if row['id'] != 'k2'],
+                                       got.records, got.held, got.fresh)
+        with patch.object(mod_strings, 'current', current):
+            code, out, err = self.run_quiet(core_ctx.main,
+                                            ['DialogueInfo', 'k2', '--layer', 'ed'])
+        self.assertEqual((code, out), (2, ''))
+        self.assertIn('the mod holds DialogueInfo:kept:k2, but this run gave it no visible '
+                      'string (fresh run: yes)', err)
+        self.assertNotIn('no visible string of a record matching', err)
+
+    def test_list_counts_the_strings_it_matches_on_stderr(self) -> None:
+        """An empty list comes with a count line, so nothing to do never
+        looks like a broken run."""
+        self.make(self.records())
+        code, out, err = self.run_quiet(mod_strings.main, [
+            'list', '--layer', 'ed', '--counts', '--reasons', 'voice'])
+        self.assertEqual((code, out), (0, '\n'))
+        self.assertRegex(err, r'strings: 0 of \d+ visible strings match \(reasons: voice\)')
 
 
 class RunTests(Fixture):

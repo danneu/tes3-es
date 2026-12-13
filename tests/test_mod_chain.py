@@ -294,6 +294,28 @@ class Chain(unittest.TestCase):
                                     'layer td: tmp/td/TD.json is missing; run the build first'):
             generate.Generator(self.tree, 'tr').run()
 
+    def test_a_missing_parent_build_is_read_once_and_stops_the_run(self) -> None:
+        """Regression: the failed load of the parent's Spanish was never
+        kept, and each record's refusal loaded it again: `just ctx --layer
+        tamriel-rebuilt` with no tamriel-data build re-read core's plugin
+        per record for hours. The failure now stops the run, naming the
+        build once, and a second read of the map raises it again unread."""
+        from tools.mods import renames
+        real = generate.read_built
+        reads: list[str] = []
+
+        def read_built(*args: Any, **kwargs: Any) -> Any:
+            reads.append(args[1])
+            return real(*args, **kwargs)
+        maps = renames.Maps(self.tree, 'tr')
+        with mock.patch.object(generate, 'read_built', read_built):
+            with self.assertRaises(generate.GenerateError) as raised:
+                generate.Generator(self.tree, 'tr', maps).run()
+            self.assertEqual(str(raised.exception).count('run the build first'), 1)
+            with self.assertRaises(renames.InputError):
+                maps.parent_state
+        self.assertEqual(reads, ['td'])
+
 
 if __name__ == '__main__':
     unittest.main()

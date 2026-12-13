@@ -294,6 +294,17 @@ class ConditionalTest(unittest.TestCase):
         found, _stale = pf.check([], [male, copy, stray, other_male, own], set(), conditional)
         self.assertEqual([p.where for p in found], ["DialogueInfo 42", "DialogueInfo 44"])
 
+    def test_with_owners_follows_a_chain(self) -> None:
+        """FmF copies Fm, which copies Mm: FmF takes Mm's topics, whatever
+        order the map lists them in, beside what it already holds; a cycle
+        ends the walk."""
+        conditional = {"DialogueInfo 50": {"guar de carga"}, "DialogueInfo 50MmF": {"bal ur"}}
+        owners = {"50MmF": "50Fm", "50Fm": "50", "60": "61", "61": "60"}
+        self.assertEqual(pf.with_owners(conditional, owners),
+                         {"DialogueInfo 50": {"guar de carga"},
+                          "DialogueInfo 50Fm": {"guar de carga"},
+                          "DialogueInfo 50MmF": {"bal ur", "guar de carga"}})
+
     def test_a_male_lines_row_excuses_its_twin_and_no_other_line(self) -> None:
         self.links("tr", "link\t30\t\tguar de carga")
         conditional = pf.conditional_targets("core", set())

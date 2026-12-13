@@ -474,15 +474,39 @@ def conditional_targets(layer: str | None, live: set[str],
     return out
 
 
+def with_owners(conditional: Mapping[str, set[str]], owners: Mapping[str, str]
+                ) -> dict[str, set[str]]:
+    """`conditional` with each copy `owners` names given, beside what it
+    holds, the topics declared for the line it copies. `owners` maps a copy
+    id to the id it copies, either one parent of a chain (FmF -> Fm -> Mm);
+    the walk follows it to the root apart from order, and a cycle stops it,
+    as `topic_collisions.copy_owners` walks one."""
+    out = {where: set(topics) for where, topics in conditional.items()}
+    by_id = {protect.engine_fold(where.partition(" ")[2]): topics
+             for where, topics in conditional.items() if where.startswith("DialogueInfo ")}
+    step = {protect.engine_fold(copy): parent for copy, parent in owners.items()}
+    for copy in owners:
+        root, seen = copy, {protect.engine_fold(copy)}
+        while protect.engine_fold(root) in step:
+            parent = step[protect.engine_fold(root)]
+            if protect.engine_fold(parent) in seen:
+                break
+            root = parent
+            seen.add(protect.engine_fold(root))
+        declared = by_id.get(protect.engine_fold(root)) if root != copy else None
+        if declared:
+            out.setdefault(f"DialogueInfo {copy}", set()).update(declared)
+    return out
+
+
 def with_copies(conditional: Mapping[str, set[str]], records: Iterable[Record],
                 copies: set[str]) -> dict[str, set[str]]:
     """`conditional` with each line among `records` (in plugin order) that
     `copies` (engine_fold ids, topic_graph.py#aligned_copies) names and
     that copies the line before it (align.sex_copy_of) given the topics
-    declared for that line, followed down a chain of copies, as linkmap
-    gives a copy its sibling's rows (TOOL-0276,
+    declared for that line, followed down a chain of copies (`with_owners`),
+    as linkmap gives a copy its sibling's rows (TOOL-0276,
     topic_collisions.py#copy_owners)."""
-    out = {where: set(topics) for where, topics in conditional.items()}
     owner: dict[str, str] = {}
     prev: Record | None = None
     before: Record | None = None
@@ -492,13 +516,9 @@ def with_copies(conditional: Mapping[str, set[str]], records: Iterable[Record],
             continue
         copied = align.sex_copy_of(rec, prev, before)
         if copied and protect.engine_fold(str(rec.get("id") or "")) in copies:
-            iid = str(rec.get("id") or "")
-            owner[iid] = owner.get(copied, copied)
-            declared = out.get(f"DialogueInfo {owner[iid]}")
-            if declared:
-                out.setdefault(f"DialogueInfo {iid}", set()).update(declared)
+            owner[str(rec.get("id") or "")] = copied
         prev, before = rec, prev
-    return out
+    return with_owners(conditional, owner)
 
 
 def plugin_records(layer: str | None) -> Iterator[Record]:

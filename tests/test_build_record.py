@@ -225,7 +225,8 @@ class RecordTests(ModLayer):
         # The report stands for a fresh run only when the two are equal: an
         # edited store, and a report that is not the build's, run afresh.
         def current() -> tuple[list[Record], dict[str, Record]]:
-            return mod_strings.current(self.tree, 'ed', lambda _row: True)
+            got = mod_strings.current(self.tree, 'ed', lambda _row: True)
+            return got.rows, got.records
         fresh = [item.row() for item in mod_strings.resolve(self.tree, 'ed')]
         source = mod_source.load(self.tree, 'ed')
         with mock.patch.object(generate, 'Generator', side_effect=AssertionError('ran')):

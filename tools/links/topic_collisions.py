@@ -541,6 +541,20 @@ def typed_locals(code: str, kind: str) -> frozenset[str]:
                      and raw.strip().translate(ASCII_LOWER).startswith(kind))
 
 
+# A placed reference: (cell name, reference id, whether the cell is an
+# ordinary interior), and optionally the exterior's grid or None.
+PlacedRef = tuple[str, str, bool] | tuple[str, str, bool, tuple[int, int] | None]
+
+
+@dataclass
+class Placed:
+    """A game's placed references (`PlacedRef`) of each live one, and each
+    exterior's name by its grid (`Actors.place`). One value carries both,
+    so a caller cannot place actors without the grid."""
+    refs: Sequence[PlacedRef]
+    exteriors: dict[tuple[int, int], str]
+
+
 class Actors:
     """The speakers a game holds, as the speaker tests read them: each NPC
     record's facts, the creature ids, each actor's script and the locals
@@ -699,27 +713,24 @@ class Actors:
             return
         self._changed()
 
-    def place(self, refs: Iterable[tuple[str, str, bool]
-                                   | tuple[str, str, bool, tuple[int, int] | None]],
-              exteriors: dict[tuple[int, int], str] | None = None) -> None:
-        """Take the game's placed references, (cell name, reference id,
-        whether the cell is an ordinary interior) of each live one, after
-        every record is added: the cells each NPC and creature stands in,
-        which `can_say` reads. An actor no reference places (a record
-        another project places, one only a script or a levelled list
-        brings) says nothing here.
+    def place(self, placement: Placed) -> None:
+        """Take the game's placed references (`Placed`), after every record
+        is added: the cells each NPC and creature stands in, which
+        `can_say` reads. An actor no reference places (a record another
+        project places, one only a script or a levelled list brings) says
+        nothing here.
 
-        `exteriors` names each exterior cell by its grid, and a reference
-        may carry its exterior's grid as a fourth item: the player may
-        stand in a cell next to an exterior actor's while they talk
+        The exteriors' grid places an exterior actor's neighbours: the
+        player may stand in a cell next to his while they talk
         (filter.cpp#testPlayer tests the player's cell), which only
-        `may_answer` reads."""
+        `may_answer` reads. It comes with the references, so no side can
+        take one without the other."""
         placed: dict[str, set[str]] = {}
         indoor: set[str] = set()
         near: dict[str, set[str]] = {}
         inner: dict[str, set[str]] = {}
-        names = exteriors or {}
-        for ref in refs:
+        names = placement.exteriors
+        for ref in placement.refs:
             cell, rid, inside = ref[0], ref[1], ref[2]
             key = rid.strip().translate(ASCII_LOWER)
             if key in self.npcs or key in self.creatures:

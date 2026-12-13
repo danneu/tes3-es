@@ -2662,11 +2662,11 @@ Rejected: rewriting the AddTopic to a live id (a logic change the English does n
 
 ## TOOL-0783. A `speaker-split` row splits a parent line by speaker sex in the mod layer (2026-12-10, extends TOOL-0485)
 
-Rule: a `speaker-split` row of a mod layer's `overrides.tsv` names a parent line the mod does not write, pinned to the parent's record (`tools/mods/overrides.py#line_fingerprint`). The plugin writes that line under its id filtered Male, then a Female copy `<id>W` with the layer's own Spanish (`tools/mods/generate.py#Generator.speaker_splits`); load-order, mod-coverage and esm-reverts hold both (`generate.py#speaker_split_keys`).
+Rule: a `speaker-split` row of a mod layer's `overrides.tsv` names a parent line the mod does not write, pinned to the parent's record (`tools/mods/overrides.py#line_fingerprint`). The plugin writes that line under its id filtered Male, then a Female copy `<id>W` with the layer's own Spanish (`tools/mods/generate.py#Generator.speaker_splits`); load-order, mod-coverage and esm-reverts hold both (`generate.py#speaker_split_keys`). The copy's string names the parent's line as its `record`, no pin key; `tools/mods/strings.py#current` takes it only where its row, id and `twin_of` match.
 
 Why: TR's female Apothecaries and Assassins reach core's "Soy apotecario" and "Soy asesino" (owner, 2026-12-10). No change kind could fix a parent line in the mod layer, and core must stay untouched.
 
-Rejected: rewording core's lines; a keep row (the words are hers); the player-sex twin's `F` suffix, which the Male line may still need.
+Rejected: rewording core's lines; a keep row (the words are hers); the `F` suffix, which the Male line may need.
 
 ## TOOL-0779. Spell passes a name the English holds and en_US rejects (2026-12-10, extends TOOL-0773)
 
@@ -2966,11 +2966,11 @@ Rejected: a diff threshold with no tag allowance (45 core hits, nearly all requi
 
 ## TOOL-0829. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
-Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child's `link` row on a male line also declare its female twin, and core's `phrase-forms` check and batch apply give a sex copy that aligned.tsv pairs its sibling's declared topics (`with_copies`), as `linkmap` reads them. A mod layer's `batch apply` passes a marker for a topic `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's apply and `phrase-forms` did.
+Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child's `link` row on a male line declare its female twin, and core's `phrase-forms` check and batch apply give a sex copy that aligned.tsv pairs its sibling's declared topics (`with_copies`), as `linkmap` reads them. A mod layer's `batch apply` passes a marker for a topic `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's did; a mod copy takes its line's by `twin_of` (`phrase_forms.py#with_owners`).
 
-Why: the TR not-carried pass found two gaps. `linkmap` gives a twin its male line's rows (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id, so apply refused 9 core twins and the check refused a copy's marker `linkmap` asked for. The mod path never asked the gate, so it refused all 66 TD lines marking a TR topic TR's row declares.
+Why: the TR not-carried pass found two gaps. `linkmap` gives a twin its male line's rows (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id, so apply refused 9 core twins and the check a copy's marker `linkmap` asked for. The mod path never asked the gate: it refused all 66 TD lines marking a TR topic TR's row declares.
 
-Rejected: a TR `link` row on each twin or copy: a second row for one link, which `linkmap` judges by the copy's own speakers, so unreachable.
+Rejected: a TR `link` row per twin or copy: a second row for one link, judged by the copy's speakers, so unreachable.
 
 ## TOOL-0830. A marker dead in every game that shows it fails (2026-12-12, extends TOOL-0765)
 
@@ -3043,3 +3043,11 @@ Rule: `tools/voice/ui/catalog.py#cached_english_sources` names each dump in its 
 Why: PO9. Each check run reaches the shared tmp folder through its own tree copy's link, so core's and TD's runs keyed one cache by two paths. Each rewrote it: `box-says` read and then rewrote it, and every mod's `voice-text` saw it change.
 
 Rejected: a key relative to the tree's root (a test's dumps sit outside any tree); `align` writing the cache (each mod's records chain runs `align`, so the cache would become an input of every mod's record).
+
+## TOOL-XXXX. A missing input of a mod layer's chain stops its generator at once (2026-12-13)
+
+Rule: a load of the chain that fails (an ancestor's build, an English dump, a pinned mod) raises `tools/mods/renames.py#InputError`, which `tools/mods/generate.py#Generator.emit` turns into one `GenerateError` instead of a refusal per record. Every cached map of `Maps` keeps its failure (`held_property`), so no caller loads it twice.
+
+Why: `just ctx --layer tamriel-rebuilt` with no tamriel-data build ran 7h39m. `Maps.spanish` failed on the missing build and `cached_property` kept nothing, so each of TR's records re-read core's plugin (0.5 s) before its refusal.
+
+Rejected: keeping the failure alone (the run still refused every record, then printed one line per record); building the ancestor on demand (a build is the caller's choice).

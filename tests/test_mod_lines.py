@@ -451,6 +451,27 @@ class DeclaredMarkerTest(unittest.TestCase):
                     ['an explicit link that opens no live topic (a form other than a '
                      'topic id takes a phrase-forms row): @punavit#'])
 
+    def test_a_speaker_split_copy_takes_its_lines_declared_topics(self) -> None:
+        """Regression: `Loaded.declared` gave a copy only the F twin that
+        conditional_targets adds, so a speaker-split half `10W` of line 10
+        failed a marker its line's links.tsv row declares."""
+        def string(iid: str, twin_of: str) -> Any:
+            where = SimpleNamespace(id=iid, type='DialogueInfo', dialogue_type='Topic')
+            return SimpleNamespace(
+                where=where, field='text',
+                row=lambda: {'type': 'DialogueInfo', 'id': iid, 'twin_of': twin_of})
+
+        made = SimpleNamespace(strings=[string('10', ''), string('10W', '10')])
+        loaded = mod_batch.Loaded(
+            None, 'ed', None, made, {}, {}, None, None, {}, {}, None,  # type: ignore[arg-type]
+            live_topics=set())
+        with patch.object(mod_batch.phrase_forms, 'conditional_targets',
+                          lambda *args: {'DialogueInfo 10': {'punavit'}}):
+            declared = loaded.declared()
+        self.assertEqual(declared.get('DialogueInfo 10W'), {'punavit'})
+        self.assertEqual(mod_batch.marker_problems(made.strings[1], 'Ese @punavit#.', set(), {},
+                                                   None, lambda: set(), loaded.declared), [])
+
 
 if __name__ == '__main__':
     unittest.main()

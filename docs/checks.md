@@ -1212,7 +1212,8 @@ tools write the data files; edit them by hand only where noted.
   its reason; run it before disputing one.
 - `just note pin|set|drop <type> <id> [text] [--topic T]`: write, re-pin or
   drop a record's `_note` (`tools/edit/notes.py`); `--topic` for a reused
-  DialogueInfo id.
+  DialogueInfo id. With `--layer <mod layer>`, `set` and `drop` write the
+  store record's unpinned `_note`.
 - `python3 -m tools.edit.rename_topic [--dry-run] [--english <id>] <old>
   <new> <src_dir>...`: rename a topic id with its stub, registry row, links
   and keep rows; the only way to rename a topic.

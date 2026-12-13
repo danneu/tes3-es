@@ -1219,6 +1219,32 @@ class ReachTest(Fixture):
         self.english.append(cell("Sadrith Mora", [], grid=(0, 0), inside=False))
         self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
 
+    def test_both_sides_place_actors_by_the_same_grid(self) -> None:
+        """Regression: `load_files_tree` gave the Spanish side the
+        references without the exteriors' grid, so an exterior actor lost
+        the cells next to his there. Both sides name the neighbour Bay."""
+        from tools.tree import align
+        from tools.tree.english import files as english_files
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+        self.write_tree()
+        en_files = list(english_files([self.en_path]))
+        placed = L.Placed([("Port", "tr_npc", False, (5, 5))], {(5, 5): "Port", (5, 6): "Bay"})
+        sides: list[topic_collisions.Actors] = []
+        original = topic_collisions.Actors.place
+
+        def place(actors: topic_collisions.Actors, placement: L.Placed) -> None:
+            sides.append(actors)
+            original(actors, placement)
+        with patch.object(topic_collisions.Actors, "place", place):
+            L.load_files_tree(
+                self.aligned, [self.plugin], [self.en_path], en_files,
+                align.json_files(topic_graph.spanish_dialogue_files([self.plugin])), None,
+                L.GameEnglish(en_files), under=True, placed=placed)
+        self.assertEqual(len(sides), 2)
+        for actors in sides:
+            self.assertEqual(actors.near.get("tr_npc"), {"port", "bay"})
+            self.assertEqual(actors.outdoors, {"port", "bay"})
+
     def test_an_answerer_the_records_cannot_pin_down_keeps_the_link_owed(self) -> None:
         """An actor no reference places, one a script moves or spawns, one
         a levelled list holds, one a result it says makes follow, one a

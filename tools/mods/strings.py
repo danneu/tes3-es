@@ -102,8 +102,8 @@ from typing import Any
 
 from tools.build import record as build_record
 from tools.layout import Tree, tree
-from tools.mods import (cells, generate, names as mod_names, quests, source as mod_source,
-                        store as mod_store, units as mod_units)
+from tools.mods import (cells, generate, names as mod_names, overrides, quests,
+                        source as mod_source, store as mod_store, units as mod_units)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
 from tools.tree.fold import engine_fold
@@ -201,15 +201,34 @@ def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
     return generated(layout, layer).strings
 
 
-def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
-            ) -> tuple[list[Row], dict[str, mod_source.Record]]:
+@dataclass(frozen=True)
+class Current:
+    """`current`'s answer. `rows` are the visible strings kept; `records`
+    the mod's records they belong to, and those `held` names, by pin key;
+    `held` the pin keys the caller asked after; `fresh` whether a fresh
+    run gave them (no current build)."""
+    rows: list[Row]
+    records: dict[str, mod_source.Record]
+    held: list[str]
+    fresh: bool
+
+
+def current(layout: Tree, layer: str, keep: Callable[[Row], bool],
+            keys: Callable[[str], bool] = lambda _key: False) -> Current:
     """The visible strings `keep` takes, as `Resolved.row` gives them, and
-    the mod's records they belong to, by pin key. They are the last
-    build's while its record holds (tools/build/record.py#check): a fresh
-    run on the same inputs gives the same rows, but reads the whole layer
-    chain to do it. Otherwise they are a fresh run's, and one line on
-    stderr says so: whoever waits on it can build once instead."""
+    the mod's records they belong to, by pin key, with the pin keys `keys`
+    takes and their records. They are the last build's while its record
+    holds (tools/build/record.py#check): a fresh run on the same inputs
+    gives the same rows, but reads the whole layer chain to do it.
+    Otherwise they are a fresh run's, and one line on stderr says so:
+    whoever waits on it can build once instead.
+
+    A row's `record` is the mod's pin key, except a speaker-split copy's
+    (tools/mods/generate.py#Generator.speaker_splits), which is the parent
+    line's English key: no record of the mod stands behind it. Any other
+    row outside the pin fails (`outside_pin`)."""
     name = layout.layer(layer).id
+    splits = overrides.read(layout, name).speaker_splits()
     try:
         build_record.check(layout, name)
     except build_record.StaleBuild:
@@ -219,11 +238,40 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
         made = generated(layout, name)
         assert made.source is not None
         found = [row for row in (item.row() for item in made.strings) if keep(row)]
-        records = dict(mod_source.keyed(made.source.records)) if found else {}
-        return found, {row['record']: records[row['record']] for row in found}
+        pin = set(made.source.pin.records)
+        held = [key for key in made.source.pin.records if keys(key)]
+        wanted = {row['record'] for row in found if not outside_pin(row, pin, splits, name)}
+        wanted.update(held)
+        records = {key: rec for key, rec in mod_source.keyed(made.source.records)
+                   if key in wanted} if wanted else {}
+        return Current(found, records, held, True)
     found = [row for row in generate.read_strings(layout, name) if keep(row)]
-    return found, (mod_source.load_records(layout, name, {row['record'] for row in found})
-                   if found else {})
+    pinned = mod_source.pin_of(layout, name).records
+    held = [key for key in pinned if keys(key)]
+    wanted = {row['record'] for row in found
+              if not outside_pin(row, set(pinned), splits, name)}
+    wanted.update(held)
+    return Current(found, mod_source.load_records(layout, name, wanted) if wanted else {},
+                   held, False)
+
+
+def outside_pin(row: Row, pin: set[str], splits: list[overrides.Override], layer: str
+                ) -> bool:
+    """Whether a string row names no record of the mod: true for a
+    speaker-split copy, whose `record` is the key of its `speaker-split`
+    row, whose id is that line's copy id and whose `twin_of` is the line.
+    Any other row outside the pin raises: the report and the pin disagree."""
+    if row['record'] in pin:
+        return False
+    for split in splits:
+        line = split.record.rpartition(':')[2]
+        if (engine_fold(split.record) == engine_fold(row['record'])
+                and engine_fold(str(row.get('twin_of') or '')) == engine_fold(line)
+                and engine_fold(row['id']) == engine_fold(overrides.speaker_copy_id(line))):
+            return True
+    raise generate.GenerateError(
+        f'string row {row["record"]} names no record of the mod and no speaker-split row: '
+        f'the strings report and the pin disagree; run `just build {layer}`')
 
 
 def picked(made: generate.Generated, selection: Selection,
@@ -682,10 +730,14 @@ def main(argv: list[str] | None = None) -> int:
             text = ('\n'.join(f'{k}\t{t}\t{r}\t{n}' for (k, t, r), n in sorted(Counter(
                 (row['kind'], row['type'], row['reason']) for row in listed).items())) + '\n'
                     if args.counts else tsv_of(listed))
-        elif args.counts:
-            text = '\n'.join(counts(selected(layout, args.layer, selection_of(args)))) + '\n'
         else:
-            text = tsv(*picked(generated(layout, args.layer), selection_of(args)))
+            selection = selection_of(args)
+            made = generated(layout, args.layer)
+            items, picks = picked(made, selection)
+            text = '\n'.join(counts(items)) + '\n' if args.counts else tsv(items, picks)
+            # An empty list then never looks like a broken one.
+            print(f'strings: {len(items)} of {len(made.strings)} visible strings match '
+                  f'(reasons: {",".join(sorted(selection.reasons))})', file=sys.stderr)
     except (ValueError, OSError) as error:
         print(f'strings: {error}', file=sys.stderr)
         return 1

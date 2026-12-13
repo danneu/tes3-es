@@ -3603,6 +3603,44 @@ class SpeakerSplitRowTests(Fixture):
         self.assertEqual(sorted((f.id, f.field) for f in check_esm_reverts.mod_findings('ed')),
                          [('k1', '.data.speaker_sex'), ('k1W', '.filters')])
 
+    def current(self, fresh: bool, rows: list[dict[str, Any]] | None = None
+                ) -> Any:
+        """`strings.current` on the build path (the report given as `rows`)
+        or the fresh one."""
+        from tools.build import record as build_record
+        from tools.mods import strings as mod_strings
+        stale = build_record.StaleBuild('no build')
+        with patch.object(build_record, 'check',
+                          side_effect=stale if fresh else None), \
+                patch.object(generate, 'read_strings', return_value=rows or []), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return mod_strings.current(self.tree, 'ed', lambda _row: True)
+
+    def test_current_takes_the_copy_on_both_paths(self) -> None:
+        """Regression: a speaker-split copy's row names the parent's English
+        line, not a record of the mod, and `current` failed on its join:
+        KeyError on the fresh path, SourceError on the build path."""
+        from tools.mods import strings as mod_strings
+        self.setup()
+        self.passes()
+        rows = json.loads(json.dumps([item.row() for item in mod_strings.resolve(self.tree, 'ed')]))
+        for fresh in (True, False):
+            with self.subTest(fresh=fresh):
+                got = self.current(fresh, rows)
+                copy = [row for row in got.rows if row['id'] == 'k1W']
+                self.assertEqual([row['record'] for row in copy], ['DialogueInfo:kept:k1'])
+                self.assertNotIn('DialogueInfo:kept:k1', got.records)
+                self.assertEqual(got.fresh, fresh)
+
+    def test_a_row_outside_the_pin_and_the_rows_fails(self) -> None:
+        from tools.mods import strings as mod_strings
+        self.setup()
+        self.passes()
+        rows = json.loads(json.dumps([item.row() for item in mod_strings.resolve(self.tree, 'ed')]))
+        stray = dict(next(row for row in rows if row['id'] == 'k1W'), id='k9W')
+        with self.assertRaisesRegex(generate.GenerateError, 'names no record of the mod'):
+            self.current(False, rows + [stray])
+
     def test_the_copy_waits_for_our_spanish_and_the_row_for_the_parents_line(self) -> None:
         self.setup(store=[])
         self.assertIn('its Female copy k1W needs our Spanish', self.error())

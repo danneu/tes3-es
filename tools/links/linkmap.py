@@ -599,13 +599,8 @@ def world_files(layer: str) -> list["merge.File"]:
     return out
 
 
-@dataclass
-class Placed:
-    """A game's placed references, (cell name, reference id, whether the
-    cell is an ordinary interior, the exterior's grid or None) of each live
-    one, and each exterior's name by its grid (`Actors.place`)."""
-    refs: list[tuple[str, str, bool, tuple[int, int] | None]]
-    exteriors: dict[tuple[int, int], str]
+# A game's placed references (topic_collisions.py#Placed).
+Placed = topic_collisions.Placed
 
 
 def placements(files: list["merge.File"]) -> Placed | None:
@@ -736,8 +731,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
         structural, keywords, english.actors.copy() if under else None, respell)
     if placed is not None:
-        spanish.actors.place(placed.refs)
-        english.actors.place(placed.refs, placed.exteriors)
+        spanish.actors.place(placed)
+        english.actors.place(placed)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
@@ -1268,7 +1263,7 @@ class EnglishLinks:
         self.spoken = spoken
         self.side, topics, texts = topic_graph.scan_english_files([english], structural=False)
         if placed is not None:
-            self.side.actors.place(placed.refs, placed.exteriors)
+            self.side.actors.place(placed)
         self.en_of, self.es_of = topic_pairs(en_paths, (topics, texts), spoken.topics,
                                              spoken.dead, aligned, registry)
 

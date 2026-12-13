@@ -429,7 +429,7 @@ class SayTest(unittest.TestCase):
         actors = topic_collisions.Actors()
         for rec in (npc("g1", cls="Guard"), npc("g2", cls="Guard")):
             actors.add(rec)
-        actors.place([("Balmora", "g1", False), ("Vivec, Arena", "g2", True)])
+        actors.place(topic_collisions.Placed([("Balmora", "g1", False), ("Vivec, Arena", "g2", True)], {}))
         say = actors.can_say
         self.assertTrue(say(line(speaker_cell="Vivec")))
         self.assertFalse(say(line(speaker_cell="Vivec", filters=[select("NotId", "g2")])))
@@ -584,9 +584,9 @@ class SayTest(unittest.TestCase):
         """filter.cpp#testSelectStruct rejects a Weather condition outside
         an exterior or a cell that behaves like one."""
         weather = [select("Function", "", "Equal", 0, "Weather")]
-        self.actors.place([("Balmora, Guard Tower", "guard", True)])
+        self.actors.place(topic_collisions.Placed([("Balmora, Guard Tower", "guard", True)], {}))
         self.assertFalse(self.actors.can_say(line(speaker_id="guard", filters=weather)))
-        self.actors.place([("Balmora, Guard Tower", "guard", False)])
+        self.actors.place(topic_collisions.Placed([("Balmora, Guard Tower", "guard", False)], {}))
         self.assertTrue(self.actors.can_say(line(speaker_id="guard", filters=weather)))
 
     def test_a_function_a_creature_or_a_factionless_actor_fails(self) -> None:
@@ -639,8 +639,9 @@ class SayTest(unittest.TestCase):
     def test_an_actor_says_a_line_only_where_a_reference_places_it(self) -> None:
         """Once the cells are known, an unplaced record says nothing, and the
         cell and NotCell filters test the cells its references stand in."""
-        self.actors.place([("Balmora, Guard Tower", "guard", True), ("", "scamp", False),
-                           ("Balmora, Guard Tower", "guard_sword", True)])
+        self.actors.place(topic_collisions.Placed(
+            [("Balmora, Guard Tower", "guard", True), ("", "scamp", False),
+             ("Balmora, Guard Tower", "guard_sword", True)], {}))
         self.assertEqual(self.actors.placed, {"guard": {"balmora, guard tower"},
                                               "scamp": {""}})
         self.assertFalse(self.actors.can_say(line(speaker_class="Trader")))
@@ -684,9 +685,10 @@ class MayAnswerTest(unittest.TestCase):
         travel = {"type": "Script", "id": "go", "flags": "", "text": '"tr_npc"->AiTravel 0 0 0'}
         self.actors.add(travel)
         here = line(speaker_cell="Sadrith Mora")
-        self.actors.place(self.inside, self.outside)
+        self.actors.place(topic_collisions.Placed(self.inside, self.outside))
         self.assertFalse(self.actors.may_answer(here, line(speaker_id="tr_npc")))
-        self.actors.place([("Port Telvannis", "tr_npc", False, (5, 5))], self.outside)
+        self.actors.place(topic_collisions.Placed([("Port Telvannis", "tr_npc", False, (5, 5))],
+                                                   self.outside))
         self.assertTrue(self.actors.may_answer(here, line(speaker_id="tr_npc")))
         self.actors.add(dict(travel, text=""))
         self.assertFalse(self.actors.may_answer(here, line(speaker_id="tr_npc")))
@@ -702,8 +704,8 @@ class MayAnswerTest(unittest.TestCase):
         """An interior and an exterior may share a name: only the actor
         standing inside fails Weather."""
         weather = line(filters=[select("Function", "", "Equal", 0, "Weather")])
-        self.actors.place([("Town", "eno", True), ("Town", "tr_npc", False, (0, 0))],
-                          {(0, 0): "Town"})
+        self.actors.place(topic_collisions.Placed(
+            [("Town", "eno", True), ("Town", "tr_npc", False, (0, 0))], {(0, 0): "Town"}))
         self.assertFalse(self.actors.may_answer(line(speaker_id="eno"), weather))
         self.assertTrue(self.actors.may_answer(line(speaker_id="tr_npc"), weather))
 
@@ -715,7 +717,7 @@ class MayAnswerTest(unittest.TestCase):
                             ("Escort", True)):
             self.actors.add(dict(npc("tr_npc", faction="Temple"),
                                  ai_packages=[{"type": kind}]))
-            self.actors.place(self.inside, self.outside)
+            self.actors.place(topic_collisions.Placed(self.inside, self.outside))
             self.assertEqual(self.actors.may_answer(here, line(speaker_id="tr_npc")), moves,
                              kind)
 
@@ -727,7 +729,7 @@ class MayAnswerTest(unittest.TestCase):
                         {"type": "DialogueInfo", "id": "f1", "flags": "",
                          "speaker_faction": faction, "script_text": "AiFollow player 0 0 0 0"}):
                 actors.add(rec)
-            actors.place(self.inside[1:])
+            actors.place(topic_collisions.Placed(self.inside[1:], {}))
             self.assertEqual(actors.may_answer(here, line(speaker_id="tr_npc")), moves, faction)
 
 

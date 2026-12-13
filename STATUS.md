@@ -177,12 +177,6 @@ earlier owner call go to the owner.
   another's sentences is never compared with it: TR_m7_HO_TT_05 entries
   120 to 132 against 110 and 111.
 
-- **Mod batch gate skips sex copies** (TOOL-0829):
-  `tools/mods/batch.py#marker_problems` lacks `with_copies`.
-
-- **Spanish actors lack the exterior grid** (TOOL-0834):
-  `tools/links/linkmap.py#load_files_tree` gives it to the English only.
-
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
   Caius never offers his orders. Fixed in the tree: the id is "órdenes",

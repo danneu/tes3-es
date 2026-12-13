@@ -118,7 +118,7 @@ from tools.layout import Tree, tree
 from tools.mods import (catalogs as mod_catalogs, merge, names as mod_names, overlay,
                         overrides, source as mod_source, split_topics, store as mod_store,
                         topic_order)
-from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
+from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, InputError, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table, shared
 from tools.tree.fold import engine_fold
@@ -1287,6 +1287,8 @@ class Generator:
                     body.append(rec)  # as the source has it, shared (`json_copy`)
                 else:
                     body.append(self.flat(rec, key))
+            except InputError as error:
+                raise GenerateError(str(error)) from error
             except MapError as error:
                 self.sources = sources
                 refused.append(Refusal(key, error.reason or str(error), str(error)))

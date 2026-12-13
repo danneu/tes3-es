@@ -1670,10 +1670,18 @@ class Loaded:
 
     def declared(self) -> dict[str, set[str]]:
         """where -> the topics a layer outside the game declares that line
-        links (phrase_forms.py#conditional_targets), by engine_fold."""
+        links (phrase_forms.py#conditional_targets), by engine_fold. A copy
+        of a line (a sex twin, a speaker-split half, a copy of a copy)
+        takes its line's, through the strings' `twin_of`, as linkmap gives
+        it the line's rows (linkmap.py#twin_owners)."""
         if self.declared_topics is None:
-            self.declared_topics = phrase_forms.conditional_targets(
-                self.layer, self.live(), self.layout)
+            # Keyed by the id as the plugin spells it, as `marker_problems`
+            # looks a line up; twin_owners folds it.
+            owners = {str(row['id']): str(row['twin_of'])
+                      for row in spoken_strings(self.made) if row.get('twin_of')}
+            self.declared_topics = phrase_forms.with_owners(
+                phrase_forms.conditional_targets(self.layer, self.live(), self.layout),
+                owners)
         return self.declared_topics
 
     def english_game(self) -> merge.State:
