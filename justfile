@@ -132,10 +132,11 @@ build layer="": (bsa layer)
     # makes each missing one; one already there is align's to refresh.
     paste <({{layout}} masters "$L") <({{layout}} english "$L") \
         | while IFS=$'\t' read -r master dump; do
-            [ ! -f "$dump" ] || continue
-            just _need-mw-data
-            mkdir -p "$(dirname "$dump")"
-            python3 -m tools.build.outputs convert "$MW_DATA/$master.esm" "$dump"
+            if [ ! -f "$dump" ]; then
+                just _need-mw-data
+                mkdir -p "$(dirname "$dump")"
+                python3 -m tools.build.outputs convert "$MW_DATA/$master.esm" "$dump"
+            fi
         done
     # One <plugin>.mrk per plugin once the layer's topics link only by
     # markup; none while tools/links/markup.py#TRANSLATION is off.
