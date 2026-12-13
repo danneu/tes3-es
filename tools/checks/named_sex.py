@@ -21,10 +21,13 @@ words, the name span (`spans`). It reports a span when:
     full name needs two words, since books name many people of history who
     share one word with an NPC. One shared word alone names nobody
     ("el ashkhan Zainab" is the camp's, not Manu Zainab);
-  * `loan`: as `npc`, but the title is a DEC-0013 loan ("Lord") that the
-    English puts before the same name ("Lord Ofelia" for a woman);
   * `english`: the span names no NPC, but the English puts a title of the
     other sex before exactly that name.
+
+A DEC-0013 loan ("Lord Ofelia" for a woman) is no finding when the English
+puts the same word before the same person (`same_person`): the loan then
+follows the English, as DEC-0013 allows ("the Hlaalu lord Raynasa
+Rethan").
 
 A finding is dropped when the English puts a title of the Spanish title's
 sex before the same person (`marked_for`): a name that holds the person's
@@ -110,7 +113,7 @@ EPICENE: frozenset[str] = frozenset({
     "gulakhan", "vidente", "guía", "teniente", "sargento", "cabo", "mariscal", "senescal",
     "lancero", "recluta", "espía", "artífice", "augur", "canónigo", "paladín"})
 # DEC-0013's loans before a name: their noun is not judged against the
-# article, and "Lord" for a woman follows an English "Lord".
+# article, and one the English puts before the same person passes.
 LOANS: frozenset[str] = frozenset({"lord", "lady", "sir"})
 # A rank's head words that are no title before a name.
 NOT_TITLES: frozenset[str] = frozenset({
@@ -303,13 +306,24 @@ def within(part: list[str], whole: list[str]) -> bool:
     return n > 0 and any(whole[i:i + n] == part for i in range(len(whole) - n + 1))
 
 
-def marked_for(person: Person, marks: list[tuple[str, list[str]]]) -> set[str]:
-    """The sexes the English titles give this person: a mark whose name
-    holds the person's whole English name, or a run of two or more of its
-    words. One shared word ("Mora") is no tie to the same person."""
+def same_person(person: Person, marked: list[str]) -> bool:
+    """Whether the folded name words after an English title are this
+    person: they hold the person's whole English name, or a run of two or
+    more of its words. One shared word ("Mora") is no tie to the same
+    person."""
     name = words(person.english)
-    return {sex for sex, marked in marks
-            if within(name, marked) or (len(marked) >= 2 and within(marked, name))}
+    return within(name, marked) or (len(marked) >= 2 and within(marked, name))
+
+
+def marked_for(person: Person, marks: list[tuple[str, list[str]]]) -> set[str]:
+    """The sexes the English titles give this person (`same_person`)."""
+    return {sex for sex, marked in marks if same_person(person, marked)}
+
+
+def loan_names(english: str, loan: str) -> list[list[str]]:
+    """The folded name words after each English use of a loan word."""
+    pattern = re.compile(rf"\b(?i:{re.escape(loan)})\s+(?P<name>{NAME})")
+    return [words(m["name"]) for m in pattern.finditer(english)]
 
 
 def judge(text: Text, index: Index, titles: dict[str, str],
@@ -347,15 +361,12 @@ def judge(text: Text, index: Index, titles: dict[str, str],
                 continue
             if any(sex in marked_for(p, marks) for p in people):
                 continue  # the English titles the same person so
+            if title in LOANS and any(same_person(p, marked) for p in people
+                                      for marked in loan_names(english, title)):
+                continue  # DEC-0013: the loan follows the English
             who = ", ".join(sorted(p.id for p in people))
             why = f"{who} is {'female' if npc_sex == 'f' else 'male'}"
-            # The English puts the same loan before the name, or before the
-            # person's own English name ("the Hlaalu lord Raynasa Rethan").
-            firsts = {name[0], *(p.english.split()[0] for p in people if p.english)}
-            loan = title in LOANS and any(re.search(
-                rf"\b{re.escape(m.title)}\s+{re.escape(first)}\b", english, re.IGNORECASE)
-                for first in firsts)
-            out.append(Finding(record, text.topic, "loan" if loan else "npc", span, why))
+            out.append(Finding(record, text.topic, "npc", span, why))
         elif not people:
             # `english_marks` keeps one sex per name.
             folded = words(m.name)

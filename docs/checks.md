@@ -618,14 +618,14 @@ and **Rule** (the log entry that holds the why).
   An-Deesei"), and its article agrees with the title ("el maestra X"),
   in the layer's own dialogue lines and books. The NPCs are those of the
   layer's own load order. A span that names no NPC is judged only where the
-  English titles that very name with the other sex. A gate at 0 on every
-  layer.
+  English titles that very name with the other sex. A DEC-0013 loan
+  ("Lord Ofelia" for a woman) passes where the English puts the same word
+  before the same person. A gate at 0 on every layer.
 - Report: none.
 - Fix: the title and its article in the line; a rank takes its feminine by
   DEC-0445, and a term whose rank gains one lists it among its forms.
 - Keep: `named-sex-keep.tsv` (record as `Type:id`, topic or `-` for a
-  book, span, note) for a title that is right: a DEC-0013 loan the English
-  shares, a code name, a ship. span is the exact Spanish judged, and an
+  book, span, note) for a title that is right: a code name, a ship. span is the exact Spanish judged, and an
   edit of it leaves the row stale.
 - Rule: DEC-0013, DEC-0445, TOOL-XXXX.
 

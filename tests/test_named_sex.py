@@ -76,11 +76,16 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual(kinds("Commander An-Deesei", "la comandante An-Deesei"), [])
         self.assertEqual(kinds("Commander An-Deesei", "Comandante An-Deesei"), [])
 
-    def test_a_loan_the_english_shares_is_its_own_kind(self) -> None:
+    def test_a_loan_the_english_puts_before_the_same_person_passes(self) -> None:
+        # DEC-0013: "Lord" before a woman's name follows an English "Lord".
         self.assertEqual(kinds("the Hlaalu lord Raynasa Rethan",
-                               "la lord Hlaalu Raynasa Rethan"),
-                         [("loan", "la lord Hlaalu Raynasa Rethan")])
+                               "la lord Hlaalu Raynasa Rethan"), [])
+        self.assertEqual(kinds("Lord Raynasa Rethan is here.", "Lord Raynasa Rethan está."), [])
+        # Another word, or the loan before another person, is no excuse.
         self.assertEqual(kinds("Lady Raynasa Rethan", "Lord Raynasa Rethan"),
+                         [("npc", "Lord Raynasa Rethan")])
+        self.assertEqual(kinds("Lord Rethan Uvi met Raynasa Rethan.",
+                               "Lord Raynasa Rethan conoció a Uvi."),
                          [("npc", "Lord Raynasa Rethan")])
 
     def test_one_shared_word_names_nobody(self) -> None:
