@@ -88,21 +88,6 @@ class PluginTests(Temp):
         self.assertNotEqual(before['Two.esp'].st_ino, after['Two.esp'].st_ino)
         self.assertEqual(json.loads((self.out / 'Two.esp').read_text())[-1]['id'], 'b')
 
-    def test_a_joined_plugin_whose_bytes_are_unchanged_keeps_its_file(self) -> None:
-        # Core's `linkmap` keys on the joined plugin's stat, so a rewrite of
-        # the same bytes each build made it rerun every run (TOOL-XXXD).
-        self.convert('cp "$1" "$2"')
-        tmp = self.tree.tmp('core')
-        before = {p.name: p.stat() for p in tmp.iterdir()}
-        write(self.tree.plugin_dirs('core')[1] / '10_more.json',
-              json.dumps([{'type': 'Book', 'id': 'b'}]))
-        self.convert('cp "$1" "$2"')
-        after = {p.name: p.stat() for p in tmp.iterdir()}
-        self.assertEqual((before['One.json'].st_ino, before['One.json'].st_mtime_ns),
-                         (after['One.json'].st_ino, after['One.json'].st_mtime_ns))
-        self.assertNotEqual(before['Two.json'].st_ino, after['Two.json'].st_ino)
-        self.assertEqual(json.loads((tmp / 'Two.json').read_text())[-1]['id'], 'b')
-
     def test_no_stage_folder_outlives_the_build(self) -> None:
         # The stage is the job's own scratch (TOOL-0678), so the check
         # runner keys nothing on it; none may be left for a later run.

@@ -388,7 +388,6 @@ cites.
 - `docs/checks.md` gives each check its guard, report, fix, keep and entry; a unit test holds it to `commands_for`; a new check, tool or keep file updates it. (TOOL-0529)
 - `just check` runs `align`, unit tests and `BESIDE_ALIGN` checks first, then the rest, longest first, capped by cores, memory; it rebuilds and seals stale mods, a mod parent's chain first; a job behind a failed one is not run. (TOOL-0582, TOOL-0644)
 - Core's build waits for `align`, and every check outside `BESIDE_ALIGN` for `align` and the build; a mod layer's checks wait for core's build too, and `phrase-forms` for every `mod-source`. A receipt names each job whose output a check read without waiting for it. (TOOL-XXXB)
-- The parent's build replaces a joined plugin (`tmp/<layer>/<plugin>.json`) only when its bytes change, as it does a built plugin, so a check keyed on its stat reuses. (TOOL-XXXD)
 - A check run and `just build` dump each mod's source before they take the start their chains share, so a cold worktree's pack never sees the dump change during its chain. (TOOL-0789)
 - Running checks stay within a memory budget by their `weight`; a mod's lists parse in batches, and a check reads them without the world's bulk (`world=False`, its use raises) or in a `held` block, where it is held once. (TOOL-0701)
 - An interrupt ends every live check; a failed one prints logs. Unit tests run a module per worker (a slow one split), passing only if all load and pass; a test writes only its temp dir, reads no real table, needs no other test. (TOOL-0523, TOOL-0622)

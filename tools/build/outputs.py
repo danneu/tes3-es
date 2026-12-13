@@ -103,18 +103,12 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
         for folder in layout.plugin_dirs(name):
             plugin = folder.name
             print(f'build: {plugin}', flush=True)
-            # Joined in the stage and moved beside the layer's other files
-            # only when its bytes differ, as `publish` does the plugin: a
-            # rewrite each run changes its stat, and a check that keys on it
-            # reruns every run (TOOL-XXXD).
-            joined = stage / f'{plugin}.json'
+            joined = tmp / f'{plugin}.json'
             split.join(str(folder), str(joined))
             try:
                 master_sizes.fill_file(joined, stage)
             except master_sizes.MissingMaster as error:
                 raise StepFailed(str(error)) from error
-            publish(stage, [joined.name], tmp)
-            joined = tmp / joined.name
             # tes3conv takes the file type from the output's extension, not
             # the header, so the master file is written as .esm and keeps
             # its .esp name (TOOL-0561).

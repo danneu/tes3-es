@@ -44,7 +44,7 @@ must have checked them (tools/build/products.py, TOOL-0592), since
 another process may replace a shared path in between. So is a declared
 in-place output (`IN_PLACE`) that the process that read it first rewrote
 (the ini step packs its ini in place; the plugin build compares each
-built and joined plugin before it replaces it); a folder made before the chain began is no folder the chain made.
+built plugin before it replaces it); a folder made before the chain began is no folder the chain made.
 A folder it changed itself may differ from what it listed by exactly the
 entries the chain wrote, made or removed there;
 anything else that changed during the chain makes the record unable to
@@ -399,16 +399,15 @@ class Sealer:
     @property
     def in_place(self) -> set[str]:
         """The files the parent's build declares it rewrites in place
-        (`IN_PLACE`), and its built and joined plugins, which it reads to
-        keep one whose bytes are unchanged (tools/build/outputs.py#publish):
-        a process may read one before it rewrites it."""
+        (`IN_PLACE`), and its built plugins, which it reads to keep one
+        whose bytes are unchanged (tools/build/outputs.py#publish): a
+        process may read one before it rewrites it."""
         found = {str(self.layout.place(item.id, part))
                  for item in self.layout.ancestry(self.layer) for part in IN_PLACE}
         for item in self.layout.ancestry(self.layer):
             if item.mod is None:
-                for folder in self.layout.plugin_dirs(item.id):
-                    found.add(str(self.layout.out(item.id) / f'{folder.name}.esp'))
-                    found.add(str(self.layout.tmp(item.id) / f'{folder.name}.json'))
+                found.update(str(self.layout.out(item.id) / f'{folder.name}.esp')
+                             for folder in self.layout.plugin_dirs(item.id))
         return found
 
     def named(self, path: str) -> str:
