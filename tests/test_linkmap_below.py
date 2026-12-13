@@ -253,6 +253,47 @@ class BelowFileTests(unittest.TestCase):
             self.assertEqual(L.needed_below('core'), {'mod': BELOW})
             self.assertEqual(calls, ['mod'])
 
+    def test_the_below_job_keeps_a_file_that_vouches_and_rewrites_one_that_cannot(self) -> None:
+        # TOOL-XXXA: a translation layer's run writes each game outside its
+        # set with this job, so its own `linkmap` reads the files.
+        computed = L.Below(needed={("/p/links.tsv", 9)})
+        calls: list[str] = []
+
+        def game(layer: str, child: str) -> L.Below:
+            calls.append(child)
+            return computed
+        with self.traced():
+            L.write_below('mod', BELOW)
+        out = io.StringIO()
+        with mock.patch.object(L, 'game_below', game), contextlib.redirect_stdout(out):
+            self.assertEqual(L.main(['below', '--layer', 'mod']), 0)
+            self.assertEqual(calls, [])
+            self.assertIn("mod's file holds", out.getvalue())
+            self.input.write_text('two\n')
+            # The runner's hook sees the job read the file and its record
+            # before it rewrites them; neither is an input of the new seal.
+            with self.traced() as recorder:
+                for path in (record.product(self.tree, 'mod', record.BELOW),
+                             record.record_path(self.tree, 'mod', record.BELOW)):
+                    recorder.mark('reads', str(path))
+                self.assertEqual(L.main(['below', '--layer', 'mod']), 0)
+        self.assertEqual(calls, ['mod'])
+        self.assertIn("wrote mod's game", out.getvalue())
+        self.assertEqual(L.read_below('mod'), computed)
+
+    def test_the_below_job_leaves_a_game_with_no_build_to_its_reader(self) -> None:
+        # It judges nothing: the reading check stops on the game (TOOL-0798).
+        from tools.mods import generate
+
+        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            generate.read_placed(self.tree, layer, world=False)  # never built here
+            raise AssertionError('unreachable')
+        out = io.StringIO()
+        with mock.patch.object(L, 'mod_problems', problems), contextlib.redirect_stdout(out):
+            self.assertEqual(L.main(['below', '--layer', 'mod']), 0)
+        self.assertRegex(out.getvalue(), r"mod's game cannot load \(tmp/mod/.* is missing")
+        self.assertIsInstance(L.read_below('mod'), str)
+
 
 if __name__ == '__main__':
     unittest.main()

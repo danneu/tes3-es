@@ -134,6 +134,26 @@ class CatalogTests(unittest.TestCase):
                                          box_says=[self.tree.table]))
         self.assertEqual(spanish(), SPANISH_BOX)
 
+    def test_the_english_cache_holds_across_tree_copies_that_link_the_dumps(self) -> None:
+        # TOOL-XXXC: each check run reaches the shared tmp folder through
+        # its own tree copy's link, so core's and TD's runs each rewrote
+        # the cache `box-says` reads, and no warm run could reuse it.
+        root = self.tree.table.parent
+        shared = root / "tmp"
+        (shared / "en").mkdir(parents=True)
+        os.replace(self.tree.dump, shared / "en" / "Bloodmoon.json")
+        copies = []
+        for name in ("core", "tamriel-data"):
+            (root / name).mkdir()
+            (root / name / "tmp").symlink_to(shared)
+            copies.append([("Bloodmoon", root / name / "tmp" / "en" / "Bloodmoon.json")])
+        cache = shared / "voice-lines-english.json"
+        first = catalog.cached_english_sources(cache, copies[0])
+        written = cache.stat()
+        self.assertEqual(catalog.cached_english_sources(cache, copies[1]), first)
+        self.assertEqual(cache.stat().st_mtime_ns, written.st_mtime_ns)
+        self.assertEqual(cache.stat().st_ino, written.st_ino)
+
 
 class StaleTests(unittest.TestCase):
     """A promoted clip of a linked Say is held to the box's Spanish."""

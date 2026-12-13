@@ -805,7 +805,14 @@ def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder
     offset = clock_offset_ns(folder)
     started = first + offset - RACY_NS
     since: dict[str, int] = {}
+    # The file and its record are the job's product, never its input: a job
+    # that found them unable to vouch reads them before it rewrites them
+    # (tools/links/linkmap.py#below_main).
+    own_files = {str(product(layout, layer, BELOW)), str(target)}
     for rec in records:
+        for kind in ('reads', 'stated'):
+            for path in own_files & set(rec.get(kind, {})):
+                del rec[kind][path]
         for path in rec.get('stated', {}):
             rec['reads'].setdefault(path, first)
         for kind in ('reads', 'listed'):

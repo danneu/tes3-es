@@ -370,12 +370,23 @@ class ChecksTests(unittest.TestCase):
                 continue
             if job.name == checks.LINKMAP:
                 # It reads what each mod layer's linkmap wrote (TOOL-0794).
-                self.assertEqual(job.after, ('align', *checks.linkmaps_below('', {
+                self.assertEqual(job.after, ('align', 'build', *checks.linkmaps_below('', {
                     j.name: [] for j in jobs})))
-                self.assertTrue(job.after[1:])
+                self.assertTrue(job.after[2:])
                 continue
+            if job.name == checks.PHRASE_FORMS:
+                # It reads every mod layer's English dump (TOOL-XXXB).
+                self.assertEqual(job.after, ('align', 'build', *(
+                    j.name for j in jobs if checks.base_name(j.name) == 'mod-source')))
+                self.assertTrue(job.after[2:])
+                continue
+            # The build reads the English dumps; any other check may read
+            # the joined plugins it writes (TOOL-XXXB).
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
-                             else ('align',), job.name)
+                             else ('align',) if job.name == 'build'
+                             else ('align', 'build'), job.name)
+        self.assertNotIn('build', checks.BESIDE_ALIGN)
+        self.assertNotIn(checks.PHRASE_FORMS, checks.BESIDE_ALIGN)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))
         self.assertNotIn('align', checks.BESIDE_ALIGN)
         # The checks run without the cyclic collector; the unit tests keep it.
@@ -409,9 +420,6 @@ class ChecksTests(unittest.TestCase):
                    'sizes': ['tools.checks.sizes', 'tools.checks.cites'],
                    'orphans': ['tools.checks.orphans', 'tools.checks.cites',
                                'tools.checks.doc_paths'],
-                   'build': ['tools.links.phrase_forms', 'tools.tree.cel_files',
-                             'tools.tree.cell_table', 'tools.build.companions',
-                             'tools.build.ini_text'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell',
                              'tools.tree.cell_table']}
         for name in sorted(checks.BESIDE_ALIGN):
@@ -548,8 +556,9 @@ class ChecksTests(unittest.TestCase):
         commands = checks.commands_for('core')
         self.assertEqual(commands['cell-names'],
                          ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', 'core'])
-        # It reads the English dumps `align` writes.
-        self.assertEqual(checks.after_of('cell-names', commands), ('align',))
+        # It reads the English dumps `align` writes, and waits for the
+        # build as every check outside BESIDE_ALIGN does (TOOL-XXXB).
+        self.assertEqual(checks.after_of('cell-names', commands), ('align', 'build'))
         self.assertEqual(checks.metrics('cell-names', 'cell-names: 0 problems, 3 rows\n', ''),
                          ({'problems': 0}, True))
         failing = "cell-names: missing 'X' -- no row\ncell-names: 1 problems, 3 rows\n"
@@ -731,6 +740,11 @@ class ChecksTests(unittest.TestCase):
         self.assertTrue(checks.metrics('linkmap-learnable', '', learn)[1])
         self.assertFalse(checks.metrics('linkmap-learnable', '',
                                         learn.replace('0 lost', '1 lost'))[1])
+        # The below job judges nothing, but must say what it did.
+        self.assertEqual(checks.metrics('td:linkmap-below', "linkmap-below: td's file holds\n",
+                                        ''), ({}, True))
+        with self.assertRaises(ValueError):
+            checks.metrics('td:linkmap-below', '', '')
 
     def test_keep_freeze_left_with_the_keep_files(self) -> None:
         # The two frozen keep files were deleted, and the check that froze

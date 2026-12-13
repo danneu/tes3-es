@@ -957,7 +957,8 @@ topics no row names (TOOL-0721, TOOL-0725).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin files,
 and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
-read the records. A job that waits for any failed job, `align` included,
+read the records. Every one also waits for core's build, whose joined
+plugins a mod's game loads (TOOL-XXXB). A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
 written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
@@ -997,6 +998,20 @@ has:
   by the same command.
 - Keep: none.
 - Rule: TOOL-0588.
+
+### `linkmap-below`
+
+- Guards: nothing; a translation layer's run has one per game outside its
+  set (the TR layers, in core's), each beside the others. It keeps the
+  game's `tmp/<layer>/linkmap/below.json` while its record holds, and
+  writes it otherwise, so the layer's `linkmap` reads it instead of
+  computing each game in turn (`tools/checks/runner.py#below_jobs`).
+- Report: `tmp/<layer>/linkmap/below.json`.
+- Fix: it fails only on a crash; a game with no build ends it with a note,
+  and the reading `linkmap` stops on that game: run `just check-quick
+  <layer>` for it.
+- Keep: none.
+- Rule: TOOL-0794, TOOL-XXXA.
 
 ### `mod-coverage`
 

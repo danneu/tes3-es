@@ -2481,8 +2481,6 @@ def needed_below(layer: str) -> dict[str, Below]:
     note on stderr saying why. A game whose build is missing raises
     MissingGame."""
     from tools.build import record  # noqa: E402
-    from tools.mods import generate  # noqa: E402
-    from tools.mods.renames import MapError  # noqa: E402
     out: dict[str, Below] = {}
     with record.one_load():  # the games share their parents' reads
         for child in descendants(layer):
@@ -2490,21 +2488,55 @@ def needed_below(layer: str) -> dict[str, Below]:
             if isinstance(found, Below):
                 out[child] = found
                 continue
-            try:
-                _found, manifest, _own = mod_problems(child)
-            except (generate.MissingBuild, MapError) as error:
-                # A mod ancestor's missing build comes wrapped (`Maps.spanish`).
-                missing = error if isinstance(error, generate.MissingBuild) else error.__cause__
-                if not isinstance(missing, generate.MissingBuild):
-                    raise
-                # Judging the rows without that game could delete a row it
-                # needs (`prune`), so the check stops in one line (TOOL-0798).
-                raise MissingGame(
-                    f"{layer}'s check reads {child}'s game, whose build is missing "
-                    f"({missing}); run `just check-quick {child}` first") from error
+            out[child] = game_below(layer, child)
             print(f"linkmap: computed {child}'s game here: {found}", file=sys.stderr)
-            out[child] = below_of(manifest)
     return out
+
+
+def game_below(layer: str, child: str) -> Below:
+    """What `child`'s game makes of the rows (`mod_problems`), computed
+    here. A game whose build is missing raises MissingGame, naming
+    `layer`, whose check reads it."""
+    from tools.mods import generate  # noqa: E402
+    from tools.mods.renames import MapError  # noqa: E402
+    try:
+        _found, manifest, _own = mod_problems(child)
+    except (generate.MissingBuild, MapError) as error:
+        # A mod ancestor's missing build comes wrapped (`Maps.spanish`).
+        missing = error if isinstance(error, generate.MissingBuild) else error.__cause__
+        if not isinstance(missing, generate.MissingBuild):
+            raise
+        # Judging the rows without that game could delete a row it
+        # needs (`prune`), so the check stops in one line (TOOL-0798).
+        raise MissingGame(
+            f"{layer}'s check reads {child}'s game, whose build is missing "
+            f"({missing}); run `just check-quick {child}` first") from error
+    return below_of(manifest)
+
+
+def below_main(layer: str) -> int:
+    """Make the mod layer's `BELOW` file vouch (`read_below`): keep it
+    when its record holds, else compute the game and write it
+    (`write_below`). A translation layer's check run starts one such job per
+    game outside its set, all at once, and its `linkmap` reads their files
+    (tools/checks/runner.py#below_jobs, TOOL-XXXA). The job judges nothing,
+    so a game it cannot load ends it with a note: the reading check stops
+    on that game itself (`needed_below`)."""
+    from tools.build import record  # noqa: E402
+    with record.one_load():
+        found = read_below(layer)
+        if isinstance(found, Below):
+            print(f"linkmap-below: {layer}'s file holds")
+            return 0
+        try:
+            below = game_below(layer, layer)
+        except MissingGame as error:
+            print(f"linkmap-below: {layer}'s game cannot load ({error.__cause__}); "
+                  "a check that reads it stops on it")
+            return 0
+    write_below(layer, below)
+    print(f"linkmap-below: wrote {layer}'s game, as its file could not vouch: {found}")
+    return 0
 
 
 def merged_below(below: dict[str, Below]) -> Below:
@@ -2844,7 +2876,8 @@ def main(argv: list[str]) -> int:
 
 def run_main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("command", choices=("seed", "check", "learnable", "prune", "counts"))
+    p.add_argument("command", choices=("seed", "check", "learnable", "prune", "counts",
+                                       "below"))
     p.add_argument("--layer", help="the layer (default: the root layer)")
     p.add_argument("--map", help="the manifest (default: the layer's)")
     p.add_argument("--aligned")
@@ -2866,6 +2899,12 @@ def run_main(argv: list[str]) -> int:
     reports = str(layout.tmp(layer) / "linkmap")
     registry = align.read_topics(layout.place(layer, "topics"))
     is_mod = layout.layer(layer).mod is not None
+    if args.command == "below":
+        if not is_mod:
+            print(f"linkmap: {layer} is no mod layer, so no game below another",
+                  file=sys.stderr)
+            return 2
+        return below_main(layer)
     if args.command == "prune":
         return prune_main(layer, is_mod, args.map, args.aligned, src, args.en, registry,
                           args.log)

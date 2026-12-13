@@ -101,7 +101,23 @@ def commands_for(layer: str) -> dict[str, list[str]]:
     out = layer_commands(item.id)
     for child in layout.below(item.id):
         out.update(mod_commands(child.id))
+    out.update(below_jobs(layout, item.id, out))
     return out
+
+
+def below_jobs(layout: Tree, layer: str, out: dict[str, list[str]]) -> dict[str, list[str]]:
+    """A `LINKMAP_BELOW` job for each mod layer on translation layer
+    `layer` whose own `linkmap` is not in `out`, its run's set: the games
+    of a set outside the bundle's, which the layer's `linkmap` reads
+    (tools/links/linkmap.py#needed_below). None when the run has no
+    `linkmap` of the layer."""
+    if LINKMAP not in out:
+        return {}
+    return {f'{item.id}{SEP}{LINKMAP_BELOW}':
+            ['python3', '-m', 'tools.links.linkmap', 'below', '--layer', item.id]
+            for item in layout.mods()
+            if f'{item.id}{SEP}{LINKMAP}' not in out
+            and layer in {a.id for a in layout.ancestry(item.id)}}
 
 
 def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
@@ -305,6 +321,15 @@ PACK = 'pack'
 # The hyperlink manifest's check; each waits for those of the mod layers
 # below its layer (`linkmaps_below`).
 LINKMAP = 'linkmap'
+# A translation layer's run's job that writes what one game below it makes
+# of the rows (tools/links/linkmap.py#below_main), for each game whose own
+# `linkmap` is outside the run (`below_jobs`): its layer's `linkmap` waits
+# for them and reads their files, so it never computes those games one
+# after another itself (TOOL-XXXA).
+LINKMAP_BELOW = 'linkmap-below'
+# The explicit-link table's check, which waits for every mod layer's
+# source check (`after_of`).
+PHRASE_FORMS = 'phrase-forms'
 # A mod layer's jobs that make its two products, the steps of its
 # recorded rebuild (`Rebuild`): a mod layer's set alone runs them for each
 # mod ancestor too (`commands_for`).
@@ -321,7 +346,8 @@ PACK_READERS: frozenset[str] = frozenset({SCRIPT_COMPILE, MERGE_ORDER, 'speaker-
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
-    `align` unless it is in BESIDE_ALIGN; the errata build waits for
+    `align` and the build unless it is in BESIDE_ALIGN, the build for
+    `align` alone; the errata build waits for
     the layer's build and every mod layer's build and pack, and the
     `errata` check also for the errata build, and the errata base and
     audience checks for it alone; the script gate and `merge-order` for
@@ -330,8 +356,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     waits for nothing; its build, which makes its records, for `align` and
     `mod-source` (which writes the dump); its pack for the parent's build (whose plugins' sizes the
     plugin's header lists) and its own build; every other check of it for
-    `align` and its build (which seals the records' record when the run
-    rebuilds them, `Rebuild`), a check in PACK_READERS also for the pack
+    `align`, the translation layer's build and its own build (which seals
+    the records' record when the run rebuilds them, `Rebuild`), a check in
+    PACK_READERS also for the pack
     of each mod layer of its ancestry, its `link-oracle` also for the
     parent's build, whose plugins it
     reads, and its `load-order` and `layer-clash` also for the builds of
@@ -339,8 +366,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     (tools/layout.py#Tree.installed) and of the bundle's layers after its
     set, whose records they read, its
     `load-order` also for the errata build. A `linkmap` waits for the
-    `linkmap` of each mod layer below its layer (`linkmaps_below`).
-    On a mod parent, the layer's source check and build also wait for the
+    `linkmap` of each mod layer below its layer (`linkmaps_below`), and a
+    `phrase-forms` for every mod layer's source check. On a mod parent,
+    the layer's source check and build also wait for the
     parent's build, whose records the build reads, and its pack for the
     parent's pack, whose plugin's size it writes; so the layer's own
     chain starts once its parent's chains have ended (`Rebuild`).
@@ -368,7 +396,12 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         # tools/checks/link_oracle.py).
         wanted = ('align', 'build')
     elif not sep:
-        wanted = () if name in BESIDE_ALIGN else ('align',)
+        # The build reads the English dumps `align` writes; any other check
+        # may read what the build writes (the joined plugins that
+        # tools/links/markup.py#translation_rows reads), so it waits for
+        # both (TOOL-XXXB).
+        wanted = () if name in BESIDE_ALIGN else ('align',) if name == 'build' \
+            else ('align', 'build')
     elif base == 'mod-source':
         wanted = (f'{parent}{SEP}build',) if parent else ()
     elif base == 'build':
@@ -377,7 +410,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     elif base == PACK:
         wanted = ('build', f'{layer}{SEP}build', *((f'{parent}{SEP}{PACK}',) if parent else ()))
     else:
-        wanted = ('align', f'{layer}{SEP}build')
+        # The translation layer's build too: a mod's game loads its joined
+        # plugins (tools/links/markup.py#translation_rows), which it
+        # rewrites (TOOL-XXXB).
+        wanted = ('align', 'build', f'{layer}{SEP}build')
         if base in PACK_READERS:
             layout = tree()
             mods = ([item.id for item in layout.ancestry(layer) if item.mod is not None]
@@ -398,19 +434,25 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                 wanted += (errata_build,)
     if base == LINKMAP:
         wanted += linkmaps_below(layer, active)
-    return tuple(job for job in wanted if job in active and job != name)
+    if base == PHRASE_FORMS:
+        # It reads the `.mrk` rows of each layer of a supported order, a mod
+        # layer's from its English dump (tools/links/phrase_forms.py#defined_topics).
+        wanted += tuple(job for job in active if base_name(job) == 'mod-source')
+    return tuple(dict.fromkeys(job for job in wanted if job in active and job != name))
 
 
 def linkmaps_below(layer: str, active: dict[str, list[str]]) -> tuple[str, ...]:
-    """The `linkmap` jobs of this run of the mod layers below `layer` (every
-    mod layer, for '', the run's translation layer): each writes what its
+    """The `linkmap` and `LINKMAP_BELOW` jobs of this run of the mod layers
+    below `layer` (every mod layer, for '', the run's translation layer):
+    each writes what its
     game makes of the rows above it, which the layer's own `linkmap` reads
     (tools/links/linkmap.py#needed_below)."""
     layout = tree()
     found: list[str] = []
     for job in active:
         child, sep, base = job.rpartition(SEP)
-        if base != LINKMAP or not sep or child == layer or child not in layout.layers:
+        if base not in (LINKMAP, LINKMAP_BELOW) or not sep or child == layer \
+                or child not in layout.layers:
             continue
         if not layer or layer in {item.id for item in layout.ancestry(child)}:
             found.append(job)
@@ -422,7 +464,7 @@ def order_only(name: str, after: str) -> bool:
     though it failed: a `linkmap` waits for those below it
     (`linkmaps_below`), whose findings say nothing of its own, and
     computes a game itself when its file cannot vouch."""
-    return base_name(name) == LINKMAP and base_name(after) == LINKMAP
+    return base_name(name) == LINKMAP and base_name(after) in (LINKMAP, LINKMAP_BELOW)
 
 
 def set_head(layer: str) -> str:
@@ -625,17 +667,18 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 
 # The checks that read neither what `align` writes (the English dumps, the
 # aligned table and its coverage rows) nor another check's output, so they
-# run beside `align`; every other check starts once `align` has finished,
-# which keeps a new check safe by default. A check that comes to read
+# run beside `align` and the build; the build starts once `align` has
+# finished, and every other check once both have, which keeps a new check
+# safe by default (`after_of`). A check that comes to read
 # align's output leaves this set. tests/test_checks.py pins the set against
 # the modules' sources but sees only a direct use of the layout helpers;
 # an audit hook on open() in each check process shows what it reads. One
 # list of exceptions is kept, not a declared read set per check, which
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
-    'build', 'spell', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
+    'spell', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
     'voice-pronunciations', 'unscripted', 'videos', 'characters',
-    'phrase-forms', 'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
+    'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
     'sizes', 'orphans', 'headers', 'script-lines'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
@@ -1055,6 +1098,12 @@ def baseline_metrics(output: str) -> dict[str, int]:
 def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     layered = SEP in name
     name = base_name(name)
+    if name == LINKMAP_BELOW:
+        # It judges nothing (tools/links/linkmap.py#below_main): its one
+        # line says what it did, and its exit code that it ended.
+        if len(re.findall(r'^linkmap-below: ', stdout, re.MULTILINE)) != 1:
+            raise ValueError('missing or ambiguous linkmap-below line')
+        return {}, True
     if name == 'mod-source':
         count = one_count(r'^mod-source: (\d+) problems, \d+ records$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
@@ -2507,11 +2556,13 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
             continue
         manifest = found[name]
         if isinstance(manifest, cache.Manifest):
-            for other, paths in written.items():
-                shared = manifest.files & paths
-                if other != name and other not in after.get(name, set()) and shared:
-                    manifest = f'read {cache.relative(root, min(shared))}, which {other} writes'
-                    break
+            # Every such writer, so one run shows each missing wait.
+            raced = [f'read {cache.relative(root, min(shared))}, which {other} writes'
+                     for other, paths in written.items()
+                     if other != name and other not in after.get(name, set())
+                     and (shared := manifest.files & paths)]
+            if raced:
+                manifest = '; '.join(raced)
         if isinstance(manifest, str):
             row['stored'] = manifest
             continue

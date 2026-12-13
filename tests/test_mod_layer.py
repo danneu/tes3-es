@@ -2928,11 +2928,14 @@ class RunnerTests(Fixture):
 
     def test_the_root_run_holds_the_bundles_set_and_a_head_run_its_own(self) -> None:
         # plan/261126-1044/D5, D13: the TR layers are checked as a set of
-        # their own, never in core's run, nor read by core's errata.
+        # their own, never in core's run, nor read by core's errata. Core's
+        # run only writes what each of their games makes of its rows, which
+        # its linkmap reads (TOOL-XXXA).
         self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
                          Declared('tr', parent='td', mod='R.esm')])
         self.assertEqual(list(runner.commands_for('core')),
-                         [*runner.layer_commands('core'), *runner.mod_commands('ed')])
+                         [*runner.layer_commands('core'), *runner.mod_commands('ed'),
+                          'td:linkmap-below', 'tr:linkmap-below'])
         head = runner.commands_for('td')
         self.assertLessEqual({*runner.mod_commands('td'), *runner.mod_commands('tr')}, set(head))
         # It builds the bundle's layers its clash check reads, and checks none
@@ -3039,10 +3042,14 @@ class RunnerTests(Fixture):
                 errata = runner.base_name(name) == 'load-order'
                 # link-oracle reads the parent's built plugins.
                 parent = runner.base_name(name) == runner.LINK_ORACLE
+                # Every one waits for core's build, whose joined plugins
+                # the mod's game loads (TOOL-XXXB).
                 self.assertEqual(runner.after_of(name, active),
-                                 ('align', 'ed:build', *(['ed:pack'] if reads else []),
-                                  *(['build'] if parent else []),
-                                  *([runner.ERRATA_BUILD] if errata else [])), name)
+                                 ('align', 'build', 'ed:build',
+                                  *(['ed:pack'] if reads else []),
+                                  *([runner.ERRATA_BUILD] if errata else []),
+                                  *(['ed:mod-source'] if runner.base_name(name)
+                                    == runner.PHRASE_FORMS else [])), name)
 
     def test_every_mod_check_that_reads_the_plugin_file_waits_for_the_pack(self) -> None:
         # plan/261105-0615/PO4: a check reads the plugin file through
@@ -3084,6 +3091,31 @@ class RunnerTests(Fixture):
         for other in ('ed:linkmap', 'td:linkmap', 'linkmap'):
             self.assertNotIn(other, runner.after_of('td:linkmap', active))
         self.assertFalse({'td:linkmap', 'linkmap'} & set(runner.after_of('tr:linkmap', active)))
+
+    def test_a_root_run_writes_each_game_outside_its_set_for_its_linkmap(self) -> None:
+        # TOOL-XXXA: core's linkmap read TR's games one after another when
+        # their files could not vouch. Its run writes each at once, each
+        # job beside the others, and its linkmap reads them.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        active = runner.commands_for('core')
+        jobs = ['td:linkmap-below', 'tr:linkmap-below']
+        self.assertEqual([name for name in active
+                          if runner.base_name(name) == runner.LINKMAP_BELOW], jobs)
+        self.assertEqual(active['tr:linkmap-below'],
+                         ['python3', '-m', 'tools.links.linkmap', 'below', '--layer', 'tr'])
+        after = runner.after_of('linkmap', active)
+        self.assertLessEqual({'ed:linkmap', *jobs}, set(after))
+        for job in jobs:
+            # Each reads core's alignment and build alone.
+            self.assertEqual(runner.after_of(job, active), ('align', 'build'))
+            # Core's linkmap runs though one failed: it computes that game.
+            self.assertTrue(runner.order_only('linkmap', job))
+        # A run that checks a game's own linkmap writes no such job for it.
+        self.assertFalse([name for name in runner.commands_for('td')
+                          if runner.base_name(name) == runner.LINKMAP_BELOW])
+        self.assertFalse([name for name in runner.commands_for('ed')
+                          if runner.base_name(name) == runner.LINKMAP_BELOW])
 
     def test_the_errata_plugin_is_built_after_the_mods(self) -> None:
         # DEC-0534: core's build, then the mod builds, then the errata's

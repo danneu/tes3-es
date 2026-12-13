@@ -914,7 +914,12 @@ def cached_english_sources(cache: Path, dumps: Dumps, rebuild: bool = False) -> 
     full masters is most of a rebuild, and a Spanish edit, the usual reason
     for one, leaves them alone (TOOL-0542, TOOL-0589)."""
     found = english_json_paths(dumps)
-    key = {"version": ENGLISH_VERSION, "dumps": [[plugin, str(path)] for plugin, path in found]}
+    # Each dump by the file it resolves to: a check run reaches the shared
+    # tmp folder through its tree copy's link (tools/checks/runner.py#LINKED),
+    # so two runs' paths differ while the file and the cache are one, and a
+    # key by the path each saw had each run rewrite the cache (TOOL-XXXC).
+    key = {"version": ENGLISH_VERSION,
+           "dumps": [[plugin, os.path.realpath(path)] for plugin, path in found]}
     if not rebuild and cache.is_file():
         written = cache.stat().st_mtime_ns
         with cache.open(encoding="utf-8") as stream:
