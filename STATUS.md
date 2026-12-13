@@ -99,13 +99,7 @@ TD's new topics have their ids in `layers/tamriel-data/topics.tsv`;
 two AddTopic ids no topic has ("Kingdom o the Reach", "local priests")
 pass (TOOL-0781). Core's "nueve hoyos" and "grandes credos" links resolve once TD's
 lines of those topics are translated. "pilgrimage" takes
-"peregrinaje" in the mod layers (TOOL-0730). For TR: its line
-6398485168604393 ("access your accounts"), still English, marks
-`@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
-Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
-headline; her lines follow. Almalexia's is a woman too: lines
-108225223843320129 and 8333139441512538 take "la archimaga"; the
-charter's "archimago" stays, it names the office. The notes named "WARNING!" are "¡AVISO!", so
+"peregrinaje" in the mod layers (TOOL-0730). The notes named "WARNING!" are "¡AVISO!", so
 the bodies of TR_i3-280_sc_WarningNote and TR_m4_UshuKurNote must say
 "aviso". Later passes follow the people:
 Nibbles (Wood Elves topic) "Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
@@ -124,9 +118,6 @@ OpenMW's loader.
 C16's changed records are applied (RUN-A438), its held lines since:
 `strings list --reasons changed,format,stale` finds none in TD, Mainland
 or Factions. TD's cells and regions are applied (RUN-A469).
-Next: later passes follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
-Blades "Cuchillas Vyper"; the Hackle-Lounge lines "el
-Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
 C17's pilot is applied (RUN-A439;
 `docs/briefs/20261201-c17-dialogue-pilot-brief.md`). The owner chose
@@ -170,9 +161,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **Lint batch asks** (owner): keep the English "Tongs" in TR
-  368220815281515352 (its note)? Is Nerus Lalrav, the Karthwasten
-  books' author, a man?
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes
   230 of the header's 256 bytes, so the address fits only if it shrinks.
