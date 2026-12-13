@@ -282,14 +282,14 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Atentamente,<BR>\r\nSerjo Hlaalu Dram Bero'), [])
 
     def test_ah_stays_outside_the_question(self) -> None:
-        # DEC-XXXY: "Ah, ¿sí?", never "¿Ah, sí?".
+        # DEC-0841: "Ah, ¿sí?", never "¿Ah, sí?".
         self.assertEqual(rules('¿Ah, sí? Hmpf. —¿ah, no?'), ['ah-question', 'ah-question'])
         self.assertEqual(rules('Ah, ¿sí? —Ah, ¿no? ¡Ah, sí!'), [])
         # A tag question after a comma is another shape and passes.
         self.assertEqual(rules('¿Qué tal el frío?, ¿eh?'), [])
 
     def test_lake_and_river_before_a_name_are_lower_case(self) -> None:
-        # DEC-XXXX: the generic word before a name that stands alone.
+        # DEC-0840: the generic word before a name that stands alone.
         self.assertEqual(rules('en la orilla norte del Lago Amaya, rumbo a Pelagiad.'),
                          ['lake-river'])
         self.assertEqual(rules('desde el Río Thirr hasta los Ríos Kanit y Pryai'),

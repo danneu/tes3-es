@@ -62,12 +62,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   lake-river  "Lago", "Río" or a plural before a capitalized name where
              no sentence starts: the generic word before a name that stands
              alone is lower case ("el lago Andaram", "el río Thirr",
-             DEC-XXXX). A name field, a topic id and a cell name are labels
+             DEC-0840). A name field, a topic id and a cell name are labels
              and are not read, nor a name after "de" ("Río de la Plata"). A
              generic that is part of a larger name ("la Compañía del Río
              Bjoulsae", the describing "Río Avaro") takes a keep row.
   ah-question  "¿Ah," opening a question: the interjection stays outside
-             the marks ("Ah, ¿sí?", DEC-XXXY).
+             the marks ("Ah, ¿sí?", DEC-0841).
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -296,11 +296,11 @@ SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)((?:[^'\r\n<>]|(?<=\w)'(?=\w))+?)(
 SINGLE_QUOTED_WORDS = 4
 SINGLE_QUOTED_TYPES = frozenset({'Book', 'DialogueInfo'})
 # A lake's or river's generic word before a name that stands alone
-# (DEC-XXXX); a name after "de" is a larger name ("Río de la Plata").
+# (DEC-0840); a name after "de" is a larger name ("Río de la Plata").
 LAKE_RIVER = re.compile(r'\b(?:Lagos?|Ríos?) (?=[A-ZÁÉÍÓÚÑ])')
 # Labels keep their capitals: a record's name, a topic id, a cell name.
 LABEL_FIELDS = frozenset({'name', 'id'})
-# An interjection opening a question stays outside its marks (DEC-XXXY).
+# An interjection opening a question stays outside its marks (DEC-0841).
 AH_QUESTION = re.compile(r'¿[Aa]h,')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
