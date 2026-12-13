@@ -53,8 +53,8 @@ lenient pass, as does a second name of one place.
 
 A mod layer's run also judges its ancestors' prose against each name only
 its own records give, which no ancestor's run can see: "an ancestor's
-prose renders this name row otherwise" (core's "Luz-Negra" against TD's
-sign "Blacklight").
+prose renders this name row otherwise" (a core line that translates a
+town TD's sign keeps in English).
 
 The keep file is the layer's `name-mentions-keep` (kind, record, english, pin,
 note). A `sense` row (record `-`) names an English name and a Python
