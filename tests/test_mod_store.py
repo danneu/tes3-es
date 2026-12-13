@@ -976,6 +976,23 @@ class CtxTests(Fixture):
                       'string (fresh run: yes)', err)
         self.assertNotIn('no visible string of a record matching', err)
 
+    def test_a_line_deleted_or_emptied_since_the_report_owes_no_string(self) -> None:
+        """Codex's review: an older report's row for a line the mod has since
+        deleted or emptied is no proof the line owes a string."""
+        from tools.mods import ctx as mod_ctx
+        key = 'DialogueInfo:kept:k2'
+        line = {'type': 'DialogueInfo', 'id': 'k2', 'text': 'Kept two.'}
+        for rec, owed, why in (
+                (dict(line, deleted=True), False, 'a deleted line'),
+                (dict(line, text=''), False, 'its text is empty'),
+                (line, True, 'no visible string (fresh run: yes)'),
+                ({'type': 'Npc', 'id': 'k2'}, True, 'no visible string (fresh run: yes)')):
+            with self.subTest(rec=rec):
+                got = mod_ctx.no_string(key, rec, True, lambda: {key})
+                self.assertEqual(got[0], owed)
+                self.assertIn(why, got[1])
+        self.assertFalse(mod_ctx.no_string(key, {'type': 'Npc', 'id': 'k2'}, True, set)[0])
+
     def test_list_counts_the_strings_it_matches_on_stderr(self) -> None:
         """An empty list comes with a count line, so nothing to do never
         looks like a broken run."""

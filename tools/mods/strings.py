@@ -92,7 +92,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 import json
 import os
@@ -238,8 +238,8 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool],
         made = generated(layout, name)
         assert made.source is not None
         found = [row for row in (item.row() for item in made.strings) if keep(row)]
-        pin = set(made.source.pin.records)
-        held = [key for key in made.source.pin.records if keys(key)]
+        pin = made.source.pin.records
+        held = [key for key in pin if keys(key)]
         wanted = {row['record'] for row in found if not outside_pin(row, pin, splits, name)}
         wanted.update(held)
         records = {key: rec for key, rec in mod_source.keyed(made.source.records)
@@ -248,15 +248,14 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool],
     found = [row for row in generate.read_strings(layout, name) if keep(row)]
     pinned = mod_source.pin_of(layout, name).records
     held = [key for key in pinned if keys(key)]
-    wanted = {row['record'] for row in found
-              if not outside_pin(row, set(pinned), splits, name)}
+    wanted = {row['record'] for row in found if not outside_pin(row, pinned, splits, name)}
     wanted.update(held)
     return Current(found, mod_source.load_records(layout, name, wanted) if wanted else {},
                    held, False)
 
 
-def outside_pin(row: Row, pin: set[str], splits: list[overrides.Override], layer: str
-                ) -> bool:
+def outside_pin(row: Row, pin: Collection[str], splits: list[overrides.Override],
+                layer: str) -> bool:
     """Whether a string row names no record of the mod: true for a
     speaker-split copy, whose `record` is the key of its `speaker-split`
     row, whose id is that line's copy id and whose `twin_of` is the line.

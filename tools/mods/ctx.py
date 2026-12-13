@@ -99,17 +99,19 @@ def reported(layout: Tree, name: str) -> set[str]:
 def no_string(key: str, rec: dict[str, Any] | None, fresh: bool,
               reported: Callable[[], set[str]]) -> tuple[bool, str]:
     """Why the mod's record of pin key `key` shows no visible string, and
-    whether that is a tool fault: true only where the record owes one (the
-    last strings report held a row for it, or it is a live INFO with text).
-    Pin membership alone proves nothing: a deleted line, an empty text and
-    a cell or path grid emit none (tools/mods/generate.py#Generator.emit)."""
-    live_text = (rec is not None and rec.get('type') == 'DialogueInfo'
-                 and not merge.deleted(rec) and bool(str(rec.get('text') or '').strip()))
-    if live_text or key in reported():
+    whether that is a tool fault: true only where the record owes one (a
+    live INFO with text, or another record the last strings report held a
+    row for). Pin membership alone proves nothing: a deleted line, an empty
+    text and a cell or path grid emit none
+    (tools/mods/generate.py#Generator.emit). A deleted or emptied line owes
+    none whatever an older report holds: the mod may have changed since."""
+    info = rec is not None and rec.get('type') == 'DialogueInfo'
+    gone = rec is not None and merge.deleted(rec)
+    empty = info and not str((rec or {}).get('text') or '').strip()
+    if not gone and not empty and (info or key in reported()):
         return True, (f'ctx: the mod holds {key}, but this run gave it no visible string '
                       f'(fresh run: {"yes" if fresh else "no"})')
-    why = ('it is a deleted line' if rec is not None and merge.deleted(rec) else
-           'its text is empty' if rec is not None and rec.get('type') == 'DialogueInfo' else
+    why = ('it is a deleted line' if gone else 'its text is empty' if empty else
            f'a {key.partition(":")[0]} record has no visible string of its own')
     return False, f'ctx: the mod holds {key}, which owes no visible string: {why}'
 
