@@ -162,9 +162,7 @@ earlier owner call go to the owner.
   (DEC-0634); none was a no-op before C1, so the count holds.
 - **Gate the name mentions** (orchestrator; TOOL-0843). They report
   without failing; `docs/checks.md#lint` says what gating takes. Left:
-  TR's FrorkLetter "hidromiel nórdico" against
-  core's "Aguamiel nórdico" (TD's books say "hidromiel" 11 times, the rest
-  of the corpus "aguamiel"), and a review of the lenient passes.
+  a review of the lenient passes.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if

@@ -149,6 +149,19 @@ class CacheTests(CacheFixture):
             self.assertEqual(self.row(self.run_checks(script=script))['stored'],
                              'tmp/made/f went missing after the check read it')
 
+    def test_byte_code_another_process_writes_beside_a_missing_one_is_no_loss(self) -> None:
+        # Regression: Python opens a module's byte code before it falls back
+        # to the source, so a module with none left a read of a missing
+        # .pyc. Another process writing byte code into the same folder
+        # (the parallel unit tests in a fresh checkout) then made it look
+        # gone, and the plugin-build test failed under precommit alone.
+        write(self.root / 'fixturepkg' / '__init__.py', '')
+        write(self.root / 'fixturepkg' / 'mod.py', 'VALUE = 1\n')
+        (self.root / 'fixturepkg' / '__pycache__').mkdir()
+        script = CHECK + ('import fixturepkg.mod\n'
+                          'pathlib.Path("fixturepkg/__pycache__/other.pyc").write_bytes(b"")\n')
+        self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+
     def test_the_plugin_build_is_reused_until_a_plugin_file_or_its_program_changes(
             self) -> None:
         # Regression (TOOL-0687): the build listed its stage and out folders,

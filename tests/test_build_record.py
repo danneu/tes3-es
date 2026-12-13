@@ -694,7 +694,9 @@ class Chain(ModLayer):
     With `REAL_JUST` naming the real `just`, any other `build` runs its
     real recipe, as a mod parent's does. With `REAL_ALIGN` set, the alignment also runs tools/tree/align.py, as
     the recipe does; `BEFORE_ALIGN` and `AFTER_ALIGN` are shell commands
-    run before the recipe and once it ends, as another process would. With
+    run before the recipe and once it ends, as another process would.
+    `BEFORE_BUILD` is a shell command the plugin build runs first, as a
+    step of the recipe (the real one's markup reads the English dumps). With
     `ALIGN_CHECK_TRACE` set, tools/tree/align.py also runs under a check's
     recorder into that folder, as the check runner runs it, and its start
     is written beside it."""
@@ -718,7 +720,8 @@ class Chain(ModLayer):
               '    [ -z "$REAL_ALIGN" ] || TES3ES_TRACE="$ALIGN_CHECK_TRACE" \\\n'
               '        python3 -m tools.tree.align "$out" --layer core\n'
               '    [ -z "$AFTER_ALIGN" ] || sh -c "$AFTER_ALIGN" ;;\n'
-              '"build core") python3 -m tools.build.outputs plugins --layer core ;;\n'
+              '"build core") [ -z "$BEFORE_BUILD" ] || sh -c "$BEFORE_BUILD"\n'
+              '    python3 -m tools.build.outputs plugins --layer core ;;\n'
               # A mod parent's build is the real recipe's, given `REAL_JUST`.
               '*) if [ -n "$REAL_JUST" ] && [ "$1" = build ]; then\n'
               '    "$REAL_JUST" --no-deps build "$2" || exit 1; fi ;;\n'

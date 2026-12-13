@@ -92,6 +92,14 @@ CACHE_PART = '/tmp/align-cache'
 KEPT_PART = '/mod-source-cache'
 KEPT_FOLDER = re.compile(re.escape(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))) + r'/tmp/[^/]+/mod-source-cache(?:/|$)')
+# The English dumps' parse cache (tools/tree/english.py): an entry is
+# named by the sha256 of the dump's bytes, which its reader reads, hashes
+# and records itself, so it adds no input, and any process may write one
+# (a cold run's `align`, or the first build to parse the dump). Only the
+# folder beside this checkout's dumps (tools/layout.py#ENGLISH).
+PARSED_PART = '/tmp/en/.parsed'
+PARSED_FOLDER = re.compile(re.escape(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))) + r'/tmp/en/\.parsed(?:/|$)')
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 # 'made' holds the directories made, 'imported' the folders only the import
@@ -185,7 +193,8 @@ def ignored(path: str) -> bool:
     return (path.startswith(IGNORED_PREFIXES) or any(p in path for p in IGNORED_PARTS)
             or path.endswith('.pyc') or path.endswith(CACHE_PART)
             or CACHE_PART + '/' in path
-            or (KEPT_PART in path and KEPT_FOLDER.match(path) is not None))
+            or (KEPT_PART in path and KEPT_FOLDER.match(path) is not None)
+            or (PARSED_PART in path and PARSED_FOLDER.match(path) is not None))
 
 
 def import_stem(name: str) -> str:

@@ -24,6 +24,7 @@ from tools.build import lock, record
 from tools.checks import runner
 from tools.layout import TMP
 from tools.mods import generate
+from tools.tree import english
 from tools.voice import rebuild
 
 JsonObject = dict[str, Any]
@@ -196,6 +197,21 @@ class RecordedRebuildTests(Chain):
             shutil.rmtree(self.tree.tmp(layer) / 'source', ignore_errors=True)
         self.edit_imported_module()
         self.assert_rebuilt_once(self.run_checks())
+
+    def test_a_cold_run_whose_plugin_build_reads_the_english_dump_passes(self) -> None:
+        # A cold worktree has no English dump and no parse of it. The
+        # records' `align` wrote both after the start the plugin chain
+        # shared, and the parent's build, whose markup reads them, made
+        # every pack's seal fail: "<parse cache entry> changed
+        # during the chain".
+        dump = self.tree.english(fx.MASTER)
+        shutil.rmtree(dump.parent)
+        reader = ('import sys, tools; from tools.tree import english; '
+                  'english.load(sys.argv[1])')
+        self.env['BEFORE_BUILD'] = f'python3 -c "{reader}" "{dump}"'
+        self.edit_imported_module()
+        self.assert_rebuilt_once(self.run_checks())
+        self.assertTrue((dump.parent / english.FOLDER).is_dir())
 
     def test_every_parent_step_runs_as_the_build_locks_holder(self) -> None:
         # TOOL-XXXX: the run holds the build lock while its parent steps

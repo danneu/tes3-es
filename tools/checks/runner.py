@@ -321,6 +321,10 @@ ID_CASE = 'id-case'
 # A mod layer's job that packs its records into its plugin file
 # (tools/mods/pack.py, plan/261105-0615/D1).
 PACK = 'pack'
+# The chain of the translation parent's plugin build and the packs of the
+# mod layers on it (`Rebuild.jobs`); a deep layer's chains are named by
+# their jobs, which hold SEP.
+PLUGIN_CHAIN = 'plugin'
 # The hyperlink manifest's check; each waits for those of the mod layers
 # below its layer (`linkmaps_below`).
 LINKMAP = 'linkmap'
@@ -2053,10 +2057,13 @@ class Rebuild:
     run has only its records rebuilt: no check of the run reads its plugin
     file (`after_of`). For the stale ones, the chain's jobs
     are the rebuild's steps (`Job.chain`): they record what they read
-    from one chain start, and each layer's `build` and `pack` then seal
+    from their chain's start, and each layer's `build` and `pack` then seal
     their records and check them (`record_check`). The records' chain
-    starts once the parent is aligned, beside its plugin build; the pack
-    waits for both (`after_of`). Every check that reads the built records
+    starts at launch with the parent's alignment; the plugin chain, the
+    parent's plugin build and the packs, takes its start as its first job
+    starts (`prepare`), once the parent is aligned, since that build reads
+    the English dumps the alignment writes and no trace of the plugin chain
+    holds their writer. The pack waits for both chains (`after_of`). Every check that reads the built records
     waits for `build`, one that reads the plugin file for `pack` too, and
     none runs after a failed one (`Pool.all`). Only a mod layer whose
     `build` job runs the chain's generation takes part, so a test's
@@ -2179,10 +2186,15 @@ class Rebuild:
         if shallow:
             self.starts[''] = outputs.clock_ns(self.layout.tmp(shallow[0]))
             traces = record.begin(self.layout, shallow[0])
+            # The plugin chain (the parent's build and each pack) takes its
+            # start as its first job starts, after `align`, which the
+            # records' chain runs: a cold run's `align` writes the English
+            # dumps and their parse cache, which the parent's build reads.
             self.plan(rebuild.steps(self.layout, [layer for layer in shallow
                                                   if layer in self.stale], traces,
                                     [layer for layer in shallow if layer in self.unpacked]),
-                      by_command, lambda _name: '')
+                      by_command, lambda name: PLUGIN_CHAIN
+                      if name == 'build' or base_name(name) == PACK else '')
         for layer in self.rebuilt():
             if layer in self.deep:
                 traces = record.begin(self.layout, layer)
@@ -2224,7 +2236,7 @@ class Rebuild:
         with self.guard:
             if chain not in self.starts:
                 self.starts[chain] = outputs.clock_ns(
-                    self.layout.tmp(job.name.rpartition(SEP)[0]))
+                    self.layout.tmp(job.name.rpartition(SEP)[0] or self.rebuilt()[0]))
             started = self.starts[chain]
         return self.filled(job, started)
 

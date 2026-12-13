@@ -3068,3 +3068,19 @@ Why: DEC-0052 had no check; "Pata-Corta", "Grandes Religiones" and "La oda de Sh
 
 Rejected: a new tool (it would read lint's texts again); terms per name (no term object to hold sense rules); gating at once (lenient passes need review first).
 
+
+## TOOL-XXXX. A run's plugin chain starts after `align`, and no trace holds the English parse cache (2026-12-13, extends TOOL-0789)
+
+Rule: the check runner's plugin chain (core's `build` and each pack) takes its start as its first job starts, after `align` (`tools/checks/runner.py#Rebuild.jobs`, `PLUGIN_CHAIN`); the records' chain still starts at launch. No build or check trace holds `tmp/en/.parsed/` (`tools/checks/trace.py#PARSED_FOLDER`): an entry is named by the sha256 of the dump bytes its reader hashes and records.
+
+Why: in a cold worktree every pack failed its seal, "tmp/en/.parsed/<sha>.marshal changed during the chain". `align`, in the records' chain, wrote the dumps and their parse after the start both chains shared, and core's build read them (`tests/test_check_rebuild.py#RecordedRebuildTests`). Whichever chain parses first writes the entry, so ordering alone could not settle it.
+
+Rejected: sealing the pack with `align`'s trace (TOOL-0789); retries.
+
+## TOOL-YYYY. A missing byte code file never makes a check's read go missing (2026-12-13)
+
+Rule: `tools/checks/cache.py#manifest` takes a `.pyc` a check read and that is missing now as absent all along, never as gone, as it already lets one change.
+
+Why: Python opens a module's byte code before its source, so a module with none leaves a read of a missing file. Another process writing byte code beside it moved the folder, and the reuse test failed under precommit's parallel unit tests alone.
+
+Rejected: dropping the trace's read of a missing file (it hides a real deleted input).

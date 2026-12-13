@@ -51291,6 +51291,73 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "mead.item",
+      "english": {
+        "canonical": "mead",
+        "aliases": [
+          "Mead"
+        ],
+        "inflections": [],
+        "sense": "The Nords' fermented honey drink (Alchemy potion_nord_mead, topic \"mead\", the Mead Hall of Thirsk), in prose and names of every layer."
+      },
+      "spanish": {
+        "preferred": "aguamiel",
+        "inflections": [
+          "aguamieles"
+        ],
+        "alternatives": [
+          {
+            "form": "Aguamielería",
+            "reason": "a mod's name for a meadhouse (Tamriel Data T_Nor_Set_SignMeadhouse_01, Tamriel Rebuilt \"Aguamielería de Mjornir\")."
+          },
+          {
+            "form": "Escupeaguamiel",
+            "reason": "a compound name in Tamriel Data's T_Bk_RiddlesGoodwMeadSHOTN."
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "mead",
+          "Mead"
+        ],
+        "forward_spanish_forms": [
+          "aguamiel",
+          "aguamieles",
+          "Aguamielería",
+          "Escupeaguamiel"
+        ]
+      },
+      "rationale": "Owner's ruling (2026-12-13): mead is \"aguamiel\" in every layer, masculine as core writes it (\"el aguamiel\", \"Aguamiel nórdico\"). Core shipped the topic \"mead\" as \"Aguamiel\", and a shipped topic id stays (DEC-0727), so the prose of every layer follows it and the player sees one word for one drink.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "hidromiel",
+          "reason": "the better word by sense for a Mexican reader, but it means renaming three shipped topics (mead, enter the mead hall, mead hall business), which DEC-0727 forbids; the owner kept aguamiel."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0727"
+      ],
+      "reservations": [],
+      "replacements": [
+        {
+          "old": "hidromiel",
+          "new": "aguamiel",
+          "reason": "the shipped topic \"mead\" says \"Aguamiel\" (DEC-0727); owner's ruling, 2026-12-13.",
+          "decision_refs": [
+            "DEC-0727"
+          ]
+        }
+      ],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -744,7 +744,10 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         try:
             changed = os.stat(path).st_ctime_ns >= started_ns
         except OSError:
-            if gone(path, started_ns):
+            # Python opens a module's byte code before it falls back to the
+            # source, so a module with none leaves a read of a missing .pyc,
+            # and another process may write byte code beside it meanwhile.
+            if not path.endswith('.pyc') and gone(path, started_ns):
                 return f'{relative(root, path)} went missing after the check read it'
             continue  # absent all along: the key holds it as missing
         # Python may rewrite the byte code of a module it found stale; the
