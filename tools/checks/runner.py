@@ -421,6 +421,11 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             wanted += tuple(f'{each}{SEP}{PACK}' for each in mods)
         if base == LINK_ORACLE:
             wanted += ('build',)
+        if base == 'voice-text':
+            # It reads the English voice cache of its parent's dumps, which
+            # core's `box-says` writes when it is stale
+            # (tools/voice/lines.py#english_played, TOOL-XXXC).
+            wanted += ('box-says',)
         if base in (SCRIPT_COMPILE, MERGE_ORDER) and set_head(layer) == layer:
             # A set head's judges its set's erratas' build too.
             wanted += (errata_build,)

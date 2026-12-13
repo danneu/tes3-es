@@ -3047,6 +3047,10 @@ class RunnerTests(Fixture):
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'build', 'ed:build',
                                   *(['ed:pack'] if reads else []),
+                                  # It reads the English voice cache core's
+                                  # box-says writes (TOOL-XXXC).
+                                  *(['box-says'] if runner.base_name(name) == 'voice-text'
+                                    else []),
                                   *([runner.ERRATA_BUILD] if errata else []),
                                   *(['ed:mod-source'] if runner.base_name(name)
                                     == runner.PHRASE_FORMS else [])), name)

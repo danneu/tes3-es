@@ -3038,8 +3038,8 @@ Rejected: a build that skips an unchanged write (a reader's cache still saw an u
 
 ## TOOL-XXXC. The English voice cache keys each dump by the file it resolves to (2026-12-12, extends TOOL-0542)
 
-Rule: `tools/voice/ui/catalog.py#cached_english_sources` names each dump in its key by its resolved path.
+Rule: `tools/voice/ui/catalog.py#cached_english_sources` names each dump in its key by its resolved path. A mod layer's `voice-text`, which reads core's cache, waits for core's `box-says`, which writes it when stale (`tools/checks/runner.py#after_of`).
 
 Why: PO9. Each check run reaches the shared tmp folder through its own tree copy's link, so core's and TD's runs keyed one cache by two paths. Each rewrote it: `box-says` read and then rewrote it, and every mod's `voice-text` saw it change.
 
-Rejected: a key relative to the tree's root (a test's dumps sit outside any tree).
+Rejected: a key relative to the tree's root (a test's dumps sit outside any tree); `align` writing the cache (each mod's records chain runs `align`, so the cache would become an input of every mod's record).
