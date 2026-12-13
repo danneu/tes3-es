@@ -127,6 +127,16 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
+    # The markup step reads the English masters' dumps, which `just align`
+    # writes and keeps current. A fresh tree's first build has none, so it
+    # makes each missing one; one already there is align's to refresh.
+    paste <({{layout}} masters "$L") <({{layout}} english "$L") \
+        | while IFS=$'\t' read -r master dump; do
+            [ ! -f "$dump" ] || continue
+            just _need-mw-data
+            mkdir -p "$(dirname "$dump")"
+            python3 -m tools.build.outputs convert "$MW_DATA/$master.esm" "$dump"
+        done
     # One <plugin>.mrk per plugin once the layer's topics link only by
     # markup; none while tools/links/markup.py#TRANSLATION is off.
     python3 -m tools.links.markup build --layer "$L"
