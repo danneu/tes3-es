@@ -779,6 +779,15 @@ def imported_stats() -> dict[str, tuple[tuple[int, int, int, int], str]]:
             if stamp is not None and path in tools.VERIFIED}
 
 
+def clock_offset_ns(folder: Path) -> int:
+    """What to add to a trace's monotonic stamp to get the time of `folder`'s
+    file system then. A pause between the two clock reads makes it too
+    small by the pause, which holds a file from earlier than its read: a
+    check that cannot vouch, never one that vouches for a later change.
+    `SINCE_NS` absorbs a short pause."""
+    return outputs.clock_ns(folder) - time.monotonic_ns()
+
+
 def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder,
                 target: Path) -> Record:
     folder = target.with_name(f'.below-trace-{os.getpid()}')
@@ -793,7 +802,7 @@ def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder
     stamps = [stamp for rec in records for kind in ('reads', 'listed', 'writes')
               for stamp in rec[kind].values()]
     first = min(stamps, default=time.monotonic_ns())
-    offset = outputs.clock_ns(folder) - time.monotonic_ns()
+    offset = clock_offset_ns(folder)
     started = first + offset - RACY_NS
     since: dict[str, int] = {}
     for rec in records:

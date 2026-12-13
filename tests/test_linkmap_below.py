@@ -40,20 +40,26 @@ class BelowFileTests(unittest.TestCase):
         # check's reads here come within a moment of the input's write.
         self.enterContext(mock.patch.object(record, 'RACY_NS', 0))
         self.enterContext(mock.patch.object(record, 'SINCE_NS', 0))
-        self.input = self.root / 'input.txt'
-        write(self.input, 'one\n')
         write(self.root / 'justfile', '')  # every record holds it
-        time.sleep(0.01)  # the input's ctime is then before the read below
+        self.input = self.root / 'input.txt'
+        write(self.input, 'one\n')  # the last file the tree gets
 
     @contextlib.contextmanager
     def traced(self) -> Iterator[trace.Recorder]:
-        """A check runner's recorder for this process, which read the input."""
+        """A check runner's recorder for this process, which read the input.
+
+        The seal maps the read's stamp to just after the input's last
+        change. Measured, the mapping errs early by any pause between the
+        seal's two clock reads (tools/build/record.py#clock_offset_ns),
+        which under load held the input from before its own write."""
         folder = self.root / 'trace'
         folder.mkdir(exist_ok=True)
         recorder = trace.Recorder(str(folder))
         trace.start(str(folder), recorder.pid)
         recorder.mark('reads', str(self.input))
-        with mock.patch.object(trace, 'RECORDER', recorder):
+        offset = os.stat(self.input).st_ctime_ns + 1 - recorder.events[-1][2]
+        with mock.patch.object(trace, 'RECORDER', recorder), \
+                mock.patch.object(record, 'clock_offset_ns', lambda folder: offset):
             yield recorder
 
     def test_the_file_vouches_while_what_the_check_read_holds(self) -> None:
