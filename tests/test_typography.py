@@ -281,6 +281,22 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('—Kena Warfel Tomasin —respondió Yakin.'), [])
         self.assertEqual(rules('Atentamente,<BR>\r\nSerjo Hlaalu Dram Bero'), [])
 
+    def test_lake_and_river_before_a_name_are_lower_case(self) -> None:
+        # DEC-XXXX: the generic word before a name that stands alone.
+        self.assertEqual(rules('en la orilla norte del Lago Amaya, rumbo a Pelagiad.'),
+                         ['lake-river'])
+        self.assertEqual(rules('desde el Río Thirr hasta los Ríos Kanit y Pryai'),
+                         ['lake-river', 'lake-river'])
+        self.assertEqual(rules('en la orilla norte del lago Amaya y el río Thirr.'), [])
+        # A sentence start, a heading after a tag and a name after "de" pass.
+        self.assertEqual(rules('Lago Coronati, Morrowind<BR>\r\nVivec miró. Río Thirr arriba.'), [])
+        self.assertEqual(rules('el Río de la Plata'), [])
+        # A label keeps its capitals: a name, a topic id, a cell name.
+        for record, field in (('Book:b', 'name'), ('Dialogue:Lago Andaram', 'id'),
+                              ('Cell:Campamento del Río Narus', 'name')):
+            self.assertEqual(problems_of(Text(record, field, 'Campamento del Río Narus', None)),
+                             [])
+
 
 class LayerTest(unittest.TestCase):
     def setUp(self) -> None:

@@ -59,6 +59,13 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              is narrative and passes. The Spanish sum is not paired with
              the English one: good Spanish drops the unit ("otras 5000 de
              recompensa").
+  lake-river  "Lago", "Río" or a plural before a capitalized name where
+             no sentence starts: the generic word before a name that stands
+             alone is lower case ("el lago Andaram", "el río Thirr",
+             DEC-XXXX). A name field, a topic id and a cell name are labels
+             and are not read, nor a name after "de" ("Río de la Plata"). A
+             generic that is part of a larger name ("la Compañía del Río
+             Bjoulsae", the describing "Río Avaro") takes a keep row.
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -143,7 +150,7 @@ KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital',
                                'series')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
-                          'magicka', 'member', 'breed', 'honorific', 'numbers', 'gold', 'months', 'lord',
+                          'magicka', 'member', 'breed', 'honorific', 'lake-river', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -285,6 +292,11 @@ SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)((?:[^'\r\n<>]|(?<=\w)'(?=\w))+?)(
 # DEC-0356) or a quoted word, not speech.
 SINGLE_QUOTED_WORDS = 4
 SINGLE_QUOTED_TYPES = frozenset({'Book', 'DialogueInfo'})
+# A lake's or river's generic word before a name that stands alone
+# (DEC-XXXX); a name after "de" is a larger name ("Río de la Plata").
+LAKE_RIVER = re.compile(r'\b(?:Lagos?|Ríos?) (?=[A-ZÁÉÍÓÚÑ])')
+# Labels keep their capitals: a record's name, a topic id, a cell name.
+LABEL_FIELDS = frozenset({'name', 'id'})
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -447,6 +459,9 @@ def problems_of(text: Text) -> list[Problem]:
         add('breed', at)
     for at in mid_sentence(HONORIFIC, prose):
         add('honorific', at)
+    if text.field not in LABEL_FIELDS and not text.record.startswith('Cell:'):
+        for at in mid_sentence(LAKE_RIVER, prose):
+            add('lake-river', at)
     bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())
