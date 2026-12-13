@@ -146,7 +146,7 @@ and **Rule** (the log entry that holds the why).
   `Type:id` and the name's Spanish as the miss prints it, so a rename
   leaves the row stale.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822, TOOL-XXXX.
+  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822, TOOL-0843.
 
 ### `cell-names`
 

@@ -9,7 +9,7 @@ the layer's dialogue lines and books to it. It is kept apart from the
 explicit terms (`tools/terms/glossary.py#analyze`): a derived name has no
 term object, so no sense rule or exception of the store can attach to it,
 and it matches longest-first where a term keeps every overlapping form.
-It is report-only (TOOL-XXXX): `lint` prints its findings and counts and
+It is report-only (TOOL-0843): `lint` prints its findings and counts and
 exits as it would without it.
 
 The names (`index`): every name field of the load order but a door's
