@@ -2320,7 +2320,8 @@ def execute(layout: Tree, layer: str, out: Path,
 
     `origin` is the checkout the tree under `layout.root` is a snapshot of
     (`run_in_snapshot`): the receipt names it as its root, so `inspect`
-    there holds the receipt against that checkout's files.
+    there holds the receipt against that checkout's files, and its
+    baseline is a receipt of that checkout, named by its path there.
 
     `tests` is the unit-test command a full run (`main`) passes; the receipt
     then vouches for the tests too. The checks run side by side (`jobs_for`,
@@ -2356,9 +2357,13 @@ def execute(layout: Tree, layer: str, out: Path,
     try:
         tree_before = worktree_tree(root)
         receipt['fingerprint'] = fingerprint(layout, layer)
-        # HEAD is the checkout's: a snapshot's HEAD is the commit of the
-        # tree it checks, whose parent is the checkout's HEAD.
-        baseline = since.find(receipts(layout, layer), since.head_trees(origin or root))
+        # HEAD and the receipts are the checkout's: a snapshot's HEAD is the
+        # commit of the tree it checks, whose parent is the checkout's HEAD,
+        # and its receipt folder is a link that may later point elsewhere.
+        home = receipts(layout, layer)
+        if origin is not None:
+            home = origin / home.relative_to(root)
+        baseline = since.find(home, since.head_trees(origin or root))
         receipt['baseline'] = None if baseline is None else {
             'commit': baseline.label, 'receipt': str(baseline.folder)}
         print(f'baseline: {baseline.label}, {baseline.folder}' if baseline is not None

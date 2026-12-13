@@ -1003,6 +1003,32 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.git(self.root, 'cat-file', '-p', f'{tree_id}:{rel}'),
                          'two\n')
 
+    def test_a_snapshot_receipt_names_its_baseline_in_the_checkout(self) -> None:
+        # Every path the receipt saves names the checkout, not the snapshot
+        # it ran in, so the receipt still points at the right files after
+        # the snapshot's links go elsewhere (plan I5).
+        origin = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+        self.git(self.root, 'add', '.')
+        self.git(self.root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet',
+                 '-m', 'layer')
+        head = self.git(self.root, 'rev-parse', 'HEAD^{tree}').strip()
+        before = checks.receipts(origin, 'core') / 'a'
+        write(before / 'receipt.json', json.dumps({'tree': head, 'checks': []}, indent=2))
+        place = self.take()
+        snap = layout.Tree(place)
+        out = checks.receipts(snap, 'core') / 'b'
+        commands = {'typecheck': [sys.executable, '-c',
+                                  'print("typecheck: 0 kind mismatches")']}
+        with contextlib.redirect_stdout(io.StringIO()) as shown, \
+                patch.object(checks, 'fingerprint', lambda *_a: {}):
+            receipt = checks.execute(snap, 'core', out, commands, origin=self.root)
+        self.assertTrue(receipt['passed'])
+        self.assertEqual(receipt['root'], str(self.root))
+        self.assertEqual(receipt['baseline'], {'commit': 'HEAD', 'receipt': str(before)})
+        self.assertIn(f'baseline: HEAD, {before}', shown.getvalue())
+        # The receipt landed in the checkout's tmp, through the link.
+        self.assertTrue((checks.receipts(origin, 'core') / 'b' / 'receipt.json').is_file())
+
     def test_a_receipt_path_in_a_linked_folder_goes_through_the_link(self) -> None:
         place = self.root / checks.SNAPSHOTS / 'core'
         receipt = self.root / checks.TMP / 'core' / 'checks' / 'r'
