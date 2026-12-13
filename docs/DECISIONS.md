@@ -1813,3 +1813,11 @@ Rule: Mid-sentence, "lago" and "río" (and their plurals) before a name that sta
 Why: The owner, 2026-12-13, with Codex agreeing. The RAE writes the generic of a place name lower case ("el lago Titicaca", "el río Amazonas") unless it is part of the name. The proper part stands alone in the mods' own names ("Lirio del Thirr", "Cuenca Coronati"), and core, TD and TR already wrote "río" lower case. As DEC-0290 says of dynasties, the English capitals are title case, not part of the name.
 
 Rejected: a capital everywhere ("Lago Andaram", "Río Thirr"), as TR wrote lakes. It copies English title case, goes against the RAE, and would flip the "río" every layer already agreed on.
+
+## DEC-XXXY. "Ah," stays outside the question it opens (2026-12-13, extends DEC-0049)
+
+Rule: An "Ah," that opens a question stands outside its marks: "Ah, ¿sí?", "Ah, ¿no?", "Ah, ¿ya lo sabías?", "Ah, ¿sí, forastero?", never "¿Ah, sí?". A tag question after a comma keeps its own marks as before ("¿Qué tal el frío?, ¿eh?"). `typography` catches a new "¿Ah,".
+
+Why: The owner, 2026-12-13, with Codex agreeing. The interjection is no part of the question, and the RAE opens the mark where the question starts. DEC-0049 already opens each exclamative clause and tag question at its own start.
+
+Rejected: "¿Ah, sí?", reading "Ah," as part of the question; the corpus wrote it so, but it was the one question shape left unruled.

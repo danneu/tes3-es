@@ -120,6 +120,7 @@ cites.
 - No leísmo: direct objects take lo/la/los/las, indirect le/les, save DEC-0047's cases. (DEC-0047)
 - "ya" + present perfect becomes preterite; a bare present perfect is not bulk-rewritten. "deber de" marks supposition, "deber" obligation. (DEC-0059, DEC-0194)
 - "solo", demonstratives and the 2010 monosyllables ("rio", "guio") take no accent; each exclamative clause and tag question opens its own marks. (DEC-0049)
+- An "Ah," that opens a question stays outside its marks: "Ah, ¿sí?", never "¿Ah, sí?". (DEC-XXXY)
 - "Culto Imperial" is capitalized as the organization; sewers are "alcantarillas"; a mistranslating topic id is renamed by sense; a description or binomial is lower case, a unique named thing capitalized; compounds take the RAE one-word form; "u"/"e" by sound. (DEC-0026, DEC-0384)
 - Numbers: four digits or fewer take no separator; more group in threes with a plain space ("30 000"). Years, era dates, ids, colour codes and script code never change. (DEC-0076, DEC-0077, DEC-0217)
 - Where a line cannot split by player sex (journals, scripts, settings), words about the player are masculine; a rewrite prefers equally natural unmarked wording, keeping every topic id; earlier neutral wordings stand. (DEC-0075, DEC-0077, DEC-0135, DEC-0139, DEC-0143, DEC-0265, DEC-0388)

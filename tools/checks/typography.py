@@ -66,6 +66,8 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              and are not read, nor a name after "de" ("Río de la Plata"). A
              generic that is part of a larger name ("la Compañía del Río
              Bjoulsae", the describing "Río Avaro") takes a keep row.
+  ah-question  "¿Ah," opening a question: the interjection stays outside
+             the marks ("Ah, ¿sí?", DEC-XXXY).
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -150,7 +152,8 @@ KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital',
                                'series')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
-                          'magicka', 'member', 'breed', 'honorific', 'lake-river', 'numbers', 'gold', 'months', 'lord',
+                          'magicka', 'member', 'breed', 'honorific', 'lake-river',
+                          'ah-question', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -297,6 +300,8 @@ SINGLE_QUOTED_TYPES = frozenset({'Book', 'DialogueInfo'})
 LAKE_RIVER = re.compile(r'\b(?:Lagos?|Ríos?) (?=[A-ZÁÉÍÓÚÑ])')
 # Labels keep their capitals: a record's name, a topic id, a cell name.
 LABEL_FIELDS = frozenset({'name', 'id'})
+# An interjection opening a question stays outside its marks (DEC-XXXY).
+AH_QUESTION = re.compile(r'¿[Aa]h,')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -462,6 +467,8 @@ def problems_of(text: Text) -> list[Problem]:
     if text.field not in LABEL_FIELDS and not text.record.startswith('Cell:'):
         for at in mid_sentence(LAKE_RIVER, prose):
             add('lake-river', at)
+    for m in AH_QUESTION.finditer(prose):
+        add('ah-question', m.start())
     bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())
