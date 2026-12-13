@@ -67,7 +67,6 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import time
 import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -532,14 +531,13 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
-    start = time.perf_counter()
     chain, texts = load(layout, layer)
     found = findings(texts, chain)
     keep = read_keep(args.keep or str(layout.place(layer, "named-sex-keep")))
     lines, problems, stale = report(found, keep)
     print("\n".join(lines))
-    print(f"named-sex: {len(texts)} texts, {len(chain.people)} NPCs in "
-          f"{time.perf_counter() - start:.1f}s", file=sys.stderr)
+    # No timing here: since.py compares log lines, and seconds change every run.
+    print(f"named-sex: {len(texts)} texts, {len(chain.people)} NPCs", file=sys.stderr)
     return 1 if problems or stale else 0
 
 

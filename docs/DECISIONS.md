@@ -1806,13 +1806,13 @@ Why: The line cannot split, and DEC-0727 keeps every owed link. DEC-0265 already
 
 Rejected: a generic plural remark ("Los forasteros no suelen traer otra cosa"), which adds claims. An `en-drop` row, since no check proves another line teaches the topic on that path. "de fuera" as a term form, which would allow it on every line.
 
-## DEC-0840. "lago" and "río" before a name that stands alone are lower case (2026-12-13)
+## DEC-0840. A place's generic word before a name that stands alone is lower case (2026-12-13)
 
-Rule: Mid-sentence, "lago" and "río" before a name that stands alone are lower case in every layer ("el lago Andaram", "el río Thirr"). The capital stays at a sentence start, in cell labels (DEC-0187), on signs (DEC-0014), in topic ids, and in a larger name: an organization ("Compañía del Río Bjoulsae") or a describing name ("Río Avaro"). Links still work: ids match with A to Z folded (DEC-0639). Monte, isla, bahía and mar are not covered. `typography` catches a new case; a larger name takes a keep row.
+Rule: Mid-sentence, lago, río, monte, montaña, isla, bahía, mar, cabo, cueva, bosque, valle, costa and pantano before a name that stands alone are lower case ("el lago Andaram", "el monte Kand"). The capital stays at a sentence start, in labels (DEC-0187), topic ids, on signs (DEC-0014), after "de", and where the generic is part of the name: the next word describes and never stands alone ("Montaña Roja", "Islas Ascadian"), a province ("Isla Summerset"), a larger name ("Compañía del Río Bjoulsae") or no place ("Mar Bekorithi"). Links still work (DEC-0639). `typography` catches a new case and lists the kept names.
 
-Why: The owner, 2026-12-13, with Codex agreeing. The RAE lowers the generic unless it is part of the name ("el lago Titicaca"). The mods' own names let the proper part stand alone ("Cuenca Coronati"), and every layer already lowered "río".
+Why: The owner, 2026-12-13, with Codex agreeing. The RAE lowers the generic unless it is part of the name ("el lago Titicaca", "Selva Negra"). Every layer mixed both cases.
 
-Rejected: a capital everywhere, as TR wrote lakes. It copies English title case (DEC-0290) and goes against the RAE.
+Rejected: a capital everywhere, which copies English title case (DEC-0290); lowering describing names too ("la montaña Roja").
 
 ## DEC-0841. "Ah," stays outside the question it opens (2026-12-13, extends DEC-0049)
 

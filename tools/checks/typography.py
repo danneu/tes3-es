@@ -59,13 +59,17 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              is narrative and passes. The Spanish sum is not paired with
              the English one: good Spanish drops the unit ("otras 5000 de
              recompensa").
-  lake-river  "Lago", "Río" or a plural before a capitalized name where
-             no sentence starts: the generic word before a name that stands
-             alone is lower case ("el lago Andaram", "el río Thirr",
-             DEC-0840). A name field, a topic id and a cell name are labels
-             and are not read, nor a name after "de" ("Río de la Plata"). A
-             generic that is part of a larger name ("la Compañía del Río
-             Bjoulsae", the describing "Río Avaro") takes a keep row.
+  lake-river  a place's generic word ("Lago", "Río", "Monte", "Isla" and
+             the rest of `LAKE_RIVER`, or a plural) before a capitalized
+             name where no sentence starts: the generic word before a name
+             that stands alone is lower case ("el lago Andaram", "el monte
+             Kand", DEC-0840). A name field, a topic id and a cell name are
+             labels and are not read, nor a name after "de" ("Río de la
+             Plata"). A generic that is part of the name passes when
+             `KEPT_PLACES` lists it: a describing name ("Montaña Roja",
+             "Río Avaro"), a province ("Isla Summerset"), a larger name
+             ("la Compañía del Río Bjoulsae") or no place at all. Another
+             such case takes a keep row.
   ah-question  "¿Ah," opening a question: the interjection stays outside
              the marks ("Ah, ¿sí?", DEC-0841).
   months     a month name in other capitals than the sMonth GameSettings
@@ -295,9 +299,35 @@ SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)((?:[^'\r\n<>]|(?<=\w)'(?=\w))+?)(
 # DEC-0356) or a quoted word, not speech.
 SINGLE_QUOTED_WORDS = 4
 SINGLE_QUOTED_TYPES = frozenset({'Book', 'DialogueInfo'})
-# A lake's or river's generic word before a name that stands alone
-# (DEC-0840); a name after "de" is a larger name ("Río de la Plata").
-LAKE_RIVER = re.compile(r'\b(?:Lagos?|Ríos?) (?=[A-ZÁÉÍÓÚÑ])')
+# A place's generic word before a name that stands alone (DEC-0840); a
+# name after "de" is a larger name ("Río de la Plata").
+LAKE_RIVER = re.compile(r'\b(?:Lagos?|Ríos?|Montes?|Montañas?|Islas?|Bahías?|Mar(?:es)?|Cabos?'
+                        r'|Cuevas?|Bosques?|Valles?|Costas?|Pantanos?) (?=[A-ZÁÉÍÓÚÑ])')
+# The names whose generic keeps its capital (DEC-0840). Most are
+# describing names: the word after the generic describes and never stands
+# alone, so the generic is part of the name ("Montaña Roja", "Mar
+# Interior", "Islas Ascadian", the Telvanni isles named for their House).
+# "Isla(s) Summerset" names the province, as against the island "la isla
+# de Summerset". The rest are larger names ("Compañía de la Bahía
+# Zafirbel") and no places at all: a man called "Monte Vhokken", the
+# author "Mar Bekorithi", the monster "Montaña Horda".
+KEPT_PLACE_NAMES: tuple[str, ...] = (
+    r'Montañas? (?:Roja|Velothianas|Wrothgarianas|Claenianas|Cola de Dragón|Dientes de Dragón'
+    r'|Horda)',
+    r'Mar(?:es)? (?:Interior|Occidental|Bekorithi)',
+    r'Islas? (?:Ascadian|Negra|Temblorosas|Benditas|Imperial|Padomaicas|Evanescente|Telvanni'
+    r'|Summerset|Sumurset)',
+    r'Costas? (?:Amarga|Estridente|Occidental|Dorada|Marítima)',
+    r'Pantanos? (?:Negro|Salados)',
+    r'Bosques? (?:Antiguo|Araña|Paternos|Ravennian)',
+    r'Valles? Ascadian',
+    r'Cabos? Quebrado',
+    r'Montes? (?:Garganta|Audaz|Vhokken)',
+    r'Río Avaro',
+    r'Compañía del Río Bjoulsae',
+    r'Compañía de la Bahía Zafirbel',
+)
+KEPT_PLACES = re.compile(r'\b(?:' + '|'.join(KEPT_PLACE_NAMES) + r')\b')
 # Labels keep their capitals: a record's name, a topic id, a cell name.
 LABEL_FIELDS = frozenset({'name', 'id'})
 # An interjection opening a question stays outside its marks (DEC-0841).
@@ -405,6 +435,13 @@ def mid_sentence(rx: re.Pattern[str], text: str) -> list[int]:
     return [m.start() for m in rx.finditer(text) if not sentence_start(text, m.start())]
 
 
+def lake_river(text: str) -> list[int]:
+    """Where a place's generic word takes a capital it should not: before
+    a name that stands alone, where no sentence starts, outside a kept
+    name (`KEPT_PLACES`)."""
+    return mid_sentence(LAKE_RIVER, KEPT_PLACES.sub(lambda m: ' ' * len(m.group(0)), text))
+
+
 def quoted_start(text: str, at: int) -> bool:
     """A sentence starts at `at`, reading a quote before it as part of
     whatever stands before the quote."""
@@ -465,7 +502,7 @@ def problems_of(text: Text) -> list[Problem]:
     for at in mid_sentence(HONORIFIC, prose):
         add('honorific', at)
     if text.field not in LABEL_FIELDS and not text.record.startswith('Cell:'):
-        for at in mid_sentence(LAKE_RIVER, prose):
+        for at in lake_river(prose):
             add('lake-river', at)
     for m in AH_QUESTION.finditer(prose):
         add('ah-question', m.start())

@@ -298,6 +298,22 @@ class MarkupTest(unittest.TestCase):
         # A sentence start, a heading after a tag and a name after "de" pass.
         self.assertEqual(rules('Lago Coronati, Morrowind<BR>\r\nVivec miró. Río Thirr arriba.'), [])
         self.assertEqual(rules('el Río de la Plata'), [])
+        # The other generics follow ("el monte Kand", "las islas Dellese").
+        self.assertEqual(rules('al pie del Monte Kand, cerca de la @Cueva Koal# y las Islas Dellese'),
+                         ['lake-river', 'lake-river', 'lake-river'])
+        self.assertEqual(rules('la Bahía Iliac, el Mar Abeceano, las Montañas Moesring, el Valle '
+                               'Nibenay, el Cabo Percar, el Bosque Vorndgad y el Pantano Dasek'),
+                         ['lake-river'] * 7)
+        self.assertEqual(rules('al pie del monte Kand, cerca de la @cueva Koal#'), [])
+        # A kept name passes: a describing name, a province, a larger name,
+        # and no place at all; the generic after it is still read.
+        self.assertEqual(rules('la Montaña Roja, el Mar Interior, las Islas Ascadian, la Costa '
+                               'Amarga, las Montañas Cola de Dragón, la Isla Summerset, las Islas '
+                               'Telvanni, la Compañía de la Bahía Zafirbel, la Compañía del Río '
+                               'Bjoulsae, el Río Avaro, un tratado de Mar Bekorithi'), [])
+        self.assertEqual(rules('desde la Montaña Roja hasta el Monte Kand'), ['lake-river'])
+        # A kept word in another name is no kept name.
+        self.assertEqual(rules('la Montaña Interior y la Isla Roja'), ['lake-river', 'lake-river'])
         # A label keeps its capitals: a name, a topic id, a cell name.
         for record, field in (('Book:b', 'name'), ('Dialogue:Lago Andaram', 'id'),
                               ('Cell:Campamento del Río Narus', 'name')):
