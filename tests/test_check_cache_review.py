@@ -56,7 +56,7 @@ class ReviewFindingTests(CacheFixture):
             return runner.execute(self.tree, 'core', out, commands, reuse=True, fork=True)
 
     def test_a_check_names_every_writer_it_did_not_wait_for(self) -> None:
-        # TOOL-XXXB: PO9's receipts named only the first racing writer, so
+        # TOOL-0837: PO9's receipts named only the first racing writer, so
         # each missing wait took a run of its own to find.
         write(self.root / 'tmp' / 'a.txt', 'a\n')
         write(self.root / 'tmp' / 'b.txt', 'b\n')
@@ -80,7 +80,7 @@ class ReviewFindingTests(CacheFixture):
                                         'read tmp/b.txt, which reasons writes')
 
     def test_a_writer_that_cannot_vouch_still_counts_as_one(self) -> None:
-        # TOOL-XXXB: a writer whose own trace cannot vouch (it read and
+        # TOOL-0837: a writer whose own trace cannot vouch (it read and
         # then rewrote its file, as `box-says` did) still wrote what the
         # reader read.
         write(self.root / 'tmp' / 'a.txt', 'a\n')

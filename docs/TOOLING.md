@@ -3020,7 +3020,7 @@ Why: TR's "amber" is taught only by the name Jorna Amber-Throat, and the owner r
 
 Rejected: a learnable keep file (the `en-accident` row already says it); keeping the draft baseline (a draft-only rule holding nothing).
 
-## TOOL-XXXA. A translation layer's run writes each game outside its set for its `linkmap`, all at once (2026-12-12, extends TOOL-0794)
+## TOOL-0836. A translation layer's run writes each game outside its set for its `linkmap`, all at once (2026-12-12, extends TOOL-0794)
 
 Rule: core's run has a `<layer>:linkmap-below` job for each mod layer on it whose own `linkmap` is outside the run: the TR set (`tools/checks/runner.py#below_jobs`). Each keeps the game's `below.json` while its record holds, else computes the game and writes it (`tools/links/linkmap.py#below_main`); it judges nothing. Core's `linkmap` waits for them and runs though one failed. A seal holds neither the file nor its record as an input (`tools/build/record.py#seal_check`).
 
@@ -3028,7 +3028,7 @@ Why: PO9. After any change to what TD's run read, core's `linkmap` computed the 
 
 Rejected: leaving TR out of core's `linkmap` (it would prune a row a TR game needs); TR's full `linkmap` jobs in core's run (each waits for the one below it, and gates on TR).
 
-## TOOL-XXXB. A check waits for the build, and the build for `align` (2026-12-12)
+## TOOL-0837. A check waits for the build, and the build for `align` (2026-12-12)
 
 Rule: core's `build` waits for `align`, whose English dumps its markup step reads. Every check outside `BESIDE_ALIGN` waits for `align` and the build, and a mod layer's for core's build too. `phrase-forms` waits for every mod layer's `mod-source`. A run's receipt names every job whose output a check read without waiting for it (`tools/checks/runner.py#after_of`, `#remember`).
 
@@ -3036,7 +3036,7 @@ Why: PO9. 66 jobs reran in every warm run: they read files a job they did not wa
 
 Rejected: a build that skips an unchanged write (a reader's cache still saw an unordered writer, and a changed file raced); a list of the build's readers (a new reader would race unseen).
 
-## TOOL-XXXC. The English voice cache keys each dump by the file it resolves to (2026-12-12, extends TOOL-0542)
+## TOOL-0838. The English voice cache keys each dump by the file it resolves to (2026-12-12, extends TOOL-0542)
 
 Rule: `tools/voice/ui/catalog.py#cached_english_sources` names each dump in its key by its resolved path. A mod layer's `voice-text`, which reads core's cache, waits for core's `box-says`, which writes it when stale (`tools/checks/runner.py#after_of`).
 

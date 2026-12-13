@@ -375,13 +375,13 @@ class ChecksTests(unittest.TestCase):
                 self.assertTrue(job.after[2:])
                 continue
             if job.name == checks.PHRASE_FORMS:
-                # It reads every mod layer's English dump (TOOL-XXXB).
+                # It reads every mod layer's English dump (TOOL-0837).
                 self.assertEqual(job.after, ('align', 'build', *(
                     j.name for j in jobs if checks.base_name(j.name) == 'mod-source')))
                 self.assertTrue(job.after[2:])
                 continue
             # The build reads the English dumps; any other check may read
-            # the joined plugins it writes (TOOL-XXXB).
+            # the joined plugins it writes (TOOL-0837).
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',) if job.name == 'build'
                              else ('align', 'build'), job.name)
@@ -557,7 +557,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(commands['cell-names'],
                          ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', 'core'])
         # It reads the English dumps `align` writes, and waits for the
-        # build as every check outside BESIDE_ALIGN does (TOOL-XXXB).
+        # build as every check outside BESIDE_ALIGN does (TOOL-0837).
         self.assertEqual(checks.after_of('cell-names', commands), ('align', 'build'))
         self.assertEqual(checks.metrics('cell-names', 'cell-names: 0 problems, 3 rows\n', ''),
                          ({'problems': 0}, True))

@@ -254,7 +254,7 @@ class BelowFileTests(unittest.TestCase):
             self.assertEqual(calls, ['mod'])
 
     def test_the_below_job_keeps_a_file_that_vouches_and_rewrites_one_that_cannot(self) -> None:
-        # TOOL-XXXA: a translation layer's run writes each game outside its
+        # TOOL-0836: a translation layer's run writes each game outside its
         # set with this job, so its own `linkmap` reads the files.
         computed = L.Below(needed={("/p/links.tsv", 9)})
         calls: list[str] = []

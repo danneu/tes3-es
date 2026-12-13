@@ -958,7 +958,7 @@ topics no row names (TOOL-0721, TOOL-0725).
 and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
 read the records. Every one also waits for core's build, whose joined
-plugins a mod's game loads (TOOL-XXXB). A job that waits for any failed job, `align` included,
+plugins a mod's game loads (TOOL-0837). A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
 written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
@@ -1011,7 +1011,7 @@ has:
   and the reading `linkmap` stops on that game: run `just check-quick
   <layer>` for it.
 - Keep: none.
-- Rule: TOOL-0794, TOOL-XXXA.
+- Rule: TOOL-0794, TOOL-0836.
 
 ### `mod-coverage`
 

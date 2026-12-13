@@ -135,7 +135,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(spanish(), SPANISH_BOX)
 
     def test_the_english_cache_holds_across_tree_copies_that_link_the_dumps(self) -> None:
-        # TOOL-XXXC: each check run reaches the shared tmp folder through
+        # TOOL-0838: each check run reaches the shared tmp folder through
         # its own tree copy's link, so core's and TD's runs each rewrote
         # the cache `box-says` reads, and no warm run could reuse it.
         root = self.tree.table.parent

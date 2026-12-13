@@ -299,11 +299,11 @@ unless an entry says otherwise.
     which is most commits.
   - Fix (2026-12-12). Core's run writes the three TR games itself, one
     `linkmap-below` job each, all at once, and its `linkmap` reads their
-    files (TOOL-XXXA). Core's build waits for `align`, every other check
+    files (TOOL-0836). Core's build waits for `align`, every other check
     for both, a mod layer's for core's build too, and `phrase-forms` for
-    every `mod-source` (TOOL-XXXB). The English voice cache keys each
+    every `mod-source` (TOOL-0837). The English voice cache keys each
     dump by its resolved path, and a mod's `voice-text` waits for core's
-    `box-says` (TOOL-XXXC). Measured on this machine, interleaved, master
+    `box-says` (TOOL-0838). Measured on this machine, interleaved, master
     (f9694655) against the fix, two rounds of three cycles, each cycle a
     one-note edit of a core line, then a precommit on each tree
     ("changed"), then another with nothing changed ("warm"); one-minute

@@ -2930,7 +2930,7 @@ class RunnerTests(Fixture):
         # plan/261126-1044/D5, D13: the TR layers are checked as a set of
         # their own, never in core's run, nor read by core's errata. Core's
         # run only writes what each of their games makes of its rows, which
-        # its linkmap reads (TOOL-XXXA).
+        # its linkmap reads (TOOL-0836).
         self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
                          Declared('tr', parent='td', mod='R.esm')])
         self.assertEqual(list(runner.commands_for('core')),
@@ -3043,12 +3043,12 @@ class RunnerTests(Fixture):
                 # link-oracle reads the parent's built plugins.
                 parent = runner.base_name(name) == runner.LINK_ORACLE
                 # Every one waits for core's build, whose joined plugins
-                # the mod's game loads (TOOL-XXXB).
+                # the mod's game loads (TOOL-0837).
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'build', 'ed:build',
                                   *(['ed:pack'] if reads else []),
                                   # It reads the English voice cache core's
-                                  # box-says writes (TOOL-XXXC).
+                                  # box-says writes (TOOL-0838).
                                   *(['box-says'] if runner.base_name(name) == 'voice-text'
                                     else []),
                                   *([runner.ERRATA_BUILD] if errata else []),
@@ -3097,7 +3097,7 @@ class RunnerTests(Fixture):
         self.assertFalse({'td:linkmap', 'linkmap'} & set(runner.after_of('tr:linkmap', active)))
 
     def test_a_root_run_writes_each_game_outside_its_set_for_its_linkmap(self) -> None:
-        # TOOL-XXXA: core's linkmap read TR's games one after another when
+        # TOOL-0836: core's linkmap read TR's games one after another when
         # their files could not vouch. Its run writes each at once, each
         # job beside the others, and its linkmap reads them.
         self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),

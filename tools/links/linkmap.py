@@ -2519,7 +2519,7 @@ def below_main(layer: str) -> int:
     when its record holds, else compute the game and write it
     (`write_below`). A translation layer's check run starts one such job per
     game outside its set, all at once, and its `linkmap` reads their files
-    (tools/checks/runner.py#below_jobs, TOOL-XXXA). The job judges nothing,
+    (tools/checks/runner.py#below_jobs, TOOL-0836). The job judges nothing,
     so a game it cannot load ends it with a note: the reading check stops
     on that game itself (`needed_below`)."""
     from tools.build import record  # noqa: E402

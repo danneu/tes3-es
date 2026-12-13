@@ -325,7 +325,7 @@ LINKMAP = 'linkmap'
 # of the rows (tools/links/linkmap.py#below_main), for each game whose own
 # `linkmap` is outside the run (`below_jobs`): its layer's `linkmap` waits
 # for them and reads their files, so it never computes those games one
-# after another itself (TOOL-XXXA).
+# after another itself (TOOL-0836).
 LINKMAP_BELOW = 'linkmap-below'
 # The explicit-link table's check, which waits for every mod layer's
 # source check (`after_of`).
@@ -399,7 +399,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         # The build reads the English dumps `align` writes; any other check
         # may read what the build writes (the joined plugins that
         # tools/links/markup.py#translation_rows reads), so it waits for
-        # both (TOOL-XXXB).
+        # both (TOOL-0837).
         wanted = () if name in BESIDE_ALIGN else ('align',) if name == 'build' \
             else ('align', 'build')
     elif base == 'mod-source':
@@ -412,7 +412,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     else:
         # The translation layer's build too: a mod's game loads its joined
         # plugins (tools/links/markup.py#translation_rows), which it
-        # rewrites (TOOL-XXXB).
+        # rewrites (TOOL-0837).
         wanted = ('align', 'build', f'{layer}{SEP}build')
         if base in PACK_READERS:
             layout = tree()
@@ -424,7 +424,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         if base == 'voice-text':
             # It reads the English voice cache of its parent's dumps, which
             # core's `box-says` writes when it is stale
-            # (tools/voice/lines.py#english_played, TOOL-XXXC).
+            # (tools/voice/lines.py#english_played, TOOL-0838).
             wanted += ('box-says',)
         if base in (SCRIPT_COMPILE, MERGE_ORDER) and set_head(layer) == layer:
             # A set head's judges its set's erratas' build too.
@@ -2543,7 +2543,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                 written[name] = found[name].outputs
             else:
                 # A writer that cannot vouch for itself still wrote: what
-                # it left at its end (TOOL-XXXB).
+                # it left at its end (TOOL-0837).
                 written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
                                  if sha is not None}
     # A check waits for its jobs' own jobs too, so it never overlaps them.

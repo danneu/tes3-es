@@ -917,7 +917,7 @@ def cached_english_sources(cache: Path, dumps: Dumps, rebuild: bool = False) -> 
     # Each dump by the file it resolves to: a check run reaches the shared
     # tmp folder through its tree copy's link (tools/checks/runner.py#LINKED),
     # so two runs' paths differ while the file and the cache are one, and a
-    # key by the path each saw had each run rewrite the cache (TOOL-XXXC).
+    # key by the path each saw had each run rewrite the cache (TOOL-0838).
     key = {"version": ENGLISH_VERSION,
            "dumps": [[plugin, os.path.realpath(path)] for plugin, path in found]}
     if not rebuild and cache.is_file():
