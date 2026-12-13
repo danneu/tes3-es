@@ -1,6 +1,5 @@
-# The tamriel-rebuilt link and note counts. The layer is a draft, so none
-# of its checks gates; this file holds these counts down as a live layer's
-# gate would (TOOL-0778, TOOL-0835).
+# The tamriel-rebuilt link and note counts, each held at its value here
+# (TOOL-0778, TOOL-0835).
 # `tools/checks/runner.py#ratchet_files` reads it in every run
 # that holds this layer's checks: `just check tamriel-data` and
 # `just check tamriel-rebuilt`.

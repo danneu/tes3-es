@@ -43,9 +43,18 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
-rule M holds link counts (TOOL-0833); finding #2's G2-G4 and G7 stay
-open. The calque-id pass is in too: calqued ids keep their names (D5)
-and show natural `.top` forms. Next: PO5 on the C11 build.
+rule M holds link counts (TOOL-0833). Finding #2's G3 is closed: TD and
+Factions are live, so their linkmap counts gate. Its other gaps are open
+tooling work:
+G2, a journal marker has no count or declaration guard, since `linkmap`
+reads only Topic, Greeting and Persuasion lines;
+G4, a self-echo marker passes, since
+`tools/links/linkmap.py#marker_verdicts` calls a marker of the line's own
+topic live;
+G7, `tools/links/phrase_forms.py#conditional_targets` keys a B+ target
+by INFO id alone, not by its dialogue. The calque-id pass is in too:
+calqued ids keep their names (D5) and show natural `.top` forms.
+Next: PO5 on the C11 build.
 
 ### Vanilla engine support
 
@@ -78,68 +87,32 @@ layers are in and live, no longer drafts (C25)
 `just check tamriel-data` checks the set. `just build <layer>` writes
 each refusal to `tmp/<layer>/<plugin>.refused.tsv`. A fresh clone needs,
 for each layer, `just mod-fetch <layer> <download>`; TR's download serves
-both tamriel-rebuilt and tamriel-rebuilt-factions. Each header's author
-is over the header's 32 bytes, so each layer needs a `[mod] author` as
-pfp's has. `cell-names` holds each cell name part to its chain's Spanish
-(TOOL-0650); Mainland's 68 shared parts wait for
-C15's cell batches (TOOL-0686). The TR set loads after PfP and before
+both tamriel-rebuilt and tamriel-rebuilt-factions.
+`cell-names` holds each cell name part to its chain's Spanish
+(TOOL-0650). The TR set loads after PfP and before
 Expansion Delay (TOOL-0655, TOOL-0658). Each of the TR set's clashes
 with PfP and Expansion Delay has a `clash-keep` row in TD's or
 Factions' keep file: the later English file wins, as in English
 (plan/261126-1044/FU22). A new TR version is pinned
 with `just mod-pin` (TOOL-0657). TD's developer names no player sees
 are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
-C14's brief is `docs/briefs/20261129-c14-names-brief.md`. TD's waves 3
-and 4 left "coins:" notes not yet terms.
-Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
-C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
-texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
-T_Sc_GuideToAnvilPC must use it.
+C14's brief is `docs/briefs/20261129-c14-names-brief.md`.
 TD's new topics have their ids in `layers/tamriel-data/topics.tsv`;
 two AddTopic ids no topic has ("Kingdom o the Reach", "local priests")
-pass (TOOL-0781). Core's "nueve hoyos" and "grandes credos" links resolve once TD's
-lines of those topics are translated. "pilgrimage" takes
-"peregrinaje" in the mod layers (TOOL-0730). The notes named "WARNING!" are "¡AVISO!", so
-the bodies of TR_i3-280_sc_WarningNote and TR_m4_UshuKurNote must say
-"aviso". Later passes follow the people:
-Nibbles (Wood Elves topic) "Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
-line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and
-TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
-"cacica" for a hetwoman (`hetman.title`). Wave 1's rulings bind later passes: an arena is "Coliseo" (term
-`arena.place`), so TR's topic "Arena" and C15's cells "Narsis, Arena*"
-too; C15's cell "Raathim Ancestral Tomb, Lichgate" says "Puerta de los
-muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
-pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
-la Destructora" and "Anilla de la Intrigante".
+pass (TOOL-0781). "pilgrimage" takes
+"peregrinaje" in the mod layers (TOOL-0730).
 The editor markers and pinned developer notes are `unseen:` rows
 (TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader.
-C16's changed records are applied (RUN-A438), its held lines since:
-`strings list --reasons changed,format,stale` finds none in TD, Mainland
-or Factions. TD's cells and regions are applied (RUN-A469).
-
-C17's pilot is applied (RUN-A439;
-`docs/briefs/20261201-c17-dialogue-pilot-brief.md`). The owner chose
-40-item chunks: $4-5k for 63,208 lines, before journals, books and reruns. Quests
-wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
-`docs/briefs/20261201-c17-topic-ids-brief.md`), 545 of 545 groups
-ready. `business` is "negocio". A markup topic keeps its plain id
+`business` is "negocio". A markup topic keeps its plain id
 (DEC-0727). `strings plan` checks D8's units.
-The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
-Its waves are applied (RUN-A444, RUN-A446 to RUN-A465); dialogue
-done. "the Elder Sister" and "the
+"the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
-proper-nouns); w09 (Mar-Utu) follows it.
-TR's player-sex-scan lists no unreviewed line.
-C18, TD's dialogue and Factions' rest, is done (RUN-A466 to
-RUN-A468; `docs/briefs/20261208-c18-dialogue-brief.md`). TD's female Khajiit Hello lines to an Argonian and a
-Bosmer (44584692339260244771, 93083939946976291869) play each
-other's vanilla clip (Hlo_KF101 and Hlo_KF102), so they read "bosmer"
-and "argoniano"; plan D4 keeps a line on its clip's words, and no
-`overrides.tsv` change moves an INFO's clip (owner).
-"bebida" links once a "drink" line has Spanish. 1113887382136313904
-and 3075012971680616575's "city above" is Old Ebonheart.
+proper-nouns).
+C17 and C18, the TR set's dialogue, are done. Plan D4 keeps a line on
+its clip's words, and no `overrides.tsv` change moves an INFO's clip
+(owner).
 C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
 of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
 on every layer. C25 is done (owner, 2026-12-12): the three layers are
@@ -186,18 +159,12 @@ earlier owner call go to the owner.
   untranslated names. Revisit at the project's end. Cell, path grid,
   Region and cell-setting records are excepted: they are deleted
   (DEC-0634); none was a no-op before C1, so the count holds.
-- **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
-  plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
   obscure.
 
 ### Open for the orchestrator
-
-
-- **Spelling Hmph** (DEC-0572): core's spell-allow rows Hmph and hmph
-  allow a spelling DEC-0572 bans.
 
 - **Copy gate misses extended journal entries**. `tools/mods/copies.py`
   groups journal entries by their whole English
