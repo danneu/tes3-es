@@ -185,11 +185,12 @@ class Chain:
 def lexicon(ranks: Iterable[str]) -> dict[str, str]:
     """Each gendered title word (folded) -> "m" or "f": the hand list, then
     each Spanish rank's head noun, its first word after RANK_PREFIXES, with
-    its feminine."""
+    its feminine. A one-form title (`EPICENE`) gets none: its article
+    gives the sex ("la cabo")."""
     pairs = list(PAIRS)
     for rank in ranks:
         heads = [w for w in re.findall(r"[^\W\d_]+", fold(rank)) if w not in RANK_PREFIXES]
-        if not heads or heads[0] in NOT_TITLES or len(heads[0]) < 4:
+        if not heads or heads[0] in NOT_TITLES or heads[0] in EPICENE or len(heads[0]) < 4:
             continue
         head = heads[0]
         female = IRREGULAR.get(head) or feminine(head)
@@ -273,7 +274,7 @@ class Index:
         describe it ("Boyante Armiger Galdal Omayn")."""
         for n in range(len(span), 0, -1):
             people = self.full.get(fold(" ".join([title, *span[:n]])))
-            if people:
+            if people and len(people) <= GENERIC:
                 return list(people.values())
         best: list[Person] = []
         size = 0

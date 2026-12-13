@@ -28,6 +28,7 @@ def chain(*parts: Part) -> Chain:
     return named_sex.chain_of(list(parts))
 
 
+WORLD_NPCS = [npc("an_deesei", "An-Deesei", True)]
 WORLD = chain(Part(
     [name_row("an_deesei", "An-Deesei", "An-Deesei"),
      name_row("garisa", "Garisa Llethri", "Garisa Llethri"),
@@ -121,6 +122,20 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual((titles["patriarca"], titles["matriarca"]), ("m", "f"))
         self.assertEqual((titles["comodoro"], titles["comodora"]), ("m", "f"))
         self.assertNotIn("esclavo", titles)
+
+    def test_a_one_form_rank_gets_no_feminine(self) -> None:
+        # Codex: "Cabo" would give "caba", and "la cabo X" an article finding.
+        self.assertNotIn("cabo", named_sex.lexicon(["Cabo"]))
+        world = chain(Part([rank_row("Corporal", "Cabo")], WORLD_NPCS))
+        self.assertEqual(kinds("Corporal An-Deesei", "la cabo An-Deesei", world=world), [])
+
+    def test_a_titled_name_many_npcs_share_names_nobody(self) -> None:
+        many = [npc(f"c{n}", "Capitán Uno", True) for n in range(named_sex.GENERIC + 1)]
+        world = chain(Part([], many))
+        self.assertEqual(kinds("Captain Uno", "el capitán Uno", world=world), [])
+        world = chain(Part([], many[:1]))
+        self.assertEqual(kinds("Captain Uno", "el capitán Uno", world=world),
+                         [("npc", "el capitán Uno")])
 
 
 class ChainTests(unittest.TestCase):
