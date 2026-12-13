@@ -3034,7 +3034,7 @@ Rule: core's `build` waits for `align`, whose English dumps its markup step read
 
 Why: PO9. 66 jobs reran in every warm run: they read files a job they did not wait for rewrote, so the cache could not vouch. Since TOOL-0809, a translation layer's keywords read the joined plugins the build rewrites (`tools/links/markup.py#translation_rows`).
 
-Rejected: a build that skips an unchanged write (a reader's cache still saw an unordered writer, and a changed file raced); a list of the build's readers (a new reader would race unseen).
+Rejected: a build that skips an unchanged write in place of the order (a reader's cache still saw an unordered writer, and a changed file raced); a list of the build's readers (a new reader would race unseen).
 
 ## TOOL-XXXC. The English voice cache keys each dump by the file it resolves to (2026-12-12, extends TOOL-0542)
 
@@ -3043,3 +3043,11 @@ Rule: `tools/voice/ui/catalog.py#cached_english_sources` names each dump in its 
 Why: PO9. Each check run reaches the shared tmp folder through its own tree copy's link, so core's and TD's runs keyed one cache by two paths. Each rewrote it: `box-says` read and then rewrote it, and every mod's `voice-text` saw it change.
 
 Rejected: a key relative to the tree's root (a test's dumps sit outside any tree); `align` writing the cache (each mod's records chain runs `align`, so the cache would become an input of every mod's record).
+
+## TOOL-XXXD. The build replaces a joined plugin only when its bytes change (2026-12-12, extends TOOL-0679)
+
+Rule: the parent's build joins each plugin in its stage folder and moves it to `tmp/<layer>/<plugin>.json` only when its bytes differ, as it does the built plugin (`tools/build/outputs.py#plugins`, `#publish`). Its record lets it read a joined plugin before it replaces it (`tools/build/record.py#Sealer.in_place`).
+
+Why: PO9. With the races ordered, core's `linkmap` still reran in every warm run: it keys on a joined plugin's stat, and the build rewrote the same bytes each run.
+
+Rejected: dropping the stat from `linkmap`'s key (it is what a trace records for a file it opens; the build is the one at fault); joining in place and comparing after (a reader could see a half-written file).
