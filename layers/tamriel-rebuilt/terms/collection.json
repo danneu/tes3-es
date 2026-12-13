@@ -3556,6 +3556,79 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "dustmoth-legion.organization",
+      "english": {
+        "canonical": "Dustmoth Legion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Legion unit of Firewatch; its cells are \"Firewatch, Cuartel de la Legión Dustmoth: ...\"."
+      },
+      "spanish": {
+        "preferred": "Legión Dustmoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dustmoth Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión Dustmoth"
+        ]
+      },
+      "rationale": "A made-up moth name stays (DEC-0769), as core keeps Hawkmoth, Buckmoth and Moonmoth; \"Cuartel\" or \"guarnición\" around it goes by context (DEC-0129, DEC-0054).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "redwing-legion.organization",
+      "english": {
+        "canonical": "Redwing Legion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Legion unit of Helnim; it has no cell of its own, so its \"Garrison\" is \"la Guarnición de la Legión Redwing\" (DEC-0054)."
+      },
+      "spanish": {
+        "preferred": "Legión Redwing",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Redwing Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión Redwing"
+        ]
+      },
+      "rationale": "A made-up name stays (DEC-0769), as the moth names do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0769",
+        "DEC-0054"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

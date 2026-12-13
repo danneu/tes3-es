@@ -51210,6 +51210,87 @@
       ],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "deathshead-legion.organization",
+      "english": {
+        "canonical": "Deathshead Legion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Legion unit garrisoned at Fort Darius in Gnisis; its garrison is \"la Guarnición de la Legión Calavera\"."
+      },
+      "spanish": {
+        "preferred": "Legión Calavera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Deathshead Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión Calavera"
+        ]
+      },
+      "rationale": "Core's upstream name, kept by DEC-0769 (core keeps its upstream's choices); a mod line naming core's garrison uses it, by DEC-0014's one place, one name. The only moth name the upstream translated.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Legión Deathshead",
+          "reason": "renames core's upstream unit, which 14 core records call \"Legión Calavera\""
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769",
+        "DEC-0014"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hawkmoth-legion.organization",
+      "english": {
+        "canonical": "Hawkmoth Legion",
+        "aliases": [
+          "Hawk Moth Legion"
+        ],
+        "inflections": [],
+        "sense": "The Imperial Legion unit of Ebonheart; its cell is \"Ebonheart, Cuartel de la Legión Hawkmoth\"."
+      },
+      "spanish": {
+        "preferred": "Legión Hawkmoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hawkmoth Legion",
+          "Hawk Moth Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión Hawkmoth"
+        ]
+      },
+      "rationale": "A made-up moth name stays (DEC-0769), as core writes it; the head noun of its cell or of the plain noun \"garrison\" goes by context (DEC-0129, DEC-0054).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
