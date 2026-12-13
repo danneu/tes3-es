@@ -205,6 +205,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # (tools/links/phrase_forms.py#mod_check).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
+        # A title before a name agrees with that NPC's sex, the NPCs of the
+        # layer's own load order (tools/checks/named_sex.py); a gate at 0.
+        'named-sex': ['python3', '-m', 'tools.checks.named_sex', '--layer', layer],
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # Every spoken line the plugin writes has a current player-sex
         # verdict: the layer's own, or the parent's while the line keeps its
@@ -587,6 +590,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # man (tools/checks/speaker_sex.py, DEC-0274); the count is
         # ratcheted, a stale row of the layer's speaker-sex keep file fails.
         'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
+        # A title before a name agrees with that NPC's sex ("la monja
+        # An-Deesei"; tools/checks/named_sex.py); a gate at 0, exceptions in
+        # the layer's named-sex keep file. Reads the aligned table.
+        'named-sex': ['python3', '-m', 'tools.checks.named_sex', '--layer', layer],
         # Every voiced line says the text of the Spanish clip it owns; a
         # female twin on its male line's path owns none (DEC-0415), and
         # twins of one recording read the same (tools/checks/voice_text.py);
@@ -1203,7 +1210,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         names = one_count(r'^typography names: (\d+) problems$', stdout + '\n' + stderr)
         return ({'problems': problems, 'stale': stale, 'names': names},
                 problems == 0 and stale == 0 and (names == 0 or not layered))
-    if name in ('phrase-forms', 'voice-text', AUDIENCE):
+    if name in ('phrase-forms', 'voice-text', 'named-sex', AUDIENCE):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:

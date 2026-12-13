@@ -163,6 +163,8 @@ class Npc:
     rank: int
     script: str
     cells: set[str] = field(default_factory=set)
+    # The record's name as the files hold it (tools/checks/named_sex.py).
+    name: str = ""
 
 
 @dataclass
@@ -231,7 +233,8 @@ def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]
                 out.npcs[str(rec.get("id") or "").lower()] = Npc(
                     "FEMALE" in str(rec.get("npc_flags") or ""), str(rec.get("race") or "").lower(),
                     str(rec.get("class") or "").lower(), str(rec.get("faction") or "").lower(),
-                    int(data.get("rank") or 0), ascii_fold(rec.get("script")))
+                    int(data.get("rank") or 0), ascii_fold(rec.get("script")),
+                    name=str(rec.get("name") or ""))
             elif what == "Cell":
                 cells.append(rec)
             if isinstance(rec.get("name"), str):

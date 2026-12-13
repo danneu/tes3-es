@@ -105,6 +105,8 @@ PARTS: dict[str, Part] = {
     # Spoken lines whose masculine words are not about their speaker
     # (tools/checks/speaker_sex.py).
     'speaker-sex-keep': Part('keep/speaker-sex-keep.tsv'),
+    # Titles before a name whose sex is no fault (tools/checks/named_sex.py).
+    'named-sex-keep': Part('keep/named-sex-keep.tsv'),
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
     'voice-text-keep': Part('keep/voice-text-keep.tsv'),

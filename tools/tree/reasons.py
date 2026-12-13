@@ -65,6 +65,8 @@ INFO = 'DialogueInfo'
 KEEPS: dict[str, KeepShape | None] = {
     'audience-keep': KeepShape((0,), topic_column=1, rtype=INFO),
     'speaker-sex-keep': KeepShape((0,), topic_column=1, rtype=INFO),
+    # `Type:id` names the record; a book's row has no topic (`-`).
+    'named-sex-keep': KeepShape((0,)),
     'link-keep': KeepShape((0,), topic_column=1, rtype=INFO),
     'voice-text-keep': KeepShape((0,), rtype=INFO),
     'dupes-keep': KeepShape((2,), topic_column=1, rtype=INFO),

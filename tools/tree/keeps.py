@@ -20,6 +20,7 @@ columns and the column a `*` may stand in:
     voice-text-keep           id, clip, note
     audience-keep             id, topic, spanish, note    (pinned spanish)
     speaker-sex-keep          id, topic, spanish, note    (pinned spanish)
+    named-sex-keep            record, topic, span, note   (pinned span)
     clash-keep                layer, record, also, pin, note  (pinned pin)
     cell-parts-keep           cell, part, spanish, note   (pinned spanish)
     cell-names-kept           cell, note

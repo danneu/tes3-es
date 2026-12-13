@@ -612,6 +612,23 @@ and **Rule** (the log entry that holds the why).
   judged, and an edit leaves the row stale.
 - Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783.
 
+### `named-sex`
+
+- Guards: a title before a name agrees with that NPC's sex ("la monja
+  An-Deesei"), and its article agrees with the title ("el maestra X"),
+  in the layer's own dialogue lines and books. The NPCs are those of the
+  layer's own load order. A span that names no NPC is judged only where the
+  English titles that very name with the other sex. A gate at 0 on every
+  layer.
+- Report: none.
+- Fix: the title and its article in the line; a rank takes its feminine by
+  DEC-0445, and a term whose rank gains one lists it among its forms.
+- Keep: `named-sex-keep.tsv` (record as `Type:id`, topic or `-` for a
+  book, span, note) for a title that is right: a DEC-0013 loan the English
+  shares, a code name, a ship. span is the exact Spanish judged, and an
+  edit of it leaves the row stale.
+- Rule: DEC-0013, DEC-0445, TOOL-XXXX.
+
 ### `voice-text`
 
 - Guards: every voiced line says the text of the Spanish clip it owns;
@@ -913,10 +930,10 @@ and **Rule** (the log entry that holds the why).
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
-`phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`,
+`named-sex`, `phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`,
 `typography`, `glyphs`, `variety`, `notes`, `said`, `script-compile`,
 `merge-order`, `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539,
-TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652).
+TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652, TOOL-XXXX).
 Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
