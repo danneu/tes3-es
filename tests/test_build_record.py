@@ -680,6 +680,22 @@ class TraceRuleTests(ModLayer):
         self.assertIn('before it rewrote it',
                       str(self.seal_with(reads={other: 1}, writes={other: 2})))
 
+    def test_a_file_the_chain_found_missing_and_then_wrote_cannot_vouch(self) -> None:
+        # The check manifest refused it, and the seal did not.
+        # The step hung on whether the file was there, and its probe of
+        # the path is dropped as the chain's own. The read rule's
+        # exception holds alike: a part rewritten in place, tried first by
+        # its rewriter.
+        ini = str(write(self.tree.place('core', 'ini-built'), ''))
+        other = str(write(self.root / 'appeared', ''))
+        for path in (ini, other):
+            self.assertIn('found no', str(self.seal_with(
+                {'tried': {}, 'writes': {path: 2}}, tried={path: 1})))
+            self.assertIsNone(self.seal_with(writes={path: 1}))  # never tried
+        self.assertIsNone(self.seal_with(tried={ini: 1}, writes={ini: 2}))
+        self.assertIn('the chain found no appeared and then wrote it',
+                      str(self.seal_with(tried={other: 1}, writes={other: 2})))
+
     def test_a_folder_the_chain_changed_differs_only_by_its_own_entries(self) -> None:
         # The chain's own writes, made folders and removals in a folder it
         # listed are its work; an entry anything else adds or removes is not.

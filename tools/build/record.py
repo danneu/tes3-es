@@ -42,16 +42,16 @@ The chain's own work is no input. A file the chain wrote and then read is
 its product. Where its writer noted the bytes it wrote, a reading step
 must have checked them (tools/build/products.py, TOOL-0592), since
 another process may replace a shared path in between. So is a declared
-in-place output (`IN_PLACE`) that the process that read it first rewrote
-(the ini step packs its ini in place; the plugin build compares each
-built plugin before it replaces it); a folder made before the chain began is no folder the chain made.
+in-place output (`IN_PLACE`) that the process that read it, or found it
+missing, first rewrote (the ini step packs its ini in place; the plugin
+build compares each built plugin before it replaces it); a folder made before the chain began is no folder the chain made.
 A folder it changed itself may differ from what it listed by exactly the
 entries the chain wrote, made or removed there;
 anything else that changed during the chain makes the record unable to
 vouch: a source file stamped at or after the start, a listing whose
 entries differ from what a process saw, a probe that sees another kind,
-a file another process read before the chain rewrote it, a process that
-left no record,
+a file another process read, or found missing, before the chain rewrote
+it, a process that left no record,
 a program no record declares. Such a record keeps only the reason. The
 plugin's chain reads the records, which the records' chain may write
 after the plugin's began (the check runner runs both at once): they are
@@ -259,8 +259,11 @@ class Traces:
             self.problem = 'no process of the chain was recorded'
         self.reads: dict[str, int] = {}
         self.writes: dict[str, int] = {}
-        # The files a process read and then rewrote itself, no other
-        # process having read them first.
+        # Each file an open for reading found missing, first when
+        # (tools/checks/trace.py#KINDS).
+        self.tried: dict[str, int] = {}
+        # The files a process read or tried and then rewrote itself, no
+        # other process having read or tried them first.
         self.rewrote: set[str] = set()
         first: dict[str, tuple[int, int]] = {}
         rewriters: dict[str, set[int]] = {}
@@ -308,7 +311,8 @@ class Traces:
                     self.problem = f'the chain started {name}, which no record declares'
             if children.get(rec['pid'], 0) < pythons and self.problem is None:
                 self.problem = 'a Python child of the chain was not recorded'
-            for table, merged in ((rec['reads'], self.reads), (rec['writes'], self.writes)):
+            for table, merged in ((rec['reads'], self.reads), (rec['writes'], self.writes),
+                                  (rec.get('tried', {}), self.tried)):
                 for path, stamp in table.items():
                     if not own(path):
                         merged[path] = min(stamp, merged.get(path, stamp))
@@ -317,7 +321,7 @@ class Traces:
                 if path not in rec['writes'] and path not in checked and self.problem is None:
                     self.problem = (f'a step of the chain read {path}, which another step '
                                     'wrote, without checking it holds the bytes written')
-            for path, stamp in rec['reads'].items():
+            for path, stamp in [*rec['reads'].items(), *rec.get('tried', {}).items()]:
                 if stamp < first.get(path, (stamp + 1, 0))[0]:
                     first[path] = (stamp, rec['pid'])
                 if path in rec['writes']:
@@ -481,6 +485,14 @@ class Sealer:
                 continue  # its own product
             if path not in traces.removed:
                 sources.add(path)
+        # A step that found no file and then wrote it hung on whether the
+        # file was there: its next run reads it first, which the read rule
+        # above refuses, so it is held the same way, and its probe of the
+        # path is dropped as the chain's own (`probes`).
+        for path, stamp in traces.tried.items():
+            if (path in traces.writes and stamp < traces.writes[path]
+                    and not (path in traces.rewrote and path in self.in_place)):
+                self.fail(f'the chain found no {self.shown(path)} and then wrote it')
         sources |= {p for p in traces.modules if not trace.ignored(p)}
         sources.add(os.path.join(self.root, 'justfile'))
         sources = {p for p in sources if not p.endswith('.pyc') and not trace.ignored(p)}

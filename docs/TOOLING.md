@@ -3180,3 +3180,11 @@ Rule: `tools/checks/trace.py#ignored` asks each cache's own module: `tools/tree/
 Why: the tracer hard-coded two folders, apart from their writers. A test's tree fills its caches too, trying an entry and then writing it. No entry adds an input: it is named by the sha256 of its key, the process reads and records every input of that key, and it is written whole by rename.
 
 Rejected: importing `tools/mods/source.py` from the tracer (about 18 ms per traced process, and an import cycle).
+
+## TOOL-XXXX. A build chain that found no file and then wrote it cannot vouch (2026-12-14, extends TOOL-0856)
+
+Rule: the build record reads the 'tried' table too. A chain that found no file and then wrote it fails its seal, as the check manifest refuses it (`tools/build/record.py#Sealer.files`). The read rule's exception holds alike: a part the build rewrites in place (`IN_PLACE`, a built plugin), tried first by the process that rewrote it.
+
+Why: the seal drops the probe of a path the chain writes as its own, so the record would not show that the step hung on whether the file was there, and its next run reads the file first, which the seal refuses. No step does this now: the chains' traces in tmp hold none.
+
+Rejected: no exception (a part rewritten in place, missing, is the same step as one there).
