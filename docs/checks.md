@@ -443,7 +443,7 @@ and **Rule** (the log entry that holds the why).
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
   TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0830, TOOL-0832,
-  TOOL-0833, TOOL-0835, TOOL-XXXA, TOOL-XXXB.
+  TOOL-0833, TOOL-0835, TOOL-0847, TOOL-0848.
 
 ### `linkmap-learnable`
 
@@ -767,7 +767,7 @@ and **Rule** (the log entry that holds the why).
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
 - Rule: DEC-0388, DEC-0639, DEC-0720, DEC-0814, TOOL-0640, TOOL-0723,
-  TOOL-0801, TOOL-0813, TOOL-XXXC.
+  TOOL-0801, TOOL-0813, TOOL-0849.
 
 ### `errata-build`
 

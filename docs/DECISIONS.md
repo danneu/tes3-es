@@ -1821,3 +1821,11 @@ Rule: An "Ah," that opens a question stands outside its marks: "Ah, ¿sí?", "Ah
 Why: The owner, 2026-12-13, with Codex agreeing. The interjection is no part of the question, and the RAE opens the mark where the question starts. DEC-0049 already opens each exclamative clause and tag question at its own start.
 
 Rejected: "¿Ah, sí?", reading "Ah," as part of the question; the corpus wrote it so, but it was the one question shape left unruled.
+
+## DEC-0850. A journal link is owed by the word's sense, not by its referent (2026-12-14, extends DEC-0727)
+
+Rule: In a journal entry, an English link whose word has the topic's sense is owed even when it names another thing than the topic's answers do: another mine, glove, lighthouse or camp's wise woman. Mark it, or write an en-drop row where the Spanish lacks the word. Only an unrelated sense takes en-accident. In TR games a generic "slave" is owed, since TR's answers on that topic speak of slaves in general.
+
+Why: The owner, 2026-12-14, with Codex agreeing. A journal entry has no speaker, and TR's own journals mark by sense ("mina" in about 100 entries across many mines). The G2 run's judges split on this.
+
+Rejected: judging by referent, which contradicts TR's journals and unlinks about 105 entries; reading "slave" in TR as Falura Llervu's quest alone, as core's answers do.

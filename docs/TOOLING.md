@@ -3093,7 +3093,7 @@ Why: a worktree with no `out/` gave each snapshot a private one, made by the fir
 
 Rejected: a seal that ignores the root's listing (a new file there can be an input); not storing such a result (entries already saved would still be reused).
 
-## TOOL-XXXA. `linkmap` rule J: a journal entry marks what its English entry links (2026-12-13, extends TOOL-0833)
+## TOOL-0847. `linkmap` rule J: a journal entry marks what its English entry links (2026-12-13, extends TOOL-0833)
 
 Rule: `linkmap check` walks every live journal entry of each layer's game against its English entry (`tools/links/linkmap.py#check_journals`). Per Spanish topic, more markers than the English links its English topics, prefix links included, is `undeclared` unless a noted `link` row gives the count; per English topic linked as a whole word, fewer markers of its Spanish ids is `not-carried` unless a noted `en-*` row of the entry excuses it. A `link` row of a marked topic is used, count held: a child's row declares a parent's marker (DEC-0814). No `*` row applies. `seed` keeps an entry's rows. Most first rows carry PO1's verdict notes.
 
@@ -3101,7 +3101,7 @@ Why: finding #2's G2: any journal marker could be added or lost by hand, and no 
 
 Rejected: stored counts for every entry (about 26,800 rows); a baseline of today's differences (a keep file holds no fault, never unfinished work); counting prefix links as owed.
 
-## TOOL-XXXB. A Topic response's marker of its own topic is `undeclared` (2026-12-13)
+## TOOL-0848. A Topic response's marker of its own topic is `undeclared` (2026-12-13)
 
 Rule: `linkmap check` reports a marker naming a Topic response's own topic `undeclared`, whatever the rows say (`tools/links/linkmap.py#SELF_ECHO`).
 
@@ -3109,7 +3109,7 @@ Why: finding #2's G4. Plan D4 never marks a self-echo, but `spanish_links` drops
 
 Rejected: a dead-marker finding (it links); letting a `link` row declare it (D4 rejects the highlight).
 
-## TOOL-XXXC. A `link` row naming a dialogue declares a child's topic for that dialogue's line alone (2026-12-13, extends DEC-0814)
+## TOOL-0849. A `link` row naming a dialogue declares a child's topic for that dialogue's line alone (2026-12-13, extends DEC-0814)
 
 Rule: `phrase_forms.conditional_targets` keys a row that names the dialogue of a reused INFO id by id and dialogue (`tools/links/phrase_forms.py#where_key`, `#declared_for`), as `linkmap` reads the row. A batch item with no `meta.topic` gets every row of its id.
 

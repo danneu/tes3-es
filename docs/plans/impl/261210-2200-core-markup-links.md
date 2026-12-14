@@ -164,12 +164,12 @@ tracked, and how each closed:
 
 - G1, occurrence counts: rule M (TOOL-0833).
 - G2, journal entries had no count or declaration guard: rule J
-  (TOOL-XXXA, `tools/links/linkmap.py#check_journals`).
+  (TOOL-0847, `tools/links/linkmap.py#check_journals`).
 - G3, TD and Factions did not gate linkmap: both are live layers, and
   their ratchets hold every count at 0 (TOOL-0835).
-- G4, a self-echo marker passed: it is `undeclared` (TOOL-XXXB).
+- G4, a self-echo marker passed: it is `undeclared` (TOOL-0848).
 - G7, `conditional_targets` keyed a row by INFO id alone: a row naming a
-  dialogue declares that dialogue's line alone (TOOL-XXXC), and a child's
+  dialogue declares that dialogue's line alone (TOOL-0849), and a child's
   row on a parent's journal entry is now used by rule J, not stale.
 
 ## Implementation discretion

@@ -196,6 +196,7 @@ cites.
 - Every layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line or journal body writes `@form#` on each owed occurrence through the end of the word, and a form that is not the id takes a `.top` row; self-echo stays plain, a journal marks only what mirrors the English, and no plain mention links or teaches. (DEC-0720)
 - A new topic's id is the plain word, never reworded, qualified or recased to dodge plain text; a shipped id stays, and a bent line writes the plain word marked to it. A chance English match in an unrelated sense is not owed; a gender, person or number difference takes an alias on the existing wording. (DEC-0727)
 - The layer that owns a line's text marks a child layer's topic the English links there; the child keeps its link row. The marker opens only its topic, or nothing where the child is absent. (DEC-0814)
+- A journal link is owed by the word's sense, not its referent: another mine or glove still links; only an unrelated sense is en-accident. In TR games a generic "slave" is owed. (DEC-0850)
 - One marker rule for every layer: a marker sits in a spoken line or journal entry, with a `.top` row only for a form other than its id in some A to Z case; it opens its own game's topic in every supported load order, and no row clashes with a loaded layer's. `displayed.py` reports shown links per window topic set; core's `.mrk` waits behind a switch. (TOOL-0801)
 - Player-sex verdict hashes, note pins and audience keep rows read a dialogue line's text as the game shows it, so a marker the engine parses is no edit; the pair table stays on raw text, since a twin follows its male line's markers. (TOOL-0804)
 - Typography reads a mod layer's lines, and speaker-sex and twins-keep rows match hypertext lines, with a marker as its name too, so a marker stales none of them; a Voice subtitle, literal or book keeps its marks; rows alike once shown are refused. (TOOL-0806)
@@ -209,9 +210,9 @@ cites.
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - A mod twin also reads its male line's English cell, so two English lines sharing a text do not leave it cell-blind. (TOOL-0826)
 - A marker that links in no game showing its text fails `linkmap check`; one a game below links, one naming no topic, one under a `link` row and one on a line no modelled actor says pass. Each layer's `links-baseline.tsv` holds the existing ones. (TOOL-0830)
-- A journal entry marks what its English entry links: per topic no more markers than the English links, prefixes included, and no fewer than its whole-word links; a noted `link` or `en-*` row of the entry is the exception, and no `*` row applies. (TOOL-XXXA)
-- A Topic response never marks its own topic; `linkmap` reports such a marker `undeclared`, and no row declares it. (TOOL-XXXB)
-- A child's `link` row naming a reused id's dialogue declares its topic for that dialogue's line alone, in `phrase-forms` and batch apply as in `linkmap`. (TOOL-XXXC)
+- A journal entry marks what its English entry links: per topic no more markers than the English links, prefixes included, and no fewer than its whole-word links; a noted `link` or `en-*` row of the entry is the exception, and no `*` row applies. (TOOL-0847)
+- A Topic response never marks its own topic; `linkmap` reports such a marker `undeclared`, and no row declares it. (TOOL-0848)
+- A child's `link` row naming a reused id's dialogue declares its topic for that dialogue's line alone, in `phrase-forms` and batch apply as in `linkmap`. (TOOL-0849)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 
 ## Dialogue

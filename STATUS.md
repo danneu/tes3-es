@@ -44,7 +44,7 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
 rule M holds link counts (TOOL-0833) and rule J journal markers
-(TOOL-XXXA). Finding #2's gaps are closed (the plan's "Gaps after C10").
+(TOOL-0847). Finding #2's gaps are closed (the plan's "Gaps after C10").
 Rule J holds on every layer: the G2 run judged TR's and Factions' open
 journal findings by sense (owner, 2026-12-14), and `linkmap` is at 0 on
 TR and Factions. TR's first-mention-only names are marked (D3), and PO1's
