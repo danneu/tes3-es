@@ -922,12 +922,11 @@ def vouch(layout: Tree, layer: str) -> None:
         item = layout.layer(item).parent
 
 
-def status_of(path: Path) -> tuple[int, int, int] | None:
-    """The file's size, change time and inode, which no trace records
+def status_of(path: Path) -> Any:
+    """The file's status, which no trace records
     (tools/tree/shared.py#signature), or None when it is missing."""
     from tools.tree import shared
-    found = shared.signature(os.path.abspath(path))
-    return None if found is None else tuple(found)[:3]
+    return shared.signature(os.path.abspath(path))
 
 
 def program_now(root: str, name: str) -> str | None:

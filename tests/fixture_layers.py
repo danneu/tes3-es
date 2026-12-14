@@ -15,14 +15,18 @@ import shutil
 from tools import layout
 from tools.build import record
 
-# A fixture writes its mod layers' builds by hand, and they seal no record,
-# so the tests read them unchecked; the readers' check
-# (tools/build/record.py#vouch) has its own tests, which call `REAL_VOUCH`.
+# A fixture tree's mod layers are built by hand, and seal no record, so
+# the readers' check (tools/build/record.py#vouch) passes on the trees
+# `build` made (`FIXTURES`) and runs on any other. Its own tests call
+# `REAL_VOUCH` on a fixture tree.
 REAL_VOUCH = record.vouch
+FIXTURES: set[Path] = set()
 
 
-def unchecked(_layout: layout.Tree, _layer: str) -> None:
-    """`record.vouch` in the tests: every build vouches."""
+def unchecked(tree: layout.Tree, layer: str) -> None:
+    """`record.vouch`, except on a fixture tree, whose every build vouches."""
+    if Path(tree.root).resolve() not in FIXTURES:
+        REAL_VOUCH(tree, layer)
 
 
 setattr(record, 'vouch', unchecked)
@@ -58,6 +62,7 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
                            in_parent=layer.in_parent, bundle=layer.bundle,
                            before=layer.before, plain_links=layer.plain_links)
     tree = layout.Tree(root)
+    FIXTURES.add(Path(root).resolve())
     if decisions is not None:
         path = tree.doc('decisions')
         path.parent.mkdir(parents=True, exist_ok=True)
