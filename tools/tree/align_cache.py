@@ -240,11 +240,18 @@ _HOOKED: list[bool] = []
 
 def stored(path: Any) -> bool:
     """Whether `path` lies in the nix store, whose content its path fixes:
-    the Python install the key names loads its own modules from there."""
+    the Python install the key names loads its own modules from there. A
+    byte code folder's copy of the store (a check run's,
+    tools/checks/cache.py#private_byte_code) counts too: it holds only
+    store modules' byte code, which their sources and the keyed
+    interpreter fix, and `guard` writes none there."""
     try:
-        return os.fsdecode(os.fspath(path)).startswith(STORE)
+        name = os.fsdecode(os.fspath(path))
     except TypeError:
         return False
+    prefix = sys.pycache_prefix
+    return name.startswith(STORE) or (
+        bool(prefix) and name.startswith(os.path.normpath(prefix) + STORE))
 
 
 def _hook(event: str, args: tuple[Any, ...]) -> None:
@@ -267,7 +274,9 @@ def unkeyed_imports(before: set[str]) -> list[str]:
 def guard() -> Iterator[list[str]]:
     """Note what the block reaches outside its arguments (module doc), in
     the list it yields: files opened, listed or statted, environment
-    variables read and modules imported."""
+    variables read and modules imported. A module first imported in the
+    block compiles without writing its byte code: Python writes through a
+    descriptor no note can place."""
     if not _HOOKED:
         sys.addaudithook(_hook)
         _HOOKED.append(True)
@@ -275,6 +284,7 @@ def guard() -> Iterator[list[str]]:
     before = set(sys.modules)
     saved = os.stat, os.lstat
     environ = os.environ.__class__
+    writes = sys.dont_write_bytecode
 
     def watched(function: Any, label: str) -> Any:
         def call(path: Any, *args: Any, **kwargs: Any) -> Any:
@@ -299,11 +309,13 @@ def guard() -> Iterator[list[str]]:
     os.stat = watched(saved[0], 'stat')  # type: ignore[assignment]
     os.lstat = watched(saved[1], 'lstat')  # type: ignore[assignment]
     os.environ.__class__ = Watched
+    sys.dont_write_bytecode = True
     _WATCHING.append(notes)
     try:
         yield notes
     finally:
         _WATCHING.pop()
+        sys.dont_write_bytecode = writes
         os.stat, os.lstat = saved
         os.environ.__class__ = environ
         notes += unkeyed_imports(before)

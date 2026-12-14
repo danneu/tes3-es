@@ -2419,8 +2419,12 @@ def execute(layout: Tree, layer: str, out: Path,
     The whole run holds the build lock, waiting for it, with its mark in
     the environment of every job (tools/build/lock.py#holding): no other
     build or run writes `tmp/` or `out/` while the checks read them. A
-    snapshot's run takes none: its caller (`main`) holds it already."""
-    with lock.holding(layout, lambda text: print(text, flush=True)):
+    snapshot's run takes none: its caller (`main`) holds it already.
+
+    Every process of the run compiles into one byte code folder of the
+    run's own (tools/checks/cache.py#private_byte_code)."""
+    with (lock.holding(layout, lambda text: print(text, flush=True)),
+          cache.private_byte_code()):
         return execute_held(layout, layer, out, commands, tests, reuse, fork, origin)
 
 

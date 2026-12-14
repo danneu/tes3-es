@@ -4,7 +4,6 @@ import contextlib
 import io
 import json
 import os
-import py_compile
 from pathlib import Path
 import re
 import shutil
@@ -163,19 +162,56 @@ class CacheTests(CacheFixture):
                           'pathlib.Path("fixturepkg/__pycache__/other.pyc").write_bytes(b"")\n')
         self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
 
-    def test_byte_code_that_appears_beside_a_module_run_from_source_misses(self) -> None:
-        # Codex: a failed open of byte code is a probe, which the trace
-        # drops for every other .pyc; the key must still hold it, since
-        # Python runs byte code that matches its source's time and size.
+    def byte_code_module(self) -> tuple[Path, str]:
+        """A package module the check imports and prints, with Python
+        free to write byte code, its folder made so no listing changes."""
         write(self.root / 'fixturepkg' / '__init__.py', '')
         module = write(self.root / 'fixturepkg' / 'mod.py', 'VALUE = 1\n')
-        script = CHECK + 'sys.dont_write_bytecode = True\nimport fixturepkg.mod\n'
+        (self.root / 'fixturepkg' / '__pycache__').mkdir()
+        env = patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        del os.environ['PYTHONDONTWRITEBYTECODE']
+        return module, CHECK + 'import fixturepkg.mod\nprint(f"value {fixturepkg.mod.VALUE}")\n'
+
+    def test_a_module_rewritten_at_its_old_time_and_size_runs_its_new_code(self) -> None:
+        # Python trusts byte code whose header matches its source's whole
+        # second and size, so byte code an earlier run left could run old
+        # code under a key that names the new source (Codex review).
+        module, script = self.byte_code_module()
         self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+        before = module.stat()
+        write(module, 'VALUE = 2\n')
+        os.utime(module, ns=(before.st_atime_ns, before.st_mtime_ns))
+        second = self.row(self.run_checks(script=script))
+        self.assertEqual(second['cache'], 'file changed: fixturepkg/mod.py')
+        log = self.root / 'receipts' / 'run2' / 'typecheck.stdout.log'
+        self.assertIn('value 2', log.read_text())
+
+    def test_a_module_recompiled_elsewhere_from_the_same_source_is_reused(self) -> None:
+        # Regression: a run in an agent worktree missed 69 of 125 checks on
+        # tools/__pycache__/layout.cpython-314.pyc, though layout.py was the
+        # same blob: byte code holds its source's time and path.
+        module, script = self.byte_code_module()
+        self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+        os.utime(module, (1, 1))
+        subprocess.run([sys.executable, '-c', 'import fixturepkg.mod'], cwd=self.root,
+                       check=True)
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        py_compile.compile(str(module), doraise=True)
-        third = self.row(self.run_checks(script=script))
-        self.assertIsNone(third['reused_from'])
-        self.assertRegex(third['cache'], r'^file changed: fixturepkg/__pycache__/mod\..*\.pyc$')
+
+    def test_a_check_run_directly_is_reused_after_a_justfile_edit(self) -> None:
+        # Every key held the justfile, so any recipe edit missed ~75
+        # checks that never run `just`.
+        write(self.root / 'justfile', 'a:\n    true\n')
+        self.run_checks()
+        write(self.root / 'justfile', 'a:\n    false\n')
+        self.assertEqual(self.row(self.run_checks())['cache'], 'hit')
+
+    def test_a_check_that_runs_just_keys_the_justfile(self) -> None:
+        self.assertEqual(cache.untraced('typecheck', ['just', 'typecheck']), ('justfile',))
+        self.assertEqual(cache.untraced('core:spell', ['python3', '-m', 'tools.x']),
+                         ('justfile',))
+        self.assertEqual(cache.untraced('typecheck', ['python3', '-m', 'tools.x']), ())
 
     def test_the_plugin_build_is_reused_until_a_plugin_file_or_its_program_changes(
             self) -> None:

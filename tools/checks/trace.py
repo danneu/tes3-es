@@ -25,8 +25,8 @@ own imports count like any other read: the source each import opens and
 each directory the import system lists, so a module a check imported is
 in its key even when it left `sys.modules` (as `runpy` restores
 `__main__`), and a new module or package that would shadow one changes a
-listing. A module loaded from its byte code is read as the byte code
-and its source. The modules in `sys.modules` at exit are recorded too.
+listing. A module loaded from its byte code is read as its source, and
+as the byte code too unless the run compiled it (`own_byte_code`). The modules in `sys.modules` at exit are recorded too.
 The directories the import system searched before the hook went in, and
 the search paths it found missing, are taken from
 `sys.path_importer_cache` at exit (`Recorder.searched`).
@@ -84,6 +84,9 @@ WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 # on reach the key through the environment and the runner's fingerprint).
 # No module of this repository writes either, so this module names them.
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
+# The variable that gives a check run's processes a byte code folder of
+# their own (tools/checks/cache.py#private_byte_code).
+PYCACHE = 'PYTHONPYCACHEPREFIX'
 IGNORED_PREFIXES = ('/dev/', '/nix/store/')
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
@@ -185,6 +188,16 @@ def ignored(path: str) -> bool:
             or path.endswith('.pyc') or english.is_cache(path)
             or align_cache.is_cache(path) or source_cache.is_cache(path)
             or in_place.is_cache(path))
+
+
+def own_byte_code(path: str) -> bool:
+    """Whether `path` is byte code in the run's own folder, which a traced
+    process has only from the runner (tools/checks/cache.py#private_byte_code):
+    fresh each run and written only from the run's sources, which may not
+    change while it runs, so its code is a function of a source the key
+    holds."""
+    prefix = sys.pycache_prefix
+    return bool(prefix) and path.startswith(os.path.join(os.path.normpath(prefix), ''))
 
 
 def import_stem(name: str) -> str:
@@ -298,12 +311,16 @@ class Recorder:
                 cwd = full
             elif kind == 'reads' and full.endswith('.pyc') and STORE_PART not in full:
                 # A module loaded from its byte code: Python checks the
-                # source only by its time and size, so both are inputs.
-                found[kind].setdefault(full, stamp)
+                # source only by its time and size, so both are inputs,
+                # unless this run compiled it (`own_byte_code`).
+                if not own_byte_code(full):
+                    found[kind].setdefault(full, stamp)
                 try:
                     found[kind].setdefault(importlib.util.source_from_cache(full), stamp)
                 except ValueError:
                     pass
+            elif kind == 'probed' and own_byte_code(full):
+                pass
             elif kind == 'probed' and full.endswith('.pyc') and STORE_PART not in full:
                 # Byte code Python found none of: it may write it next, so
                 # a check's key holds it as it is at the end

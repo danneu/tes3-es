@@ -16,7 +16,8 @@ new receipt and its metrics recomputed from them, so a layer that stops
 being a draft fails on a reused non-zero exit; and the files it wrote, traced or
 declared for a program no trace sees (tools/checks/runner.py#declared_outputs),
 must still hold what they held when it ended. With a shell startup file
-set (`STARTUP`), nothing is reused.
+set (`STARTUP`), nothing is reused. A module's byte code is keyed only
+when the run did not compile it (`private_byte_code`).
 
 A commit passes on reuse (`just check-quick`, run by `just precommit`). A
 release runs the full `just check`, where every check executes, and
@@ -65,6 +66,7 @@ as its kind and listing (a check that reads a folder's times is unseen).
 """
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass, field
 import hashlib
 import json
@@ -73,16 +75,17 @@ from pathlib import Path
 import shutil
 import stat
 import subprocess
+import tempfile
 import threading
 import time
-from typing import Any, Callable, TypeAlias
+from typing import Any, Callable, Iterator, TypeAlias
 
 from tools.checks import trace
 
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 5
+VERSION = 6
 TRACE = 'TES3ES_TRACE'
 
 # Checks never reused, and why: none at present. A check whose programs'
@@ -105,8 +108,9 @@ def never(name: str) -> str | None:
 # be reused, by the check's name less its mod layer (`base`); each one's
 # inputs are declared in `declared`. Python children are traced themselves.
 # A program started from a recipe's shell is covered by the justfile, which
-# every key holds (tests/test_check_cache.py pins the programs the recipes
-# start). tes3conv reads only a file its own job also read (a mod's source,
+# the key of every job that runs `just` holds (`untraced`;
+# tests/test_check_cache.py pins the programs the recipes start).
+# tes3conv reads only a file its own job also read (a mod's source,
 # hashed against the pin by tools/mods/source.py#located) or wrote (the
 # JSON it converts), and what it writes is a declared output
 # (tools/checks/runner.py#declared_outputs). dream_archivetool reads only
@@ -156,9 +160,41 @@ PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunsp
                              'chmod', 'cp', 'mv', 'basename', 'tail', 'head', 'danmw-inspect',
                              'clang++', 'c++', 'link-oracle', 'ffprobe')
 STORE = '/nix/store/'
-ENV_SKIP: frozenset[str] = frozenset({TRACE})
-# Repository files every key holds: `just` and bash read the justfile.
-ALWAYS: tuple[str, ...] = ('justfile',)
+# The run's own byte code folder is new each run (`private_byte_code`).
+ENV_SKIP: frozenset[str] = frozenset({TRACE, trace.PYCACHE})
+# The repository files `just` reads out of every trace's sight.
+JUST_READS: tuple[str, ...] = ('justfile',)
+
+
+def untraced(name: str, command: list[str]) -> tuple[str, ...]:
+    """The repository files a check's key holds though no trace saw them
+    read: what `just` reads, when the command runs a recipe or the check
+    may start `just` (`SPAWNS`). A check that only reads the justfile is
+    traced like any reader."""
+    runs_just = command[:1] == ['just'] or 'just' in SPAWNS.get(base(name), frozenset())
+    return JUST_READS if runs_just else ()
+
+
+@contextlib.contextmanager
+def private_byte_code() -> Iterator[None]:
+    """Give a run's processes a byte code folder of their own, made empty
+    and removed at its end, so no module loads code an earlier run or
+    another checkout compiled: its sources alone then key it
+    (tools/checks/trace.py#own_byte_code). Byte code beside a source
+    holds the source's time and path, so a key on it missed in each new
+    checkout; trusting it unkeyed would run code from an older source
+    whose second and size matched."""
+    folder = os.path.realpath(tempfile.mkdtemp(prefix='check-pyc-'))
+    before = os.environ.get(trace.PYCACHE)
+    os.environ[trace.PYCACHE] = folder
+    try:
+        yield
+    finally:
+        if before is None:
+            os.environ.pop(trace.PYCACHE, None)
+        else:
+            os.environ[trace.PYCACHE] = before
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 def blocked(env: dict[str, str]) -> str | None:
@@ -811,7 +847,7 @@ def store(cache: Path, name: str, command: list[str], found: Manifest, fingerpri
     its exit code; `inputs` is what `sampled` gave while it ran."""
     entry = key_parts(name, command, fingerprint, env, found.env, inputs)
     entry['exit_code'] = exit_code
-    rel = sorted({relative(root, p) for p in found.files} | set(ALWAYS))
+    rel = sorted({relative(root, p) for p in found.files} | set(untraced(name, command)))
     entry['files'] = {p: hashes.file(p) for p in rel}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}
     entry['probes'] = {p: hashes.kind(p) for p in sorted(relative(root, d) for d in found.probes)}

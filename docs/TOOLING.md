@@ -3212,3 +3212,11 @@ Rule: `calque` fails a text where a row of the `calque-lexicon` table (`layers/c
 Why: the 2026-12-14 calque pass found seven fixed phrases scanned at 80% precision or better. A rule per phrase would grow the code and docs each time; a row costs a line and a test.
 
 Rejected: one rule per phrase; a separate check like `variety` (typography already pairs the English and has the keep file); "estar feliz de" (owner allowed it) and "cumplir con éxito" (common Latin American usage).
+
+## TOOL-0866. A check run compiles its own byte code; only `just` jobs key the justfile (2026-12-14, extends TOOL-0440)
+
+Rule: a check run's processes compile into a fresh `PYTHONPYCACHEPREFIX` folder (`tools/checks/cache.py#private_byte_code`); byte code there is keyed by its source alone (`tools/checks/trace.py#own_byte_code`), and the align guard counts its store copy as the store (`tools/tree/align_cache.py#stored`). The justfile enters a key untraced only for a job that runs or may start `just` (`cache.py#untraced`).
+
+Why: byte code holds its source's time and path, so an agent worktree's run missed 69 of 125 checks on layout's byte code with `tools/layout.py` unchanged. Every key held the justfile, so a recipe edit missed 75 checks.
+
+Rejected: checked-hash byte code (`compileall` keeps a current timestamp file; modules compiled at import stay timestamped); hashing byte code without its header (the body holds the path); not keying byte code (Python runs it when its source keeps its second and size).

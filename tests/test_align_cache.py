@@ -281,10 +281,13 @@ STAGES: tuple[tuple[str, str] | None, ...] = (
 
 
 def recorded(folder: Path, recorders: tuple[str, ...]) -> dict[str, str]:
-    """An environment with `recorders` installed, their traces in `folder`."""
+    """An environment with `recorders` installed, their traces in `folder`,
+    compiling into a byte code folder of its own as a check run does
+    (tools/checks/cache.py#private_byte_code)."""
     env = {k: v for k, v in os.environ.items()
            if k not in ('TES3ES_TRACE', 'TES3ES_BUILD_TRACE')}
     env['PYTHONPATH'] = str(ROOT)
+    env['PYTHONPYCACHEPREFIX'] = os.path.realpath(folder / 'byte-code')
     for kind in recorders:
         traced = folder / f'{kind}-{len(recorders)}'
         traced.mkdir(exist_ok=True)
