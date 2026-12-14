@@ -36,6 +36,13 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   dashes     "--": the raya is "—" (DEC-0049, DEC-0313(4)) and an unpaired
              English " -- " break is "..." (owner, 2026-10-20). A run of
              three or more hyphens (a separator) is not "--".
+  signature  a single hyphen before a signature or a quote's source, as
+             the English writes it ("-K", "- Shenk", '..." - Grugbob G.'):
+             a signature is "—Name" (DEC-0313(4)). A signature is a line of
+             one to four capitalized words after "-"; a line next to
+             another line that starts with "-" is a list item and passes
+             ("-Gemas variadas" under "-350 de oro"). A quote's source is a
+             closing quote, a spaced hyphen and a capital.
   magicka    "Magicka" with a capital where no sentence starts
              (term magicka.attribute).
   member     "Nigromante" or "Nigromantes" with a capital where no sentence
@@ -164,6 +171,7 @@ KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital',
                                'series')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
+                          'signature',
                           'magicka', 'member', 'breed', 'honorific', 'lake-river',
                           'ah-question', 'signed', 'or-two', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
@@ -195,6 +203,8 @@ class Problem:
 # other line break, real or escaped as tes3conv writes script literals.
 LINE_TAG = re.compile(r'<\s*(?:br|p)\b[^>]*>[ \t]*(?:\r?\n|\\r\\n|\\n)?', re.IGNORECASE)
 LINE_BREAK = re.compile(r'\r?\n|\\r\\n|\\n')
+# Either kind of break, for reading a text line by line (`signature_hyphens`).
+LINE_ANY = re.compile(f'{LINE_TAG.pattern}|{LINE_BREAK.pattern}', re.IGNORECASE)
 PARAGRAPH = re.compile(r'\n\s*\n')
 TAG = re.compile(r'<[^>]*>')
 # `%.0f` in a script literal and `%PCName` in dialogue: the period of a
@@ -284,6 +294,11 @@ def spaces(es: str, en: str | None) -> list[int]:
 INVISIBLE = re.compile('[­ ​‌‍⁠﻿ ]')
 QUOTES = re.compile('[“”„‟‘‚‛«»‹›]')
 DASHES = re.compile(r'(?<!-)--(?!-)')
+# A signature line with the English hyphen: "-K", "- Shenk", "-LD".
+CAPITALIZED = r"[A-ZÁÉÍÓÚÑ][\w.']*"
+SIGNATURE_LINE = re.compile(rf'\s*(-)(?!-)[ \t]?{CAPITALIZED}(?:[ \t]+{CAPITALIZED}){{0,3}}\s*')
+# A quote's source after a spaced hyphen: '..." - Grugbob G.'.
+QUOTE_SOURCE = re.compile(r'" (-)(?!-) ?[A-ZÁÉÍÓÚÑ]')
 # What may stand before a word that starts a sentence: nothing, a sentence
 # end, an opening mark, quote, raya or bracket, a colon, a tag or a break.
 STARTS = re.compile(r'(?:^|[.?!¿¡:"\'(\[—>*]|\\n|\n)\s*$')
@@ -483,6 +498,34 @@ def single_quoted(text: Text) -> list[int]:
             and text.es.count('"', 0, m.start()) % 2 == 0]
 
 
+def signature_hyphens(text: str) -> list[int]:
+    """Where a signature or a quote's source takes the English hyphen
+    (`SIGNATURE_LINE`, `QUOTE_SOURCE`); Spanish signs "—Name"
+    (DEC-0313(4)). A signature line next to another line that starts with
+    "-" is a list item."""
+    lines: list[tuple[int, str]] = []
+    start = 0
+    for m in [*LINE_ANY.finditer(text), None]:
+        end = len(text) if m is None else m.start()
+        bare = untagged(text[start:end])
+        if bare.strip():
+            lines.append((start, bare))
+        if m is not None:
+            start = m.end()
+    found: list[int] = []
+    for i, (at, line) in enumerate(lines):
+        signed = SIGNATURE_LINE.fullmatch(line)
+        if signed is None:
+            continue
+        neighbours = [lines[j][1] for j in (i - 1, i + 1) if 0 <= j < len(lines)]
+        if not any(n.lstrip().startswith('-') for n in neighbours):
+            found.append(at + signed.start(1))
+    for m in QUOTE_SOURCE.finditer(text):
+        if text.count('"', 0, m.start() + 1) % 2 == 0:
+            found.append(m.start(1))
+    return sorted(found)
+
+
 def breeds(text: str) -> list[int]:
     """Where a Khajiit breed word takes a capital it should not (`BREED`, `RAHT`)."""
     found = {m.start() for m in BREED.finditer(text) if not quoted_start(text, m.start())}
@@ -512,6 +555,8 @@ def problems_of(text: Text) -> list[Problem]:
     prose = unlinked(text.es)
     for m in DASHES.finditer(prose):
         add('dashes', m.start())
+    for at in signature_hyphens(prose):
+        add('signature', at)
     for at in mid_sentence(MAGICKA, prose):
         add('magicka', at)
     for at in mid_sentence(MEMBER, prose):

@@ -3124,3 +3124,11 @@ Rule: `signed` fails "Firmado," before a line break, a tag or a break as a scrip
 Why: calque audit sample 1 led to 8 TR books signed "Firmado," where the other signed books of every layer write "Firmado:", and to 4 lines of "otro/otra X o dos". Both are fixed phrases; the 12 hits over all layers were all real, so a gate is cheaper than another audit.
 
 Rejected: a `variety` lexicon row (its keep file holds only the archaic register); limiting `signed` to Book records (a letter in a script literal reads the same).
+
+## TOOL-XXXX. `typography` rule `signature`: no hyphen before a signer (2026-12-14)
+
+Rule: `signature` fails a single hyphen before a signature or a quote's source (`tools/checks/typography.py#signature_hyphens`): a line of one to four capitalized words after "-" ("-K", "- Shenk"), or a closing quote, a spaced hyphen and a capital ('..." - Grugbob G.'). A signature is "—Name" (DEC-0313). A hyphen line next to another hyphen line is a list item and passes, as do lower-case and colon-ended lines.
+
+Why: calque audit sample 2 found core books signed with the English hyphen; the `dashes` rule caught only "--". The scan of every layer found 9 hits in 7 records, all real.
+
+Rejected: folding it into `dashes` (a keep row for a stutter would excuse a signature too); reading only the last line (a letter can sign before its list, as `bk_letterfromllaalam` does).

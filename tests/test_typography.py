@@ -302,6 +302,31 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Firmado<BR>\r\n<BR>\r\nC. Magius'), [])
         self.assertEqual(rules('Firmado, sellado y lacrado. Y ahora, vete.'), [])
 
+    def test_a_signature_takes_the_raya_not_a_hyphen(self) -> None:
+        # DEC-0313(4): the English "-K" (sc_sjobalnote), "- Ernil"
+        # (bk_notefromernil) and "-LD " before a list (bk_letterfromllaalam).
+        self.assertEqual(rules('no vas a fallarme.<BR>\r\n<BR>\r\n-K<BR>\r\n<BR>'),
+                         ['signature'])
+        self.assertEqual(rules('¿me entiendes?<BR>\r\n<BR>\r\n- Ernil<BR>\r\n'), ['signature'])
+        self.assertEqual(rules('previo pago. <p>\r\n\r\n-LD <p>\r\n\r\nTextiles - +13 % <p>'),
+                         ['signature'])
+        self.assertEqual(rules('Hecho.\\n-Ulmon'), ['signature'])
+        self.assertEqual(rules('no vas a fallarme.<BR>\r\n<BR>\r\n—K<BR>\r\n<BR>'), [])
+        # A quote's source after a spaced hyphen (bk_leaflet_false).
+        self.assertEqual(rules('"Tomé poción y enfermé." - Grugbob G.<BR>\r\n"Viejos." - Daren O.'),
+                         ['signature', 'signature'])
+        self.assertEqual(rules('"Tomé poción y enfermé." —Grugbob G.<BR>'), [])
+        # List items pass: a hyphen line next to another, a line of
+        # lower-case words, a heading that ends in a colon.
+        self.assertEqual(rules('Factura:<BR>\r\n<BR>\r\n-350 de oro\r\n<BR>\r\n-Gemas variadas'
+                               '\r\n<BR>\r\n<BR>\r\n—R<BR>'), [])
+        self.assertEqual(rules('[Santuario]\r\n- vivec\r\n- Boethiah\r\n- nuevo camino\r\n'), [])
+        self.assertEqual(rules('Notas.<BR>\r\n-Publicado en el 26 3E<BR>'), [])
+        self.assertEqual(rules('Testigos:<BR>\r\n- Golveso Darys:<BR>\r\nNada.'), [])
+        # A spaced hyphen inside a quote, or in a ledger, is no source.
+        self.assertEqual(rules('Dijo: "Ven - Ahora mismo." Y se fue.'), [])
+        self.assertEqual(rules('Bienes duraderos - +15% <p>\r\nArmas - +8% <p>'), [])
+
     def test_another_noun_or_two_is_a_calque(self) -> None:
         # "Complete another assignment or two" (core 2818394611675938).
         self.assertEqual(rules('Completa otra @asignación# o dos y luego hablamos.'), ['or-two'])
