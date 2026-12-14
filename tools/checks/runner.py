@@ -2336,7 +2336,8 @@ def below_unsealed(layout: Tree, name: str, entry: JsonObject) -> str | None:
 
 def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     """Files a check writes out of its traces' sight, which its key then
-    holds as outputs: `align`'s tes3conv dumps; a build's plugins, archive
+    holds as outputs: `align`'s tes3conv dumps and the products it may leave
+    in place; a build's plugins, archive
     and companion files and the assets the `bsa` recipe stages (written by
     tes3conv, rsync and the archive tool from the recipe's shell), with
     their copies under OPENMW_DATA; each layer's errata the tes3conv
@@ -2364,7 +2365,13 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     if own:
         return set()
     if check == 'align':
-        return {str(layout.english(master)) for master in layout.masters(layer)}
+        # Its products too, of the layer it aligns (`alone`): a run leaves
+        # one whose bytes are there already unwritten
+        # (tools/tree/align.py#publish), so no trace holds it.
+        from tools.tree import align
+        aligned = str(layout.aligned(layout.translation(layer)))
+        return ({str(layout.english(master)) for master in layout.masters(layer)}
+                | {align.product_path(aligned, name) for name in align.PRODUCTS})
     if check != 'build':
         return set()
     # A mod layer's set alone builds the translation layer it builds on

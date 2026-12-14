@@ -66,6 +66,7 @@ import sys
 import time
 from typing import Any
 
+from tools.build import in_place
 from tools.mods import source_cache
 from tools.tree import align_cache, english
 
@@ -182,7 +183,8 @@ def ignored(path: str) -> bool:
     `is_cache`, tools/tree/english.py#is_cache for one)."""
     return (path.startswith(IGNORED_PREFIXES) or any(p in path for p in IGNORED_PARTS)
             or path.endswith('.pyc') or english.is_cache(path)
-            or align_cache.is_cache(path) or source_cache.is_cache(path))
+            or align_cache.is_cache(path) or source_cache.is_cache(path)
+            or in_place.is_cache(path))
 
 
 def import_stem(name: str) -> str:

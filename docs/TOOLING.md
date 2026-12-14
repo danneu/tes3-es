@@ -3188,3 +3188,11 @@ Rule: the build record reads the 'tried' table too. A chain that found no file a
 Why: the seal drops the probe of a path the chain writes as its own, so the record would not show that the step hung on whether the file was there, and its next run reads the file first, which the seal refuses. No step does this now: the chains' traces in tmp hold none.
 
 Rejected: no exception (a part rewritten in place, missing, is the same step as one there).
+
+## TOOL-XXXX. A build writes a product only when its bytes change (2026-12-14, extends TOOL-0594)
+
+Rule: `tools/tree/align.py#publish` and the joined plugins of `tools/build/outputs.py#plugins` leave in place a file that holds its new bytes (`tools/build/in_place.py`). A note beside the file holds its status once written and its sha256. A file that still has that status, older than `RACY_NS`, is kept. The note never changes what a file holds, so no trace holds it (`is_cache`). The runner declares align's products as its outputs (`tools/checks/runner.py#declared_outputs`).
+
+Why: after a tools change, each mod's chain reran `just align core` and the core build, rewriting the same bytes. A sibling's `lint` and `linkmap` hold those files by their status through the linkmap record, so they missed on the second run.
+
+Rejected: ordering those checks after every build (other readers still miss); comparing by reading the file (a read then a rewrite, which both recorders refuse); an exemption.

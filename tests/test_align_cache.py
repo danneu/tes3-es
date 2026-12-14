@@ -18,6 +18,7 @@ from unittest import mock
 
 from fixture_layers import Declared, build, write
 from tools import layout
+from tools.build import in_place
 from tools.repo import ROOT
 from tools.tree import align, align_cache
 
@@ -33,8 +34,10 @@ class CacheTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.tree = self.declare(['M'])
-        self.out = self.root / 'out' / 'aligned.tsv'
-        self.out.parent.mkdir()
+        # In a layer's tmp folder, where a product gets a note
+        # (tools/build/in_place.py#placed).
+        self.out = self.tree.tmp('core') / 'aligned.tsv'
+        self.out.parent.mkdir(parents=True, exist_ok=True)
         self.english([{'type': 'Dialogue', 'id': 'topic', 'dialogue_type': 'Topic'},
                       {'type': 'DialogueInfo', 'id': '1', 'speaker_id': 'a', 'text': 'Hello.'},
                       {'type': 'DialogueInfo', 'id': '2', 'speaker_id': 'b', 'text': 'Spare.'}])
@@ -82,6 +85,41 @@ class CacheTests(unittest.TestCase):
         with mock.patch.object(align, 'align_layer', side_effect=AssertionError('computed')):
             self.assertIn('reused the computation', self.run_align())
         self.assertEqual(self.products(), cold)
+
+    def statuses(self) -> dict[str, list[int] | None]:
+        return {name: in_place.status(align.product_path(str(self.out), name))
+                for name in align.PRODUCTS}
+
+    def test_a_run_leaves_a_product_whose_bytes_are_there_in_place(self) -> None:
+        # A rewrite with the same bytes gave each product a new
+        # status, so a check that held one by its status (a mod's lint,
+        # through its linkmap record) missed on the next run.
+        with mock.patch.object(in_place, 'RACY_NS', 0):
+            self.run_align()
+            first, cold = self.statuses(), self.products()
+            self.run_align()
+            self.assertEqual(self.statuses(), first)
+            self.assertEqual(self.products(), cold)
+            # A product changed by hand since is written again; the rest stay.
+            ids = Path(align.product_path(str(self.out), 'ids'))
+            ids.write_bytes(b'by hand\n')
+            self.run_align()
+            self.assertEqual(self.products(), cold)
+            now = self.statuses()
+            self.assertNotEqual(now['ids'], first['ids'])
+            self.assertEqual({n: s for n, s in now.items() if n != 'ids'},
+                             {n: s for n, s in first.items() if n != 'ids'})
+            # New bytes are written.
+            self.spanish('topic.json', [
+                {'type': 'Dialogue', 'id': 'topic', 'dialogue_type': 'Topic'},
+                {'type': 'DialogueInfo', 'id': '1', 'speaker_id': 'a', 'text': 'Buenas.'}])
+            self.run_align()
+            self.assertNotEqual(self.products()['table'], cold['table'])
+            self.assertEqual(self.products(), self.cold())
+        # A status too new to trust is written again.
+        before = self.statuses()
+        self.run_align()
+        self.assertNotEqual(self.statuses()['table'], before['table'])
 
     def test_each_input_change_misses(self) -> None:
         # PO11 (I12): every input of the computation is in the key.

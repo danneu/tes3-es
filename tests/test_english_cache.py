@@ -147,6 +147,6 @@ class TracerImportsTest(unittest.TestCase):
         found = subprocess.run([sys.executable, '-c', script], cwd=ROOT, env=env,
                                capture_output=True, text=True, check=True).stdout
         self.assertEqual(found.strip(), str(sorted([
-            'tools', 'tools.checks', 'tools.checks.trace', 'tools.mods',
-            'tools.mods.source_cache', 'tools.repo', 'tools.tree', 'tools.tree.align_cache',
-            'tools.tree.english'])))
+            'tools', 'tools.build', 'tools.build.in_place', 'tools.checks',
+            'tools.checks.trace', 'tools.mods', 'tools.mods.source_cache', 'tools.repo',
+            'tools.tree', 'tools.tree.align_cache', 'tools.tree.english'])))

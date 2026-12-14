@@ -114,7 +114,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, Any
 
-from tools.build import products
+from tools.build import in_place, products
 from tools.tree import align_cache, english
 from tools.tree import aligned
 from tools.tree.aligned import AlignedRow
@@ -1712,27 +1712,46 @@ def product_path(out: str, name: str) -> str:
     return out if name == "table" else sidecar_path(out, name)
 
 
-def publish(out: str, entry: align_cache.Entry) -> None:
+def publish(out: str, entry: align_cache.Entry, keep: bool = False) -> None:
     """Write each product whole, and note its bytes for a later step of a
     build chain (tools/build/products.py). The table and its candidates
     are staged together and the table replaces its path last, so a reader
     sees a sidecar newer than its table only after an interruption, which
-    the table's hash in each candidate row shows (module doc)."""
+    the table's hash in each candidate row shows (module doc). With `keep`,
+    a product whose file holds its bytes already is left as it is
+    (tools/build/in_place.py), so a reader that holds it by its status
+    keeps it."""
     data = dict(entry.products)
     if sorted(data) != sorted(PRODUCTS):
         raise ValueError(f"an alignment's products are {', '.join(PRODUCTS)}, "
                          f"not {', '.join(sorted(data))}")
-    with atomic_binary(out) as table, atomic_binary(product_path(out, "candidates")) as sidecar:
-        table.write(data["table"])
-        # Flush both staged files before either context manager replaces a path.
-        table.flush()
-        os.fsync(table.fileno())
-        sidecar.write(data["candidates"])
-    for name in ("coverage", "ids", "sources"):
-        with atomic_binary(product_path(out, name)) as stream:
-            stream.write(data[name])
+    digests = {name: hashlib.sha256(data[name]).hexdigest() for name in PRODUCTS}
+    paths = {name: product_path(out, name) for name in PRODUCTS}
+    kept: dict[str, list[int]] = {}
+    if keep:
+        for name in PRODUCTS:
+            sig = in_place.held(paths[name], digests[name])
+            if sig is not None:
+                kept[name] = sig
+    made: dict[str, list[int]] = {}
+    if not {"table", "candidates"} & kept.keys():
+        with atomic_binary(out) as table, atomic_binary(paths["candidates"]) as sidecar:
+            table.write(data["table"])
+            # Flush both staged files before either context manager replaces a path.
+            table.flush()
+            os.fsync(table.fileno())
+            sidecar.write(data["candidates"])
+            made["table"] = in_place.before_rename(table)
+            made["candidates"] = in_place.before_rename(sidecar)
     for name in PRODUCTS:
-        products.made(product_path(out, name), hashlib.sha256(data[name]).hexdigest())
+        if name not in kept and name not in made:
+            with atomic_binary(paths[name]) as stream:
+                stream.write(data[name])
+                made[name] = in_place.before_rename(stream)
+    for name in PRODUCTS:
+        products.made(paths[name], digests[name])
+        if keep:
+            in_place.note(paths[name], digests[name], kept.get(name), made.get(name))
 
 
 def main(argv: list[str], layout: Tree | None = None, cache: bool = False) -> None:
@@ -1772,7 +1791,7 @@ def main(argv: list[str], layout: Tree | None = None, cache: bool = False) -> No
                 align_cache.store(tree_.root, key, entry)
     except (ValueError, OSError, KeyError, LayoutError) as exc:
         parser.error(str(exc))
-    publish(args.out, entry)
+    publish(args.out, entry, keep=True)
     count, fell, unclaimed = entry.summary
     print(f"align: {count} fields written to {args.out} "
           f"({fell} matched by {MATCH_FALLBACK}, "

@@ -450,6 +450,18 @@ class DeclaredInputTests(unittest.TestCase):
                                      str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
             self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
 
+    def test_align_outputs_are_the_dumps_and_every_product_it_may_keep(self) -> None:
+        # A run leaves a product whose bytes are there already unwritten
+        # (tools/tree/align.py#publish), so only the declaration holds it.
+        from tools.tree import align
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            aligned = str(layout.aligned('core'))
+            self.assertEqual(runner.declared_outputs(layout, 'core', 'align'),
+                             {str(layout.english('M')),
+                              *(align.product_path(aligned, n) for n in align.PRODUCTS)})
+
     def test_videos_keys_on_the_videos_its_table_names(self) -> None:
         # ffprobe reads each named video out of every trace's sight.
         self.assertIn('ffprobe', cache.SPAWNS['videos'])

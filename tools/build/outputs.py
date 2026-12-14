@@ -60,7 +60,7 @@ import subprocess
 import sys
 import tempfile
 
-from tools.build import products
+from tools.build import in_place, products
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.tree import split
@@ -103,12 +103,16 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
         for folder in layout.plugin_dirs(name):
             plugin = folder.name
             print(f'build: {plugin}', flush=True)
-            joined = tmp / f'{plugin}.json'
+            # Joined in the stage folder and put in the tmp folder only when
+            # its bytes change, so a reader that holds it by its status
+            # keeps it (tools/build/in_place.py).
+            joined = stage / f'{plugin}.json'
             split.join(str(folder), str(joined))
             try:
                 master_sizes.fill_file(joined, stage)
             except master_sizes.MissingMaster as error:
                 raise StepFailed(str(error)) from error
+            in_place.write(tmp / joined.name, joined.read_bytes())
             # tes3conv takes the file type from the output's extension, not
             # the header, so the master file is written as .esm and keeps
             # its .esp name (TOOL-0561).

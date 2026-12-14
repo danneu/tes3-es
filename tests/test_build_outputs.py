@@ -14,7 +14,7 @@ from typing import Any
 from unittest import mock
 
 from fixture_layers import Declared, build, write
-from tools.build import outputs
+from tools.build import in_place, outputs
 from tools.checks import cache
 
 
@@ -95,7 +95,22 @@ class PluginTests(Temp):
         with self.assertRaises(outputs.mod_source.SourceError):
             self.convert('case "$1" in *Two*) exit 1;; esac; cp "$1" "$2"')
         self.assertEqual(sorted(p.name for p in self.tree.tmp('core').iterdir()),
-                         ['One.json', 'Two.json'])
+                         [in_place.FOLDER, 'One.json', 'Two.json'])
+
+    def test_a_joined_plugin_whose_bytes_are_unchanged_keeps_its_file(self) -> None:
+        # The linkmap check holds the joined plugins by their status
+        # (tools/checks/merge_order.py#files), so a rebuild with the same
+        # bytes must not replace them.
+        joined = self.tree.tmp('core') / 'One.json'
+        with mock.patch.object(in_place, 'RACY_NS', 0):
+            self.convert('cp "$1" "$2"')
+            before = in_place.status(joined)
+            write(self.tree.plugin_dirs('core')[1] / '10_more.json',
+                  json.dumps([{'type': 'Book', 'id': 'b'}]))
+            self.convert('cp "$1" "$2"')
+        self.assertEqual(in_place.status(joined), before)
+        self.assertEqual(json.loads((self.tree.tmp('core') / 'Two.json').read_text())[-1]['id'],
+                         'b')
 
     def test_a_plugin_the_build_does_not_make_stays_as_it_was(self) -> None:
         # Regression: the build deleted the errata, which the errata build
