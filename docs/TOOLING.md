@@ -2958,7 +2958,7 @@ Rejected: a diff threshold with no tag allowance (45 core hits, nearly all requi
 
 ## TOOL-0829. The DEC-0814 marker gate holds for a twin and for a mod layer's batch (2026-12-12, extends TOOL-0813)
 
-Rule: a child's `link` row on a male line (`tools/links/phrase_forms.py#conditional_targets`) declares its female twin and each sex copy too, in core's `phrase-forms` check and batch apply, as `linkmap` reads them (TOOL-XXXX). A mod layer's `batch apply` passes a marker for a topic `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's did; a mod copy takes its line's by `twin_of`.
+Rule: a child's `link` row on a male line (`tools/links/phrase_forms.py#conditional_targets`) declares its female twin and each sex copy too, in core's `phrase-forms` check and batch apply, as `linkmap` reads them (TOOL-0864). A mod layer's `batch apply` passes a marker for a topic `conditional_targets` declares for that line (`tools/mods/batch.py#marker_problems`), as core's did; a mod copy takes its line's by `twin_of`.
 
 Why: the TR not-carried pass found two gaps. `linkmap` gives a twin its male line's rows (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate matched rows by id, so apply refused 9 core twins and the check a copy's marker `linkmap` asked for. The mod path never asked the gate: it refused all 66 TD lines marking a TR topic TR's row declares.
 
@@ -3095,7 +3095,7 @@ Rejected: a dead-marker finding (it links); letting a `link` row declare it (D4 
 
 ## TOOL-0849. A `link` row naming a dialogue declares a child's topic for that dialogue's line alone (2026-12-13, extends DEC-0814)
 
-Rule: a `phrase_forms.conditional_targets` row that names the dialogue of a reused INFO id declares that dialogue's line alone, as `linkmap` reads the row (`tools/links/linkmap.py#Manifest.for_line`, TOOL-XXXX). A batch item with no `meta.topic` gets every row of its id.
+Rule: a `phrase_forms.conditional_targets` row that names the dialogue of a reused INFO id declares that dialogue's line alone, as `linkmap` reads the row (`tools/links/linkmap.py#Manifest.for_line`, TOOL-0864). A batch item with no `meta.topic` gets every row of its id.
 
 Why: finding #2's G7. TR's row for core's reused id 292531804432634565 names "unirte al Gremio de Ladrones", yet the gate let its Fighters Guild copy mark "trabajos sueltos" too.
 
@@ -3197,7 +3197,7 @@ Why: the checks lock was per layer and failed fast, and the build lock ended wit
 
 Rejected: a read-write lock (macOS `flock` unlocks before it upgrades, a gap for another builder); a blocking checks lock (a hand build still writes under a run).
 
-## TOOL-XXXX. Every reader of a line's declared rows asks linkmap (2026-12-14, extends TOOL-0829)
+## TOOL-0864. Every reader of a line's declared rows asks linkmap (2026-12-14, extends TOOL-0829)
 
 Rule: `tools/links/phrase_forms.py#conditional_targets` returns `link` rows, and `phrase_forms.py#Declared` looks up a line's with `tools/links/linkmap.py#Manifest.for_line` on the owners `linkmap.py#line_owners` gives the game's lines. Core's `phrase-forms` check and batch apply read the plugins (`linkmap.py#Spoken`); a mod layer's read its merged game (`linkmap.py#mod_side`): the build for the check, the placed plugin for the batch. A topic of None takes every row of the id.
 

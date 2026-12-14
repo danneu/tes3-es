@@ -446,7 +446,7 @@ class CheckTest(Fixture):
 
 
 class LineRowsTest(Fixture):
-    """TOOL-XXXX: the `phrase-forms` gate reads a line's rows as `check`
+    """TOOL-0864: the `phrase-forms` gate reads a line's rows as `check`
     does: `Manifest.for_line` on the owners `line_owners` gives the game's
     lines (tools/links/phrase_forms.py#Declared)."""
 
