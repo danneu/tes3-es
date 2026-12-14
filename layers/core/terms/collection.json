@@ -51358,6 +51358,51 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "aedra.lore",
+      "english": {
+        "canonical": "Aedra",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The gods of creation, the order the Nine Divines belong to, set against the daedra; the noun for one of them or for the order. Not the books \"Aedra and Daedra\" (bk_AedraAndDaedra, bk_Aedra_Tarer_Unique)."
+      },
+      "spanish": {
+        "preferred": "aedra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Aedra"
+        ],
+        "forward_spanish_forms": [
+          "aedra"
+        ]
+      },
+      "rationale": "Lower case in prose, as \"daedra\" is (DEC-0030): the word names a kind of being, and the two words of one pair take one case. The plural does not change (\"los aedra\"), as the corpus writes \"los daedra\". A sentence start keeps its capital, and so do the book titles \"Aedra y daedra\" and \"Aedra y daedra de Tarer\", where it is the title's first word. Owner, 2026-12-14.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Aedra",
+          "reason": "a capital mid-sentence copies the English and splits the pair with \"daedra\" (owner, 2026-12-14; DEC-0030)."
+        },
+        {
+          "form": "Aedras",
+          "reason": "the word does not change in the plural, as \"los daedra\" (DEC-0030)."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0030"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
