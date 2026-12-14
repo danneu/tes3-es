@@ -1001,7 +1001,7 @@ writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
 and its `.mrk` from the layer's own `topics.tsv` and its English mod's
 topics no row names (TOOL-0721, TOOL-0725). Outside a build, every reader
 of the built records stops on a stale build and names `just build
-<layer>` (`tools/mods/generate.py#current`, TOOL-XXXX).
+<layer>` (`tools/mods/generate.py#current`, TOOL-0854).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin files,
 and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
@@ -1059,7 +1059,7 @@ has:
   ends it with a note, and the reading `linkmap` stops on that game: run
   `just check-quick <layer>` for it.
 - Keep: none.
-- Rule: TOOL-0794, TOOL-0836, TOOL-XXXX.
+- Rule: TOOL-0794, TOOL-0836, TOOL-0854.
 
 ### `mod-coverage`
 
