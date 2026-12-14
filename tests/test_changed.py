@@ -189,6 +189,22 @@ class GitTest(unittest.TestCase):
             ['core/l10n Interface/es.yaml Cancel', '  + Cancelar'],
             ['core/l10n Interface/es.yaml Yes', '  - Sí', '  + Vale']])
 
+    def test_a_staged_move_lists_both_files(self) -> None:
+        # git pairs a staged move into one rename naming only its new path.
+        tree = build(self.root, Declared('core', masters=['M']))
+        catalog = tree.place('core', 'l10n') / 'Interface' / 'es.yaml'
+        write(catalog, 'Yes: "Sí"\nNo: "No"\nOk: "Vale"\n')
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'l10n')
+        moved = tree.place('core', 'l10n') / 'Menu' / 'es.yaml'
+        moved.parent.mkdir(parents=True)
+        self.git('mv', str(catalog), str(moved))
+        found = changed.table_changes(self.root, 'HEAD', tree)
+        self.assertEqual([c.lines()[0] for c in found], [
+            'core/l10n Interface/es.yaml No', 'core/l10n Interface/es.yaml Ok',
+            'core/l10n Interface/es.yaml Yes', 'core/l10n Menu/es.yaml No',
+            'core/l10n Menu/es.yaml Ok', 'core/l10n Menu/es.yaml Yes'])
+
     def test_a_table_row_edit_shows_the_row_and_skips_comments(self) -> None:
         tree = build(self.root, Declared('core', masters=['M']))
         self.assertEqual(

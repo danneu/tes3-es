@@ -194,8 +194,9 @@ def git(root: Path, *args: str, data: bytes | None = None) -> bytes:
 
 def changed_files(root: Path, ref: str, spec: list[str]) -> list[str]:
     """The files under these paths that differ from `ref`, deleted and
-    untracked ones included."""
-    tracked = git(root, 'diff', '--name-only', '-z', ref, '--', *spec)
+    untracked ones included. A renamed file is both its paths: git names
+    only the new one unless told not to pair them."""
+    tracked = git(root, 'diff', '--name-only', '--no-renames', '-z', ref, '--', *spec)
     untracked = git(root, 'ls-files', '--others', '--exclude-standard', '-z', '--', *spec)
     return sorted({n for n in (tracked + untracked).decode('utf-8').split('\0') if n})
 
