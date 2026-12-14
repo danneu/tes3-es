@@ -37,6 +37,10 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 ## Queue
 
+Quick checks now defer integration checks on text edits (TOOL-0867).
+Open measurement: time a warm wording edit and a tooling edit separately
+before deciding whether to narrow unit-test selection.
+
 Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
 and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 

@@ -670,9 +670,8 @@ class MarkupTest(Fixture):
         es_files = list(align.json_files(topic_graph.spanish_dialogue_files([self.plugin])))
 
         def status() -> str:
-            tree = L.load_files_tree(self.aligned, [self.plugin], [self.en_path], en_files,
-                                     es_files, None, keywords=self.KEYWORDS)
-            found = L.learnable(tree, en_files, es_files, [self.plugin], L.Manifest([]))
+            found = L.learnable(self.aligned, [self.plugin], [self.en_path], en_files,
+                                es_files, None, L.Manifest([]), keywords=self.KEYWORDS)
             return next(item.status for item in found if item.topic_en == "Vas")
 
         self.assertEqual(status(), "lost")
@@ -717,15 +716,16 @@ class LearnableTest(Fixture):
 
     def learn(self) -> dict[str, str]:
         """English topic -> status; a dead AddTopic under "dead:<arg>"."""
-        tree = self.tree()
+        self.write_tree()
         scripts = os.path.join(self.plugin, "08_Script.json")
         if hasattr(self, "es_scripts"):
             with open(scripts, "w", encoding="utf-8") as f:
                 json.dump(self.es_scripts, f, ensure_ascii=False)
         en_files = list(L.align.json_files([self.en_path]))
         es_files = list(L.align.json_files(L.topic_graph.spanish_dialogue_files([self.plugin])))
-        result = L.learnable(tree, en_files, es_files, [self.plugin],
-                             L.Manifest(L.read_map(self.map)))
+        result = L.learnable(self.aligned, [self.plugin], [self.en_path], en_files,
+                             es_files, None, L.Manifest(L.read_map(self.map)),
+                             placed=L.placements(L.master_files([self.en_path])), under=True)
         return {("dead:" if r.status == "dead-addtopic" else "") + r.topic_en: r.status
                 for r in result}
 

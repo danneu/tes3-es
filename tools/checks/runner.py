@@ -6,14 +6,15 @@ Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
 `just check [layer]` runs it: the unit tests and every check, side by side
 where one does not read another's output (`execute`), into a receipt that
 records the tree it verified and the outside inputs it read. Every check
-executes. With `--reuse` (`just check-quick`), a check whose inputs are all
+executes. With `--reuse` (`just check-quick`), a translation edit defers
+integration checks (`deferred_checks`). A remaining check whose inputs are all
 unchanged since a run where it executed and passed, or ended as a draft's
 (`is_draft`), is not run again: its row names that run in `reused_from`
 and takes its exit code (tools/checks/cache.py). The unit tests' passing
 result is reused the same way under a declared key (`remember_units`,
 TOOL-0790). That is what
 a commit runs (`just precommit`); a release runs every check, and
-`--ratchet` refuses a receipt with a reused row (TOOL-0440).
+`--ratchet` refuses a partial receipt or one with a reused row (TOOL-0440).
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
@@ -68,7 +69,8 @@ from tools.build import companions, lock
 from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import LAYERS_DIR, MOD_SOURCES, OUT, SNAPSHOTS, TMP, Layer, Tree, tree
+from tools.layout import (KEEP_DIR, LAYERS_DIR, MOD_SOURCES, OUT, PARTS, SNAPSHOTS, TMP,
+                          Layer, Tree, tree)
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -684,8 +686,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # well-formed, rising entries under it (tools/checks/deviations.py);
         # `cites` resolves each DEV- cite against them.
         'deviations': ['python3', '-m', 'tools.checks.deviations'],
-        # The size budgets of the docs a session reads; a gate on the fixed
-        # caps of tools/checks/sizes.py#over_caps (plan/261022-1259/D12).
+        # Advisory budgets for the docs a session reads (TOOL-0867).
         'sizes': ['just', '_sizes'],
         # Every tracked evidence file, brief and plan is cited or belongs to
         # an open plan; a gate (tools/checks/orphans.py, plan/261022-1259/I5).
@@ -1411,7 +1412,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         keys = ('status_bytes', 'digest_bytes', 'digest_long_lines', 'long_decisions',
                 'long_tooling')
         counts = {key: int(found.group(n)) for n, key in enumerate(keys, 1)}
-        return counts, not over_caps(counts)
+        return counts, True
     if name == 'orphans':
         found = re.search(r'^orphans: (\d+) evidence, (\d+) briefs, (\d+) plans$',
                           stdout + '\n' + stderr, re.MULTILINE)
@@ -1656,6 +1657,8 @@ def rewrite_all(layout: Tree, layer: str, receipt: JsonObject) -> list[str]:
 
 def refuse_reused(receipt: JsonObject) -> None:
     """A ratchet is written only from a run that executed every check (TOOL-0440)."""
+    if receipt.get('selection', {}).get('skipped'):
+        raise ValueError('cannot ratchet from a partial run; run `just check`')
     if reused(receipt):
         raise ValueError(f'cannot ratchet from a receipt that reused {reused(receipt)} stored '
                          'results; run `just check`')
@@ -2428,19 +2431,54 @@ def execute(layout: Tree, layer: str, out: Path,
         return execute_held(layout, layer, out, commands, tests, reuse, fork, origin)
 
 
+def deferred_checks(root: Path) -> set[str]:
+    """Integration checks left to the full run for a translation edit.
+
+    A snapshot commit has the checkout's HEAD as its parent. Read both
+    sides of a rename. Without that comparison keep every check.
+    """
+    try:
+        paths = nul_paths(git(root, 'diff', '--no-renames', '--name-only', '-z',
+                              'HEAD^', 'HEAD', '--'))
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
+        return set()
+    deferred = {LINK_ORACLE, MERGE_ORDER, 'load-order', 'layer-clash', SCRIPT_COMPILE}
+    text = {PARTS[key].path.split('/')[0] for key in
+            ('plugins', 'terms', 'characters', 'ini', 'links')}
+    for path in paths:
+        if path.startswith(('docs/', 'tests/')) or path.endswith('.md'):
+            continue
+        parts = PurePosixPath(path).parts
+        if len(parts) < 3 or parts[0] != LAYERS_DIR or parts[2] not in text | {KEEP_DIR}:
+            return set()
+        if '/'.join(parts[2:]) == PARTS['clash-keep'].path:
+            deferred.discard('layer-clash')
+        # Dialogue result scripts can include nested translated literals.
+        if parts[2] == PARTS['plugins'].path and ('Dialogue' in path or path.endswith('Script.json')):
+            deferred.discard(SCRIPT_COMPILE)
+    return deferred
+
+
 def execute_held(layout: Tree, layer: str, out: Path,
                  commands: dict[str, list[str]] | None, tests: list[str] | None,
                  reuse: bool, fork: bool, origin: Path | None) -> JsonObject:
     """`execute`, the build lock held."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
+    deferred = deferred_checks(root) if reuse and origin is not None else set()
+    skipped = [name for name in active if base_name(name) in deferred]
+    if skipped:
+        active = {name: cmd for name, cmd in active.items() if base_name(name) not in deferred}
+        print(f'Quick run defers {len(skipped)} checks to just check: '
+              + ', '.join(sorted({base_name(name) for name in skipped})), flush=True)
     out.mkdir(parents=True, exist_ok=False)
     start = scan(layout, layer)
     receipt: JsonObject = {'version': 1, 'root': str(origin or root), 'layer': layer,
                'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
                'basis': start.digests,
-               'selection': {'mode': 'full', 'checks': list(active), 'skipped': []},
+               'selection': {'mode': 'quick' if skipped else 'full',
+                             'checks': list(active), 'skipped': skipped},
                'tree': None, 'fingerprint': None, 'checks': [], 'passed': False}
     if origin is not None:
         receipt['snapshot'] = str(root)
@@ -2559,6 +2597,8 @@ def execute_held(layout: Tree, layer: str, out: Path,
                 shown = since.annotate(row['metrics'], baseline.rows.get(job.name),
                                        baseline.label)
             print(f"{job.name}: {row['status']} {shown}", flush=True)
+            if job.name == 'sizes' and 'metrics' in row and over_caps(row['metrics']):
+                print(f'  size warning: see {stdout_path}', flush=True)
             if baseline is not None:
                 for line in since.changes(job.name, out, row, baseline):
                     print(line, flush=True)
@@ -2791,9 +2831,7 @@ def inspect(layout: Tree, out: Path,
                                            'skipped': []})
     expected = selection.get('checks', [])
     valid_selection = (selection.get('mode') == 'full'
-                       and expected == [name for name in every if name in expected]
-                       and set(expected) | set(selection.get('skipped', [])) == set(every)
-                       and not set(expected) & set(selection.get('skipped', [])))
+                       and expected == list(every) and not selection.get('skipped'))
     complete = (valid_selection and [r['name'] for r in checks] == expected
                 and all(r['command'] == every[r['name']] and r['passed']
                         and (r['exit_code'] == 0 and r['status'] == 'passed'

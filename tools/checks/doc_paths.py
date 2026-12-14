@@ -6,6 +6,8 @@ folder, each layer's plugins and frozen term ledger, and a finished plan: a file
 once its last commit lands; an open box makes it live again. Where those
 live is asked of tools/layout.py.
 
+Draft plans can describe paths that do not exist yet.
+
 A token is checked when it claims a repository path:
 - a Markdown link target, resolved from the folder of the doc that holds
   it (web links and in-page anchors are skipped);
@@ -155,7 +157,10 @@ def check(layout: Tree, index: Index) -> list[str]:
     """The problem lines."""
     root = layout.root
     problems: list[str] = []
+    drafts = (layout.doc('plans') / 'wip').relative_to(root).as_posix() + '/'
     for doc in live_docs(layout, index.files):
+        if doc.startswith(drafts):
+            continue
         for number, line in enumerate((root / doc).read_text(encoding='utf-8').splitlines(), 1):
             for raw, path in claims(line, doc, index):
                 if not index.has(PLACEHOLDER.sub('*', path)):

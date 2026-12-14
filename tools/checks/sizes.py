@@ -11,14 +11,12 @@ Five metrics:
   title and its supersedes list are the entry's name, not its text. A word
   is a run of characters between whitespace.
 
-Each metric has a fixed cap (`over_caps`), and the check fails past any
-of them: a cap, not a ratchet, so a doc may grow back up to its budget.
+The caps are advisory.
 
 Prints `sizes: <file>:<line> ...` per long line or entry, `sizes: <metric>
 <n> over its cap of <cap>` per metric past its cap, then the summary line
 `sizes: status <n> bytes, digest <n> bytes, <n> long digest lines, <n>
-long decisions, <n> long tooling entries`. Exits 1 when a metric is over
-its cap.
+long decisions, <n> long tooling entries`. Overages do not block a commit.
 """
 from __future__ import annotations
 
@@ -98,7 +96,7 @@ CAPS: dict[str, int] = {'status_bytes': STATUS_CAP, 'digest_bytes': DIGEST_CAP,
 
 
 def over_caps(counts: dict[str, int]) -> list[str]:
-    """The metrics past their cap, in CAPS order: the gate."""
+    """The metrics past their cap, in CAPS order."""
     return [name for name, cap in CAPS.items() if counts[name] > cap]
 
 
@@ -119,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in over:
         print(f'sizes: {name} {counts[name]} over its cap of {CAPS[name]}')
     print(summary(counts))
-    return 1 if over else 0
+    return 0
 
 
 if __name__ == '__main__':

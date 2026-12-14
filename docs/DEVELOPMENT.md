@@ -86,7 +86,7 @@ as `--layer <id>`; the default is `core`.
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
     just mod-pin <layer> <file>     # pin its new version, against the outgoing one (TOOL-0657)
     just check [layer]              # the full check set: a release, a ratchet change
-    just check-quick [layer]        # the set, reusing results whose inputs are unchanged
+    just check-quick [layer]        # defer integration checks on text edits and reuse unchanged results
     just precommit                  # check-quick, then just changed: run before a commit
     nix develop -c just spell       # 0 unknown words
     just batch-extract / batch-apply    # the reviewed-batch round trip
@@ -115,11 +115,14 @@ to reach a dead branch (TOOL-0663).
 ## Checks
 
 `just check` runs the whole set (`tools/checks/runner.py#commands_for`).
-`just check-quick` runs it too, but reuses each stored result whose inputs
-are unchanged (`tools/checks/cache.py`). `just precommit` runs
+`just check-quick` compares the snapshot to its parent. For text edits
+it defers some integration checks until a full run. The console names
+them and the receipt lists each skipped job. See
+`tools/checks/runner.py#deferred_checks` for the selection rule. It reuses
+other results while their inputs hold (`tools/checks/cache.py`). `just precommit` runs
 `just check-quick`, then `just changed`, and must pass before every commit
 (TOOL-0526). The full `just check` is for a release, which runs it itself,
-and a ratchet change, which `--ratchet` refuses from a reused receipt
+and a ratchet change, which `--ratchet` refuses from a partial or reused receipt
 (TOOL-0440). Both rebuild a stale mod layer,
 so no hand `just build <mod>` comes first (TOOL-0582). A mod layer has two
 products, its records and its plugin file, each with its own record; the

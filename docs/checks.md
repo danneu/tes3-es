@@ -11,6 +11,9 @@ says where to go.
 
 ## Reading a failure
 
+- **Quick runs.** For text edits, `tools/checks/runner.py#deferred_checks`
+  leaves some integration checks to the next full run. Only a full
+  receipt can verify a release or change a ratchet (TOOL-0867).
 - **Logs.** Each run writes `tmp/<layer>/checks/<run>/receipt.json` and,
   per check, `<name>.stdout.log` and `<name>.stderr.log` beside it. The
   console prints the two log paths under a failed check. The last lines
@@ -919,11 +922,13 @@ and **Rule** (the log entry that holds the why).
 
 ### `doc-paths`
 
-- Guards: no live doc cites a path git does not track.
+- Guards: no live doc cites a path git does not track. Drafts under
+  `docs/plans/wip/` may name future files. The gate checks an open plan
+  when it moves to implementation.
 - Report: none.
 - Fix: correct or remove the path.
 - Keep: none.
-- Rule: TOOL-0369.
+- Rule: TOOL-0369, TOOL-0867.
 
 ### `cites`
 
@@ -950,12 +955,12 @@ and **Rule** (the log entry that holds the why).
 
 ### `sizes`
 
-- Guards: STATUS.md, DIGEST.md and each log entry stay under their caps
-  (`tools/checks/sizes.py#over_caps`).
-- Report: none.
-- Fix: shorten; git keeps what you delete.
+- Guards: warns when session docs exceed their budgets
+  (`tools/checks/sizes.py#over_caps`). An overage passes.
+- Report: `just sizes` shows each overage.
+- Fix: shorten where that helps the reader.
 - Keep: none.
-- Rule: TOOL-0448.
+- Rule: TOOL-0448, TOOL-0867.
 
 ### `orphans`
 

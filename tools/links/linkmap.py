@@ -724,6 +724,25 @@ class GameEnglish:
         return None
 
 
+def _scan_topics(aligned: str, src_dirs: list[str], en_paths: list[str],
+                 en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
+                 registry: "Registry | None", keywords: dict[str, str] | None,
+                 forms: dict[str, str] | None, under: bool, placed: Placed | None,
+                 respell: bool) -> Tree:
+    """Pair topics and place actors before any per-line or journal comparison."""
+    structural = registry is None
+    english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
+    spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
+        es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
+        structural, keywords, english.actors.copy() if under else None, respell)
+    if placed is not None:
+        spanish.actors.place(placed)
+        english.actors.place(placed)
+    en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
+                               registry)
+    return Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics, dead)
+
+
 def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
                     registry: "Registry | None", game: GameEnglish | None = None,
@@ -750,27 +769,18 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     side and `Actors.may_answer` on the English (`english_links`).
     `respell` says `keywords` may hold a translation layer's rows
     (tools/links/topic_graph.py#scan_spanish_files)."""
-    structural = registry is None
     en_journals: list[list[Record]] = []
     es_journals: list[list[Record]] = []
-    english, en_topics, in_topic = topic_graph.scan_english_files(
-        kept_journals(en_files, en_journals), structural)
-    spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
-        kept_journals(es_files, es_journals),
-        phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-        structural, keywords, english.actors.copy() if under else None, respell)
-    if placed is not None:
-        spanish.actors.place(placed)
-        english.actors.place(placed)
-    en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
-                               registry)
+    tree = _scan_topics(aligned, src_dirs, en_paths, kept_journals(en_files, en_journals),
+                        kept_journals(es_files, es_journals), registry, keywords, forms,
+                        under, placed, respell)
+    english, spanish, lines = tree.english, tree.spanish, tree.lines
+    if answers is not None:
+        tree.waiting = spanish.answered_by(topic_graph.responses_of(answers))
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
     owners = line_owners(lines, copies, twins)
     reused = reused_ids(lines)
 
-    tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
-                dead, None if answers is None
-                else spanish.answered_by(topic_graph.responses_of(answers)))
     for line in lines:
         if not line.text:
             continue
@@ -1993,9 +2003,12 @@ def en_accident(manifest: Manifest, line: topic_graph.Line, topic: str) -> bool:
     return row is not None and row.kind == EN_ACCIDENT
 
 
-def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
-              src_dirs: list[str], manifest: Manifest,
-              es_script_files: Iterable[list[Record]] | None = None) -> list[Learn]:
+def learnable(aligned: str, src_dirs: list[str], en_paths: list[str],
+              en_files: list[list[Record]], es_files: list[list[Record]],
+              registry: "Registry | None", manifest: Manifest, *,
+              es_script_files: Iterable[list[Record]] | None = None,
+              keywords: dict[str, str] | None = None, forms: dict[str, str] | None = None,
+              under: bool = False, placed: Placed | None = None) -> list[Learn]:
     """Per English topic the English makes learnable, the Spanish answer.
 
     English learn paths: an English spoken line whose engine walk links the
@@ -2010,6 +2023,11 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     `es_script_files` replaces the Script files of `src_dirs` as the Spanish
     scripts (a mod layer's game, `mod_game`).
     """
+    # Each language teaches a topic independently. No paired lines,
+    # possible links, journal views or matched words enter this verdict.
+    tree = _scan_topics(aligned, src_dirs, en_paths, en_files, es_files, registry,
+                        keywords, forms, under, placed, respell=True)
+    owners = line_owners(tree.lines, topic_graph.read_english_text(aligned)[2])
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
     for line in english_lines(en_files):
@@ -2025,10 +2043,15 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
 
     es_lines: dict[str, int] = {}
     es_declared: dict[str, int] = {}
-    for view in tree.views:
+    for line in tree.lines:
+        _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
+        if line.dialogue_type == "Topic":
+            linked.discard(engine_fold(line.topic))
+        if not linked:
+            continue
         declared = {engine_fold(r.topic) for r in manifest.for_line(
-            view.line.id, view.line.topic, view.sibling) if r.kind == LINK}
-        for topic in view.es_links:
+            line.id, line.topic, sibling_of(line, owners)) if r.kind == LINK}
+        for topic in linked:
             es_lines[topic] = es_lines.get(topic, 0) + 1
             if topic in declared:
                 es_declared[topic] = es_declared.get(topic, 0) + 1
@@ -2569,12 +2592,10 @@ def mod_learnable(layer: str) -> list[Learn]:
     """`learnable` over a mod layer's game (`mod_game`), its world's
     cells placing the actors (`placements`)."""
     game = mod_game(layer)
-    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
-                           game.es_files, game.registry, keywords=game.keywords,
-                           forms=game.forms, placed=placements(world_files(layer)),
-                           respell=True)
-    return learnable(tree, game.en_files, game.es_files, game.src_dirs, game.manifest,
-                     game.es_scripts)
+    return learnable(game.aligned, game.src_dirs, game.en_paths, game.en_files,
+                     game.es_files, game.registry, game.manifest,
+                     es_script_files=game.es_scripts, keywords=game.keywords,
+                     forms=game.forms, placed=placements(world_files(layer)))
 
 
 # --- command line -------------------------------------------------------------
@@ -3153,10 +3174,9 @@ def run_main(argv: list[str]) -> int:
         en_files = list(english_files(args.en))
         es_files = list(align.json_files(topic_graph.actor_files(src)
                                          + topic_graph.spanish_dialogue_files(src)))
-        tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry,
-                               keywords=markup.keywords_for_dirs(src),
-                               placed=placements(master_files(args.en)), respell=True)
-        result = learnable(tree, en_files, es_files, src, manifest)
+        result = learnable(args.aligned, src, args.en, en_files, es_files, registry,
+                           manifest, keywords=markup.keywords_for_dirs(src),
+                           placed=placements(master_files(args.en)))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\t".join(LEARN_COLUMNS) + "\n")

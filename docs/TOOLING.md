@@ -384,7 +384,7 @@ the check set fails it.
 Rule: `just precommit` runs `just check-quick`, which reuses each stored
 result whose inputs are unchanged (`tools/checks/cache.py`). A release
 runs the full `just check` itself (`tools/build/release.py#run_checks`).
-`--ratchet` refuses a receipt with a reused row, or rows that cannot say
+`--ratchet` refuses partial receipts, reused rows and rows that cannot say
 (`tools/checks/runner.py#reused`); it reads the rows, so no receipt-level
 flag can vouch.
 
@@ -400,11 +400,10 @@ Rejected:
 
 ## TOOL-0448. Gates hold the doc rules, in the commit that breaks them (2026-10-22, extends DEC-0447)
 
-Rule: Each doc rule of DEC-0447 is a check in the check set, not a later
-sweep: `just cites` fails a cite that is not one live token or names a
+Rule: The check set holds the citation rules of DEC-0447. `just cites` fails a cite that is not one live token or names a
 missing Rule item, `just digest`
 an entry the digest misses, `just orphans` an evidence file, brief or plan
-nothing live cites, and `just sizes` a doc over its fixed size cap.
+nothing live cites. Size budgets are advisory (TOOL-0867).
 A commit that deletes or moves an entry, plan, brief or evidence file
 therefore rewrites every inbound cite and deletes what it orphans. A
 check that parses a format fails when it finds nothing.
@@ -3220,3 +3219,29 @@ Rule: a check run's processes compile into a fresh `PYTHONPYCACHEPREFIX` folder 
 Why: byte code holds its source's time and path, so an agent worktree's run missed 69 of 125 checks on layout's byte code with `tools/layout.py` unchanged. Every key held the justfile, so a recipe edit missed 75 checks.
 
 Rejected: checked-hash byte code (`compileall` keeps a current timestamp file; modules compiled at import stay timestamped); hashing byte code without its header (the body holds the path); not keying byte code (Python runs it when its source keeps its second and size).
+
+## TOOL-0867. Quick checks follow the edit (2026-12-14, extends TOOL-0440 and TOOL-0448)
+
+Rule: A quick run defers integration checks for text edits as
+`tools/checks/runner.py#deferred_checks` specifies. It lists skipped jobs
+in the receipt. Full runs keep every job. Size budgets warn. Draft plans
+may name paths that do not exist yet.
+
+Why: Replaying installation and engine comparisons for wording changes
+costs time across layers. We accept finding an interaction at release.
+A draft can describe future files, and shortening a log entry can wait.
+
+Rejected: Skipping script compilation on dialogue edits. A response
+can carry a result script.
+
+## TOOL-0868. Learnability scans each language independently (2026-12-14)
+
+Rule: `tools/links/linkmap.py#learnable` counts topics that speakers can
+teach in each language and keeps the separate AddTopic paths. Only the
+line check needs to pair lines and compare what they say.
+
+Why: The learnability report needs the topics a line links, without the
+matched words, possible links or journal comparisons.
+
+Rejected: Sharing the line check's entire model. Its Spanish actor list
+for core includes inherited actors, which would change the inputs.

@@ -468,7 +468,7 @@ _cites:
     python3 -m tools.checks.cites
 
 # The size budgets of STATUS.md, DIGEST.md and the log entries
-# (tools/checks/sizes.py, plan/261022-1259/D12); fails over a cap
+# (tools/checks/sizes.py, plan/261022-1259/D12); warns over a cap
 sizes:
     just _sizes
 
@@ -576,7 +576,7 @@ spell-batch +args:
 check layer="" out="":
     python3 -m tools.checks.runner --layer "{{layer}}" {{ if out == "" { "" } else { "--out " + quote(out) } }}
 
-# The check set reusing stored results whose inputs are unchanged
+# Defer integration checks on text edits and reuse unchanged results
 # (tools/checks/cache.py): what `just precommit` runs. Only the full
 # `just check` verifies a release or a ratchet change.
 check-quick layer="":

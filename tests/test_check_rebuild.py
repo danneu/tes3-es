@@ -311,10 +311,11 @@ class RecordedRebuildTests(Chain):
                              generate.placed_json(self.tree, layer),
                              generate.refusal_report(self.tree, layer))}
 
-    def test_a_failed_build_fails_the_run_and_no_check_reads_it(self) -> None:
+    def test_a_failed_build_blocks_readers_until_the_edit_is_undone(self) -> None:
         self.assert_passed(self.run_checks())
         before = self.built_times()
-        self.break_generation()
+        sides = self.side_files()
+        text = self.break_generation()
         receipt = self.run_checks()
         self.assertFalse(receipt['passed'])
         self.assertEqual(receipt['status'], 'failed')
@@ -334,14 +335,6 @@ class RecordedRebuildTests(Chain):
         self.assertEqual(sorted(self.stale()), sorted(LAYERS))
         self.assert_unlocked()
 
-    def test_a_run_after_a_failed_build_is_undone_passes(self) -> None:
-        # The failed generation leaves the last build whole, its side files
-        # included (tools/mods/generate.py#publish): once the edit is undone
-        # its record holds again, and the checks that read them pass.
-        self.assert_passed(self.run_checks())
-        sides = self.side_files()
-        text = self.break_generation()
-        self.assertFalse(self.run_checks()['passed'])
         self.assertEqual(self.side_files(), sides)
         (self.root / 'tools/mods/generate.py').write_text(text)
         self.assertEqual(self.stale(), {})

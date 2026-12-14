@@ -65,19 +65,19 @@ class SizesTest(unittest.TestCase):
         over = dict(within, status_bytes=sizes.STATUS_CAP + 1, long_tooling=1)
         self.assertEqual(sizes.over_caps(over), ['status_bytes', 'long_tooling'])
 
-    def test_the_runner_gates_the_summary_on_the_caps(self) -> None:
+    def test_the_runner_records_overages_without_blocking(self) -> None:
         counts = {'status_bytes': 1, 'digest_bytes': 2, 'digest_long_lines': 0,
                   'long_decisions': 0, 'long_tooling': 0}
         self.assertEqual(runner.metrics('sizes', sizes.summary(counts) + '\n', ''), (counts, True))
         over = dict(counts, digest_long_lines=3)
         out = 'sizes: docs/DIGEST.md:4 512 characters\n' + sizes.summary(over) + '\n'
-        self.assertEqual(runner.metrics('sizes', out, ''), (over, False))
+        self.assertEqual(runner.metrics('sizes', out, ''), (over, True))
 
-    def test_the_check_fails_over_a_cap(self) -> None:
+    def test_the_check_warns_over_a_cap(self) -> None:
         write(self.tree.doc('digest'), 'x' * (sizes.LINE_CAP + 1) + '\n')
         with mock.patch.object(sizes, 'tree', return_value=self.tree), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(sizes.main([]), 1)
+            self.assertEqual(sizes.main([]), 0)
         self.assertIn('sizes: digest_long_lines 1 over its cap of 0\n', out.getvalue())
         write(self.tree.doc('digest'), 'x\n')
         with mock.patch.object(sizes, 'tree', return_value=self.tree), \

@@ -135,38 +135,31 @@ class ChecksTests(unittest.TestCase):
         self.assertTrue(receipt['checks'][-1]['passed'])
 
     def test_zero_exit_with_findings_fails_thresholds(self) -> None:
-        failures = {
+        self.outputs.update({
             'lint': json.dumps({'findings': [{'status': 'divergence', 'row': {'field': 'name'}}]}),
             'typecheck': 'typecheck: 2 kind mismatches',
             'spell': 'spell: 1 unknown words, 3 occurrences, 0 accent-only -> report.tsv',
-            'variety': 'variety: 1 hits in 1 records (0 records skipped) -> report.tsv',
-        }
-        for name, text in failures.items():
-            with self.subTest(name=name):
-                self.out = self.root / name
-                original = self.outputs[name]
-                self.outputs[name] = text
-                receipt, status = self.run_checks()
-                self.outputs[name] = original
-                self.assertFalse(status['passed'])
-                row = next(r for r in receipt['checks'] if r['name'] == name)
-                self.assertEqual(row['exit_code'], 0)
-                self.assertFalse(row['passed'])
-
-    def test_prose_and_rank_findings_both_block(self) -> None:
-        self.outputs['lint'] = json.dumps({'findings': [
-            {'status': 'divergence', 'row': {'field': 'text'}}]})
+            'variety': 'variety: 1 hits in 1 records (0 records skipped), '
+                       '0 stale (0 kept) -> report.tsv',
+        })
         receipt, status = self.run_checks()
         self.assertFalse(status['passed'])
-        self.assertEqual(receipt['checks'][0]['metrics']['prose_issues'], 1)
-        self.out = self.root / 'rank'
-        self.outputs['lint'] = json.dumps({'findings': [
-            {'status': 'non-enforcement', 'row': {'field': 'rank_names[0]'}}]})
-        self.assertFalse(self.run_checks()[1]['passed'])
-        self.out = self.root / 'allowed'
-        self.outputs['lint'] = json.dumps({'findings': [
-            {'status': 'allowed', 'row': {'field': 'text'}}]})
-        self.assertTrue(self.run_checks()[1]['passed'])
+        for row in receipt['checks']:
+            with self.subTest(name=row['name']):
+                self.assertEqual(row['exit_code'], 0)
+                self.assertEqual(row['passed'], row['name'] == 'build')
+                self.assertIn('metrics', row)
+
+    def test_prose_and_rank_findings_both_block(self) -> None:
+        for status, field, metric in (('divergence', 'text', 'prose_issues'),
+                                      ('non-enforcement', 'rank_names[0]', 'name_issues'),
+                                      ('allowed', 'text', None)):
+            with self.subTest(status=status):
+                out = json.dumps({'findings': [{'status': status, 'row': {'field': field}}]})
+                counts, passed = checks.metrics('lint', out, self.errors['lint'])
+                self.assertEqual(passed, metric is None)
+                if metric:
+                    self.assertEqual(counts[metric], 1)
 
     def test_twin_drift_groups_are_recorded_and_stale_keep_rows_block(self) -> None:
         # The group count is the ratchet's to hold; a stale keep row fails.
@@ -241,14 +234,24 @@ class ChecksTests(unittest.TestCase):
         self.assertTrue(checks.ratchet(path, receipt, only={'twins'})['passed'])
 
     def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
-        for n, text in enumerate(['', 'typecheck: unknown',
-                                  'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches']):
-            self.out = self.root / str(n)
-            self.outputs['typecheck'] = text
-            self.assertFalse(self.run_checks()[1]['passed'])
-        self.out = self.root / 'bad-json'
+        for text in ('', 'typecheck: unknown',
+                     'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                checks.metrics('typecheck', text, '')
         self.outputs['lint'] = '{}'
         self.assertFalse(self.run_checks()[1]['passed'])
+
+    def test_quick_receipt_lists_deferred_checks_and_cannot_ratchet(self) -> None:
+        commands = {'typecheck': self.commands()['typecheck'], 'link-oracle': ['never-run']}
+        with patch.object(checks, 'deferred_checks', return_value={'link-oracle'}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.tree, 'core', self.out, commands,
+                                     reuse=True, origin=self.root)
+        self.assertTrue(receipt['passed'])
+        self.assertEqual(receipt['selection']['skipped'], ['link-oracle'])
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
+        with self.assertRaisesRegex(ValueError, 'just check'):
+            checks.refuse_reused(receipt)
 
     def test_source_change_during_execution_invalidates_receipt(self) -> None:
         receipt, status = self.run_checks(extra={'build':
@@ -1036,6 +1039,16 @@ class SnapshotTests(unittest.TestCase):
         tree_id = checks.worktree_tree(self.root)
         assert tree_id is not None
         return checks.snapshot(self.root, 'core', tree_id)
+
+    def test_quick_checks_follow_the_snapshot_edit(self) -> None:
+        layer = self.root / layout.LAYERS_DIR / 'core'
+        write(layer / layout.PARTS['links'].path, 'changed')
+        self.assertIn('script-compile', checks.deferred_checks(self.take()))
+        write(layer / layout.PARTS['plugins'].path / 'M/01_Dialogue/01_hi.json', '[]')
+        self.assertEqual(checks.deferred_checks(self.take()),
+                         {'link-oracle', 'merge-order', 'load-order', 'layer-clash'})
+        write(layer / layout.PARTS['overrides'].path, 'new')
+        self.assertEqual(checks.deferred_checks(self.take()), set())
 
     def test_the_snapshot_holds_the_tree_and_no_later_edit(self) -> None:
         (self.root / 'layers' / 'a.txt').write_text('two\n')

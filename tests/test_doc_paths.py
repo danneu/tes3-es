@@ -78,6 +78,7 @@ class DocPathsTest(unittest.TestCase):
         self.assertEqual(self.problems(), [f'doc-paths: {log}:5 scripts/old.py'])
 
     def test_frozen_folders_are_not_read(self) -> None:
+        self.doc(self.tree.doc('plans') / 'wip' / 'draft.md', 'scratch/x.md\n')
         self.doc(self.tree.doc('evidence') / '12' / 'notes.md', 'scratch/x.md\n')
         self.doc(self.tree.place('core', 'term-ledger') / 'report.md', 'scratch/x.md\n')
         self.assertEqual(self.problems(), [])
