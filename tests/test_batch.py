@@ -14,6 +14,14 @@ from fixture_layers import Declared, build, build_plugins, write
 from tools import layout
 from tools.edit import batch
 from tools.edit import ctx
+from tools.links import linkmap, phrase_forms
+
+
+def declared_rows(*lines: tuple[str, str]) -> phrase_forms.Declared:
+    """A `link` row to the topic Bal Ur, absent from the game, on each
+    (id, dialogue), as a layer outside the game declares it."""
+    return phrase_forms.Declared(
+        [linkmap.Row("link", iid, dialogue, "Bal Ur", "", "") for iid, dialogue in lines], {})
 
 
 class BatchIdentityTests(unittest.TestCase):
@@ -965,8 +973,8 @@ class MarkupJournalLinkTests(unittest.TestCase):
     def test_a_child_layer_s_declared_topic_may_be_marked(self) -> None:
         # DEC-0814: core may mark a topic only a child defines, on a line
         # the child declares; any other absent topic still fails.
-        conditional = {"DialogueInfo entry": {"bal ur"}}
-        with mock.patch.object(batch, "conditional_for_dirs", lambda _d, _l: conditional):
+        declared = declared_rows(("entry", ""))
+        with mock.patch.object(batch, "declared_for_dirs", lambda _d, _l, _a: declared):
             result, output = self.apply("Hay @contrabando# en @Bal Ur#.")
             self.assertEqual(result, 0, output)
             result, output = self.apply("Hay @contrabando# en @Bal Urr#.")
@@ -975,13 +983,13 @@ class MarkupJournalLinkTests(unittest.TestCase):
 
     def test_a_declaration_naming_a_dialogue_holds_for_that_dialogue_alone(self) -> None:
         # G7: a row naming a reused id's dialogue declares that line only
-        # (phrase_forms.py#declared_for); an item without meta.topic names
+        # (linkmap.py#Manifest.for_line); an item without meta.topic names
         # an id of one dialogue, so every row of the id applies.
         before = self.dialogue.read_bytes()
-        for where, code in (("DialogueInfo entry@ms_smuggle", 0),
-                            ("DialogueInfo entry@otro", 1)):
-            with self.subTest(where=where), mock.patch.object(
-                    batch, "conditional_for_dirs", lambda _d, _l: {where: {"bal ur"}}):
+        for dialogue, code in (("ms_smuggle", 0), ("otro", 1)):
+            with self.subTest(dialogue=dialogue), mock.patch.object(
+                    batch, "declared_for_dirs",
+                    lambda _d, _l, _a: declared_rows(("entry", dialogue))):
                 for meta in ({"topic": "MS_Smuggle"}, None):
                     self.dialogue.write_bytes(before)
                     self.batch.write_text(json.dumps([dict(
@@ -993,9 +1001,9 @@ class MarkupJournalLinkTests(unittest.TestCase):
 
     def test_declarations_are_read_only_for_a_marker_naming_no_topic(self) -> None:
         # They read the mods' sources, which a plain edit must not need.
-        def missing(_dirs: object, _live: object) -> dict[str, set[str]]:
+        def missing(_dirs: object, _live: object, _aligned: object) -> None:
             raise AssertionError("read the declarations")
-        with mock.patch.object(batch, "conditional_for_dirs", missing):
+        with mock.patch.object(batch, "declared_for_dirs", missing):
             result, output = self.apply("Hay mucho @contrabando#.")
         self.assertEqual(result, 0, output)
 

@@ -66,10 +66,10 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tools.build.companions import companion_bytes
 from tools.layout import LayoutError, Tree, tree
@@ -81,6 +81,9 @@ ENCODING = "cp1252"
 FORBIDDEN = ("\t", "@", "#", "\r", "\n")
 
 Record = dict[str, Any]
+
+if TYPE_CHECKING:
+    from tools.links import linkmap
 
 
 @dataclass(frozen=True)
@@ -229,7 +232,7 @@ def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str, str
     other text, whose marks the player sees: a Voice subtitle, a quest
     name, a script's or a result script's MessageBox or Choice, a book.
     `dialogue` is the Dialogue record an INFO follows, empty for any other
-    record (`declared_for`)."""
+    record (`Declared.topics`)."""
     dialogue = ""
     for rec in records:
         rtype = str(rec.get("type") or "")
@@ -272,8 +275,7 @@ def used_forms(records: Iterable[Record]) -> dict[str, str]:
 
 
 def check(rows: list[Row], records: Iterable[Record], live: set[str],
-          conditional: Mapping[str, set[str]] | None = None
-          ) -> tuple[list[Problem], list[Row]]:
+          declared: Declared | None = None) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
@@ -281,12 +283,10 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
     its id in a capital the engine does not fold opens nothing, and a
     marker with no row opens its form's topic only where the fold finds
     it among them. The rule is one for every topic (module doc).
-    `conditional` (where -> folded topics, `conditional_targets`) names
-    the topics a layer outside the game declares a text links: a
-    marker or row naming one of them may name nothing here.
+    `declared` names the topics a layer outside the game declares a line
+    links: a marker or row naming one of them may name nothing here.
     """
-    conditional = conditional or {}
-    anywhere = {topic for topics in conditional.values() for topic in topics}
+    anywhere = declared.anywhere if declared is not None else set()
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
     used: set[str] = set()
@@ -304,8 +304,12 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, parsed, dialogue in marked_texts(records):
-        declared = (declared_for(conditional, where.partition(" ")[2], dialogue)
-                    if where.startswith("DialogueInfo ") else set())
+        def mine(topic: str, where: str = where, dialogue: str = dialogue) -> bool:
+            """Whether `declared` gives the line `topic`, asked only for a
+            topic absent from the game that some line is declared."""
+            return (declared is not None and topic in anywhere
+                    and where.startswith("DialogueInfo ")
+                    and topic in declared.topics(where.partition(" ")[2], dialogue))
         for _beg, _end, form in markers.explicit(text):
             key = markers.lookup_key(form)
             if not parsed:
@@ -314,13 +318,13 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
             elif key in by_phrase:
                 used.add(key)
                 target = protect.engine_fold(by_phrase[key].topic)
-                if target not in live and target in anywhere and target not in declared:
+                if target not in live and target in anywhere and not mine(target):
                     problems.append(Problem("unmapped", where,
                                             f"@{key}# opens {by_phrase[key].topic!r}, which "
                                             "this game lacks and no layer loaded with it "
                                             "declares for this line"))
             elif (protect.engine_fold(key) not in live
-                  and protect.engine_fold(key) not in declared):
+                  and not mine(protect.engine_fold(key))):
                 problems.append(Problem("unmapped", where,
                                         f"@{key}# has no phrase-forms row and names no "
                                         "live topic"))
@@ -439,32 +443,32 @@ def defined_topics(layer: str, layout: Tree) -> set[str]:
 
 
 def conditional_targets(layer: str | None, live: set[str],
-                        layout: Tree | None = None) -> dict[str, set[str]]:
-    """where -> folded topics: for each line of the layer's game, the topics
-    absent from its game (`live`) that a layer outside that game declares the
-    line links (a `link` row of its links.tsv) in a supported order that
-    defines the topic (`orders`, `defined_topics`). The owner of a line's
-    text marks such a mention, and it shows plain where the topic is absent
-    (the plan's I3, B+). Anything else that names no topic stays an error."""
+                        layout: Tree | None = None) -> list[linkmap.Row]:
+    """The `link` rows (tools/links/linkmap.py#read_map) that a layer outside
+    the layer's game holds for a topic absent from that game (`live`), in a
+    supported order that defines the topic (`orders`, `defined_topics`). The
+    owner of a line's text marks such a mention, and it shows plain where
+    the topic is absent (the plan's I3, B+). Anything else that names no
+    topic stays an error. Which lines a row covers is linkmap's to say
+    (`Declared`)."""
     from tools.links import linkmap  # linkmap reads this module's table
     layout = layout or tree()
     own = layout.layer(layer).id
     game = {item.id for item in layout.ancestry(own)}
-    declared: dict[str, list[tuple[tuple[str, str], str]]] = {}
+    declared: dict[str, list[linkmap.Row]] = {}
     for item in layout.ordered():
         if item.id in game or not layout.has(item.id, "links"):
             continue
         rows = linkmap.read_map(str(layout.place(item.id, "links")),
                                 layered=item.mod is not None)
-        declared[item.id] = [((row.id, row.dialogue), protect.engine_fold(row.topic))
-                             for row in rows if row.kind == "link"
+        declared[item.id] = [row for row in rows if row.kind == linkmap.LINK
                              and protect.engine_fold(row.topic) not in live]
     defined: dict[str, set[str]] = {}
-    out: dict[str, set[str]] = {}
+    out: dict[int, linkmap.Row] = {}
     for order in orders(layout):
         if own not in order:
             continue
-        wanted = [(lid, pair) for lid in order for pair in declared.get(lid, ())]
+        wanted = [row for lid in order for row in declared.get(lid, ())]
         if not wanted:
             continue
         topics: set[str] = set()
@@ -473,88 +477,44 @@ def conditional_targets(layer: str | None, live: set[str],
                 if lid not in defined:
                     defined[lid] = defined_topics(lid, layout)
                 topics |= defined[lid]
-        for _lid, ((iid, dialogue), topic) in wanted:
-            if topic in topics:
-                # A female twin reads its male line's rows (TOOL-0276,
-                # linkmap.py#Manifest.for_line), so the row declares both.
-                for where in {iid, align.twin_id(iid)}:
-                    out.setdefault(where_key(where, dialogue), set()).add(topic)
-    return out
+        for row in wanted:
+            if protect.engine_fold(row.topic) in topics:
+                out.setdefault(id(row), row)
+    return list(out.values())
 
 
-def where_key(iid: str, dialogue: str = "") -> str:
-    """The key of `conditional_targets` for the rows of the line `iid`:
-    "DialogueInfo <id>", and "@<dialogue>" after it, folded, for a row that
-    names the dialogue of a reused id, which linkmap applies to that
-    dialogue's line alone (linkmap.py#Manifest.for_line)."""
-    return f"DialogueInfo {iid}" + (f"@{protect.engine_fold(dialogue)}" if dialogue else "")
+class Declared:
+    """The topics `conditional_targets`' rows declare each line of a game
+    links, the rows looked up as `linkmap check` looks up a line's
+    (`linkmap.Manifest.for_line`): its own, those of the line a sex copy
+    copies by the game's `owners` (`linkmap.line_owners`), and a row naming
+    a dialogue only on that dialogue's line. `owners` may be a function
+    that reads them, called on the first lookup, since a mod layer's must
+    load its whole game."""
 
+    def __init__(self, rows: list[linkmap.Row],
+                 owners: linkmap.Owners | Callable[[], linkmap.Owners]) -> None:
+        from tools.links import linkmap  # linkmap reads this module's table
+        self.manifest = linkmap.Manifest(rows)
+        self._owners = owners
+        # Every topic some line is declared to link: a row for one is not
+        # dead (`check`).
+        self.anywhere = {protect.engine_fold(row.topic) for row in rows}
 
-def declared_for(conditional: Mapping[str, set[str]], iid: str, dialogue: str) -> set[str]:
-    """The topics `conditional` declares for the line `iid` of the
-    dialogue `dialogue`: its rows that name no dialogue and those that name
-    this one. A caller that does not know the dialogue (a batch item with
-    no meta.topic, which names its record only while the id sits in one
-    dialogue: tools/edit/batch.py#copies_of) gets every row of the id."""
-    out = set(conditional.get(where_key(iid), ()))
-    if dialogue:
-        return out | set(conditional.get(where_key(iid, dialogue), ()))
-    prefix = where_key(iid) + "@"
-    for where, topics in conditional.items():
-        if where.startswith(prefix):
-            out |= topics
-    return out
+    def rows(self, iid: str, topic: str | None) -> list[linkmap.Row]:
+        """The rows of the line `iid` of `topic`; a topic of None, a caller
+        that does not know it, takes every row of the id."""
+        from tools.links import linkmap  # linkmap reads this module's table
+        return self.manifest.for_line(iid, topic, linkmap.owner_of(self.owners(), iid, topic))
 
+    def owners(self) -> linkmap.Owners:
+        if callable(self._owners):
+            self._owners = self._owners()
+        return self._owners
 
-def with_owners(conditional: Mapping[str, set[str]], owners: Mapping[str, str]
-                ) -> dict[str, set[str]]:
-    """`conditional` with each copy `owners` names given, beside what it
-    holds, the topics declared for the line it copies. `owners` maps a copy
-    id to the id it copies, either one parent of a chain (FmF -> Fm -> Mm);
-    the walk follows it to the root apart from order, and a cycle stops it,
-    as `topic_collisions.copy_owners` walks one."""
-    out = {where: set(topics) for where, topics in conditional.items()}
-    # id -> (the "@<dialogue>" of `where_key`, or "", -> topics)
-    by_id: dict[str, dict[str, set[str]]] = {}
-    for where, topics in conditional.items():
-        if where.startswith("DialogueInfo "):
-            iid, at, dialogue = where.partition(" ")[2].partition("@")
-            by_id.setdefault(protect.engine_fold(iid), {})[at + dialogue] = topics
-    step = {protect.engine_fold(copy): parent for copy, parent in owners.items()}
-    for copy in owners:
-        root, seen = copy, {protect.engine_fold(copy)}
-        while protect.engine_fold(root) in step:
-            parent = step[protect.engine_fold(root)]
-            if protect.engine_fold(parent) in seen:
-                break
-            root = parent
-            seen.add(protect.engine_fold(root))
-        declared = by_id.get(protect.engine_fold(root), {}) if root != copy else {}
-        for suffix, topics in declared.items():
-            out.setdefault(f"DialogueInfo {copy}{suffix}", set()).update(topics)
-    return out
-
-
-def with_copies(conditional: Mapping[str, set[str]], records: Iterable[Record],
-                copies: set[str]) -> dict[str, set[str]]:
-    """`conditional` with each line among `records` (in plugin order) that
-    `copies` (engine_fold ids, topic_graph.py#aligned_copies) names and
-    that copies the line before it (align.sex_copy_of) given the topics
-    declared for that line, followed down a chain of copies (`with_owners`),
-    as linkmap gives a copy its sibling's rows (TOOL-0276,
-    topic_collisions.py#copy_owners)."""
-    owner: dict[str, str] = {}
-    prev: Record | None = None
-    before: Record | None = None
-    for rec in records:
-        if rec.get("type") != "DialogueInfo":
-            prev = before = None
-            continue
-        copied = align.sex_copy_of(rec, prev, before)
-        if copied and protect.engine_fold(str(rec.get("id") or "")) in copies:
-            owner[str(rec.get("id") or "")] = copied
-        prev, before = rec, prev
-    return with_owners(conditional, owner)
+    def topics(self, iid: str, topic: str | None) -> set[str]:
+        """The topics of `rows`, by engine_fold."""
+        return {protect.engine_fold(row.topic) for row in self.rows(iid, topic)}
 
 
 def plugin_records(layer: str | None) -> Iterator[Record]:
@@ -564,20 +524,27 @@ def plugin_records(layer: str | None) -> Iterator[Record]:
     return align.load_src_dirs(dirs)
 
 
-def live_topics(layer: str | None,
-                parsed: Mapping[str, list[Record]] | None = None) -> set[str]:
-    """The live Spanish Topic ids of the layer's ancestry, as the engine
-    folds them. A dialogue file `parsed` holds (path -> records, `layer_records`) is not
-    read again."""
-    from tools.links import topic_graph  # topic_graph reads this module's table
+def spoken_game(layer: str | None,
+                parsed: Mapping[str, list[Record]] | None = None) -> linkmap.Spoken:
+    """The spoken lines of the layer's ancestry's Spanish plugins and their
+    owners, as `linkmap check` reads them (linkmap.py#Spoken, the copies of
+    the layer's aligned.tsv). A dialogue file `parsed` holds (path ->
+    records, `layer_records`) is not read again."""
+    from tools.links import linkmap, topic_graph  # both read this module's table
     layout = tree()
     dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
     held = parsed or {}
     files = (held[path] if path in held else align.read_json(path)
              for path in topic_graph.spanish_dialogue_files(dirs))
-    side, _lines, _topics, _dead = topic_graph.scan_spanish_files(
-        files, forms_for_dirs(dirs), structural=False)
-    return set(side.names)
+    return linkmap.Spoken(dirs, str(layout.aligned(layer)), es_files=files,
+                          forms=forms_for_dirs(dirs))
+
+
+def live_topics(layer: str | None,
+                parsed: Mapping[str, list[Record]] | None = None) -> set[str]:
+    """The live Spanish Topic ids of the layer's ancestry, as the engine
+    folds them (`spoken_game`)."""
+    return set(spoken_game(layer, parsed).spanish.names)
 
 
 def layer_records(layer: str | None) -> dict[str, list[Record]]:
@@ -595,8 +562,13 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     parent's `.top` maps in game, so the rows are the ancestry's and the
     live topics the translation plugins' and those of each mod layer's
     build along the ancestry, the plugin's own included
-    (plan/261126-1044/D2). Only the layer's own rows can be stale."""
+    (plan/261126-1044/D2). Only the layer's own rows can be stale. The
+    lines' owners are those of the merged Spanish game the build makes, as
+    `linkmap check` reads it (linkmap.py#mod_side), loaded only when a
+    marker names a topic the game lacks that some line is declared."""
+    from tools.links import linkmap  # linkmap reads this module's table
     from tools.mods import generate  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     built = generate.read_built(layout, layer, world=False)
     mods = [item.id for item in layout.ancestry(layer)[:-1] if item.mod is not None]
@@ -605,7 +577,12 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live, conditional_targets(layer, live, layout))
+    def owners() -> linkmap.Owners:
+        spoken, _game = linkmap.mod_side(layer, built, generate.read_strings(layout, layer),
+                                         Maps(layout, layer, world=False))
+        return spoken.owners
+    problems, stale = check(rows, built, live,
+                            Declared(conditional_targets(layer, live, layout), owners))
     problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
@@ -649,13 +626,12 @@ def main(argv: list[str] | None = None) -> int:
     if tree().layer(layer).mod is not None:
         problems, stale = mod_check(layer, rows)
     else:
-        from tools.links import topic_graph  # topic_graph reads this module's table
         parsed = layer_records(layer)
         records = [rec for recs in parsed.values() for rec in recs]
-        live = live_topics(layer, parsed)
+        spoken = spoken_game(layer, parsed)
+        live = set(spoken.spanish.names)
         problems, stale = check(rows, records, live,
-                                with_copies(conditional_targets(layer, live), records,
-                                            topic_graph.aligned_copies(layer)))
+                                Declared(conditional_targets(layer, live), spoken.owners))
         problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())

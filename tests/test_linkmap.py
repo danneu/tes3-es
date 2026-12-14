@@ -445,6 +445,57 @@ class CheckTest(Fixture):
         self.assertEqual(self.check(), [])
 
 
+class LineRowsTest(Fixture):
+    """TOOL-XXXX: the `phrase-forms` gate reads a line's rows as `check`
+    does: `Manifest.for_line` on the owners `line_owners` gives the game's
+    lines (tools/links/phrase_forms.py#Declared)."""
+
+    def test_the_gate_reads_every_lines_rows_as_check_does(self) -> None:
+        # A twin, a speaker-split half and an FmF chain: g1, g1F, g1f, g1fF.
+        CheckTest.four_way(self, "El contrabando, amiga, ya verás.")  # type: ignore[arg-type]
+        # A reused id: g1 again under another dialogue.
+        self.greeting("g1", "Vas is near.", "Vas está cerca.", name="Greeting 2")
+        # A mod layer's twin g3W (`twin_of` g3), which aligned.tsv does not
+        # pair: only the build's strings make it a copy.
+        en = "Smuggling, you know."
+        self.english.extend(topic("Greeting 3", "Greeting", info("g3", "Greeting", en, "npc")))
+        male = info("g3", "Greeting", "El contrabando.", "npc", prev_id="", next_id="g3W")
+        self.spanish["Greeting 3"] = topic("Greeting 3", "Greeting", male,
+                                           dict(male, id="g3W", prev_id="g3", next_id=""))
+        self.rows += [("g3", "Greeting 3", en, "id"), ("g3W", "Greeting 3", en, "id")]
+        twins = {"g3w": "g3"}
+        rows = [L.Row("link", "g1", "Greeting 1", "contrabando", "", ""),
+                L.Row("link", "g1", "Greeting 2", "Vas", "", ""),
+                L.Row("link", "g1", "", "Bal Ur", "", ""),
+                L.Row("link", "g1f", "", "Vivec", "", ""),
+                L.Row("link", "g3", "", "Bal Ur", "", ""),
+                L.Row("link", "g3W", "", "Vivec", "", "")]
+        self.write_tree()
+        from tools.links import phrase_forms
+        from tools.tree import align
+        from tools.tree.english import files as english_files
+
+        def files() -> list[list[Record]]:
+            return list(align.json_files(topic_graph.spanish_dialogue_files([self.plugin])))
+        tree = L.load_files_tree(self.aligned, [self.plugin], [self.en_path],
+                                 english_files([self.en_path]), files(), None, twins=twins)
+        gate = phrase_forms.Declared(rows, L.Spoken([self.plugin], self.aligned,
+                                                    es_files=files(), twins=twins).owners)
+        manifest = L.Manifest(rows)
+        got = {(v.line.id, v.line.topic): [(r.id, r.topic) for r in gate.rows(v.line.id,
+                                                                              v.line.topic)]
+               for v in tree.views}
+        want = {(v.line.id, v.line.topic): [(r.id, r.topic) for r in manifest.for_line(
+                    v.line.id, v.line.topic, v.sibling)] for v in tree.views}
+        self.assertEqual(got, want)
+        # Not by accident: each copy reads the rows at its chain's end.
+        self.assertEqual(want[("g1fF", "Greeting 1")],
+                         [("g1", "contrabando"), ("g1", "Bal Ur")])
+        self.assertEqual(want[("g1", "Greeting 2")], [("g1", "Vas"), ("g1", "Bal Ur")])
+        self.assertEqual(want[("g3W", "Greeting 3")], [("g3W", "Vivec"), ("g3", "Bal Ur")])
+        self.assertEqual(len(want), 9)  # the 7 above and the fixture's s1 and v1
+
+
 class CollisionsTest(Fixture):
     """`topic-collisions` skips what links.tsv declares (TOOLING 322): a
     `link` row for the topic, on the line or on its speaker-sex sibling."""

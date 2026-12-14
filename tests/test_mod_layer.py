@@ -3574,10 +3574,10 @@ class SpeakerSplitRowTests(Fixture):
     TWIN = fx.own('DialogueInfo', 'k1W', {'text': 'Kept one.'}, text='Una.', _topic='kept')
 
     def setup(self, store: list[Record] | None = None, written: str | None = None,
-              line: str = 'k1') -> None:
+              line: str = 'k1', extra: list[Declared] | None = None) -> None:
         records = fx.source()
         self.make(records=records, store=[fx.header_own(records)] + (
-            [self.TWIN] if store is None else store))
+            [self.TWIN] if store is None else store), extra=extra)
         found = {str(r.get('id')): r for r in fx.core()['04_Dialogue/0002_kept.json']}
         write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
         write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
@@ -3611,6 +3611,43 @@ class SpeakerSplitRowTests(Fixture):
         self.write_built(built)
         self.assertEqual(sorted((f.id, f.field) for f in check_esm_reverts.mod_findings('ed')),
                          [('k1', '.data.speaker_sex'), ('k1W', '.filters')])
+
+    def test_the_phrase_forms_gate_gives_the_copy_its_lines_declared_rows(self) -> None:
+        """Regression: the `ed:phrase-forms` check gave a copy only the F
+        twin of a line another layer's links.tsv row declares, so the
+        speaker-split half k1W failed a marker its line k1's row excuses,
+        though linkmap gives k1W the rows of k1 (linkmap.py#mod_spoken).
+        A real run: the mod layer `pfp`, outside ed's game, defines the
+        topic Bal Ur and declares that k1 links it."""
+        twin = fx.own('DialogueInfo', 'k1W', {'text': 'Kept one.'},
+                      text='Una de @Bal Ur#.', _topic='kept')
+        self.setup(store=[twin], extra=[Declared('pfp', parent='core', mod='PfP.esp')])
+        fx.write_source(self.tree, 'pfp', [fx.header([[f'{fx.MASTER}.esm', 100]]),
+                                           fx.topic('Bal Ur')])
+        write(self.tree.place('pfp', 'links'), '# kind\tid\tdialogue\ttopic\tcount\tnote\n'
+              'link\tk1\t\tBal Ur\t\tn\n')
+        self.passes()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = phrase_forms.main(['check', '--layer', 'ed'])
+        self.assertEqual((code, out.getvalue()),
+                         (0, 'phrase-forms: 0 problems, 0 stale (0 kept)\n'))
+        # A batch reads the freshly placed plugin's game: the same rows.
+        made = generate.Generator(self.tree, 'ed').run()
+        game = linkmap.mod_spoken('ed', made.placed, [s.row() for s in made.strings])
+        declared = phrase_forms.Declared(
+            phrase_forms.conditional_targets('ed', set(game.spoken.spanish.names)),
+            game.spoken.owners)
+        self.assertEqual(declared.topics('k1W', 'kept'), {'bal ur'})
+        # Another line's marker of the topic still fails.
+        built = generate.read_built(self.tree, 'ed')
+        self.by_id(built)['k2']['text'] = 'Dos de @Bal Ur#.'
+        self.write_built(built)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = phrase_forms.main(['check', '--layer', 'ed'])
+        self.assertEqual(code, 1)
+        self.assertIn('unmapped DialogueInfo k2 ', out.getvalue())
 
     def current(self, fresh: bool, rows: list[dict[str, Any]] | None = None
                 ) -> Any:

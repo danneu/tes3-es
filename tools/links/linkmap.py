@@ -260,16 +260,19 @@ class Manifest:
         # shown here (`marker_verdicts`).
         self.unjudged_markers: set[str] = set()
 
-    def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
+    def for_line(self, iid: str, topic: str | None, sibling: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
         is a speaker-sex copy (TOOL-0276). A row with a `dialogue` applies
-        only to the line of that topic (a reused INFO id)."""
+        only to the line of that topic (a reused INFO id). A `topic` of None
+        is a caller that does not know the line's topic: every row of the id
+        applies."""
         out: list[Row] = []
         for key in (engine_fold(iid), engine_fold(sibling)):
             if not key:
                 continue
             for row in self.by_id.get(key, ()):
-                if not row.dialogue or engine_fold(row.dialogue) == engine_fold(topic):
+                if (topic is None or not row.dialogue
+                        or engine_fold(row.dialogue) == engine_fold(topic)):
                     out.append(row)
         return out
 
@@ -534,11 +537,30 @@ def with_twins(owners: Owners, lines: Iterable[topic_graph.Line],
     return owners
 
 
+def line_owners(lines: list[topic_graph.Line], copies: set[str],
+                twins: Mapping[str, str] | None = None) -> Owners:
+    """The owners of a game's lines, in the order the scan gives them: each
+    copy aligned.tsv pairs (`owners_of`), then each female twin a mod layer
+    splits (`with_twins`). Every reader of a line's rows takes its owners
+    from here (`owner_of`), so a gate and `check` cannot disagree."""
+    return with_twins(owners_of(lines, copies), lines, dict(twins or {}))
+
+
+def owner_of(owners: Owners, iid: str, topic: str | None) -> str:
+    """The id whose rows the line `iid` of `topic` shares as a sex copy
+    (`line_owners`); empty for a line that is none. A topic of None takes
+    the first owner the id has under any topic (`Manifest.for_line`)."""
+    if topic is not None:
+        return owners.get((engine_fold(iid), engine_fold(topic)), "")
+    key = engine_fold(iid)
+    return next((owner for (copy, _topic), owner in owners.items() if copy == key), "")
+
+
 def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
     """The id whose rows a sex copy shares, when aligned.tsv pairs the line
     as a copy, followed down a chain of copies; empty otherwise (TOOL-0276;
     `topic_collisions.copy_owners`)."""
-    return owners.get((engine_fold(line.id), engine_fold(line.topic)), "")
+    return owner_of(owners, line.id, line.topic)
 
 
 def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
@@ -743,7 +765,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
-    owners = with_twins(owners_of(lines, copies), lines, twins or {})
+    owners = line_owners(lines, copies, twins)
     reused = reused_ids(lines)
 
     tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
@@ -1349,10 +1371,12 @@ class Spoken:
                  pairs: dict[str, set[str]] | None = None,
                  es_files: Iterable[list[Record]] | None = None,
                  keywords: dict[str, str] | None = None,
-                 forms: dict[str, str] | None = None) -> None:
+                 forms: dict[str, str] | None = None,
+                 twins: Mapping[str, str] | None = None) -> None:
         # `es_files` replaces the Dialogue files of `src_dirs` (a mod
-        # layer's game, `mod_spoken`, whose `.mrk` rows are `keywords` and
-        # whose phrase forms are `forms`, else those of the dirs).
+        # layer's game, `mod_side`, whose `.mrk` rows are `keywords` and
+        # whose phrase forms are `forms`, else those of the dirs); `twins`
+        # are the female twins its mod layers split (`twin_owners`).
         if es_files is None:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish(
                 src_dirs, structural=False)
@@ -1367,7 +1391,7 @@ class Spoken:
         # A mod layer's parent may have no aligned table yet: no copies then.
         copies = (topic_graph.read_english_text(aligned)[2]
                   if es_files is None or os.path.exists(aligned) else set())
-        self.owners: Owners = owners_of(self.lines, copies)
+        self.owners: Owners = line_owners(self.lines, copies, twins)
         self.reused = reused_ids(self.lines)
         # Spanish topic -> the English topics it translates, by engine_fold,
         # from topics.tsv; used only to retire an en-* row a new link carries.
@@ -1380,11 +1404,10 @@ class Spoken:
         """Every plugin copy of the line (id, topic)."""
         return self.by_key.get((engine_fold(iid), engine_fold(topic)), [])
 
-    def rows(self, manifest: Manifest, iid: str, topic: str) -> list[Row]:
-        """The rows that apply to the line, a sex copy's sibling rows included."""
-        lines = self.find(iid, topic)
-        sibling = sibling_of(lines[0], self.owners) if lines else ""
-        return manifest.for_line(iid, topic, sibling)
+    def rows(self, manifest: Manifest, iid: str, topic: str | None) -> list[Row]:
+        """The rows that apply to the line, a sex copy's sibling rows
+        included; a topic of None as `Manifest.for_line` reads it."""
+        return manifest.for_line(iid, topic, owner_of(self.owners, iid, topic))
 
 
 class EnglishLinks:
@@ -2364,11 +2387,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
     english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
     rows, _own = layer_manifest(layer, parent, strings, placed, strict)
-    twins: dict[str, str] = {}
-    for item in layout.ancestry(layer):
-        if item.mod is not None:
-            twins.update(twin_owners(strings if item.id == layer
-                                     else generate.read_strings(layout, item.id)))
+    twins = ancestry_twins(layer, strings)
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
     return ModGame([game_records(english)], [es],
@@ -2404,36 +2423,52 @@ class ModSpoken:
         return Manifest(self.parent_rows + self.own_rows)
 
 
+def ancestry_twins(layer: str, strings: Iterable[dict[str, object]]) -> dict[str, str]:
+    """`twin_owners` of every mod layer of the layer's ancestry: the
+    layer's own from `strings` (`Resolved.row`), each ancestor's from its
+    build's report."""
+    from tools.mods import generate  # noqa: E402
+    layout = layout_tree()
+    twins: dict[str, str] = {}
+    for item in layout.ancestry(layer):
+        if item.mod is not None:
+            twins.update(twin_owners(strings if item.id == layer
+                                     else generate.read_strings(layout, item.id)))
+    return twins
+
+
+def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, object]],
+             maps: "Maps") -> tuple[Spoken, "merge.State"]:
+    """The spoken lines of a mod layer's Spanish game, its plugin `placed`
+    over the masters and the parent's plugins, with their owners
+    (`line_owners`, the twins from `strings`), and that game."""
+    from tools.checks.load_order import plugin_file  # noqa: E402
+    from tools.mods import merge  # noqa: E402
+    layout = layout_tree()
+    name = str(layout.layer(layer).mod)
+    spanish = merge.load(maps.english_files + maps.parent_files
+                         + [plugin_file(name, placed)])
+    es = game_records(spanish, [maps.english_state.topics[t].record
+                                for t in sorted(maps.erased_topics)])
+    src = [str(d) for item in layout.ancestry(maps.parent) for d in layout.plugin_dirs(item.id)]
+    spoken = Spoken(src, str(layout.aligned(maps.translation)),
+                    registry_pairs(ancestry_registry(maps)), es_files=[es],
+                    keywords=markup.keywords(layer, layout), forms=phrase_forms.forms(layer),
+                    twins=ancestry_twins(layer, strings))
+    return spoken, spanish
+
+
 def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, object]],
                maps: "Maps | None" = None) -> ModSpoken:
     """`ModSpoken` of a mod layer whose placed plugin is `placed`
     (tools/mods/generate.py#Generated.placed, from a fresh run) and whose
     resolved strings are `strings` (`Resolved.row`, for `text_moves`);
     `maps` is that run's, shared to skip a second build of them."""
-    from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
-    layout = layout_tree()
-    maps = maps or Maps(layout, layer)
-    parent = maps.parent
-    name = str(layout.layer(layer).mod)
-    spanish = merge.load(maps.english_files + maps.parent_files
-                         + [plugin_file(name, placed)])
-    es = game_records(spanish, [maps.english_state.topics[t].record
-                                for t in sorted(maps.erased_topics)])
-    registry = ancestry_registry(maps)
-    src = [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    maps = maps or Maps(layout_tree(), layer)
     strings = list(strings)
-    rows, own = layer_manifest(layer, parent, strings, placed)
-    spoken = Spoken(src, str(layout.aligned(maps.translation)), registry_pairs(registry),
-                    es_files=[es], keywords=markup.keywords(layer, layout),
-                    forms=phrase_forms.forms(layer))
-    twins: dict[str, str] = {}
-    for item in layout.ancestry(parent):
-        if item.mod is not None:
-            twins.update(twin_owners(generate.read_strings(layout, item.id)))
-    twins.update(twin_owners(strings))
-    with_twins(spoken.owners, spoken.lines, twins)
+    rows, own = layer_manifest(layer, maps.parent, strings, placed)
+    spoken, spanish = mod_side(layer, placed, strings, maps)
     return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops, spanish, rows.hidden)
 
 

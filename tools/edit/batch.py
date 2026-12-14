@@ -1066,11 +1066,13 @@ def marker_problems(item: Mapping[str, Any], field: str, es: str, es_new: str,
     dead = sorted({form for form in new
                    if protect.engine_fold(markers.standard_form(form, vocab.forms))
                    not in vocab.topics})
-    if dead:
-        # A child layer's topic the line declares may name nothing here (DEC-0814).
-        allowed = phrase_forms.declared_for(
-            vocab.conditional(), str((rec or {}).get('id') or item.get('id')),
-            str((item.get("meta") or {}).get("topic") or ""))
+    declared = vocab.declared() if dead else None
+    if declared is not None:
+        # A child layer's topic the line declares may name nothing here
+        # (DEC-0814). An item with no meta.topic names an id of one
+        # dialogue (`copies_of`), so every row of the id applies.
+        allowed = declared.topics(str((rec or {}).get('id') or item.get('id')),
+                                  str((item.get("meta") or {}).get("topic") or "") or None)
         dead = [form for form in dead
                 if protect.engine_fold(markers.standard_form(form, vocab.forms))
                 not in allowed]
@@ -1173,20 +1175,23 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     return fails, warns, False
 
 
-def conditional_for_dirs(src_dirs: Iterable[str], live: set[str]) -> dict[str, set[str]]:
-    """`phrase_forms.conditional_targets` for the layer that declares the
-    first of `src_dirs` a layer declares, a sex copy given its sibling's
-    (`phrase_forms.with_copies`); none for fixture folders."""
+def declared_for_dirs(src_dirs: Iterable[str], live: set[str], aligned: str
+                      ) -> phrase_forms.Declared | None:
+    """`phrase_forms.Declared` for the layer that declares the first of
+    `src_dirs` a layer declares, its lines' owners those of
+    `linkmap.Spoken` over the dirs and `aligned`; None for fixture
+    folders."""
     dirs = list(src_dirs)
     for directory in dirs:
         try:
             layer = layout_tree().plugin_layer(directory)
         except LayoutError:
             continue
-        return phrase_forms.with_copies(phrase_forms.conditional_targets(layer, live),
-                                        align.load_src_dirs(dirs),
-                                        topic_graph.aligned_copies(layer))
-    return {}
+        if not os.path.exists(aligned):
+            sys.exit(f"batch: {aligned} is missing; run `just align` first")
+        return phrase_forms.Declared(phrase_forms.conditional_targets(layer, live),
+                                     lambda: linkmap.Spoken(dirs, aligned).owners)
+    return None
 
 
 LINKS_NEW_KEYS = ("link", "en", "count")
@@ -1529,8 +1534,8 @@ def apply(args: argparse.Namespace) -> int:
     if any(str(i.get("type", "")) == "DialogueInfo" for i in items):
         vocab.keywords = topic_graph.respelled(markup.keywords_for_dirs(args.src_dirs),
                                                vocab.topics.values())
-        vocab.conditional = functools.cache(
-            lambda: conditional_for_dirs(args.src_dirs, set(vocab.topics)))
+        vocab.declared = functools.cache(
+            lambda: declared_for_dirs(args.src_dirs, set(vocab.topics), args.aligned))
 
     fails, warns, noops, plan = [], [], [], []
     targets: list[tuple[Mapping[str, Any], tuple[str, str, str], list[tuple[str, Any]],

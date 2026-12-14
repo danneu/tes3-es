@@ -12,6 +12,7 @@ from fixture_layers import Declared, build, write
 
 from tools import layout
 from tools.build.companions import companion_bytes
+from tools.links import linkmap
 from tools.links import phrase_forms as pf
 from tools.tree import markers
 
@@ -261,57 +262,29 @@ class ConditionalTest(unittest.TestCase):
     def test_a_child_link_row_to_a_topic_it_defines_counts(self) -> None:
         self.links("pfp", "link\t10\t\tBal Ur", "link\t11\t\tBal Urr", "en-drop\t12\t\tBal Ur")
         self.links("tr", "link\t20\t\tguar de carga", "link\t21\t\tbebida")
-        # A row on a male line declares its female twin too (TOOL-0276).
-        self.assertEqual(pf.conditional_targets("core", {"bebida"}), {
-            "DialogueInfo 10": {"bal ur"}, "DialogueInfo 10F": {"bal ur"},
-            "DialogueInfo 20": {"guar de carga"}, "DialogueInfo 20F": {"guar de carga"}})
+
+        def found(layer: str, live: set[str]) -> set[tuple[str, str]]:
+            return {(r.id, r.topic) for r in pf.conditional_targets(layer, live)}
+        self.assertEqual(found("core", {"bebida"}),
+                         {("10", "Bal Ur"), ("20", "guar de carga")})
         # TR's game reads core's lines too, and PfP loads with it in the
         # install; the rows of a layer's own game are never conditional.
-        self.assertEqual(pf.conditional_targets("tr", {"bebida", "guar de carga"}),
-                         {"DialogueInfo 10": {"bal ur"}, "DialogueInfo 10F": {"bal ur"}})
-        self.assertEqual(pf.conditional_targets("pfp", {"bebida", "bal ur"}),
-                         {"DialogueInfo 20": {"guar de carga"},
-                          "DialogueInfo 20F": {"guar de carga"}})
+        self.assertEqual(found("tr", {"bebida", "guar de carga"}), {("10", "Bal Ur")})
+        self.assertEqual(found("pfp", {"bebida", "bal ur"}), {("20", "guar de carga")})
 
-    def test_a_speaker_sex_copy_takes_its_siblings_declared_topics(self) -> None:
-        def info(iid: str, prev: str, sex: str) -> Record:
-            return dict(line(iid, "Un @guar de carga#.", "Topic"), prev_id=prev,
-                        data={"dialogue_type": "Topic", "speaker_sex": sex})
-
-        male, copy = info("40", "", "Male"), info("41", "40", "Female")
-        stray = info("42", "", "Female")
-        # 44 follows 43 as 41 follows 40, but aligned.tsv gives it English of
-        # its own, so it holds its own rows, as in linkmap.
-        other_male, own = info("43", "", "Male"), info("44", "43", "Female")
-        records = [{"type": "Dialogue", "id": "t"}, male, copy, stray,
-                   {"type": "Dialogue", "id": "u"}, other_male, own]
-        conditional = pf.with_copies({"DialogueInfo 40": {"guar de carga"},
-                                      "DialogueInfo 43": {"guar de carga"}},
-                                     records, {"41"})
-        self.assertEqual(conditional, {"DialogueInfo 40": {"guar de carga"},
-                                       "DialogueInfo 41": {"guar de carga"},
-                                       "DialogueInfo 43": {"guar de carga"}})
-        found, _stale = pf.check([], [male, copy, stray, other_male, own], set(), conditional)
-        self.assertEqual([p.where for p in found], ["DialogueInfo 42", "DialogueInfo 44"])
-
-    def test_with_owners_follows_a_chain(self) -> None:
-        """FmF copies Fm, which copies Mm: FmF takes Mm's topics, whatever
-        order the map lists them in, beside what it already holds; a cycle
-        ends the walk."""
-        conditional = {"DialogueInfo 50": {"guar de carga"}, "DialogueInfo 50MmF": {"bal ur"}}
-        owners = {"50MmF": "50Fm", "50Fm": "50", "60": "61", "61": "60"}
-        self.assertEqual(pf.with_owners(conditional, owners),
-                         {"DialogueInfo 50": {"guar de carga"},
-                          "DialogueInfo 50Fm": {"guar de carga"},
-                          "DialogueInfo 50MmF": {"bal ur", "guar de carga"}})
-
-    def test_a_male_lines_row_excuses_its_twin_and_no_other_line(self) -> None:
+    def test_a_male_lines_row_excuses_the_copies_its_game_gives_it_and_no_other_line(
+            self) -> None:
+        """A twin, or any copy, reads the rows of the line the game's owners
+        name (linkmap.py#line_owners), as `linkmap check` reads them; a line
+        that only looks like a twin by its id gets none."""
         self.links("tr", "link\t30\t\tguar de carga")
-        conditional = pf.conditional_targets("core", set())
-        twin = line("30F", "Un @guar de carga#.", "Topic")
-        other = line("31F", "Un @guar de carga#.", "Topic")
-        self.assertEqual(pf.check([], [twin], set(), conditional)[0], [])
-        found, _stale = pf.check([], [other], set(), conditional)
+        rows = pf.conditional_targets("core", set())
+        declared = pf.Declared(rows, {("30f", "t"): "30", ("30w", "t"): "30"})
+        records = [{"type": "Dialogue", "id": "t"},
+                   *(line(iid, "Un @guar de carga#.", "Topic") for iid in ("30F", "30W", "31F"))]
+        found, _stale = pf.check([], records, set(), declared)
+        self.assertEqual([(p.kind, p.where) for p in found], [("unmapped", "DialogueInfo 31F")])
+        found, _stale = pf.check([], records[:2], set(), pf.Declared(rows, {}))
         self.assertEqual([p.kind for p in found], ["unmapped"])
 
     def test_a_row_naming_a_dialogue_declares_only_that_copy_of_a_reused_id(self) -> None:
@@ -319,44 +292,46 @@ class ConditionalTest(unittest.TestCase):
         that topic (linkmap.py#Manifest.for_line), as core's reused id
         292531804432634565 has a TR row for one of its two dialogues."""
         self.links("tr", "link\t70\tunirte\tguar de carga", "link\t71\t\tguar de carga")
-        conditional = pf.conditional_targets("core", set())
+        declared = pf.Declared(pf.conditional_targets("core", set()), {})
         records = [{"type": "Dialogue", "id": "Unirte"},
                    line("70", "Un @guar de carga#.", "Topic"),
                    line("71", "Un @guar de carga#.", "Topic"),
                    {"type": "Dialogue", "id": "otro"},
                    line("70", "Un @guar de carga#.", "Topic"),
                    line("71", "Un @guar de carga#.", "Topic")]
-        found, _stale = pf.check([], records, set(), conditional)
+        found, _stale = pf.check([], records, set(), declared)
         # Only the other dialogue's copy of 70 is unmapped; 71's row names
         # no dialogue, so it declares every copy.
         self.assertEqual([(p.kind, p.where) for p in found], [("unmapped", "DialogueInfo 70")])
-        self.assertTrue(pf.declared_for(conditional, "70", "UNIRTE"))
-        self.assertFalse(pf.declared_for(conditional, "70", "otro"))
-        self.assertEqual(pf.declared_for(conditional, "71", "otro"), {"guar de carga"})
+        self.assertTrue(declared.topics("70", "UNIRTE"))
+        self.assertFalse(declared.topics("70", "otro"))
+        self.assertEqual(declared.topics("71", "otro"), {"guar de carga"})
+        # A caller that does not know the dialogue gets every row of the id.
+        self.assertEqual(declared.topics("70", None), {"guar de carga"})
 
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
-        conditional = {"DialogueInfo 10": {"bal ur"}}
+        declared = pf.Declared([linkmap.Row("link", "10", "", "Bal Ur", "", "")], {})
         live = {"bebida"}
         ok, _stale = pf.check([], [line("10", "Las ruinas de @Bal Ur#.", "Topic")],
-                              live, conditional)
+                              live, declared)
         self.assertEqual(ok, [])
         for name, record in {
                 "other line": line("11", "Las ruinas de @Bal Ur#.", "Topic"),
                 "typo": line("10", "Las ruinas de @Bal Urr#.", "Topic")}.items():
             with self.subTest(name):
-                found, _stale = pf.check([], [record], live, conditional)
+                found, _stale = pf.check([], [record], live, declared)
                 self.assertEqual([p.kind for p in found], ["unmapped"])
         # An alias row for the topic is not dead; one for a typo is.
-        found, stale = pf.check([row("Bal Ur\x7f", "bal ur")], [], live, conditional)
+        found, stale = pf.check([row("Bal Ur\x7f", "bal ur")], [], live, declared)
         self.assertEqual(([p.kind for p in found], len(stale)), ([], 1))
-        found, _stale = pf.check([row("balur", "bal urr")], [], live, conditional)
+        found, _stale = pf.check([row("balur", "bal urr")], [], live, declared)
         self.assertEqual([p.kind for p in found], ["dead"])
         # An alias marker is held to its line as a direct one is.
         alias = [row("ruinas", "bal ur")]
-        ok, _stale = pf.check(alias, [line("10", "Las @ruinas#.", "Topic")], live, conditional)
+        ok, _stale = pf.check(alias, [line("10", "Las @ruinas#.", "Topic")], live, declared)
         self.assertEqual(ok, [])
         found, _stale = pf.check(alias, [line("11", "Las @ruinas#.", "Topic")],
-                                 live, conditional)
+                                 live, declared)
         self.assertEqual([p.kind for p in found], ["unmapped"])
 
     def test_a_topic_the_layer_deletes_is_not_defined(self) -> None:

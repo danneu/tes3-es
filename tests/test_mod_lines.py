@@ -15,6 +15,7 @@ from fixture_layers import write
 from test_mod_store import Fixture
 from tools.checks import audience
 from tools.edit import batch as core_batch
+from tools.links import linkmap, phrase_forms
 from tools.mods import batch as mod_batch, generate, quests, strings as mod_strings
 
 Record = dict[str, Any]
@@ -434,16 +435,21 @@ class DeclaredMarkerTest(unittest.TestCase):
     outside its game only where that layer's links.tsv declares the line
     links it (tools/links/phrase_forms.py#conditional_targets)."""
 
+    @staticmethod
+    def declared(owners: dict[tuple[str, str], str] | None = None) -> Any:
+        """A layer outside the game declares that line 10 links punavit."""
+        return phrase_forms.Declared(
+            [linkmap.Row('link', '10', '', 'punavit', '', '')], owners or {})
+
     def test_only_the_declared_line_passes(self) -> None:
         def found(iid: str) -> Any:
             where = SimpleNamespace(id=iid, type='DialogueInfo', topic='t', dialogue_type='Topic')
             return SimpleNamespace(where=where, field='text')
 
-        declared = {'DialogueInfo 10': {'punavit'}}
         es = 'Ese @punavit#.'
         self.assertEqual(mod_batch.marker_problems(found('10'), es, set(), {}, None,
-                                                   lambda: set(), lambda: declared), [])
-        for iid, chain in (('11', lambda: declared), ('10', None)):
+                                                   lambda: set(), self.declared), [])
+        for iid, chain in (('11', self.declared), ('10', None)):
             with self.subTest(iid=iid, declared=chain is not None):
                 self.assertEqual(
                     mod_batch.marker_problems(found(iid), es, set(), {}, None,
@@ -451,26 +457,22 @@ class DeclaredMarkerTest(unittest.TestCase):
                     ['an explicit link that opens no live topic (a form other than a '
                      'topic id takes a phrase-forms row): @punavit#'])
 
-    def test_a_speaker_split_copy_takes_its_lines_declared_topics(self) -> None:
+    def test_a_copy_takes_its_lines_declared_topics_by_the_games_owners(self) -> None:
         """Regression: `Loaded.declared` gave a copy only the F twin that
-        conditional_targets adds, so a speaker-split half `10W` of line 10
-        failed a marker its line's links.tsv row declares."""
-        def string(iid: str, twin_of: str) -> Any:
-            where = SimpleNamespace(id=iid, type='DialogueInfo', topic='t', dialogue_type='Topic')
-            return SimpleNamespace(
-                where=where, field='text',
-                row=lambda: {'type': 'DialogueInfo', 'id': iid, 'twin_of': twin_of})
-
-        made = SimpleNamespace(strings=[string('10', ''), string('10W', '10')])
+        conditional_targets added, so a speaker-split half `10W` of line 10
+        failed a marker its line's links.tsv row declares. It now reads the
+        owners of the game `links_of` reads (linkmap.py#mod_side), as
+        linkmap gives the copy its line's rows."""
+        where = SimpleNamespace(id='10W', type='DialogueInfo', topic='t', dialogue_type='Topic')
+        copy = SimpleNamespace(where=where, field='text')
         loaded = mod_batch.Loaded(
-            None, 'ed', None, made, {}, {}, None, None, {}, {}, None,  # type: ignore[arg-type]
-            live_topics=set())
+            None, 'ed', None, None, {}, {}, None, None, {}, {}, None,  # type: ignore[arg-type]
+            live_topics=set(), owners={('10w', 't'): '10'})
         with patch.object(mod_batch.phrase_forms, 'conditional_targets',
-                          lambda *args: {'DialogueInfo 10': {'punavit'}}):
-            declared = loaded.declared()
-        self.assertEqual(declared.get('DialogueInfo 10W'), {'punavit'})
-        self.assertEqual(mod_batch.marker_problems(made.strings[1], 'Ese @punavit#.', set(), {},
-                                                   None, lambda: set(), loaded.declared), [])
+                          lambda *args: self.declared().manifest.rows):
+            self.assertEqual(loaded.declared().topics('10W', 't'), {'punavit'})
+            self.assertEqual(mod_batch.marker_problems(copy, 'Ese @punavit#.', set(), {},
+                                                       None, lambda: set(), loaded.declared), [])
 
 
 if __name__ == '__main__':

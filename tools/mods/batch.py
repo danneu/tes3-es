@@ -1352,7 +1352,7 @@ def width_problems(budgets: mod_widths.Budgets | None, es: str,
 def marker_problems(found: generate.Resolved, es: str, marked: set[str],
                     forms: Mapping[str, str], rec: Record | None = None,
                     live: Callable[[], set[str]] | None = None,
-                    declared: Callable[[], Mapping[str, set[str]]] | None = None
+                    declared: Callable[[], phrase_forms.Declared] | None = None
                     ) -> list[str]:
     """Where `es` carries an explicit link `@form#` the engine would show or
     that opens no live topic of the game. A spoken line's text and a
@@ -1364,9 +1364,8 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
     gives (engine_fold) and is asked only for a form no mod layer's topic
     takes. Every topic takes the same rule (plan
     docs/plans/impl/261210-2200-core-markup-links.md, C1). A topic of a
-    layer outside the game that `declared` (where -> engine_fold topics,
-    phrase_forms.py#conditional_targets) gives for this line passes too
-    (DEC-0814). Whether a spoken line declares its markers is `linkmap`'s
+    layer outside the game that `declared` (phrase_forms.py#Declared) gives
+    for this line passes too (DEC-0814). Whether a spoken line declares its markers is `linkmap`'s
     to judge (`links_of`)."""
     found_forms = [form for _beg, _end, form in markers.explicit(es)]
     if not found_forms:
@@ -1381,7 +1380,7 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
         other = [form for form in other
                  if engine_fold(markers.standard_form(form, forms)) not in known]
     if other and declared is not None:
-        allowed = phrase_forms.declared_for(declared(), found.where.id, found.where.topic)
+        allowed = declared().topics(found.where.id, found.where.topic)
         other = [form for form in other
                  if engine_fold(markers.standard_form(form, forms)) not in allowed]
     if not other:
@@ -1642,12 +1641,14 @@ class Loaded:
     # (tools/links/markup.py#topics, tools/links/phrase_forms.py#forms).
     marked: set[str] = field(default_factory=set)
     forms: dict[str, str] = field(default_factory=dict)
-    # The live Topic ids of the layer's Spanish game (engine_fold), read
-    # once, only for a marker no mod layer's topic takes (`live`).
+    # The live Topic ids (engine_fold) of the layer's Spanish game and its
+    # lines' owners (linkmap.py#line_owners), read once, only for a marker
+    # no mod layer's topic takes (`live`, `declared`).
     live_topics: set[str] | None = None
+    owners: linkmap.Owners | None = None
     # The topics of layers outside the game that their links.tsv declares
-    # a line links (phrase_forms.py#conditional_targets), read once.
-    declared_topics: dict[str, set[str]] | None = None
+    # a line links (phrase_forms.py#Declared), read once.
+    declared_rows: phrase_forms.Declared | None = None
     english_links: linkmap.EnglishLinks | None = None
     # Who offers each topic, read from the English game (tools/links/reach.py).
     reach: link_reach.Reach | None = None
@@ -1658,31 +1659,35 @@ class Loaded:
     # identity of the pending map they were built from.
     copies: tuple[int, mod_copies.Copies] | None = None
 
+    def read_game(self) -> None:
+        """Read `live_topics` and `owners` from the layer's Spanish game: its
+        masters, its translation layers' plugins and its mod layers' placed
+        plugins, as `links_of` reads them (linkmap.py#mod_spoken). Only they
+        are kept: the game is large."""
+        spoken, _game = linkmap.mod_side(self.layer, self.made.placed,
+                                         spoken_strings(self.made), self.maps)
+        self.live_topics, self.owners = set(spoken.spanish.names), spoken.owners
+
     def live(self) -> set[str]:
-        """The live Topic ids of the layer's Spanish game, by engine_fold:
-        its masters, its translation layers' plugins and its mod layers'
-        placed plugins, as `links_of` reads them (linkmap.py#mod_spoken)."""
+        """The live Topic ids of the layer's Spanish game, by engine_fold."""
         if self.live_topics is None:
-            game = linkmap.mod_spoken(self.layer, self.made.placed,
-                                      spoken_strings(self.made), self.maps)
-            self.live_topics = set(game.spoken.spanish.names)
+            self.read_game()
+        assert self.live_topics is not None
         return self.live_topics
 
-    def declared(self) -> dict[str, set[str]]:
-        """where -> the topics a layer outside the game declares that line
-        links (phrase_forms.py#conditional_targets), by engine_fold. A copy
-        of a line (a sex twin, a speaker-split half, a copy of a copy)
-        takes its line's, through the strings' `twin_of`, as linkmap gives
-        it the line's rows (linkmap.py#twin_owners)."""
-        if self.declared_topics is None:
-            # Keyed by the id as the plugin spells it, as `marker_problems`
-            # looks a line up; twin_owners folds it.
-            owners = {str(row['id']): str(row['twin_of'])
-                      for row in spoken_strings(self.made) if row.get('twin_of')}
-            self.declared_topics = phrase_forms.with_owners(
+    def declared(self) -> phrase_forms.Declared:
+        """The topics a layer outside the game declares each line links
+        (phrase_forms.py#Declared). A copy of a line (a sex twin, a
+        speaker-split half, a copy of a copy) takes its line's, by the
+        game's owners, as linkmap gives it the line's rows."""
+        if self.declared_rows is None:
+            if self.owners is None:
+                self.read_game()
+            assert self.owners is not None
+            self.declared_rows = phrase_forms.Declared(
                 phrase_forms.conditional_targets(self.layer, self.live(), self.layout),
-                owners)
-        return self.declared_topics
+                self.owners)
+        return self.declared_rows
 
     def english_game(self) -> merge.State:
         if self.english_state is None:

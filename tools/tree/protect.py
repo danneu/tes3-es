@@ -23,12 +23,18 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 `extract`) and by ctx.py; both build `protect` through `Vocabulary.guarded`.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable, Iterable, Mapping
 import re
+from typing import TYPE_CHECKING
 
 from tools.checks import variety  # noqa: E402
 from tools.tree import markers
 from tools.tree.fold import engine_fold  # noqa: F401  (the link tools read it from here)
+
+if TYPE_CHECKING:
+    from tools.links.phrase_forms import Declared
 
 # Dialogue kinds whose id the engine looks for in running text.
 LINKED_TYPES = {"Topic"}
@@ -258,11 +264,11 @@ class Vocabulary:
         # The `.mrk` rows of the game (id as written -> keyword) that seed
         # its markup topics; tools/links/markup.py#keywords.
         self.keywords: dict[str, str] = {}
-        # Gives where -> folded topics this game lacks that a layer loaded
-        # with it declares the line links
-        # (tools/links/phrase_forms.py#conditional_targets); asked only
-        # when a marker names no live topic, since it reads the mods' sources.
-        self.conditional: Callable[[], Mapping[str, set[str]]] = dict
+        # Gives the topics this game lacks that a layer loaded with it
+        # declares a line links (tools/links/phrase_forms.py#Declared), or
+        # None; asked only when a marker names no live topic, since it
+        # reads the mods' sources.
+        self.declared: Callable[[], Declared | None] = lambda: None
         self._rx = None
         self._trie = None
 
