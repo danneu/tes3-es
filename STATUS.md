@@ -49,13 +49,18 @@ Rule J holds on every layer: the G2 run judged TR's and Factions' open
 journal findings by sense (owner, 2026-12-14), and `linkmap` is at 0 on
 TR and Factions. TR's first-mention-only names are marked (D3), and PO1's
 verdicts are rows.
-Open, from the G2 run: re-judge by sense the 226 journal rows of core's and
-TR's `links.tsv` that excuse a word by its referent (the G2 reconcile's
-list, final/referent-rows.tsv in the run's job folder), and
-about 74 TR dialogue `slave` en-accident rows, now that a generic slave is
-owed in TR (owner, 2026-12-14). PfP's copies of the core entries G2
-marked keep their old text; no check walks a game with PfP and TR
-together.
+The sense batch re-judged the referent rows and the TR `slave` rows by
+sense (DEC-0850), and core's journals now mark a generic slave.
+Open, from the sense batch (final/followups.json in its job folder):
+strip TR's "report" verb markers (44 journal entries, 46 markers; the
+topic is Falco's written report) and give each an en-accident row; flip
+the 45 Daedric en-accident rows that excuse a ruin or a prince by the
+weapon-only reading; re-judge by sense 18 flagged precedent rows that
+still argue by referent; and the 11 Tamriel Data rows that excuse the
+player's own bounty. Two TR lines (124015281544430402,
+253802546034132694) keep an `esclavos` link row that also carries an
+English "slave". PfP's copies of the core entries G2 marked keep
+their old text; no check walks a game with PfP and TR together.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
 Next: PO5 on the C11 build.
