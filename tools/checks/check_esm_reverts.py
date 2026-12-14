@@ -1137,11 +1137,17 @@ def load(path: str) -> list[Record]:
     return data if isinstance(data, list) else [data]
 
 
-def header_masters(recs: list[Record]) -> list[str]:
+def header_master_sizes(recs: Iterable[Record]) -> list[tuple[str, int]]:
+    """(name, size) of each master the first header of `recs` lists: the
+    size is the master's file size the plugin was saved against."""
     for rec in recs:
         if rec.get("type") in ("Header", "TES3"):
-            return [name for name, _size in (rec.get("masters") or [])]
+            return [(str(name), int(size)) for name, size in (rec.get("masters") or [])]
     return []
+
+
+def header_masters(recs: list[Record]) -> list[str]:
+    return [name for name, _size in header_master_sizes(recs)]
 
 
 def load_masters(dumps: list[tuple[str, str]]) -> list[Layer]:

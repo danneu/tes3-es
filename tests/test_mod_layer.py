@@ -1993,6 +1993,48 @@ class SourceTests(Fixture):
             'README.md:1 names Mod 1.1, the pin 1.0',
             f'{page.relative_to(self.root)}:2 names Mod 0.9, the pin 1.0'])
 
+    def with_base(self, off: int) -> int:
+        """A tree whose mod `Mod.ESP` lists the master `B.esm`, the English
+        mod of layer `bb` pinned at version 2.0, at `bb`'s pinned size plus
+        `off`; return that pinned size."""
+        self.make(extra=[Declared('bb', 'core', mod='B.esm')])
+        fx.write_source(self.tree, 'bb', [fx.header([[f'{fx.MASTER}.esm', 100]])])
+        pin = mod_source_lib.pin_of(self.tree, 'bb')
+        mod_source_lib.write_pin(self.tree.place('bb', 'mod-source'),
+                                 dataclasses.replace(pin, version='2.0'))
+        size = pin.size
+        records = fx.source()
+        records[0]['masters'].append(['B.esm', size + off])
+        fx.write_source(self.tree, 'ed', records)
+        return size
+
+    def test_a_master_at_its_pins_size_passes(self) -> None:
+        # TOOL-XXXX: the size the header records is the master's pin's.
+        self.with_base(0)
+        self.assertEqual(self.run_check()[0], [])
+
+    def test_a_master_at_another_size_than_its_pin_names_both_versions(self) -> None:
+        size = self.with_base(-1)
+        self.assertEqual(self.run_check()[0], [
+            f'Mod.ESP 1.0 lists the master B.esm at {size - 1} bytes, the bb pin at {size} '
+            '(version 2.0)'])
+
+    def test_a_base_master_is_checked_against_mw_data_and_skipped_without_it(self) -> None:
+        self.make()
+        data = self.root / 'Data Files'
+        data.mkdir()
+        (data / f'{fx.MASTER}.esm').write_bytes(b'x' * 100)
+        with patch.dict(os.environ, {'MW_DATA': str(data)}):
+            self.assertEqual(self.run_check()[0], [])
+            (data / f'{fx.MASTER}.esm').write_bytes(b'x' * 99)
+            self.assertEqual(self.run_check()[0], [
+                f'Mod.ESP 1.0 lists the master {fx.MASTER}.esm at 100 bytes, MW_DATA holds '
+                'it at 99'])
+            (data / f'{fx.MASTER}.esm').unlink()
+            self.assertEqual(self.run_check()[0], [])
+        with patch.dict(os.environ, {'MW_DATA': ''}):
+            self.assertEqual(self.run_check()[0], [])
+
     def download(self) -> Path:
         """A download whose data folder holds the plugin and a mesh, with
         the readme in a Docs folder beside it."""

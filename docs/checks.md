@@ -1046,7 +1046,10 @@ has:
 - Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`,
   so does each other English file its `[files]` holds, such as a Lua
   catalog, and the README and the Nexus description name the pinned
-  version wherever they name the mod with one.
+  version wherever they name the mod with one. Each master the pinned
+  plugin's header lists is at the size its header records: another mod
+  layer's English mod at that layer's pin `size`, a base game file at its
+  size under MW_DATA (skipped when MW_DATA does not hold it).
 - Report: none.
 - Fix: place it with `just mod-fetch <layer> <file>`; a new version is
   pinned with `just mod-pin <layer> <file>` while the outgoing file is
@@ -1058,8 +1061,10 @@ has:
   version: type the pin's. Every reader keeps the checked records in
   `tmp/<layer>/mod-source-cache/`, named by the pin's, the dump's and the
   code's bytes; deleting the folder only costs the next load its time.
+  A master at another size: pin the layers of one release together, or
+  re-pin the master's layer to the version the plugin was built against.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791.
+- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791, TOOL-XXXX.
 
 ### `pack`
 

@@ -831,6 +831,8 @@ class Chain(ModLayer):
         self.converter.chmod(0o755)
         data = self.root / 'mw'
         self.master = write(data / f'{fx.MASTER}.esm', json.dumps(fx.english()))
+        # The headers record the stand-in masters' sizes, as `mod-source` checks.
+        fx.sized_masters(self.tree, data)
         self.env = {**os.environ, 'PATH': f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
                     'TES3CONV': str(self.converter), 'MW_DATA': str(data),
                     'STEPS': str(self.steps), 'PUBLISH': ''}

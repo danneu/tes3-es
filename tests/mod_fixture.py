@@ -211,6 +211,28 @@ def write_source(tree: layout.Tree, layer: str, records: list[Record],
     return path
 
 
+def sized_masters(tree: layout.Tree, data: Path) -> None:
+    """Rewrite each mod layer's source, in tree order, so its header records
+    each master at the size `mod-source` compares it with
+    (tools/checks/mod_source.py#master_sizes): another mod layer's pin
+    size, else the size of the file under `data`, the fixture's MW_DATA."""
+    owners = {str(item.mod).lower(): item.id for item in tree.mods()}
+    for item in tree.mods():
+        dump = mod_source.dump_path(tree, item.id, mod_source.pin_of(tree, item.id).sha256)
+        if not dump.is_file():
+            continue
+        records = json.loads(dump.read_text(encoding='utf-8'))
+        for master in records[0].get('masters') or []:
+            owner = owners.get(str(master[0]).lower())
+            path = data / str(master[0])
+            if owner is not None:
+                master[1] = mod_source.pin_of(tree, owner).size
+            elif path.is_file():
+                master[1] = path.stat().st_size
+        dump.unlink()
+        write_source(tree, item.id, records)
+
+
 def make(root: Path, records: list[Record] | None = None,
          core_files: dict[str, list[Record]] | None = None,
          store: list[Record] | None = None,

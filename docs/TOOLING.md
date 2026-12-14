@@ -3331,3 +3331,11 @@ Data run and the following core run execute the same tests twice.
 
 Rejected: Picking tests by imports misses commands launched by recipes
 and subprocesses. Ignoring source differences would lose input coverage.
+
+## TOOL-XXXX. `mod-source` checks the master sizes a pinned plugin records (2026-12-14)
+
+Rule: `mod-source` fails when a master the pinned plugin's header lists has another size than the file it names (`tools/checks/mod_source.py#master_sizes`): another mod layer's English mod by that layer's pin `size`, any other master by its file under MW_DATA. With no such file the master is skipped, since `align` and the build fail without the base game files. The line names the plugin, the master, both sizes and both versions.
+
+Why: re-pinning Tamriel_Data while Tamriel Rebuilt stayed on the release built against the old one failed no check.
+
+Rejected: a binary header reader (the fingerprint pass already parses the header from the dump); the pin's `Header` fingerprint (a digest, it holds no sizes); failing without MW_DATA (`mod-source` reads no base game file otherwise).

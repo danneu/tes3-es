@@ -488,23 +488,45 @@ def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
     return dump
 
 
-def pinned_dump(layout: Tree, layer: str) -> tuple[str, Path]:
-    """(the pinned file's name, where its dump goes), from the pin's
-    top-level keys alone: TOML puts them before any table, so the
-    `[records]` table, nearly all of a large pin, is not parsed. A head
-    that does not parse falls back to the whole pin (`pin_of`)."""
-    text = layout.path(layer, 'mod-source').read_text(encoding='utf-8')
-    head = re.split(r'^\s*\[', text, maxsplit=1, flags=re.M)[0]
+@dataclass(frozen=True)
+class PinHead:
+    """A pin's top-level keys that name the pinned file (`pin_head`)."""
+    file: str
+    version: str
+    sha256: str
+    size: int
+
+
+def pin_head(layout: Tree, layer: str) -> PinHead:
+    """The pin's top-level keys alone: TOML puts them before any table, so
+    the `[records]` table, nearly all of a large pin, is neither read nor
+    parsed. A head that does not parse falls back to the whole pin
+    (`pin_of`), which says what is wrong with it."""
+    lines: list[str] = []
+    with layout.path(layer, 'mod-source').open(encoding='utf-8') as handle:
+        for line in handle:
+            if line.lstrip().startswith('['):
+                break
+            lines.append(line)
     try:
-        data = tomllib.loads(head)
-        name, sha = data['file'], data['sha256']
-        if (isinstance(name, str) and isinstance(sha, str) and name and sha
-                and '/' not in name):  # a file name, as `read_pin` requires
-            return name, dump_path(layout, layer, sha)
+        data = tomllib.loads(''.join(lines))
+        head = PinHead(data['file'], data['version'], data['sha256'], data['size'])
+        if (all(isinstance(value, str) and value
+                for value in (head.file, head.version, head.sha256))
+                and type(head.size) is int
+                and '/' not in head.file):  # a file name, as `read_pin` requires
+            return head
     except (tomllib.TOMLDecodeError, KeyError):
         pass
     pin = pin_of(layout, layer)
-    return pin.file, dump_path(layout, layer, pin.sha256)
+    return PinHead(pin.file, pin.version, pin.sha256, pin.size)
+
+
+def pinned_dump(layout: Tree, layer: str) -> tuple[str, Path]:
+    """(the pinned file's name, where its dump goes), from the pin's head
+    alone (`pin_head`)."""
+    head = pin_head(layout, layer)
+    return head.file, dump_path(layout, layer, head.sha256)
 
 
 def dump_each(layout: Tree, layers: Iterable[str]) -> None:
@@ -834,11 +856,21 @@ def changes(pinned: dict[str, str], found: dict[str, str]) -> Changes:
                    changed=[k for k in pinned if k in found and pinned[k] != found[k]])
 
 
-def candidate(layout: Tree, layer: str, path: Path) -> tuple[str, dict[str, str]]:
-    """The sha256 of a file and its records' fingerprints, dumped beside
-    the source's dumps under its own sha256."""
+def candidate(layout: Tree, layer: str, path: Path) -> tuple[str, dict[str, str], Record | None]:
+    """The sha256 of a file, its records' fingerprints and its header
+    record (None when it has none), dumped beside the source's dumps under
+    its own sha256. The header is kept from the one pass that
+    fingerprints, so it costs no second read."""
     sha = file_sha(path)
-    return sha, fingerprints(dumped(layout, layer, path, sha))
+    head: list[Record] = []
+
+    def noting(records: Iterable[Record]) -> Iterator[Record]:
+        for rec in records:
+            if not head and rec.get('type') in ('Header', 'TES3'):
+                head.append(rec)
+            yield rec
+    found = fingerprints(noting(dumped(layout, layer, path, sha)))
+    return sha, found, head[0] if head else None
 
 
 # --- commands ----------------------------------------------------------------
@@ -925,7 +957,7 @@ def fetch(layout: Tree, layer: str, path: Path, readme: Path | None) -> int:
         print(f'fetch: {path} has sha256 {sha}, the pin {pin.sha256} '
               f'({pin.file} version {pin.version})', file=sys.stderr)
         try:
-            _sha, found = candidate(layout, layer, path)
+            _sha, found, _head = candidate(layout, layer, path)
             for line in changes(pin.records, found).lines():
                 print(f'fetch: {line}', file=sys.stderr)
         except SourceError as error:
