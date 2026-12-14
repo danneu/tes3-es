@@ -309,6 +309,12 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Completa una o dos @asignaciones# más y luego hablamos.'), [])
         self.assertEqual(rules('Pasó un día, y otro, o dos más.'), [])
         self.assertEqual(rules('Elige uno u otro o dos de ellos.'), [])
+        self.assertEqual(rules('OTRA NOCHE O DOS'), ['or-two'])
+        self.assertEqual(rules('Quédate otra noche o dos más.'), ['or-two'])
+        self.assertEqual(rules('completa otra @asignación# o dos antes de que piense'), ['or-two'])
+        # A choice between two things, not the calque.
+        self.assertEqual(rules('Trae otras pociones o dos pergaminos.'), [])
+        self.assertEqual(rules('Trae otra poción o dos pergaminos.'), [])
 
     def test_lake_and_river_before_a_name_are_lower_case(self) -> None:
         # DEC-0840: the generic word before a name that stands alone.

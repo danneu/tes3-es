@@ -75,9 +75,11 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   signed     "Firmado," before a line break: a Spanish signature line
              takes a colon ("Firmado:<BR>"), not the English comma of
              "Signed,". "Firmado, sellado y lacrado" runs on and passes.
-  or-two     "otro X o dos" or "otra X o dos": the English "another X or
-             two" word for word. Spanish says "una o dos X más". A link
-             marker on the noun counts as the noun.
+  or-two     "otro X o dos" or "otra X o dos", any case: the English
+             "another X or two" word for word. Spanish says "una o dos X
+             más". A link marker on the noun counts as the noun; a "dos"
+             before a plural of its own ("otra poción o dos pergaminos")
+             passes.
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -343,7 +345,12 @@ AH_QUESTION = re.compile(r'¿[Aa]h,')
 # `LINE_BREAK`).
 WORD_START = r'(?:\b|(?<=\\n))'
 SIGNED = re.compile(WORD_START + r'Firmado,[ \t]*(?=<\s*(?:br|p)\b|\r?\n|\\r\\n|\\n)', re.IGNORECASE)
-OR_TWO = re.compile(WORD_START + r'[Oo]tr[oa]s?\s+@?[^\W\d_]+#?\s+o\s+dos\b')
+# "dos" before a plural of its own ("otra poción o dos pergaminos") is a
+# choice between two things, not the calque; a word in -s that is no noun
+# ("o dos antes de", "o dos más") still follows the calque.
+NOT_PLURAL_NOUNS = r'(?:más|antes|después|pues|entonces|los|las|les|sus|mis|tus|nos|os|es)'
+OR_TWO = re.compile(WORD_START + r'otr[oa]\s+@?[^\W\d_]+#?\s+o\s+dos\b'
+                    r'(?!\s+(?!' + NOT_PLURAL_NOUNS + r'\b)[^\W\d_]+s\b)', re.IGNORECASE)
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
