@@ -58,8 +58,12 @@ sense (DEC-0850), and core's journals now mark a generic slave. Its
 follow-ups are in too: TR's "report" verb markers are stripped, the
 Daedric, precedent and Tamriel Data bounty rows are judged by sense, and
 a row that keeps en-accident only because no speaker can answer says so
-(linkmap reach). PfP's copies of the core entries G2 marked keep
-their old text; no check walks a game with PfP and TR together.
+(linkmap reach). Rule J also walks each mod layer's game with the
+layers it loads after (TOOL-XXXX), so PfP's journal copies carry the TR
+and Master Index markers G2 gave core, or a TR row says why not. Open: one `link` row
+counts every copy of an id, so PfP's IC17_Witch copies, which name the
+Asha-Ahhe Egg Mine whole, take an en-drop for "mine"; and spoken lines
+are not walked in that game.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
 Next: PO5 on the C11 build.

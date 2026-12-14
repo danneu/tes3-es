@@ -145,6 +145,13 @@ class LayoutTest(unittest.TestCase):
         # D2: a layer loads after what an ancestor loads after.
         self.assertEqual([item.id for item in tree.loads_after('fac')], ['pfp'])
         self.assertEqual([item.id for item in tree.loads_after('ee')], ['pfp', 'ed'])
+        # The game with what a layer loads after, in its install's order:
+        # `zz` is installed too, but neither layer loads after it.
+        self.assertEqual([item.id for item in tree.loaded_with('fac')],
+                         ['pfp', 'td', 'tr', 'fac'])
+        self.assertEqual([item.id for item in tree.loaded_with('eon')], ['pfp', 'ed', 'eon'])
+        self.assertEqual(tree.loaded_with('pfp'), [])
+        self.assertEqual(tree.loaded_with('zz'), [])
 
     def test_the_bundle_loads_the_layers_in_its_parents_folder_last(self) -> None:
         # The bundle's block lists a rider's line after every other layer's

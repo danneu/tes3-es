@@ -751,7 +751,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     keywords: dict[str, str] | None = None,
                     forms: dict[str, str] | None = None, under: bool = False,
                     placed: Placed | None = None,
-                    respell: bool = False) -> Tree:
+                    respell: bool = False, views: bool = True) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
@@ -768,7 +768,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     references (`placements`), which `Actors.can_say` reads on the Spanish
     side and `Actors.may_answer` on the English (`english_links`).
     `respell` says `keywords` may hold a translation layer's rows
-    (tools/links/topic_graph.py#scan_spanish_files)."""
+    (tools/links/topic_graph.py#scan_spanish_files). Without `views`, the
+    tree holds the journal entries alone (`Tree.journals`), for rule J."""
     en_journals: list[list[Record]] = []
     es_journals: list[list[Record]] = []
     tree = _scan_topics(aligned, src_dirs, en_paths, kept_journals(en_files, en_journals),
@@ -781,7 +782,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     owners = line_owners(lines, copies, twins)
     reused = reused_ids(lines)
 
-    for line in lines:
+    for line in lines if views else ():
         if not line.text:
             continue
         if game is not None:
@@ -2302,6 +2303,9 @@ class ModGame:
     # The INFO ids (engine_fold) whose text the layer writes itself
     # (`own_texts`): the lines whose dead markers are its findings.
     own_lines: set[str] = field(default_factory=set)
+    # The game with what the layer loads after (`with_orders`), when asked
+    # and the layer loads after another.
+    with_game: "WithGame | None" = None
 
 
 def own_texts(strings: Iterable[dict[str, object]]) -> set[str]:
@@ -2387,11 +2391,13 @@ def merged(*orders: list["merge.File"]) -> list["merge.State"]:
     return out
 
 
-def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
+def mod_game(layer: str, answers: bool = False, strict: bool = True,
+             loaded_with: bool = False) -> ModGame:
     """The inputs of `learnable` and `check` for a mod layer (`ModGame`),
     and who answers each topic (`draft_files`) when `answers`. Not
     `strict`, a drop row naming no parent link row is passed over
-    (`layer_rows`)."""
+    (`layer_rows`). With `loaded_with`, also the game with what the layer
+    loads after (`WithGame`), its merge sharing the masters'."""
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
@@ -2402,17 +2408,29 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
     mod = plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
     placed = generate.read_placed(layout, layer, world=False)
-    orders = [maps.english_files + [mod],
-              maps.english_files + maps.parent_files
-              + [plugin_file(name, generate.read_built(layout, layer, world=False))]]
+    built = plugin_file(name, generate.read_built(layout, layer, world=False))
+    orders = [maps.english_files + [mod], maps.english_files + maps.parent_files + [built]]
     waiting = draft_files(layer, maps, placed) if answers else None
-    states = merged(*orders, *([waiting] if waiting is not None else []))
+    others = with_orders(layer, maps, mod, built) if loaded_with else None
+    states = merged(*orders, *([waiting] if waiting is not None else []),
+                    *(others[1] if others is not None else []))
     english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
     rows, _own = layer_manifest(layer, parent, strings, placed, strict)
     twins = ancestry_twins(layer, strings)
-    es = game_records(spanish, [maps.english_state.topics[t].record
-                                for t in sorted(maps.erased_topics)])
+    erased = [maps.english_state.topics[t].record for t in sorted(maps.erased_topics)]
+    es = game_records(spanish, erased)
+    with_game = None
+    if others is not None:
+        chain = others[0]
+        with_game = WithGame([item.id for item in chain if item.id not in
+                              {a.id for a in layout.ancestry(layer)}],
+                             [game_records(states[-2])], [game_records(states[-1], erased)],
+                             chain_registry(maps, chain), Manifest(chain_rows(chain, strings,
+                                                                              placed)),
+                             chain_keywords(chain, layout),
+                             {k: v for item in chain
+                              for k, v in phrase_forms.forms(item.id).items()})
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
                    str(layout.aligned(maps.translation)),
@@ -2422,7 +2440,105 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
                    twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
                    markup.keywords(layer, layout), phrase_forms.forms(layer),
-                   rows.orphans, own_texts(strings))
+                   rows.orphans, own_texts(strings), with_game)
+
+
+@dataclass
+class WithGame:
+    """The game a player of a mod layer loads with every layer it loads
+    after (tools/layout.py#Tree.loaded_with): their records among the
+    chain's in load order, so each journal entry is the last layer's copy.
+    `others` are the layers outside the chain; the rest as `ModGame` has
+    them, each read along that game's layers."""
+    others: list[str]
+    en_files: list[list[Record]]
+    es_files: list[list[Record]]
+    registry: "Registry"
+    manifest: Manifest
+    keywords: dict[str, str]
+    forms: dict[str, str]
+
+
+def with_orders(layer: str, maps: "Maps", mod: "merge.File", built: "merge.File"
+                ) -> tuple[list[Any], list[list["merge.File"]]] | None:
+    """The mod layers of the layer's game with what it loads after
+    (`loaded_with`), and that game's English and Spanish content lists: the
+    masters, each layer's English mod, then the translation's plugins and
+    each layer's plugin, every list in load order, as `mod_game` orders
+    the chain's own game. A layer outside the chain loads as it ships.
+    None when the layer loads after no other."""
+    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
+    from tools.mods import generate, merge, overlay  # noqa: E402
+    layout = layout_tree()
+    chain = layout.loaded_with(layer)
+    if not chain:
+        return None
+    names = {merge.fold(str(n)) for item in layout.ancestry(layer) for n in (item.mod, item.overlay)
+             if n is not None}
+    by_name = {merge.fold(f.name): f for f in maps.english_files + maps.parent_files}
+    masters = [f for f in maps.english_files if merge.fold(f.name) not in names]
+    plugins = [f for f in maps.parent_files if merge.fold(f.name) not in names]
+    english: list[merge.File] = []
+    spanish: list[merge.File] = []
+    for item in chain:
+        assert item.mod is not None and item.overlay is not None
+        if item.id == layer:
+            english.append(mod)
+            spanish.append(built)
+        elif merge.fold(item.overlay) in by_name:
+            english.append(by_name[merge.fold(item.mod)])
+            spanish.append(by_name[merge.fold(item.overlay)])
+        else:
+            english.append(overlay.english_file(layout, item.id, world=False)[0])
+            shipped = generate.read_shipped(layout, item.id)
+            spanish.append(merge.File(item.overlay, header_masters(shipped),
+                                      [r for r in shipped
+                                       if r.get("type") not in ("Header", "TES3")]))
+    # As in the chain's own game, the layer's English mod is under its
+    # plugin in the English game alone.
+    return chain, [masters + english, masters + english[:-1] + plugins + spanish]
+
+
+def chain_registry(maps: "Maps", chain: list[Any]) -> "Registry":
+    """`ancestry_registry` along a `loaded_with` chain: the translation's
+    `topics.tsv`, then each layer's, in load order."""
+    from tools.links.topics import Registry, read_registry  # noqa: E402
+    layout = layout_tree()
+    rows = [row for item in layout.ancestry(maps.translation)
+            for row in read_registry(layout.place(item.id, "topics")).rows]
+    rows += [row for item in chain for row in read_registry(layout.place(item.id, "topics")).rows]
+    return Registry(rows, maps.registry.path)
+
+
+def chain_keywords(chain: list[Any], layout: Any) -> dict[str, str]:
+    """`markup.keywords` along a `loaded_with` chain: the translation's
+    rows, then each layer's, the first row of a key winning."""
+    out = markup.keywords(layout.translation(chain[0].id), layout)
+    for item in chain:
+        for key, value in markup.rows(item.id, layout):
+            out.setdefault(key, value)
+    return out
+
+
+def chain_rows(chain: list[Any], strings: Iterable[dict[str, object]],
+               placed: Iterable[Record]) -> list[Row]:
+    """The manifest rows of a `loaded_with` game: the translation's file,
+    then each layer's rows over the ones before it as its build reads them
+    (`layer_rows`), the last layer's from its `strings` and `placed`. A
+    drop naming no row before it holds nothing (strict=False): the chain's
+    own check judges it."""
+    from tools.mods import generate  # noqa: E402
+    layout = layout_tree()
+    rows = read_map(default_map(layout.translation(chain[0].id)))
+    for item in chain:
+        own = str(layout.place(item.id, "links"))
+        last = item is chain[-1]
+        moves = text_moves(strings if last else generate.read_strings(layout, item.id),
+                           placed if last else generate.read_placed(layout, item.id,
+                                                                    world=False))
+        layered = layer_rows(rows, read_map(own, layered=True), moves, own, strict=False)
+        rows = layered.parent + layered.own
+    return rows
 
 
 @dataclass
@@ -2506,10 +2622,11 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
-def mod_tree(layer: str) -> tuple[Tree, ModGame]:
+def mod_tree(layer: str, loaded_with: bool = False) -> tuple[Tree, ModGame]:
     """A speaking mod layer's game (`mod_game`) and its spoken lines, each
-    with the English the English game with the mod gives it."""
-    game = mod_game(layer, answers=True, strict=False)
+    with the English the English game with the mod gives it; `loaded_with`
+    as `mod_game` takes it."""
+    game = mod_game(layer, answers=True, strict=False, loaded_with=loaded_with)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
@@ -2546,7 +2663,7 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return ([Problem("stale", None, r.topic, "", "", r) for r in rows],
                 Manifest(rows), rows)
-    tree, game = mod_tree(layer)
+    tree, game = mod_tree(layer, loaded_with=True)
     own = {id(row) for row in game.own}
     repeats = {id(row) for row in game.repeats}
     manifest = game.manifest
@@ -2563,11 +2680,53 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
              or p.problem not in PRUNED and p.problem != DEAD
              or id(p.row) in own and id(p.row) not in repeats
              or text_fault(p, manifest, Below())]
+    if game.with_game is not None:
+        found = with_findings(layer, game, found, manifest)
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, "", "repeats the parent's row", row)
               for row in game.repeats]
     found += [Problem("stale", None, row.topic, "", ORPHAN, row) for row in game.orphans]
     return found, manifest, game.own + game.orphans
+
+
+def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Manifest
+                  ) -> list[Problem]:
+    """`found` with rule J over the game with what the layer loads after
+    (`WithGame`), where each journal entry is the last layer's copy: a
+    copy that drops a marker the chain's entry carries for this layer's
+    topic fails here though it passes in its own layer's game. Its
+    problems the chain's own game does not report join `found`, named by
+    that game. A row that game uses is in use: no stale or unreachable
+    finding, and the games above read it as needed (`Below`)."""
+    assert game.with_game is not None
+    other = game.with_game
+    # Rule J reads topics, responses and journal entries, never a speaker:
+    # the dialogue records alone make that model at a fraction of the cost.
+    dialogue = ("Dialogue", "DialogueInfo")
+    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths,
+                           [[r for r in f if r.get("type") in dialogue] for f in other.en_files],
+                           [[r for r in f if r.get("type") in dialogue] for f in other.es_files],
+                           other.registry, keywords=other.keywords, forms=other.forms,
+                           respell=True, views=False)
+
+    def key(p: Problem) -> tuple[str, ...]:
+        line = p.view.line if p.view is not None else None
+        return (p.problem, engine_fold(p.topic),
+                *((engine_fold(line.id), engine_fold(line.topic), line.text) if line else ()))
+
+    shown = {key(p) for p in found}
+    where = f"in the game with {', '.join(other.others)}: "
+    extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
+                     p.found)
+             for p in check_journals(tree, other.manifest) if key(p) not in shown]
+    used = needed(other.manifest)
+    for row in manifest.rows:
+        if row_key(row) in used:
+            manifest.use(row)
+            if row.kind == LINK:
+                manifest.reached.add(id(row))
+    return [p for p in found if not (p.problem in PRUNED and p.row is not None
+                                     and row_key(p.row) in used)] + extra
 
 
 # Why a drop row naming no parent link row is stale (`mod_problems`).

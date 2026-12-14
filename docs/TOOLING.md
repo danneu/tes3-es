@@ -3245,3 +3245,11 @@ matched words, possible links or journal comparisons.
 
 Rejected: Sharing the line check's entire model. Its Spanish actor list
 for core includes inherited actors, which would change the inputs.
+
+## TOOL-XXXX. `linkmap` rule J also walks a mod layer's game with what it loads after (2026-12-14, extends TOOL-0847)
+
+Rule: a speaking mod layer that loads after others (`[mod] after`) also has its check walk the game a player of all of them loads (`tools/layout.py#Tree.loaded_with`), in install order, so each journal entry is the last layer's copy. Rule J runs there over that game's rows (`tools/links/linkmap.py#with_findings`); a finding its own game lacks names that game, and a row it uses is in use. Its `linkmap` and `linkmap-below` jobs wait for those layers' source checks and builds (`tools/checks/runner.py#after_of`).
+
+Why: PfP's copies of core journal entries replace core's in a game with PfP and the TR set, and lost the TR markers G2 gave core. No check walked that game.
+
+Rejected: a hard-coded PfP + TR game (the `after` lists already declare each overlap); spoken lines there (a second full model per layer).

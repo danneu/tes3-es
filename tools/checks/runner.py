@@ -374,7 +374,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     (tools/layout.py#Tree.installed) and of the bundle's layers after its
     set, whose records they read, its
     `load-order` also for the errata build. A `linkmap` waits for the
-    `linkmap` of each mod layer below its layer (`linkmaps_below`), and a
+    `linkmap` of each mod layer below its layer (`linkmaps_below`); a mod
+    layer's `linkmap` or `LINKMAP_BELOW` also for the source check and
+    build of each layer its game with what it loads after holds
+    (tools/layout.py#Tree.loaded_with); and a
     `phrase-forms` for every mod layer's source check. On a mod parent,
     the layer's source check and build also wait for the
     parent's build, whose records the build reads, and its pack for the
@@ -460,6 +463,14 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                 wanted += (errata_build,)
     if base == LINKMAP:
         wanted += linkmaps_below(layer, active)
+    if base in (LINKMAP, LINKMAP_BELOW):
+        layout = tree()
+        if sep and layer in layout.layers and layout.layer(layer).mod is not None:
+            # Its game with what it loads after reads those layers' dumps
+            # and builds (tools/links/linkmap.py#with_orders).
+            own = {item.id for item in layout.ancestry(layer)}
+            wanted += tuple(f'{item.id}{SEP}{job}' for item in layout.loaded_with(layer)
+                            if item.id not in own for job in ('mod-source', 'build'))
     if base == PHRASE_FORMS:
         # It reads the `.mrk` rows of each layer of a supported order, a mod
         # layer's from its English dump (tools/links/phrase_forms.py#defined_topics).

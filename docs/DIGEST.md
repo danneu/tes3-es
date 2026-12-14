@@ -214,6 +214,7 @@ cites.
 - A mod twin also reads its male line's English cell, so two English lines sharing a text do not leave it cell-blind. (TOOL-0826)
 - A marker that links in no game showing its text fails `linkmap check`; one a game below links, one naming no topic, one under a `link` row and one on a line no modelled actor says pass. Each layer's `links-baseline.tsv` holds the existing ones. (TOOL-0830)
 - A journal entry marks what its English entry links: per topic no more markers than the English links, prefixes included, and no fewer than its whole-word links; a noted `link` or `en-*` row of the entry is the exception, and no `*` row applies. (TOOL-0847)
+- A speaking mod layer's `linkmap` also holds rule J over its game with the layers it loads after (`[mod] after`), each journal entry the last layer's copy; a row used there is in use. (TOOL-XXXX)
 - A Topic response never marks its own topic; `linkmap` reports such a marker `undeclared`, and no row declares it. (TOOL-0848)
 - A child's `link` row naming a reused id's dialogue declares its topic for that dialogue's line alone, in `phrase-forms` and batch apply as in `linkmap`. (TOOL-0849)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)

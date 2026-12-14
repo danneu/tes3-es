@@ -1846,6 +1846,64 @@ class LinkCheckTests(Fixture):
         self.assertEqual([(r.kind, r.id) for r in linkmap.read_map(path, layered=True)],
                          [('link', 'k2')])
 
+    def journal_with(self, es_pp: str) -> list[str]:
+        """Core's journal entry j1 marks the mod's topic "maldito"
+        (DEC-0814), under the mod's link row. The layer `pp`, which the mod
+        loads after, rewrites j1's English and writes its own Spanish:
+        `es_pp`. The mod's check, over its game with pp
+        (tools/links/linkmap.py#with_findings)."""
+        def entry(text: str) -> list[Record]:
+            return [{**fx.topic('MS_Quest'), 'dialogue_type': 'Journal'},
+                    fx.info('j1', '', text, data={'dialogue_type': 'Journal', 'disposition': 0,
+                                                  'speaker_rank': -1, 'speaker_sex': 'Any',
+                                                  'player_rank': -1})]
+        records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
+        core_files = fx.core()
+        core_files['04_Dialogue/0003_MS_Quest.json'] = entry('Se fue el @maldito#.')
+        store = [fx.header_own(records),
+                 fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.',
+                        _topic='kept'),
+                 fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'},
+                        text='Los malditos.', _topic='maldito')]
+        self.make(records=records, core_files=core_files, store=store, plain_links=True,
+                  after=['pp'], extra=[Declared('pp', 'core', mod='P.esm')])
+        english = fx.english() + entry('The cursed one left.')
+        write(self.tree.english(fx.MASTER), json.dumps(
+            english + [fx.SCOUT, fx.interior('Barracks', ['bob', 'scout'])]))
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tmaldito\t\n')
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        write(self.tree.place('core', 'links'), self.HEADER)
+        write(self.tree.place('ed', 'links'),
+              self.HEADER + 'link\tj1\t\tmaldito\t\tcore marks it (DEC-0814)\n')
+        pp = [fx.header([[f'{fx.MASTER}.esm', 100]], author='Pat', description='A patch.'),
+              *entry('The cursed one left!')]
+        fx.write_source(self.tree, 'pp', pp)
+        fx.write_store(self.tree, 'pp', [
+            fx.header_own(pp),
+            fx.own('DialogueInfo', 'j1', {'text': 'The cursed one left!'}, text=es_pp,
+                   _topic='MS_Quest')], topics={'MS_Quest': 'Journal'})
+        write(self.tree.place('pp', 'leeme'), 'Parche @VERSION@\n')
+        made = generate.Generator(self.tree, 'pp').run()
+        write(generate.built_json(self.tree, 'pp'), json.dumps(made.records, ensure_ascii=False))
+        fx.write_shipped(self.tree, 'pp', made.records)
+        write(generate.strings_report(self.tree, 'pp'), generate.strings_text(made.strings))
+        self.write_built(self.generate())
+        problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
+        return [problem.message() for problem in problems]
+
+    def test_a_journal_copy_of_a_layer_loaded_before_owes_the_mod_s_topic(self) -> None:
+        """In the mod's own game j1 is core's and marks "maldito"; with pp
+        loaded, pp's copy is the entry the player reads, and its English
+        still links "cursed" (tools/layout.py#Tree.loaded_with)."""
+        self.assertEqual(self.journal_with('Se fue el maldito.'), [
+            'linkmap: not-carried j1 cursed -- in the game with pp: journal MS_Quest: 1 '
+            'whole-word English links of it, 0 markers of Spanish maldito: mark them, or '
+            'excuse it with a noted en-drop or en-accident row'])
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!'), [])
+
     def test_a_mod_that_changes_no_dialogue_or_speaker_has_only_stale_rows(self) -> None:
         """Its game's links are the parent's, which the parent's run judges
         (tools/links/linkmap.py#speaks)."""
@@ -3104,6 +3162,23 @@ class RunnerTests(Fixture):
         for other in ('ed:linkmap', 'td:linkmap', 'linkmap'):
             self.assertNotIn(other, runner.after_of('td:linkmap', active))
         self.assertFalse({'td:linkmap', 'linkmap'} & set(runner.after_of('tr:linkmap', active)))
+
+    def test_a_linkmap_waits_for_what_its_game_with_the_layers_it_loads_after_reads(
+            self) -> None:
+        # TOOL-XXXX: TD's set loads after `pp`; its games with pp read pp's
+        # dump and build (tools/links/linkmap.py#with_orders).
+        self.make(extra=[Declared('pp', parent='core', mod='P.esm'),
+                         Declared('td', parent='core', mod='T.esm', bundle=False,
+                                  after=['pp']),
+                         Declared('tr', parent='td', mod='R.esm')])
+        active = runner.commands_for('td')
+        for job in ('td:linkmap', 'tr:linkmap'):
+            self.assertLessEqual({'pp:mod-source', 'pp:build'},
+                                 set(runner.after_of(job, active)), job)
+        self.assertFalse({'pp:mod-source', 'pp:build'}
+                         & set(runner.after_of('ed:linkmap', runner.commands_for('core'))))
+        core = runner.commands_for('core')
+        self.assertIn('pp:build', runner.after_of('tr:linkmap-below', core))
 
     def test_a_root_run_writes_each_game_outside_its_set_for_its_linkmap(self) -> None:
         # TOOL-0836: core's linkmap read TR's games one after another when

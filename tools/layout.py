@@ -889,6 +889,25 @@ class Tree:
                 todo += self.layers[item].after
         return [layer for layer in self.ordered() if layer.id in wanted]
 
+    def loaded_with(self, name: str | None = None) -> list[Layer]:
+        """The mod layers of the game a player of the mod layer `name` loads
+        with every layer it loads after (`loads_after`): those, their mod
+        ancestors and the layer's own chain, in its install's order
+        (`installed`). Empty when it loads after none, so its chain is its
+        one game."""
+        others = self.loads_after(name)
+        if not others:
+            return []
+        wanted = {item.id for other in others + [self.layer(name)]
+                  for item in self.ancestry(other.id) if item.mod is not None}
+        out = [item for item in self.installed(name) if item.id in wanted]
+        if len(out) != len(wanted):
+            missing = sorted(wanted - {item.id for item in out})
+            raise LayoutError(f'layer {self.layer(name).id}: its install does not load '
+                              f'{", ".join(missing)}, which its game with what it loads '
+                              'after holds')
+        return out
+
     def descendants(self, name: str | None = None) -> list[Layer]:
         """Every layer below `name`, in tree order."""
         top = self.layer(name).id
