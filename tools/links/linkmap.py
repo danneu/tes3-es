@@ -2696,8 +2696,11 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     copy that drops a marker the chain's entry carries for this layer's
     topic fails here though it passes in its own layer's game. Its
     problems the chain's own game does not report join `found`, named by
-    that game. A row that game uses is in use: no stale or unreachable
-    finding, and the games above read it as needed (`Below`)."""
+    that game. A row of the chain that game uses is in use: no stale or
+    unreachable finding, and the games above read it as needed (`Below`).
+    A row of a layer outside the chain is judged by that layer's own game
+    alone, where a row only this game needs is stale: such a row belongs
+    in this layer's file, as a child's row does under DEC-0814."""
     assert game.with_game is not None
     other = game.with_game
     # Rule J reads topics, responses and journal entries, never a speaker:
