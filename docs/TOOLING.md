@@ -3165,7 +3165,7 @@ Why: test comments kept four-X placeholders and a cite of a deleted entry after 
 
 Rejected: reading tests whole (their fixtures cite dead and old tokens on purpose); `digest` (it reads only the logs and the digest); failing old spellings in test comments (about 80, the rename's job).
 
-## TOOL-XXXX. Each part says whether the player sees it, and `just changed` lists every shown one (2026-12-14, extends TOOL-0549)
+## TOOL-0858. Each part says whether the player sees it, and `just changed` lists every shown one (2026-12-14, extends TOOL-0549)
 
 Rule: every part in `tools/layout.py#PARTS` declares `shown`: `Shown(form)`, or `Unlisted(why)` when the player never sees its text or another part lists it. A part without one fails at import. `tools/edit/changed.py` lists every shown part through its `FORMS` reader: an l10n key's value, a table row that is no comment, a script or player note line. It stops (exit 2) on a form with no reader.
 
