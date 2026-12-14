@@ -278,6 +278,27 @@ REACH = textwrap.dedent('''
 ''')
 
 
+class NoTraceHoldsTheCacheTests(unittest.TestCase):
+    """Both recorders leave out a tree's cache folder and its entries, as
+    this module names them (`align_cache.is_cache`), and nothing else."""
+
+    def test_the_folder_and_its_entries_of_any_tree_and_only_those(self) -> None:
+        from tools.checks import trace
+        self.assertEqual(align_cache.TMP, layout.TMP)
+        name = f'{"0" * 64}.entry'
+        for root in (str(ROOT), '/elsewhere/tree'):
+            folder = str(align_cache.folder(Path(root)))
+            for path in (folder, folder + '/', f'{folder}/{name}', f'{folder}/.{name}.12.tmp'):
+                with self.subTest(path):
+                    self.assertTrue(align_cache.is_cache(path))
+                    self.assertTrue(trace.ignored(path))
+            for path in (f'{folder}/sub/{name}', f'{folder}x/{name}', f'{folder}/justfile',
+                         f'{root}/align-cache/{name}', f'{root}/tmp/en/align-cache/{name}'):
+                with self.subTest(path):
+                    self.assertFalse(align_cache.is_cache(path))
+                    self.assertFalse(trace.ignored(path))
+
+
 class GuardTests(unittest.TestCase):
     """PO12 (D15): the guard sees each reach in a process with no recorder,
     with the build recorder alone and with both recorders."""

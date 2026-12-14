@@ -55,6 +55,7 @@ import zipfile
 
 from tools.build import products
 from tools.layout import Tree, tree
+from tools.mods import source_cache
 
 Record = dict[str, Any]
 
@@ -644,20 +645,16 @@ def checked(pin: Pin, dump: Path, text: bytes | mmap.mmap, world: bool) -> list[
 # Every check of a large mod's layer loads its source, and the check takes
 # far longer than the reading: parsing the dump and fingerprinting each
 # record against the pin. So once a load has checked the records, it keeps
-# them, and the pin, as marshal files in the layer's `KEPT` folder, one
-# whole and one without the `WORLD_FIELDS` (lean), named by their keys
-# (`kept_keys`): the sha256 of the pin's bytes, of the dump's bytes and of
-# this module's code. A later load reads the pin and hashes the dump and
-# the source file as before, all traced as before, and takes an entry only
-# when all three keys match; any change to one is another name, never a
-# stale hit. No trace records a path in the folder
-# (tools/checks/trace.py#KEPT_PART): an entry is a function of inputs
-# the process reads and records itself.
+# them, and the pin, as marshal files in the layer's cache folder
+# (tools/mods/source_cache.py), one whole and one without the
+# `WORLD_FIELDS` (lean), named by their keys (`kept_keys`): the sha256 of
+# the pin's bytes, of the dump's bytes and of the code. A later load reads
+# the pin and hashes the dump and the source file as before, all traced as
+# before, and takes an entry only when all three keys match; any change to
+# one is another name, never a stale hit. No trace records a path in the
+# folder (tools/mods/source_cache.py#is_cache): an entry is a function of
+# inputs the process reads and records itself.
 
-KEPT = 'mod-source-cache'
-# The entries kept per layer: the whole and the lean one of the current
-# keys and of the ones before.
-KEPT_ENTRIES = 4
 # The form of an entry; a new form is a new name.
 KEPT_FORMAT = 1
 # The code stamp of this process, once taken: a 1-tuple, None inside when
@@ -666,14 +663,16 @@ _STAMP: list[str | None] = []
 
 
 def code_stamp() -> str | None:
-    """The sha256 of this entry form, the Python install and this module's
-    source as the process imported it; None when that cannot be shown
+    """The sha256 of this entry form, the Python install and the source of
+    this module and of the cache folder's writer as the process imported
+    them; None when that cannot be shown
     (tools/tree/align_cache.py#module_digest), and then nothing is kept."""
     if not _STAMP:
         from tools.tree import align_cache
         try:
             parts = [KEPT_FORMAT, sys.version, os.path.realpath(sys.prefix), marshal.version,
-                     align_cache.module_digest(os.path.abspath(__file__))]
+                     align_cache.module_digest(os.path.abspath(__file__)),
+                     align_cache.module_digest(os.path.abspath(source_cache.__file__))]
         except align_cache.Off:
             _STAMP.append(None)
         else:
@@ -692,7 +691,7 @@ def kept_keys(raw: bytes, digest: str, world: bool) -> list[str] | None:
 
 def kept_path(layout: Tree, name: str, keys: list[str]) -> Path:
     named = hashlib.sha256(json.dumps(keys).encode()).hexdigest()[:32]
-    return layout.tmp(name) / KEPT / f'{named}.marshal'
+    return layout.tmp(name) / source_cache.FOLDER / f'{named}.marshal'
 
 
 def pinned_sha(raw: bytes) -> str | None:
@@ -758,9 +757,9 @@ def keep_source(layout: Tree, name: str, raw: bytes, digest: str, pin: Pin,
     """Keep the checked records of the pin whose bytes are `raw` and the
     dump whose sha256 is `digest`: whole and lean from a whole read, lean
     alone from a lean one, whose records were stripped as they were checked
-    so it never holds the whole dump; and drop the oldest entries past
-    `KEPT_ENTRIES`. A failure keeps nothing more, since the cache only
-    saves time; `records` are not changed."""
+    so it never holds the whole dump; and drop the oldest entries
+    (tools/mods/source_cache.py#prune). A failure keeps nothing more, since
+    the cache only saves time; `records` are not changed."""
     held = (pin.file, pin.page, pin.version, pin.sha256, pin.size, pin.readme,
             pin.records, pin.files)
     for whole in (True, False) if world else (False,):
@@ -768,32 +767,8 @@ def keep_source(layout: Tree, name: str, raw: bytes, digest: str, pin: Pin,
         if keys is None:
             return
         rows = records if whole else [lean(rec) for rec in records]
-        write_kept(kept_path(layout, name, keys), marshal.dumps((keys, held, rows)))
-    try:
-        entries = sorted((layout.tmp(name) / KEPT).glob('*.marshal'),
-                         key=lambda p: p.stat().st_mtime, reverse=True)
-        for old in entries[KEPT_ENTRIES:]:
-            old.unlink(missing_ok=True)
-    except OSError:
-        pass
-
-
-def write_kept(path: Path, body: bytes) -> None:
-    """Write one entry whole, by rename, its first line the sha256 of the
-    rest (`kept_source` refuses an entry damaged since); a failure leaves
-    the folder as it was."""
-    temporary = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with temporary.open('wb') as handle:
-            handle.write(hashlib.sha256(body).hexdigest().encode('ascii') + b'\n')
-            handle.write(body)
-        os.replace(temporary, path)
-    except OSError:
-        try:
-            temporary.unlink(missing_ok=True)
-        except OSError:
-            pass
+        source_cache.write(kept_path(layout, name, keys), marshal.dumps((keys, held, rows)))
+    source_cache.prune(layout.tmp(name) / source_cache.FOLDER)
 
 
 # The sources a `held` block has loaded, by layer.

@@ -61,13 +61,13 @@ import importlib.util
 import json
 import os
 import pathlib
-import re
 import stat
 import sys
 import time
 from typing import Any
 
-from tools.tree import english
+from tools.mods import source_cache
+from tools.tree import align_cache, english
 
 # The folder the runner gives a check job; unset, nothing is recorded.
 ENV = 'TES3ES_TRACE'
@@ -76,27 +76,14 @@ BUILD_ENV = 'TES3ES_BUILD_TRACE'
 
 # Open flags that make an `os.open` a write.
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
-# Paths that never enter a trace: Python's byte code (a read of it is
-# placed by `Recorder.tables`) and the read-only, content-addressed nix
-# store (a store path changes when its content does, and the paths a
-# check depends on reach the key through the environment and the
-# runner's fingerprint).
+# Paths that never enter a trace, besides the caches their modules name
+# (`ignored`): Python's byte code (a read of it is placed by
+# `Recorder.tables`) and the read-only, content-addressed nix store (a
+# store path changes when its content does, and the paths a check depends
+# on reach the key through the environment and the runner's fingerprint).
+# No module of this repository writes either, so this module names them.
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
 IGNORED_PREFIXES = ('/dev/', '/nix/store/')
-# The alignment's cache (tools/tree/align_cache.py): an entry is a function
-# of its key, whose inputs the process reads and records itself, so no
-# record or check key holds the folder, an entry, or a probe of one.
-CACHE_PART = '/tmp/align-cache'
-# A mod layer's checked source records (tools/mods/source.py#kept_source),
-# kept under the layer's tmp folder: an entry is a function of the pin,
-# the dump and the code, which the process reads and records itself, so
-# no record or check key holds the folder, an entry, or a probe of one.
-# Only that folder of a layer's tmp folder in this checkout (in a check
-# snapshot, the snapshot's): the same name anywhere else, a checkout's own
-# folder say, is traced as ever.
-KEPT_PART = '/mod-source-cache'
-KEPT_FOLDER = re.compile(re.escape(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))))) + r'/tmp/[^/]+/mod-source-cache(?:/|$)')
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 # 'made' holds the directories made, 'imported' the folders only the import
@@ -190,13 +177,12 @@ def probe_now(path: str, how: str) -> str:
 
 
 def ignored(path: str) -> bool:
-    """Whether no trace holds `path`: the paths above, and a dump's parse
-    cache, which its module names (tools/tree/english.py#is_cache)."""
+    """Whether no trace holds `path`: the paths above, and each cache whose
+    entries add no input, as the module that writes it names it (its
+    `is_cache`, tools/tree/english.py#is_cache for one)."""
     return (path.startswith(IGNORED_PREFIXES) or any(p in path for p in IGNORED_PARTS)
-            or path.endswith('.pyc') or path.endswith(CACHE_PART)
-            or CACHE_PART + '/' in path
-            or (KEPT_PART in path and KEPT_FOLDER.match(path) is not None)
-            or english.is_cache(path))
+            or path.endswith('.pyc') or english.is_cache(path)
+            or align_cache.is_cache(path) or source_cache.is_cache(path))
 
 
 def import_stem(name: str) -> str:

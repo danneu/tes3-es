@@ -32,32 +32,38 @@ declares. Equal keys mean equal products, because:
   computation that did any of the rest stores no entry: something outside
   the key could have shaped its products.
 
-No record or check key holds a path in the folder
-(tools/checks/trace.py#CACHE_PART): an entry adds no input to the inputs
-the process read and recorded itself. So a lookup, a miss or another
+No record or check key holds the folder or an entry in it (`is_cache`,
+tools/checks/trace.py#ignored): an entry adds no input to the inputs the
+process read and recorded itself. So a lookup, a miss or another
 process's fill never stales a mod, and an entry published during a chain
 is as good as an older one. An entry is written whole, by rename, and
 never changed; pruning keeps the newest `KEEP`. A missing, broken or
-foreign entry is a miss, and so is one that is not whole (`lookup`).
+foreign entry is a miss, and so is one that is not whole (`lookup`). The
+tracer imports this module before its hook goes in, so the module imports
+only the light `tools.repo` of this repository at its top.
 """
 from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass
 import hashlib
 import json
 import marshal
 import os
 from pathlib import Path
+import re
 import sys
-from typing import Any
+from typing import Any, NamedTuple
 
 import tools
-from tools.layout import TMP
 from tools.repo import ROOT
 
 FOLDER = 'align-cache'
+# A tree's tmp folder, by its name in the tree root (tools/layout.py#TMP).
+TMP = 'tmp'
+# The names of the cache's files: an entry (`entry_path`) and its
+# temporary (`store`).
+ENTRY = re.compile(r'\.?[0-9a-f]{64}\.entry(?:\.\d+\.tmp)?')
 # The newest entries pruning keeps; each holds about 31 MB of products.
 KEEP = 4
 # The form of a key and an entry; a new form is a new name.
@@ -74,8 +80,7 @@ class Off(Exception):
     """Why this process may not use the cache."""
 
 
-@dataclass
-class Entry:
+class Entry(NamedTuple):
     """The products' bytes by name, and the counts the run reports."""
     products: list[tuple[str, bytes]]
     summary: tuple[int, ...]
@@ -83,6 +88,21 @@ class Entry:
 
 def folder(root: Path) -> Path:
     return root / TMP / FOLDER
+
+
+def is_cache(path: str) -> bool:
+    """Whether `path`, absolute and normalized (a trailing separator
+    allowed), is a tree's cache folder (`folder`) or a file of the cache in
+    one (`ENTRY`). A tree may sit anywhere (a test's does), so any root's
+    counts; any other name there (a checkout's own, say) is no cache."""
+    if FOLDER not in path:
+        return False
+    parent, name = os.path.split(path.rstrip(os.sep))
+    if name == FOLDER:
+        return os.path.basename(parent) == TMP
+    parent, folder_name = os.path.split(parent)
+    return (folder_name == FOLDER and os.path.basename(parent) == TMP
+            and ENTRY.fullmatch(name) is not None)
 
 
 def signature(st: os.stat_result) -> tuple[int, int, int, int]:

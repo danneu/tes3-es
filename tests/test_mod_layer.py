@@ -30,7 +30,7 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, 
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
 from tools.mods import (batch, catalogs, generate, merge, overrides, pack,
-                        source as mod_source_lib, store as mod_store)
+                        source as mod_source_lib, source_cache, store as mod_store)
 from tools.mods.renames import Maps
 from tools.terms import glossary
 from tools.repo import ROOT
@@ -2084,14 +2084,14 @@ class KeptSourceTests(Fixture):
         self.make(records=self.records)
 
     def entries(self) -> list[Path]:
-        return sorted((self.tree.tmp('ed') / mod_source_lib.KEPT).glob('*.marshal'))
+        return sorted((self.tree.tmp('ed') / source_cache.FOLDER).glob('*.marshal'))
 
     def poison(self) -> None:
         """Replace the records of every entry, its digest made to match, so
         a load that takes one returns `POISON`."""
         for path in self.entries():
             keys, held, _records = marshal.loads(path.read_bytes().partition(b'\n')[2])
-            mod_source_lib.write_kept(path, marshal.dumps((keys, held, self.POISON)))
+            source_cache.write(path, marshal.dumps((keys, held, self.POISON)))
 
     def test_a_load_keeps_its_records_and_the_next_load_takes_them(self) -> None:
         first = mod_source_lib.load(self.tree, 'ed')
@@ -2113,7 +2113,7 @@ class KeptSourceTests(Fixture):
 
     def test_an_unusable_cache_folder_still_loads(self) -> None:
         # Codex: the cache only saves time, so failing to write it loses nothing.
-        folder = self.tree.tmp('ed') / mod_source_lib.KEPT
+        folder = self.tree.tmp('ed') / source_cache.FOLDER
         folder.parent.mkdir(parents=True, exist_ok=True)
         folder.write_text('not a folder', encoding='utf-8')
         for world in (True, False):
@@ -2134,17 +2134,26 @@ class KeptSourceTests(Fixture):
 
     def test_no_trace_records_the_folder_and_only_that_folder(self) -> None:
         # Codex: the same name outside this checkout's layer tmp folders,
-        # a checkout's own path included, is traced.
+        # a checkout's own path included, is traced, but for an entry's
+        # name: a test's tree fills its cache too, trying an entry first.
         from tools.checks import trace
-        folder = f'{ROOT}/tmp/ed/{mod_source_lib.KEPT}'
-        for path in (folder, folder + '/x.marshal', folder + '/.x.marshal.1.tmp'):
+        folder = f'{ROOT}/tmp/ed/{source_cache.FOLDER}'
+        entry = f'{"0" * 32}.marshal'
+        for path in (folder, folder + '/x.marshal', folder + '/.x.marshal.1.tmp',
+                     str(self.tree.tmp('ed') / source_cache.FOLDER / entry),
+                     str(self.tree.tmp('ed') / source_cache.FOLDER / f'.{entry}.12.tmp'),
+                     f'/elsewhere/tmp/ed/{source_cache.FOLDER}/{entry}'):
             self.assertTrue(trace.ignored(path), path)
         for path in ('/home/me/mod-source-cache/layers/ed/mod/source.toml',
                      '/tmp/work/mod-source-cache/layers/ed/mod/source.toml',
-                     f'/elsewhere/tmp/ed/{mod_source_lib.KEPT}/x.marshal',
-                     str(self.tree.tmp('ed') / mod_source_lib.KEPT / 'x.marshal'),
-                     f'{ROOT}/tmp/ed/sub/{mod_source_lib.KEPT}/x', folder + 'd/x.marshal'):
+                     f'/elsewhere/tmp/ed/{source_cache.FOLDER}/x.marshal',
+                     str(self.tree.tmp('ed') / source_cache.FOLDER / 'x.marshal'),
+                     f'{ROOT}/tmp/ed/sub/{source_cache.FOLDER}/x', folder + 'd/x.marshal',
+                     folder + '/sub/x.marshal', str(self.tree.tmp('ed') / source_cache.FOLDER),
+                     f'/elsewhere/ed/{source_cache.FOLDER}/{entry}',
+                     f'/tmp/work/{source_cache.FOLDER}/justfile'):
             self.assertFalse(trace.ignored(path), path)
+        self.assertEqual(source_cache.TMP_PREFIX, f'{ROOT}/{layout.TMP}/')
 
     def test_a_miss_hashes_the_dump_once_unless_it_changed_status(self) -> None:
         # Codex: one hash of the dump keys the entry and vouches for the

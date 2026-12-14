@@ -33,6 +33,7 @@ import json
 import marshal
 import os
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -41,6 +42,8 @@ FOLDER = '.parsed'
 # snapshot's), spelled as a trace spells a path: absolute, links kept.
 TMP_PREFIX = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), 'tmp') + os.sep
+# An entry's name (`entry_of`), or `write`'s temporary of one.
+ENTRY = re.compile(r'\.?[0-9a-f]{64}-py\d+\.\d+-m\d+\.marshal(?:\.\d+\.tmp)?')
 # The entries kept per folder: one set of dumps and the one before it.
 KEEP = 8
 # The parse a cached entry stands for; a new Python or marshal format is a
@@ -51,11 +54,18 @@ VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.versio
 def is_cache(path: str) -> bool:
     """Whether `path`, absolute and normalized (a trailing separator
     allowed), is this module's cache: a `FOLDER` under this checkout's tmp
-    folder, or a file in one (an entry, or `write`'s temporary)."""
-    if FOLDER not in path or not path.startswith(TMP_PREFIX):
+    folder or a file in one, or an entry (or `write`'s temporary of one)
+    in a `FOLDER` under any tree's tmp folder. A test's tree fills its
+    cache as this checkout does: it tries an entry and then writes it,
+    which both recorders refuse of an input. Any other name in a folder of
+    that name outside this checkout is no cache."""
+    if FOLDER not in path:
         return False
     folder, name = os.path.split(path.rstrip(os.sep))
-    return name == FOLDER or os.path.basename(folder) == FOLDER
+    if path.startswith(TMP_PREFIX):
+        return name == FOLDER or os.path.basename(folder) == FOLDER
+    return (os.path.basename(folder) == FOLDER and f'{os.sep}tmp{os.sep}' in folder
+            and ENTRY.fullmatch(name) is not None)
 
 
 def entry(path: Path, data: bytes) -> Path:

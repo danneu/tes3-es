@@ -2,12 +2,15 @@
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import record_fixture
 from tools.checks import trace
+from tools.repo import ROOT
 from tools.tree import english
 
 
@@ -96,14 +99,18 @@ class NoTraceHoldsTheCacheTest(unittest.TestCase):
         name = f'{"0" * 64}-{english.VERSION}.marshal'
         for path in (f'{tmp}en/.parsed', f'{tmp}en/.parsed/', f'{tmp}en/.parsed/{name}',
                      f'{tmp}tamriel-data/source/.parsed/{name}',
-                     f'{tmp}tamriel-data/source/.parsed/.{name}.123.tmp'):
+                     f'{tmp}tamriel-data/source/.parsed/.{name}.123.tmp',
+                     # A test's tree fills its cache too, trying an entry first.
+                     f'/elsewhere/tmp/en/.parsed/{name}',
+                     f'/elsewhere/tmp/mod/source/.parsed/.{name}.123.tmp'):
             with self.subTest(path):
                 self.assertTrue(english.is_cache(path))
                 self.assertTrue(trace.ignored(path))
         # tmp/parsed is tools/tree/shared.py#read_json's, which no traced
         # process touches.
         for path in (f'{tmp}parsed/{name}', f'{tmp}en/.parsedx/{name}',
-                     f'{tmp}en/.parsed/sub/{name}', f'/elsewhere/tmp/en/.parsed/{name}',
+                     f'{tmp}en/.parsed/sub/{name}', f'/elsewhere/tmp/en/.parsed',
+                     f'/elsewhere/tmp/en/.parsed/other.json', f'/elsewhere/en/.parsed/{name}',
                      f'{tmp}en/Morrowind.json', f'{tmp}en/.parsed.json'):
             with self.subTest(path):
                 self.assertFalse(english.is_cache(path))
@@ -125,3 +132,21 @@ class NoTraceHoldsTheCacheTest(unittest.TestCase):
         held = [p for kind in trace.KINDS for p in record[kind] if english.FOLDER in p]
         self.assertEqual(held, [])
         self.assertIn(str(dump), record['reads'])
+
+
+class TracerImportsTest(unittest.TestCase):
+    """The tracer asks each cache's module whether a path is its cache
+    (tools/checks/trace.py#ignored), and imports them before its hook goes
+    in, in every traced process: so they stay light."""
+
+    def test_the_tracer_imports_only_the_cache_modules_of_this_repository(self) -> None:
+        script = ('import sys; import tools.checks.trace; '
+                  'print(sorted(m for m in sys.modules if m.split(".")[0] == "tools"))')
+        env = {k: v for k, v in os.environ.items()
+               if k not in ('TES3ES_TRACE', 'TES3ES_BUILD_TRACE')}
+        found = subprocess.run([sys.executable, '-c', script], cwd=ROOT, env=env,
+                               capture_output=True, text=True, check=True).stdout
+        self.assertEqual(found.strip(), str(sorted([
+            'tools', 'tools.checks', 'tools.checks.trace', 'tools.mods',
+            'tools.mods.source_cache', 'tools.repo', 'tools.tree', 'tools.tree.align_cache',
+            'tools.tree.english'])))

@@ -1334,7 +1334,7 @@ Rejected: cloning `v` (one voice for twenty actors); copying race voices into a 
 
 ## TOOL-0594. Align reuses its computation while the bytes of its inputs and code hold (2026-11-05, plan/261105-1316)
 
-Rule: the command line's `tools/tree/align.py` reads and records every input as before. It reuses the products in `tmp/align-cache/` whose key holds each input's identity and digest, each file's master, the masters' load order, and the tools modules' bytes (`tools/tree/align_cache.py`). The cache is off when a module changed after its import (`tools/__init__.py#LOADED`). An entry is kept only from a computation, parsing included, that opened, listed or statted no path, read no environment and imported no repository module (`guard`). Both recorders ignore the folder (`tools/checks/trace.py#CACHE_PART`).
+Rule: the command line's `tools/tree/align.py` reads and records every input as before. It reuses the products in `tmp/align-cache/` whose key holds each input's identity and digest, each file's master, the masters' load order, and the tools modules' bytes (`tools/tree/align_cache.py`). The cache is off when a module changed after its import (`tools/__init__.py#LOADED`). An entry is kept only from a computation, parsing included, that opened, listed or statted no path, read no environment and imported no repository module (`guard`). Both recorders ignore the folder (`tools/tree/align_cache.py#is_cache`).
 
 Why: of align's 9.9 s, parsing took 4.3 s and computing 3.6 s. One warm run took 1.25 s against 8.03 s cold.
 
@@ -2758,7 +2758,7 @@ Rejected: sealing the pack with the records chain's traces (its record would hol
 
 ## TOOL-0791. A mod source's checked records are kept by pin, dump and code (2026-12-10, extends TOOL-0594)
 
-Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of this module's code; a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. No trace records the folder (`tools/checks/trace.py#KEPT_PART`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
+Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of the code (this module and its folder's writer); a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. No trace records the folder (`tools/mods/source_cache.py#is_cache`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
 
 Why: owner, 2026-12-10. About 38 checks per Tamriel_Data run each parsed TR's 666 MB dump and fingerprinted every record.
 
@@ -3172,3 +3172,11 @@ Rule: every part in `tools/layout.py#PARTS` declares `shown`: `Shown(form)`, or 
 Why: `changed.py` picked its parts by hand, so l10n, phrase-forms, bookart, buttons, split-topics, topics, scripts and the player notes changed unseen, and precommit confirmed a clean scope.
 
 Rejected: a hand list in `changed.py` with a test against PARTS (two lists for one fact); a plain file diff for every part (no keys for an l10n value).
+
+## TOOL-XXXX. Each cache's module tells the tracer which paths are its cache (2026-12-14, extends TOOL-0855)
+
+Rule: `tools/checks/trace.py#ignored` asks each cache's own module: `tools/tree/english.py#is_cache`, `tools/tree/align_cache.py#is_cache` and `tools/mods/source_cache.py#is_cache`. Each names its folder in this checkout's tmp (align's, in any tree's) and, in any tree's, the files only it writes there. Each imports only `tools.repo` of this repository, since the tracer imports it before its hook. The tracer still names byte code, `/dev` and the nix store, which no module here writes.
+
+Why: the tracer hard-coded two folders, apart from their writers. A test's tree fills its caches too, trying an entry and then writing it. No entry adds an input: it is named by the sha256 of its key, the process reads and records every input of that key, and it is written whole by rename.
+
+Rejected: importing `tools/mods/source.py` from the tracer (about 18 ms per traced process, and an import cycle).

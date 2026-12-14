@@ -405,6 +405,7 @@ cites.
 - A check run's plugin chain (core's build, each pack) starts as its first job does, after `align`. (TOOL-0844)
 - No trace holds a dump's parse cache, a `.parsed` folder under tmp (`english.is_cache`): an entry is named by the dump bytes its reader hashes, and the trace holds that read. (TOOL-0855)
 - An open for reading of a missing file is a probe in both recorders, so a read always found its file and one missing now went missing; a run's race test counts a probe or a status read of a file as a read, and a folder a job made as no write. (TOOL-0856)
+- The tracer asks each cache's own module which paths are its cache (`english`, `align_cache` and `source_cache`, each `is_cache`): its folder in this checkout, and its entries' names in any tree, a test's included; each imports only `tools.repo` of the repository. (TOOL-XXXX)
 - Running checks stay within a memory budget by their `weight`; a mod's lists parse in batches, and a check reads them without the world's bulk (`world=False`, its use raises) or in a `held` block, where it is held once. (TOOL-0701)
 - An interrupt ends every live check; a failed one prints logs. Unit tests run a module per worker (a slow one split), passing only if all load and pass; a test writes only its temp dir, reads no real table, needs no other test. (TOOL-0523, TOOL-0622)
 - Unit tests stay cheap: `just build` asks the layout once and reads it with `declare`; servers poll shutdown every 10 ms; a shared class fixture is made once and copied; a two-run comparison waits out racy windows. (TOOL-0688)
