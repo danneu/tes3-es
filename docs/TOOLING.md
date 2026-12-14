@@ -3085,7 +3085,7 @@ Why: Python opens a module's byte code before its source, so a module with none 
 
 Rejected: dropping the trace's read of a missing file (it hides a real deleted input).
 
-## TOOL-XXXX. A snapshot links `tmp` and `out`, and a check whose below record cannot vouch runs again (2026-12-13, extends TOOL-0752, TOOL-0836)
+## TOOL-0846. A snapshot links `tmp` and `out`, and a check whose below record cannot vouch runs again (2026-12-13, extends TOOL-0752, TOOL-0836)
 
 Rule: `snapshot` makes the checkout's `tmp` and `out` when they are missing, and replaces a snapshot's own folder there with the link (`tools/checks/runner.py#link_to`). A saved result of a mod layer's check whose below record cannot vouch is not reused (`runner.py#below_unsealed`).
 
