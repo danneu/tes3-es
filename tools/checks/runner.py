@@ -2530,7 +2530,6 @@ def execute_held(layout: Tree, layer: str, out: Path,
         if tests is not None:
             receipt['unit_tests'] = {'command': tests, 'exit_code': None, 'passed': False,
                                      'reused_from': None}
-        save(out / 'receipt.json', receipt)
         rebuilding = Rebuild(layout, active)
         planned = jobs_for(active, tests, past_times(layout, layer))
         # The loader's environment is the checks', never a chain step's,
@@ -2582,7 +2581,6 @@ def execute_held(layout: Tree, layer: str, out: Path,
                     if not row['passed']:
                         cache.drop(store, UNIT)  # a failing result is never reused
                 row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
-                save(out / 'receipt.json', receipt)
                 print(f"unit tests: {'passed' if row['passed'] else 'failed'}"
                       + (f" (reused from {row['reused_from']})" if row['reused_from'] else ''),
                       flush=True)
@@ -2614,7 +2612,6 @@ def execute_held(layout: Tree, layer: str, out: Path,
             if row['reused_from'] is None:
                 row['seconds'] = pool.seconds(job.name)
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
-            save(out / 'receipt.json', receipt)
             shown = row.get('metrics', row.get('error', ''))
             if baseline is not None and 'metrics' in row:
                 shown = since.annotate(row['metrics'], baseline.rows.get(job.name),
@@ -2664,7 +2661,6 @@ def execute_held(layout: Tree, layer: str, out: Path,
             cache.drop(store, name)
             for line in lines:
                 print(line, flush=True)
-        save(out / 'receipt.json', receipt)
         if rebuilding.layers:
             receipt['rebuild'] = rebuilding.receipt()
         try:

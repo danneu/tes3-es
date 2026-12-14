@@ -15,6 +15,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
+from fixture_cache import SLEEPER, interrupt_job
 from fixture_layers import Declared, build, checkout, isolated_git_env, write
 from tools import layout
 from tools.build import lock as build_lock
@@ -289,35 +290,24 @@ class ChecksTests(unittest.TestCase):
             self.run_checks()
         self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
         self.out = self.root / 'interrupted'
-        with patch.object(checks.subprocess, 'Popen', side_effect=KeyboardInterrupt), \
+        with patch.object(checks, 'ratchets', side_effect=KeyboardInterrupt), \
                 contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
             checks.execute(self.tree, 'core', self.out, self.commands())
         self.assertFalse(checks.inspect(self.tree, self.out, self.commands())['passed'])
-        self.assertEqual(json.loads((self.out / 'receipt.json').read_text())['status'], 'interrupted')
+        receipt = json.loads((self.out / 'receipt.json').read_text())
+        self.assertEqual(receipt['status'], 'interrupted')
+        self.assertEqual([r['name'] for r in receipt['checks'] if r['passed']], list(self.commands()))
 
     def test_an_interruption_ends_every_running_check(self) -> None:
         # A check still running when the run is interrupted must not keep
         # writing its logs behind an `interrupted` receipt.
-        pid = self.root / 'pid'
-        commands = self.commands()
-        commands['build'] = [sys.executable, '-c',
-                             f'import os, time; open({str(pid)!r}, "w").write(str(os.getpid())); '
-                             'time.sleep(60)']
-        commands['typecheck'] = [sys.executable, '-c',
-                                 f'import os, time\nwhile not os.path.exists({str(pid)!r}): '
-                                 'time.sleep(0.01)\nprint("typecheck: 0 kind mismatches")']
-        real = checks.metrics
-
-        def interrupt(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
-            if name == 'typecheck':
-                raise KeyboardInterrupt
-            return real(name, stdout, stderr)
-        with patch.object(checks, 'metrics', interrupt), \
-                patch.object(checks, 'workers', lambda: 5), \
-                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+        pipe = self.root / 'ready'
+        commands = {'build': [sys.executable, '-c', SLEEPER, str(pipe)]}
+        with interrupt_job(pipe) as pids, contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaises(KeyboardInterrupt):
             checks.execute(self.tree, 'core', self.out, commands)
         with self.assertRaises(ProcessLookupError):
-            os.kill(int(pid.read_text()), 0)
+            os.kill(pids[0], 0)
         receipt = json.loads((self.out / 'receipt.json').read_text())
         self.assertEqual(receipt['status'], 'interrupted')
         self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])

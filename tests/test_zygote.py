@@ -16,6 +16,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
+from fixture_cache import SLEEPER, interrupt_job
 from fixture_layers import Declared, build, write
 from tools.checks import runner, zygote
 from tools.layout import LAYERS_DIR
@@ -32,8 +33,6 @@ print("err line", file=sys.stderr)
 '''
 FAIL = 'import sys\nprint("failing")\nsys.exit(3)\n'
 SLEEP = 'import time\ntime.sleep(60)\n'
-# Writes its pid to the file its argument names, then sleeps.
-PID = 'import os, sys, time\nopen(sys.argv[1], "w").write(str(os.getpid()))\ntime.sleep(60)\n'
 # Counts its runs in runs.txt, then exits as its argument says: a number,
 # or "kill" to end by SIGKILL.
 COUNTED = '''
@@ -344,7 +343,7 @@ class FixtureRoot(unittest.TestCase):
         self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
         write(self.tree.plugin_dirs('core')[0] / 'dialogue.json', '[]')
         for name, source in (('fixhello', HELLO), ('fixfail', FAIL), ('fixsleep', SLEEP),
-                             ('fixcounted', COUNTED), ('fixpid', PID)):
+                             ('fixcounted', COUNTED), ('fixpid', SLEEPER)):
             write(self.root / f'{name}.py', source)
         self.env = dict(os.environ, PYTHONPATH=str(ROOT), TES3ES_NO_GC='1')
         self.env.pop(runner.cache.TRACE, None)
@@ -465,23 +464,13 @@ class ForkedRunTests(FixtureRoot):
         self.assertEqual(self.runs(), 1)
 
     def test_an_interruption_ends_every_forked_check(self) -> None:
-        pid = self.root / 'pid'
-        commands = {'build': ['python3', '-m', 'fixpid', str(pid)],
-                    'typecheck': [sys.executable, '-c',
-                                  f'import os, time\nwhile not os.path.exists({str(pid)!r}): '
-                                  'time.sleep(0.01)\nprint("typecheck: 0 kind mismatches")']}
-        real = runner.metrics
-
-        def interrupt(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
-            if name == 'typecheck':
-                raise KeyboardInterrupt
-            return real(name, stdout, stderr)
+        pipe = self.root / 'ready'
+        commands = {'build': ['python3', '-m', 'fixpid', str(pipe)]}
         out = self.root / 'receipts' / 'interrupted'
-        with patch.object(runner, 'metrics', interrupt), \
-                patch.object(runner, 'workers', lambda: 2), \
-                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+        with interrupt_job(pipe) as pids, contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaises(KeyboardInterrupt):
             runner.execute(self.tree, 'core', out, commands, fork=True)
-        self.assertTrue(gone(int(pid.read_text())))
+        self.assertTrue(gone(pids[0]))
         self.assertEqual(json.loads((out / 'receipt.json').read_text())['status'], 'interrupted')
         self.assertFalse(runner.inspect(self.tree, out, commands)['passed'])
 

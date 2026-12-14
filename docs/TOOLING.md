@@ -3269,3 +3269,17 @@ command also made every layer's build record stale.
 Rejected: Ignoring PATH in the key could reuse a result with different
 tools. Parsing recipe text to decide which edits matter would duplicate
 part of just's parser.
+
+## TOOL-0871. Save the receipt at the start and end of a run (2026-12-14)
+
+Rule: `tools/checks/runner.py#execute_held` writes a running receipt,
+then saves results on success, failure or interruption. A hard kill
+leaves the running receipt and the job logs.
+
+Why: Each completed job used to rewrite the entire input list and all
+the results so far. Replaying those writes for a warm core run took
+4.8 seconds and wrote 393 MB. The console and job logs already show
+progress.
+
+Rejected: Periodic saves would still rewrite the input list and leave
+readers guessing how current the partial results were.

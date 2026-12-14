@@ -1,13 +1,14 @@
-"""The fixture the reuse-cache tests share: a one-layer tree with one fake
+"""Shared runner fixtures: an interruptible job and a one-layer tree with one fake
 traced check (tests/test_check_cache.py, tests/test_check_cache_review.py)."""
 import contextlib
 import io
 import os
 from pathlib import Path
+import select
 import sys
 import tempfile
 import unittest
-from typing import Any, TypeAlias
+from typing import Any, Iterator, TypeAlias
 from unittest.mock import patch
 
 from fixture_layers import Declared, build, write
@@ -15,6 +16,35 @@ from tools.checks import runner
 from tools.repo import ROOT
 
 JsonObject: TypeAlias = dict[str, Any]
+
+# A job that tells the test when it can interrupt the runner. The sleep
+# bounds the damage if the runner fails to stop the child.
+SLEEPER = """
+import os, sys, time
+with open(sys.argv[1], 'w') as ready:
+    ready.write(str(os.getpid()))
+time.sleep(60)
+"""
+
+
+@contextlib.contextmanager
+def interrupt_job(pipe: Path) -> Iterator[list[int]]:
+    """Interrupt the pool once its child is alive, without a second job
+    whose scheduling could depend on the very job it must interrupt."""
+    os.mkfifo(pipe)
+    pids: list[int] = []
+    with open(pipe, 'r+b', buffering=0) as ready:
+        def interrupt(*args: Any, **kwargs: Any) -> None:
+            if not select.select([ready], [], [], 10)[0]:
+                raise AssertionError('child did not send its pid')
+            pid = int(ready.read(32))
+            os.kill(pid, 0)
+            pids.append(pid)
+            raise KeyboardInterrupt
+
+        with patch.object(runner, 'wait', interrupt):
+            yield pids
+
 
 # A fake `typecheck`: imports `tools` (which starts the recorder), a module
 # of the fixture, reads every plugin file it lists, a keep file, an
