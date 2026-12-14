@@ -3117,7 +3117,7 @@ Why: finding #2's G7. TR's row for core's reused id 292531804432634565 names "un
 
 Rejected: keying every row by dialogue (a blank one covers every line of the id in `linkmap`).
 
-## TOOL-XXXX. `typography` rules `signed` and `or-two` (2026-12-13)
+## TOOL-0851. `typography` rules `signed` and `or-two` (2026-12-13)
 
 Rule: `signed` fails "Firmado," before a line break, a tag or a break as a script literal writes it: a Spanish signature takes a colon. `or-two` fails "otro X o dos" or "otra X o dos", the English "another X or two" word for word; a link marker on the noun counts as the noun. Both read every text `typography` reads (`tools/checks/typography.py#SIGNED`, `#OR_TWO`), and a `typography-keep` row excuses a real exception.
 

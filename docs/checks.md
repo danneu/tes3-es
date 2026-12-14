@@ -383,7 +383,7 @@ and **Rule** (the log entry that holds the why).
   finding of its rule in the record, in a mod layer's batch apply too. A
   place name whose generic keeps its capital everywhere ("Montaña Roja")
   joins `tools/checks/typography.py#KEPT_PLACES` instead.
-- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-XXXX, DEC-0049, DEC-0840, DEC-0841.
+- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-0851, DEC-0049, DEC-0840, DEC-0841.
 
 ### `l10n`
 
