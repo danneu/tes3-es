@@ -55,51 +55,89 @@ class ReviewFindingTests(CacheFixture):
                 contextlib.redirect_stdout(io.StringIO()):
             return runner.execute(self.tree, 'core', out, commands, reuse=True, fork=True)
 
+    # A writer of tmp/<name>.txt, and a reader of tmp/a.txt and tmp/b.txt.
+    WRITER = ('import pathlib, tools\n'
+              'pathlib.Path("tmp/{0}.txt").write_text("{0}\\n")\n'
+              'print("{1}")\n')
+    READER = ('import pathlib, tools\n'
+              'pathlib.Path("tmp/a.txt").read_text()\n'
+              'pathlib.Path("tmp/b.txt").read_text()\n'
+              'print("typecheck: 0 kind mismatches")\n')
+
+    def run_race(self, commands: dict[str, list[str]], waits: tuple[str, ...] = (),
+                 reuse: bool = True, tree: str | None = 'tree') -> JsonObject:
+        """One run of `commands`, one job at a time in their order, with
+        `typecheck` waiting for `waits`; `tree` None shuts the cache's gate
+        (the run cannot name its tree)."""
+        write(self.root / 'tmp' / 'a.txt', 'a\n')
+        write(self.root / 'tmp' / 'b.txt', 'b\n')
+        self.runs += 1
+
+        def after_of(name: str, _active: dict[str, list[str]]) -> tuple[str, ...]:
+            return waits if name == 'typecheck' else ()
+        with contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(runner, 'workers', lambda: 1), \
+                patch.object(runner, 'after_of', after_of), \
+                patch.object(runner, 'past_times', lambda *_a: None), \
+                patch.object(runner, 'worktree_tree', lambda *_a: tree):
+            return runner.execute(self.tree, 'core', self.root / 'receipts' / f'race{self.runs}',
+                                  commands, reuse=reuse)
+
     def test_a_check_names_every_writer_it_did_not_wait_for(self) -> None:
         # TOOL-0837: PO9's receipts named only the first racing writer, so
         # each missing wait took a run of its own to find.
-        write(self.root / 'tmp' / 'a.txt', 'a\n')
-        write(self.root / 'tmp' / 'b.txt', 'b\n')
-        writer = ('import pathlib, tools\n'
-                  'pathlib.Path("tmp/{0}.txt").write_text("{0}\\n")\n'
-                  'print("{1}")\n')
         commands = {
-            'glyphs': [sys.executable, '-c', writer.format('a', 'glyphs: 0 problems')],
-            'reasons': [sys.executable, '-c', writer.format('b', 'reasons: 0 problems, 0 rows')],
-            'typecheck': [sys.executable, '-c',
-                          'import pathlib, tools\n'
-                          'pathlib.Path("tmp/a.txt").read_text()\n'
-                          'pathlib.Path("tmp/b.txt").read_text()\n'
-                          'print("typecheck: 0 kind mismatches")\n']}
-        # One at a time, in order: each writer ends before the reader starts.
-        with contextlib.redirect_stdout(io.StringIO()), patch.object(runner, 'workers', lambda: 1):
-            receipt = runner.execute(self.tree, 'core', self.root / 'receipts' / 'race',
-                                     commands, reuse=True)
-        row = next(r for r in receipt['checks'] if r['name'] == 'typecheck')
-        self.assertEqual(row['stored'], 'read tmp/a.txt, which glyphs writes; '
-                                        'read tmp/b.txt, which reasons writes')
+            'glyphs': [sys.executable, '-c', self.WRITER.format('a', 'glyphs: 0 problems')],
+            'reasons': [sys.executable, '-c',
+                        self.WRITER.format('b', 'reasons: 0 problems, 0 rows')],
+            'typecheck': [sys.executable, '-c', self.READER]}
+        row = next(r for r in self.run_race(commands)['checks'] if r['name'] == 'typecheck')
+        self.assertEqual(row['raced'], [
+            'typecheck read tmp/a.txt, which glyphs writes, without waiting for it; '
+            'add the wait in tools/checks/runner.py#after_of',
+            'typecheck read tmp/b.txt, which reasons writes, without waiting for it; '
+            'add the wait in tools/checks/runner.py#after_of'])
+
+    def test_an_unordered_read_of_a_written_file_fails_the_run_cached_or_not(self) -> None:
+        # TOOL-XXXX: a raced read only kept the check out of the cache, so
+        # the run passed though its result hung on timing; and the cache's
+        # gate (a known tree) hid it from a run that cannot use the cache.
+        commands = {
+            'glyphs': [sys.executable, '-c', self.WRITER.format('a', 'glyphs: 0 problems')],
+            'typecheck': [sys.executable, '-c', self.READER]}
+        for reuse, tree in ((True, 'tree'), (False, None)):
+            with self.subTest(reuse=reuse, tree=tree):
+                unordered = self.run_race(commands, reuse=reuse, tree=tree)
+                rows = {r['name']: r for r in unordered['checks']}
+                self.assertFalse(unordered['passed'])
+                self.assertEqual(rows['typecheck']['status'], 'failed')
+                self.assertIn('typecheck read tmp/a.txt, which glyphs writes',
+                              rows['typecheck']['error'])
+                self.assertTrue(rows['glyphs']['passed'])
+                ordered = self.run_race(commands, ('glyphs',), reuse=reuse, tree=tree)
+                self.assertTrue(ordered['passed'])
+                self.assertNotIn('raced', ordered['checks'][1])
+                if reuse:
+                    # Both saved by the ordered run: reused, the pair still races.
+                    again = self.run_race(commands)['checks']
+                    self.assertIsNotNone(again[1]['reused_from'])
+                    self.assertIn('which glyphs writes', again[1]['error'])
 
     def test_a_writer_that_cannot_vouch_still_counts_as_one(self) -> None:
         # TOOL-0837: a writer whose own trace cannot vouch (it read and
         # then rewrote its file, as `box-says` did) still wrote what the
         # reader read.
-        write(self.root / 'tmp' / 'a.txt', 'a\n')
         commands = {
             'glyphs': [sys.executable, '-c',
                        'import pathlib, tools\n'
                        'path = pathlib.Path("tmp/a.txt")\n'
                        'path.write_text(path.read_text())\n'
                        'print("glyphs: 0 problems")\n'],
-            'typecheck': [sys.executable, '-c',
-                          'import pathlib, tools\n'
-                          'pathlib.Path("tmp/a.txt").read_text()\n'
-                          'print("typecheck: 0 kind mismatches")\n']}
-        with contextlib.redirect_stdout(io.StringIO()), patch.object(runner, 'workers', lambda: 1):
-            receipt = runner.execute(self.tree, 'core', self.root / 'receipts' / 'race',
-                                     commands, reuse=True)
-        rows = {r['name']: r for r in receipt['checks']}
+            'typecheck': [sys.executable, '-c', self.READER]}
+        rows = {r['name']: r for r in self.run_race(commands)['checks']}
         self.assertEqual(rows['glyphs']['stored'], 'read and then rewrote tmp/a.txt')
-        self.assertEqual(rows['typecheck']['stored'], 'read tmp/a.txt, which glyphs writes')
+        self.assertFalse(rows['typecheck']['passed'])
+        self.assertIn('typecheck read tmp/a.txt, which glyphs writes', rows['typecheck']['error'])
 
     def test_a_forked_checks_own_module_is_in_its_key(self) -> None:
         write(self.root / 'fixcheck.py', FIXCHECK)

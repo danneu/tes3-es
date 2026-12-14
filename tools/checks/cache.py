@@ -642,6 +642,21 @@ def completed(folder: Path, written: set[str],
     return {p: measure(p) for p in sorted(paths)}
 
 
+def traced_reads(folder: Path) -> set[str]:
+    """Every file a job's traces in `folder` read, outside the run's trace
+    files, whether or not its `manifest` can vouch: the runner holds them
+    against the other jobs' writes (tools/checks/runner.py#races)."""
+    traces = str(folder.parent) + os.sep
+    found: set[str] = set()
+    for path in folder.glob('*.json'):
+        try:
+            record = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue  # `manifest` finds the missing record
+        found.update(p for p in record.get('reads', {}) if not p.startswith(traces))
+    return found
+
+
 def gone(path: str, started_ns: int) -> bool:
     """Whether a file read by a check and missing now may have existed when
     it was read: its nearest existing directory changed since the start."""

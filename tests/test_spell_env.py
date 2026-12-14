@@ -51,6 +51,10 @@ class SpellEnvTest(unittest.TestCase):
         self.run_spell(self.hunspell, self.dict)
         self.assertEqual(self.calls[-1], ['just', 'spell', 'core'])
         self.assertEqual(self.probes(), 1)
+        # The layer's own copy, replaced whole: no other layer's spell
+        # writes the file this one reads (TOOL-XXXX).
+        folder = self.tree.tmp('core')
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ['spell-shell.json'])
 
     def test_another_hunspell_or_dictionary_path_fails_without_nix_develop(self) -> None:
         other = write(self.root / 'other' / 'hunspell', '')

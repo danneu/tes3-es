@@ -431,8 +431,21 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         if base == 'voice-text':
             # It reads the English voice cache of its parent's dumps, which
             # core's `box-says` writes when it is stale
-            # (tools/voice/lines.py#english_played, TOOL-0838).
-            wanted += ('box-says',)
+            # (tools/voice/lines.py#english_played, TOOL-0838). Without
+            # that writer in the run, each sibling's `voice-text` writes the
+            # cache when stale, so it waits for those before it (TOOL-XXXX).
+            layout = tree()
+            above = layout.layer(layer).parent if layer in layout.layers else None
+            if 'box-says' in active and above == layout.translation(layer):
+                wanted += ('box-says',)
+            else:
+                for job in active:
+                    if job == name:
+                        break
+                    other, sep, other_base = job.rpartition(SEP)
+                    if (sep and other_base == 'voice-text' and other in layout.layers
+                            and layout.layer(other).parent == above):
+                        wanted += (job,)
         if base in (SCRIPT_COMPILE, MERGE_ORDER) and set_head(layer) == layer:
             # A set head's judges its set's erratas' build too.
             wanted += (errata_build,)
@@ -2453,6 +2466,8 @@ def execute(layout: Tree, layer: str, out: Path,
         # Each looked-up job's (source receipt or None, why), written by the
         # worker threads and copied into its row by `done` in this thread.
         looked: dict[str, tuple[str | None, str]] = {}
+        # Each reused job's entry, as its lookup read it, for `races`.
+        entries: dict[str, JsonObject] = {}
 
         def reused(job: Job) -> int | None:
             """Put a saved result in the job's logs when its entry holds;
@@ -2465,6 +2480,7 @@ def execute(layout: Tree, layer: str, out: Path,
             if unsealed is not None:
                 entry, why = None, unsealed
             if entry is not None:
+                entries[job.name] = entry
                 for source, target in zip(cache.logs(store, job.name), logs(out, job.name)):
                     shutil.copyfile(source, target)
             looked[job.name] = (None if entry is None else entry['receipt'], why)
@@ -2554,6 +2570,18 @@ def execute(layout: Tree, layer: str, out: Path,
         finally:
             if forks is not None:
                 forks.loader.stop()
+        # A check that raced another job fails, cached run or not: its
+        # result hung on timing.
+        for name, lines in races(layout, out, rows, pool, jobs, entries).items():
+            row = rows[name]
+            row['raced'] = lines
+            if row['passed']:
+                row.pop('draft', None)
+                row['passed'], row['status'], row['error'] = False, 'failed', '; '.join(lines)
+            cache.drop(store, name)
+            for line in lines:
+                print(line, flush=True)
+        save(out / 'receipt.json', receipt)
         if rebuilding.layers:
             receipt['rebuild'] = rebuilding.receipt()
         try:
@@ -2593,41 +2621,12 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
              rows: dict[str, JsonObject], pool: Pool, jobs: list[Job],
              envs: dict[str, dict[str, str]], basis_now: Scan) -> None:
     """Save an entry for every check that executed and passed, from its
-    trace; a row records why it saved none. A check that read a file
-    another check of the run writes, other than one it waits for, saves
-    none: what it read depended on timing."""
+    trace; a row records why it saved none. A check that raced another
+    job (`races`) has failed, so it saves none."""
     root = layout.root
     store = cache_dir(layout, layer)
     hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
     chained = {job.name for job in jobs if job.chain}
-    found: dict[str, cache.Manifest | str] = {}
-    written: dict[str, set[str]] = {}
-    for name, row in rows.items():
-        if row['reused_from'] is not None:
-            try:
-                entry = json.loads(cache.entry_path(store, name).read_text())
-                written[name] = {str(root / p) for p in entry['outputs']}
-            except (OSError, ValueError, KeyError):
-                return  # an entry gone since its lookup: save nothing this run
-        elif name in pool.started and cache.never(name) is None:
-            found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
-                                         set(basis_now.digests), declared_outputs(layout, layer, name),
-                                         pool.outputs.get(name), hashes.file)
-            if isinstance(found[name], cache.Manifest):
-                written[name] = found[name].outputs
-            else:
-                # A writer that cannot vouch for itself still wrote: what
-                # it left at its end (TOOL-0837).
-                written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
-                                 if sha is not None}
-    # A check waits for its jobs' own jobs too, so it never overlaps them.
-    after = {job.name: set(job.after) for job in jobs}
-    for name in after:
-        pending = list(after[name])
-        while pending:
-            for more in after.get(pending.pop(), set()) - after[name]:
-                after[name].add(more)
-                pending.append(more)
     for name, row in rows.items():
         if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
             continue
@@ -2638,15 +2637,9 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
             row['stored'] = ('a step of the recorded rebuild: its key would hold the chain\'s '
                              'start and trace folder')
             continue
-        manifest = found[name]
-        if isinstance(manifest, cache.Manifest):
-            # Every such writer, so one run shows each missing wait.
-            raced = [f'read {cache.relative(root, min(shared))}, which {other} writes'
-                     for other, paths in written.items()
-                     if other != name and other not in after.get(name, set())
-                     and (shared := manifest.files & paths)]
-            if raced:
-                manifest = '; '.join(raced)
+        manifest = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
+                                  set(basis_now.digests), declared_outputs(layout, layer, name),
+                                  pool.outputs.get(name), hashes.file)
         if isinstance(manifest, str):
             row['stored'] = manifest
             continue
@@ -2664,6 +2657,53 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
         except (OSError, subprocess.CalledProcessError) as error:
             cache.drop(store, name)
             row['stored'] = f'not saved: {error}'
+
+
+def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
+          jobs: list[Job], entries: dict[str, JsonObject]) -> dict[str, list[str]]:
+    """Each check that read a file another job of the run writes, though
+    it does not wait for that job (`after_of`, its jobs' jobs included),
+    with a line per such writer: what it read hung on timing. The test
+    reads the traces, and a reused job's saved entry (`entries`), so a
+    missing wait shows whether or not the run may use the cache
+    (TOOL-XXXX). A writer that cannot vouch for itself still wrote: what
+    it left at its end (TOOL-0837). A step of the recorded rebuild is a
+    writer only: its seal fails when an input of its chain changed during
+    the chain, and the seal's own read of a sibling's record
+    (tools/build/record.py#reusable) changes no digest it writes."""
+    root = layout.root
+    chained = {job.name for job in jobs if job.chain}
+    reads: dict[str, set[str]] = {}
+    written: dict[str, set[str]] = {}
+    for name, row in rows.items():
+        if row['reused_from'] is not None and name in entries:
+            reads[name] = {str(root / p) for p in entries[name].get('files', {})}
+            written[name] = {str(root / p) for p in entries[name].get('outputs', {})}
+        elif name in pool.started and cache.never(name) is None:
+            if name not in chained:
+                reads[name] = cache.traced_reads(out / 'trace' / name)
+            written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
+                             if sha is not None}
+    after = {job.name: set(job.after) for job in jobs}
+    for name in after:
+        pending = list(after[name])
+        while pending:
+            for more in after.get(pending.pop(), set()) - after[name]:
+                after[name].add(more)
+                pending.append(more)
+    found: dict[str, list[str]] = {}
+    for name, read in reads.items():
+        # Every such writer, so one run shows each missing wait.
+        for other, paths in sorted(written.items()):
+            shared = read & paths
+            if other == name or other in after.get(name, set()) or not shared:
+                continue
+            more = f' and {len(shared) - 1} more of its files' if len(shared) > 1 else ''
+            found.setdefault(name, []).append(
+                f'{name} read {cache.relative(root, min(shared))}{more}, which {other} '
+                'writes, without waiting for it; add the wait in '
+                'tools/checks/runner.py#after_of')
+    return found
 
 
 def unit_sample(root: Path, envs: dict[str, dict[str, str]],

@@ -211,7 +211,7 @@ class CacheTests(CacheFixture):
         self.assertEqual(self.row(self.run_checks(script=script))['stored'],
                          'a traced process left no record')
 
-    def test_a_check_reading_what_another_writes_saves_nothing(self) -> None:
+    def test_a_check_reading_what_another_writes_fails_and_saves_nothing(self) -> None:
         reader = ('import tools\n'
                   'try:\n    open("tmp/report.tsv").read()\nexcept OSError:\n    pass\n'
                   'print("spell: 0 unknown words, 0 occurrences, 0 accent-only -> x")\n')
@@ -221,10 +221,11 @@ class CacheTests(CacheFixture):
                                      commands, reuse=True)
         rows = {row['name']: row for row in receipt['checks']}
         self.assertEqual(rows['typecheck']['stored'], True)
-        # Refused as a file another check writes, or as one that changed
-        # while it ran, whichever the timing shows.
-        self.assertIsInstance(rows['spell']['stored'], str)
-        self.assertIn('tmp/report.tsv', rows['spell']['stored'])
+        # Whichever ran first: a read of the file, there or not yet, races
+        # its writer (TOOL-XXXX).
+        self.assertFalse(receipt['passed'])
+        self.assertIn('spell read tmp/report.tsv, which typecheck writes', rows['spell']['error'])
+        self.assertNotIn('stored', rows['spell'])
 
     def test_the_recorder_follows_the_working_directory_and_refuses_descriptors(self) -> None:
         script = ('import os, tools\nos.chdir("rules")\nopen("check-keep.tsv").read()\n'

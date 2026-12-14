@@ -5,10 +5,13 @@ Usage: python3 -m tools.checks.spell_env [layer]
 
 Spelling depends on the dev shell for exactly two things: the `hunspell`
 binary and DICPATH, which finds es_ES. The shell's values for them are
-cached under tmp/, keyed by the files that define the shell (flake.nix,
-flake.lock, nix/); a cache that does not match them probes the dev shell
-once. When the current shell resolves both to those store paths, and they
-still exist, spell runs; otherwise it fails and says to enter the dev shell.
+cached in the layer's tmp/ folder, keyed by the files that define the shell
+(flake.nix, flake.lock, nix/); a cache that does not match them probes the
+dev shell once. Each layer's spell keeps its own copy, so no other job of a
+check run writes the file it reads (tools/checks/runner.py#races), and it
+replaces the file whole, so a reader never sees half of it. When the
+current shell resolves both to those store paths, and they still exist,
+spell runs; otherwise it fails and says to enter the dev shell.
 
 Rejected: entering `nix develop` for the run. A shell that lacks the pinned
 tools lacks the build's too, so the run fails anyway; and when garbage
@@ -29,7 +32,7 @@ import shutil
 import subprocess
 import sys
 
-from tools.layout import TMP, tree
+from tools.layout import tree
 
 # The dev-shell values spelling reads, printed by a probe run inside it.
 PROBE = 'command -v hunspell; printf "%s" "$DICPATH"'
@@ -65,7 +68,9 @@ def pinned(root: Path, cache: Path) -> dict[str, str | None]:
     hunspell, _, dicpath = out.partition('\n')
     shell = resolved(hunspell.strip() or None, dicpath)
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps({'key': key, 'shell': shell}) + '\n')
+    temporary = cache.with_name(f'{cache.name}.{os.getpid()}.tmp')
+    temporary.write_text(json.dumps({'key': key, 'shell': shell}) + '\n')
+    os.replace(temporary, cache)
     return shell
 
 
@@ -92,7 +97,7 @@ def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(argv[1] if len(argv) > 1 and argv[1] else None).id
     here = resolved(shutil.which('hunspell'), os.environ.get('DICPATH', ''))
-    shell = pinned(layout.root, layout.root / TMP / 'spell-shell.json')
+    shell = pinned(layout.root, layout.tmp(layer) / 'spell-shell.json')
     gone = missing(shell)
     if here != shell or gone:
         why = (f'{", ".join(gone)} no longer exist' if gone and here == shell
