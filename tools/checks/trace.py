@@ -104,9 +104,12 @@ STORE_PART = '/nix/store/'
 # 'scratch' holds the directories `tempfile.mkdtemp` made, each new by
 # construction, so what lies in one is the process's own
 # (tools/checks/cache.py#manifest). 'stated' holds the regular files a
-# stat that was no kind query saw, with what it saw (`fields`).
+# stat that was no kind query saw, with what it saw (`fields`). 'tried'
+# holds the files an open for reading found missing, each with when, as
+# 'probed' holds them with what they saw: a job that found no file and then
+# wrote it hung on whether it was there.
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
-                          'imported', 'scratch', 'stated')
+                          'imported', 'scratch', 'stated', 'tried')
 # `os.stat` and `os.lstat` before any recorder wraps them: a stat no
 # record holds, for a memo that only checks whether its copy of a file is
 # current, and for the recorder's own checks.
@@ -333,6 +336,7 @@ class Recorder:
                 # An open that will fail read nothing: it saw no file
                 # (module doc).
                 self.events.append(('probed', path, seen(None, True)))
+                self.mark('tried', path)
                 return
             self.events.append(('writes' if writing else 'reads', path, time.monotonic_ns()))
         elif event in ('os.scandir', 'os.listdir'):

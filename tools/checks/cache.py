@@ -688,6 +688,8 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         children[record['ppid']] = children.get(record['ppid'], 0) + 1
     reads: dict[str, int] = {}
     writes: dict[str, int] = {}
+    # Each file an open found missing, first when (trace.py#KINDS).
+    tried: dict[str, int] = {}
     observed: dict[str, str] = {}
     # The new directories a process of the job made (`tempfile.mkdtemp`):
     # what it read in one, another program of the job put there (the
@@ -707,7 +709,8 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
                 return f'started {program}, which has no declared inputs'
         if children.get(record['pid'], 0) < pythons:
             return 'a Python child was not traced'
-        for table, merged in ((record['reads'], reads), (record['writes'], writes)):
+        for table, merged in ((record['reads'], reads), (record['writes'], writes),
+                              (record.get('tried', {}), tried)):
             for path, stamp in table.items():
                 if not path.startswith(traces):
                     merged[path] = min(stamp, merged.get(path, stamp))
@@ -735,6 +738,9 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
                 return f'read and then rewrote {relative(root, path)}'
             continue  # it read what it wrote itself
         result.files.add(path)
+    for path, stamp in tried.items():
+        if path in writes and stamp < writes[path] and not (scratch and own(path)):
+            return f'found no {relative(root, path)} and then wrote it'
     if at_end is None:
         return 'its outputs were not hashed when it ended'
     for path in sorted(set(writes) | written):

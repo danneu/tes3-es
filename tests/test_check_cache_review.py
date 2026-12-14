@@ -383,6 +383,17 @@ class SecondReviewTests(CacheFixture):
         self.assertEqual(self.row(self.run_checks(script=self.MISSING))['cache'],
                          'probe changed: tmp/missing.txt')
 
+    def test_a_check_that_found_no_file_and_then_wrote_it_saves_nothing(self) -> None:
+        # Codex: the probe of a path the check writes is dropped as its
+        # own, so a failed open needs its time; its next run would read
+        # the file. A check that writes a file it never tried still saves.
+        tries = self.MISSING + 'pathlib.Path("tmp/missing.txt").write_text("x\\n")\n'
+        self.assertEqual(self.row(self.run_checks(script=tries))['stored'],
+                         'found no tmp/missing.txt and then wrote it')
+        (self.root / 'tmp' / 'missing.txt').unlink()
+        writes = CHECK + 'pathlib.Path("tmp/missing.txt").write_text("x\\n")\n'
+        self.assertEqual(self.row(self.run_checks(script=writes))['stored'], True)
+
     def test_a_file_that_appears_after_a_failed_open_saves_nothing(self) -> None:
         row = self.remembering(lambda: write(self.root / 'tmp' / 'missing.txt', 'x\n'),
                                self.MISSING)
