@@ -82,6 +82,23 @@ class CacheTests(CacheFixture):
         self.assert_misses(lambda: os.environ.update(FIXTURE_SETTING='b'),
                            'environment changed')
 
+    def test_session_settings_do_not_hide_a_tool_path_change(self) -> None:
+        path = os.environ['PATH']
+        helpers = '/tmp/arg0-macos/codex-arg0abc:/home/me/.codex/releases/v1/codex-path'
+        os.environ.update(PATH=f'{helpers}:{path}:{path}',
+                          LC_ALL='C', LC_CTYPE='C', TERM='xterm', NO_COLOR='')
+        script = CHECK + """
+assert os.environ['LC_ALL'] == 'C.UTF-8'
+assert os.environ['TERM'] == 'dumb' and os.environ['NO_COLOR'] == '1'
+assert '/tmp/arg0-macos/codex-arg0abc' not in os.environ['PATH'].split(':')
+"""
+        self.assertTrue(self.row(self.run_checks(script=script))['stored'])
+        os.environ.update(PATH=path, LC_ALL='C.UTF-8', TERM='dumb', NO_COLOR='1')
+        os.environ.pop('LC_CTYPE', None)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        os.environ['PATH'] = f'/other/bin:{path}'
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'environment changed')
+
     def test_a_variable_on_the_fixed_list_misses_unread(self) -> None:
         self.assert_misses(lambda: os.environ.update(OPENMW_DATA='/elsewhere'),
                            'environment changed')
@@ -208,9 +225,11 @@ class CacheTests(CacheFixture):
         self.assertEqual(self.row(self.run_checks())['cache'], 'hit')
 
     def test_a_check_that_runs_just_keys_the_justfile(self) -> None:
-        self.assertEqual(cache.untraced('typecheck', ['just', 'typecheck']), ('justfile',))
+        self.assertEqual(cache.untraced('build', ['just', 'build', 'core']), ('justfile',))
+        self.assertEqual(cache.untraced('typecheck', ['just', 'typecheck']),
+                         ('justfile', 'tools/commands.just'))
         self.assertEqual(cache.untraced('core:spell', ['python3', '-m', 'tools.x']),
-                         ('justfile',))
+                         ('justfile', 'tools/commands.just'))
         self.assertEqual(cache.untraced('typecheck', ['python3', '-m', 'tools.x']), ())
 
     def test_the_plugin_build_is_reused_until_a_plugin_file_or_its_program_changes(
@@ -594,6 +613,26 @@ class RecipeProgramTests(unittest.TestCase):
                     program = 'python3 outside tools'
                 found.add(program)
         return found
+
+    @unittest.skipUnless(shutil.which('just'), 'just is not installed')
+    def test_imported_commands_only_add_recipes(self) -> None:
+        # Build records key the root file alone. An imported setting or
+        # variable could change a build without changing that file.
+        def dump(root: Path) -> JsonObject:
+            data: JsonObject = json.loads(subprocess.check_output(
+                ['just', '--dump', '--dump-format', 'json'], cwd=root))
+            data.pop('source', None)
+            return data
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copy(ROOT / 'justfile', root)
+            write(root / 'tools/commands.just', '')
+            build = dump(root)
+        full = dump(ROOT)
+        for recipe, body in build['recipes'].items():
+            self.assertEqual(full['recipes'][recipe], body)
+        self.assertEqual({**full, 'recipes': build['recipes']}, build)
 
     def test_check_recipes_start_only_programs_the_key_covers(self) -> None:
         if shutil.which('just') is None:

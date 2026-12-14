@@ -37,7 +37,8 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 ## Queue
 
-Quick checks now defer integration checks on text edits (TOOL-0867).
+Quick checks defer integration checks on text edits (TOOL-0867).
+Compare runs with the same tool paths (TOOL-0870).
 Open measurement: time a warm wording edit and a tooling edit separately
 before deciding whether to narrow unit-test selection.
 

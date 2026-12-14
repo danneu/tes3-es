@@ -92,7 +92,7 @@ OLD_DIGEST = re.compile(r'(?<![\w/-])[DT]\d+\b')
 # The code and recipe roots whose tracked files are live.
 CODE: tuple[str, ...] = ('tools/', '.claude/')
 CODE_FILES: frozenset[str] = frozenset({'justfile'})
-CODE_SUFFIXES: tuple[str, ...] = ('.py', '.sh', '.js', '.html', '.md', '')
+CODE_SUFFIXES: tuple[str, ...] = ('.py', '.sh', '.just', '.js', '.html', '.md', '')
 # A term row's `legacy_notes`: quotes of the frozen legacy ledger, which keep
 # its old spellings (tests/test_legacy_ledger.py).
 LEGACY_NOTES = re.compile(r'"legacy_notes": \[(?:\s*"(?:[^"\\]|\\.)*",?)*\s*\]')

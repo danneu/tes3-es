@@ -1097,7 +1097,8 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     paths: set[Path] = set()
     for layer_id in layers:
         paths |= layout.own_inputs(layer_id)
-    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('tests', '*.py')]:
+    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('tools', '*.just'),
+                               ('tests', '*.py')]:
         paths.update((root / directory).rglob(pattern))
     paths.update(root.glob('flake.*'))
     paths.add(root / 'justfile')
@@ -2030,6 +2031,19 @@ def logs(out: Path, name: str) -> tuple[Path, Path]:
     return out / f'{name}.stdout.log', out / f'{name}.stderr.log'
 
 
+def check_environment(env: dict[str, str]) -> dict[str, str]:
+    """Run with the same locale and terminal in every session. Keep the
+    tool search order, dropping Codex's session and release helpers."""
+    env.update(LC_ALL='C.UTF-8', TERM='dumb', NO_COLOR='1')
+    env.pop('LC_CTYPE', None)
+    env.pop(cache.TRACE, None)
+    if 'PATH' in env:
+        helpers = re.compile(r'/arg0-[^/]+/codex-arg0[^/]*$|/(?:\.codex|@openai/codex)/.*/codex-path$')
+        paths = (part for part in env['PATH'].split(os.pathsep) if not helpers.search(part))
+        env['PATH'] = os.pathsep.join(dict.fromkeys(paths))
+    return env
+
+
 def jobs_for(active: dict[str, list[str]], tests: list[str] | None,
              times: dict[str, float] | None = None) -> list[Job]:
     """The run's jobs: `align` first, the unit tests (without git's hook
@@ -2039,13 +2053,11 @@ def jobs_for(active: dict[str, list[str]], tests: list[str] | None,
     otherwise, and among equals, in `active` order. The checks run without
     the cyclic garbage collector (`NO_GC`)."""
     first = [name for name in active if name == 'align']
-    checks = dict(os.environ, **{NO_GC: '1'})
-    checks.pop(cache.TRACE, None)
+    checks = check_environment(dict(os.environ, **{NO_GC: '1'}))
     jobs = [Job(name, active[name], checks, ()) for name in first]
     if tests is not None:
-        tested = without_git_env()
-        for name in (NO_GC, cache.TRACE):
-            tested.pop(name, None)
+        tested = check_environment(without_git_env())
+        tested.pop(NO_GC, None)
         jobs.append(Job(UNIT, tests, tested, ()))
     jobs += [Job(name, command, checks, after_of(name, active))
              for name, command in active.items() if name != 'align']

@@ -101,17 +101,17 @@ def write(path: Path, text: str) -> Path:
 
 def checkout(root: Path) -> Path:
     """Make `root` a checkout for a recipe or a tool process to run in:
-    the real justfile, a `.git` folder and a copy of the tools' Python, so
+    the real justfile, a `.git` folder and a copy of the tools and recipes, so
     `tools/repo.py#ROOT` is `root` and every path the layout gives is the
     fixture's, never the real tree's. Returns `root`."""
     from tools.repo import ROOT
     root.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / 'justfile', root / 'justfile')
     (root / '.git').mkdir(exist_ok=True)
-    # Python only: tools/voice holds a web app's packages.
+    # Python and recipes only: tools/voice holds a web app's packages.
     shutil.copytree(ROOT / 'tools', root / 'tools', ignore=lambda folder, names: [
         name for name in names if name in ('__pycache__', 'node_modules')
-        or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
+        or not (name.endswith(('.py', '.just')) or (Path(folder) / name).is_dir())])
     return root
 
 

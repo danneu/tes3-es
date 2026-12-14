@@ -304,6 +304,7 @@ class PrecommitRecipeTest(unittest.TestCase):
             root = Path(folder)
             shutil.copy(ROOT / 'justfile', root / 'justfile')
             (root / 'tools' / 'edit').mkdir(parents=True)
+            shutil.copy(ROOT / 'tools/commands.just', root / 'tools')
             (root / 'tools' / '__init__.py').write_text('')
             (root / 'tools' / 'edit' / '__init__.py').write_text('')
             (root / 'tools' / 'edit' / 'changed.py').write_text(

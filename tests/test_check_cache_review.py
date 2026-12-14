@@ -416,11 +416,11 @@ class SecondReviewTests(CacheFixture):
         found = cache.programs(dict(os.environ), self.root)
         self.assertIn('/usr/bin/env', found)
         self.assertIn('env bash', found)
-        # The repository's own recipes: every interpreter they name is keyed.
-        keyed = cache.programs(dict(os.environ), ROOT)
-        for line in (ROOT / 'justfile').read_text().splitlines():
+        # Imported commands must use an interpreter the root already keys.
+        keyed = cache.interpreters(ROOT)
+        for line in (ROOT / 'tools/commands.just').read_text().splitlines():
             if line.strip().startswith('#!'):
-                self.assertIn(line.strip()[2:].split()[0], keyed, line)
+                self.assertIn(line.strip()[2:].split(), keyed)
 
 
 if __name__ == '__main__':

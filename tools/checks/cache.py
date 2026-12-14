@@ -163,7 +163,7 @@ STORE = '/nix/store/'
 # The run's own byte code folder is new each run (`private_byte_code`).
 ENV_SKIP: frozenset[str] = frozenset({TRACE, trace.PYCACHE})
 # The repository files `just` reads out of every trace's sight.
-JUST_READS: tuple[str, ...] = ('justfile',)
+JUST_READS: tuple[str, ...] = ('justfile', 'tools/commands.just')
 
 
 def untraced(name: str, command: list[str]) -> tuple[str, ...]:
@@ -171,6 +171,8 @@ def untraced(name: str, command: list[str]) -> tuple[str, ...]:
     read: what `just` reads, when the command runs a recipe or the check
     may start `just` (`SPAWNS`). A check that only reads the justfile is
     traced like any reader."""
+    if command[:2] in (['just', 'build'], ['just', 'align']):
+        return ('justfile',)
     runs_just = command[:1] == ['just'] or 'just' in SPAWNS.get(base(name), frozenset())
     return JUST_READS if runs_just else ()
 

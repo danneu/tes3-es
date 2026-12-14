@@ -3253,3 +3253,19 @@ Rule: a speaking mod layer that loads after others (`[mod] after`) also has its 
 Why: PfP's copies of core journal entries replace core's in a game with PfP and the TR set, and lost the TR markers G2 gave core. No check walked that game.
 
 Rejected: a hard-coded PfP + TR game (the `after` lists already declare each overlap); spoken lines there (a second full model per layer).
+
+## TOOL-0870. Keep session settings and unrelated recipes out of build inputs (2026-12-14)
+
+Rule: `tools/checks/runner.py#check_environment` gives checks and tests
+the same locale and terminal across sessions. It keeps the search order
+of distinct tool directories and drops Codex helper directories. Keep
+shared settings and every recipe the build calls in `justfile`. Only
+add independent recipes in `tools/commands.just`.
+
+Why: Two checkouts differed in terminal settings, locale and temporary
+helper paths across hundreds of saved checks. A comment on an unrelated
+command also made every layer's build record stale.
+
+Rejected: Ignoring PATH in the key could reuse a result with different
+tools. Parsing recipe text to decide which edits matter would duplicate
+part of just's parser.

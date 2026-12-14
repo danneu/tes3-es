@@ -421,6 +421,7 @@ cites.
 - Checks read dumps and plugins once, via `english.py#load`/`shared.py#parsed`, never `json.load`; parses are kept by content; speed-ups change no output; skips need exact tests; runner hashing is serial; the end rescan skips files whose lstat held. (TOOL-0405, TOOL-0494, TOOL-0521, TOOL-0524, TOOL-0525, TOOL-0590)
 - Quick runs defer integration checks on text edits (`tools/checks/runner.py#deferred_checks`). A partial receipt cannot verify a release or change a ratchet. (TOOL-0867)
 - `linkmap-learnable` counts teaching paths independently in each language. (TOOL-0868)
+- Checks fix the locale and terminal and drop Codex helper directories from PATH. Builds key the shared settings and recipes in `justfile`. Other commands live in `tools/commands.just`. (TOOL-0870)
 - A commit passes on reuse (`just check-quick`); a release runs a full `just check`; `--ratchet` refuses a reused row. Reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
 - A check run compiles into a fresh byte code folder of its own, so a module it compiled is keyed by its source alone; the justfile enters a key untraced only for a job that runs or may start `just`. (TOOL-0866)
 - Check output shows each changed count's change since HEAD's receipt (else the nearest ancestor's, `HEAD~n`) and names up to 20 new and 20 fixed findings from the logs; a check whose findings sit only in a report file shows counts alone. (TOOL-0751)
