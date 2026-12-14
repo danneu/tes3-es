@@ -3071,7 +3071,7 @@ Rejected: a new tool (it would read lint's texts again); terms per name (no term
 
 ## TOOL-0844. A run's plugin chain starts after `align`, and no trace holds the English parse cache (2026-12-13, extends TOOL-0789)
 
-Rule: the check runner's plugin chain (core's `build` and each pack) takes its start as its first job starts, after `align` (`tools/checks/runner.py#Rebuild.jobs`, `PLUGIN_CHAIN`); the records' chain still starts at launch. No build or check trace holds the English parse cache (TOOL-XXXX).
+Rule: the check runner's plugin chain (core's `build` and each pack) takes its start as its first job starts, after `align` (`tools/checks/runner.py#Rebuild.jobs`, `PLUGIN_CHAIN`); the records' chain still starts at launch. No build or check trace holds the English parse cache (TOOL-0855).
 
 Why: in a cold worktree every pack failed its seal, "tmp/en/.parsed/<sha>.marshal changed during the chain". `align`, in the records' chain, wrote the dumps and their parse after the start both chains shared, and core's build read them (`tests/test_check_rebuild.py#RecordedRebuildTests`). Whichever chain parses first writes the entry, so ordering alone could not settle it.
 
@@ -3141,7 +3141,7 @@ Why: twice an apply agent's `linkmap check` read the build made before its `batc
 
 Rejected: a check in each caller (about 20 modules); rebuilding on demand (the caller's choice, as the voice tools make it).
 
-## TOOL-XXXX. No trace holds any dump's parse cache (2026-12-14, extends TOOL-0844)
+## TOOL-0855. No trace holds any dump's parse cache (2026-12-14, extends TOOL-0844)
 
 Rule: no build or check trace holds a `.parsed` folder under the checkout's tmp folder, or a file in one. `tools/tree/english.py#is_cache` names them and `tools/checks/trace.py#ignored` asks it. An entry is named by the sha256 of the dump bytes its reader hashes, and the trace records that read, so an entry adds no input. Entries are written whole (`english.write` replaces a temporary).
 
@@ -3149,7 +3149,7 @@ Why: TOOL-0844 exempted only `tmp/en/.parsed`, but `tools/mods/widths.py#lint_wi
 
 Rejected: a reader of the source dumps of its own (two caches of one rule); a wait between the layers' `lint` jobs.
 
-## TOOL-YYYY. A failed open is a probe in both recorders, and a probe races as a read (2026-12-14, extends TOOL-0853)
+## TOOL-0856. A failed open is a probe in both recorders, and a probe races as a read (2026-12-14, extends TOOL-0853)
 
 Rule: an open for reading of a missing file is a probe that saw no file, in both recorders (`tools/checks/trace.py#Recorder.hook`). So every read found its file, and `tools/checks/cache.py#manifest` takes a read file missing now as gone. A file that appears changes the probe, so the entry is not stored or misses. A job that found no file and then wrote it stores nothing ('tried'). The key holds byte code found missing as it is at the end, as byte code read. `runner.py#races` counts a probe or status read of a file as a read, and no folder as written.
 
