@@ -50,16 +50,11 @@ journal findings by sense (owner, 2026-12-14), and `linkmap` is at 0 on
 TR and Factions. TR's first-mention-only names are marked (D3), and PO1's
 verdicts are rows.
 The sense batch re-judged the referent rows and the TR `slave` rows by
-sense (DEC-0850), and core's journals now mark a generic slave.
-Open, from the sense batch (final/followups.json in its job folder):
-strip TR's "report" verb markers (44 journal entries, 46 markers; the
-topic is Falco's written report) and give each an en-accident row; flip
-the 45 Daedric en-accident rows that excuse a ruin or a prince by the
-weapon-only reading; re-judge by sense 18 flagged precedent rows that
-still argue by referent; and the 11 Tamriel Data rows that excuse the
-player's own bounty. Two TR lines (124015281544430402,
-253802546034132694) keep an `esclavos` link row that also carries an
-English "slave". PfP's copies of the core entries G2 marked keep
+sense (DEC-0850), and core's journals now mark a generic slave. Its
+follow-ups are in too: TR's "report" verb markers are stripped, the
+Daedric, precedent and Tamriel Data bounty rows are judged by sense, and
+a row that keeps en-accident only because no speaker can answer says so
+(linkmap reach). PfP's copies of the core entries G2 marked keep
 their old text; no check walks a game with PfP and TR together.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
