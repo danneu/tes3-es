@@ -51403,6 +51403,100 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "necromancy.lore",
+      "english": {
+        "canonical": "necromancy",
+        "aliases": [
+          "necromantic"
+        ],
+        "inflections": [],
+        "sense": "The magic of raising, binding and studying the dead, and its adjective; the practice of a necromancer (\"nigromante\")."
+      },
+      "spanish": {
+        "preferred": "nigromancia",
+        "inflections": [
+          "nigromancias",
+          "nigromántico",
+          "nigromántica",
+          "nigrománticos",
+          "nigrománticas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "necromancy",
+          "necromantic"
+        ],
+        "forward_spanish_forms": [
+          "nigromancia",
+          "nigromancias",
+          "nigromántico",
+          "nigromántica",
+          "nigrománticos",
+          "nigrománticas"
+        ]
+      },
+      "rationale": "One root for the art and its practitioner: the corpus calls a necromancer \"nigromante\" (the topic \"nigromantes\", \"Nigromante renegado\", \"Aprendiz de nigromante\"), so the art is \"nigromancia\" and its adjective \"nigromántico\". Both spellings are RAE Spanish; the mixed pair \"necromancia\"/\"nigromante\" read as two words for one thing. The tamriel-data and tamriel-rebuilt books already wrote \"nigromancia\". Owner, 2026-12-14.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "necromancia",
+          "reason": "a second root beside \"nigromante\" for one art (owner, 2026-12-14)."
+        },
+        {
+          "form": "necromántico",
+          "reason": "the same split, in the adjective (owner, 2026-12-14)."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [
+        {
+          "old": "necromancia",
+          "new": "nigromancia",
+          "reason": "One root with \"nigromante\" (owner, 2026-12-14).",
+          "decision_refs": []
+        },
+        {
+          "old": "necromancias",
+          "new": "nigromancias",
+          "reason": "The same, plural (owner, 2026-12-14).",
+          "decision_refs": []
+        },
+        {
+          "old": "necromántico",
+          "new": "nigromántico",
+          "reason": "The same, adjective (owner, 2026-12-14).",
+          "decision_refs": []
+        },
+        {
+          "old": "necromántica",
+          "new": "nigromántica",
+          "reason": "The same, adjective (owner, 2026-12-14).",
+          "decision_refs": []
+        },
+        {
+          "old": "necrománticos",
+          "new": "nigrománticos",
+          "reason": "The same, adjective (owner, 2026-12-14).",
+          "decision_refs": []
+        },
+        {
+          "old": "necrománticas",
+          "new": "nigrománticas",
+          "reason": "The same, adjective (owner, 2026-12-14).",
+          "decision_refs": []
+        }
+      ],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
