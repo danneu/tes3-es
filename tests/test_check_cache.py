@@ -447,7 +447,9 @@ class DeclaredInputTests(unittest.TestCase):
                     f"{layout.layer('core').release}.bsa"]
             self.assertEqual(found, {*(str(layout.out('core') / n) for n in made),
                                      *(f'/data/{n}' for n in made),
-                                     str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
+                                     str(layout.tmp('core') / 'bsa-data/Textures/a.dds'),
+                                     # A joined plugin the build may leave in place.
+                                     str(layout.tmp('core') / 'core.json')})
             self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
 
     def test_align_outputs_are_the_dumps_and_every_product_it_may_keep(self) -> None:

@@ -3191,8 +3191,8 @@ Rejected: no exception (a part rewritten in place, missing, is the same step as 
 
 ## TOOL-XXXX. A build writes a product only when its bytes change (2026-12-14, extends TOOL-0594)
 
-Rule: `tools/tree/align.py#publish` and the joined plugins of `tools/build/outputs.py#plugins` leave in place a file that holds its new bytes (`tools/build/in_place.py`). A note beside the file holds its status once written and its sha256. A file that still has that status, older than `RACY_NS`, is kept. The note never changes what a file holds, so no trace holds it (`is_cache`). The runner declares align's products as its outputs (`tools/checks/runner.py#declared_outputs`).
+Rule: `tools/tree/align.py#publish` and the joined plugins of `tools/build/outputs.py#plugins` leave in place a file that holds its new bytes (`tools/build/in_place.py`). A note beside the file holds its status once written and its sha256. A file that still has that status, older than `RACY_NS`, is kept. The note never changes what a file holds, so no trace holds it. The runner declares them as outputs of `align` and `build` (`tools/checks/runner.py#declared_outputs`).
 
-Why: after a tools change, each mod's chain reran `just align core` and the core build, rewriting the same bytes. A sibling's `lint` and `linkmap` hold those files by their status through the linkmap record, so they missed on the second run.
+Why: after a tools change, each mod's chain reran `just align core` and the core build with the same bytes. A sibling's `lint` and `linkmap` hold those files by their status through the linkmap record, so they missed on the second run.
 
-Rejected: ordering those checks after every build (other readers still miss); comparing by reading the file (a read then a rewrite, which both recorders refuse); an exemption.
+Rejected: ordering those checks after every build (other readers still miss); comparing by reading the file (a read, then a rewrite both recorders refuse); an exemption.

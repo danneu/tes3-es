@@ -2340,7 +2340,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     in place; a build's plugins, archive
     and companion files and the assets the `bsa` recipe stages (written by
     tes3conv, rsync and the archive tool from the recipe's shell), with
-    their copies under OPENMW_DATA; each layer's errata the tes3conv
+    their copies under OPENMW_DATA, and the joined plugins it may leave in
+    place; each layer's errata the tes3conv
     tools/build/errata.py#build starts writes; a mod layer's dump of
     its source and its plugin (tools/mods/source.py#tes3conv)."""
     own, _, check = name.rpartition(SEP)
@@ -2388,6 +2389,9 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     if install:  # justfile#build copies the plugins, archive and companion files
         found |= {os.path.join(install, name) for name in names}
     found |= {str(p) for p in (layout.tmp(built) / 'bsa-data').rglob('*') if p.is_file()}
+    # The joined plugins: a build leaves one whose bytes are there already
+    # unwritten (tools/build/outputs.py#plugins), so no trace holds it.
+    found |= {str(layout.tmp(built) / f'{stem}.json') for stem in stems}
     return found
 
 
