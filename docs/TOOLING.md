@@ -3077,14 +3077,6 @@ Why: in a cold worktree every pack failed its seal, "tmp/en/.parsed/<sha>.marsha
 
 Rejected: sealing the pack with `align`'s trace (TOOL-0789); retries.
 
-## TOOL-0845. A missing byte code file never makes a check's read go missing (2026-12-13)
-
-Rule: `tools/checks/cache.py#manifest` takes a `.pyc` a check read and that is missing now as absent all along, never as gone, as it already lets one change.
-
-Why: Python opens a module's byte code before its source, so a module with none leaves a read of a missing file. Another process writing byte code beside it moved the folder, and the reuse test failed under precommit's parallel unit tests alone.
-
-Rejected: dropping the trace's read of a missing file (it hides a real deleted input).
-
 ## TOOL-0846. A snapshot links `tmp` and `out`, and a check whose below record cannot vouch runs again (2026-12-13, extends TOOL-0752, TOOL-0836)
 
 Rule: `snapshot` makes the checkout's `tmp` and `out` when they are missing, and replaces a snapshot's own folder there with the link (`tools/checks/runner.py#link_to`). A saved result of a mod layer's check whose below record cannot vouch is not reused (`runner.py#below_unsealed`).
@@ -3156,3 +3148,11 @@ Rule: no build or check trace holds a `.parsed` folder under the checkout's tmp 
 Why: TOOL-0844 exempted only `tmp/en/.parsed`, but `tools/mods/widths.py#lint_widths` parses each mod layer's source dump through the same cache. With a cold cache, TD's and Factions' `lint` "read and then rewrote" their entry, and TR's `lint` read TD's entry without waiting for TD's `lint`, which failed the run.
 
 Rejected: a reader of the source dumps of its own (two caches of one rule); a wait between the layers' `lint` jobs.
+
+## TOOL-YYYY. A failed open is a probe in both recorders, and a probe races as a read (2026-12-14, extends TOOL-0853)
+
+Rule: an open for reading of a missing file is a probe that saw no file, in a check's trace as in a build chain's (`tools/checks/trace.py#Recorder.hook`). So every read found its file, and `tools/checks/cache.py#manifest` takes a read file missing now as gone. A file that appears later changes the probe: in the run, nothing is stored; after it, the entry misses. `runner.py#races` counts a probe or status read of a file as a read; a folder a job made is no file it wrote.
+
+Why: the check trace kept a failed open as a read, and the cache guessed from the folder's time whether the file had been there (`gone`). Byte code written beside a missing `.pyc` needed its own exception.
+
+Rejected: keeping the guess and its exceptions; counting folders a job made as writes (`mkdir` of a folder already there).

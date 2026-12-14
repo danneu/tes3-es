@@ -2659,11 +2659,18 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
             row['stored'] = f'not saved: {error}'
 
 
+# What `cache.Hashes.file` gives for an output that is no file now: gone,
+# or a folder the job made (often one that was there already).
+GONE_OR_FOLDER: frozenset[str | None] = frozenset({None, 'dir'})
+
+
 def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
           jobs: list[Job], entries: dict[str, JsonObject]) -> dict[str, list[str]]:
     """Each check that read a file another job of the run writes, though
     it does not wait for that job (`after_of`, its jobs' jobs included),
-    with a line per such writer: what it read hung on timing. The test
+    with a line per such writer: what it read hung on timing. A probe of
+    the file, or a read of its status, counts as a read; a folder a job
+    made (`GONE_OR_FOLDER`) is no file it wrote. The test
     reads the traces, and a reused job's saved entry (`entries`), so a
     missing wait shows whether or not the run may use the cache
     (TOOL-0853). A writer that cannot vouch for itself still wrote: what
@@ -2677,13 +2684,15 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
     written: dict[str, set[str]] = {}
     for name, row in rows.items():
         if row['reused_from'] is not None and name in entries:
-            reads[name] = {str(root / p) for p in entries[name].get('files', {})}
-            written[name] = {str(root / p) for p in entries[name].get('outputs', {})}
+            reads[name] = {str(root / p) for part in ('files', 'probes', 'stats')
+                           for p in entries[name].get(part, {})}
+            written[name] = {str(root / p) for p, sha in entries[name].get('outputs', {}).items()
+                             if sha not in GONE_OR_FOLDER}
         elif name in pool.started and cache.never(name) is None:
             if name not in chained:
                 reads[name] = cache.traced_reads(out / 'trace' / name)
             written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
-                             if sha is not None}
+                             if sha not in GONE_OR_FOLDER}
     after = {job.name: set(job.after) for job in jobs}
     for name in after:
         pending = list(after[name])

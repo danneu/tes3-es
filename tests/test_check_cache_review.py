@@ -4,6 +4,7 @@ two run in parallel."""
 import contextlib
 import importlib.util
 import io
+import json
 import os
 from pathlib import Path
 import py_compile
@@ -15,6 +16,7 @@ from unittest.mock import patch
 
 from fixture_cache import CHECK, CacheFixture, JsonObject
 from fixture_layers import write
+import record_fixture
 from tools.checks import cache, runner, zygote
 from tools.repo import ROOT
 
@@ -122,6 +124,28 @@ class ReviewFindingTests(CacheFixture):
                     again = self.run_race(commands)['checks']
                     self.assertIsNotNone(again[1]['reused_from'])
                     self.assertIn('which glyphs writes', again[1]['error'])
+
+    def test_a_failed_open_of_a_file_an_unordered_job_writes_races(self) -> None:
+        # TOOL-YYYY: a probe that found no file hung on whether its writer
+        # ran first, as a read does; reused, its entry's probe still races.
+        commands = {
+            'typecheck': [sys.executable, '-c',
+                          'import pathlib, tools\n'
+                          'try:\n    pathlib.Path("tmp/c.txt").read_text()\n'
+                          'except OSError:\n    pass\n'
+                          'print("typecheck: 0 kind mismatches")\n'],
+            'glyphs': [sys.executable, '-c', self.WRITER.format('c', 'glyphs: 0 problems')]}
+        expected = 'typecheck read tmp/c.txt, which glyphs writes'
+        traced = {r['name']: r for r in self.run_race(commands)['checks']}
+        self.assertIsNone(traced['typecheck']['reused_from'])
+        self.assertIn(expected, traced['typecheck']['error'])
+        # Alone, it saves its probe; with the writer again, reused, it races.
+        (self.root / 'tmp' / 'c.txt').unlink()
+        alone = self.run_race({'typecheck': commands['typecheck']})['checks'][0]
+        self.assertEqual(alone['stored'], True)
+        reused = {r['name']: r for r in self.run_race(commands)['checks']}
+        self.assertIsNotNone(reused['typecheck']['reused_from'])
+        self.assertIn(expected, reused['typecheck']['error'])
 
     def test_a_writer_that_cannot_vouch_still_counts_as_one(self) -> None:
         # TOOL-0837: a writer whose own trace cannot vouch (it read and
@@ -347,13 +371,34 @@ class SecondReviewTests(CacheFixture):
         row = self.remembering(lambda: (self.root / 'extra' / 'data.txt').unlink(), script)
         self.assertEqual(row['stored'], 'extra/data.txt went missing after the check read it')
 
+    MISSING = CHECK + ('try:\n    open("tmp/missing.txt").read()\n'
+                       'except OSError:\n    pass\n')
+
     def test_an_input_missing_all_along_still_saves(self) -> None:
-        script = CHECK + ('try:\n    open("extra-missing.txt").read()\n'
-                          'except OSError:\n    pass\n')
-        self.run_checks(script=script)
-        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        write(self.root / 'extra-missing.txt', 'x\n')
-        self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+        # TOOL-YYYY: an open of a missing file is a probe that saw none, so
+        # the file appearing later misses.
+        self.assertEqual(self.row(self.run_checks(script=self.MISSING))['stored'], True)
+        self.assertEqual(self.row(self.run_checks(script=self.MISSING))['cache'], 'hit')
+        write(self.root / 'tmp' / 'missing.txt', 'x\n')
+        self.assertEqual(self.row(self.run_checks(script=self.MISSING))['cache'],
+                         'probe changed: tmp/missing.txt')
+
+    def test_a_file_that_appears_after_a_failed_open_saves_nothing(self) -> None:
+        row = self.remembering(lambda: write(self.root / 'tmp' / 'missing.txt', 'x\n'),
+                               self.MISSING)
+        self.assertEqual(row['stored'], 'tmp/missing.txt changed after the check probed it')
+
+    def test_the_check_recorder_keeps_a_failed_open_as_a_probe(self) -> None:
+        # TOOL-YYYY: the build recorder did; the check recorder kept a read
+        # and guessed from the folder's time whether the file was there.
+        folder = self.root / 'trace-unit'
+        missing = self.root / 'tmp' / 'missing.txt'
+        with record_fixture.recording(folder, snap=False) as recorder:
+            with self.assertRaises(OSError):
+                open(missing).close()
+        record = json.loads((folder / f'{recorder.pid}.json').read_text())
+        self.assertNotIn(str(missing), record['reads'])
+        self.assertEqual(record['probed'][str(missing)], 'stat:missing')
 
     def test_a_shebang_interpreter_is_keyed(self) -> None:
         write(self.root / 'justfile', 'a:\n    #!/usr/bin/env bash\n    true\n')

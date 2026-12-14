@@ -30,7 +30,11 @@ and its source. The modules in `sys.modules` at exit are recorded too.
 The directories the import system searched before the hook went in, and
 the search paths it found missing, are taken from
 `sys.path_importer_cache` at exit (`Recorder.searched`).
-Environment reads through `os.environ` are recorded by name.
+Environment reads through `os.environ` are recorded by name. An open
+for reading of a missing file reads nothing: it is a probe that saw no
+file, so a file there later changes the probe, and a read always found
+its file. A process tries files it may later write, and Python tries a
+module's byte code before its source.
 
 Anything it cannot place is a problem, and a trace with a problem gives no
 cache entry: a listing by file descriptor, `os.system`, a fork, a network
@@ -41,9 +45,8 @@ A mod layer's build chain is recorded the same way, into the folder
 `BUILD_ENV` names (tools/build/record.py). That recorder also keeps the
 directories each process made and, for each directory it listed, the
 entries it saw then (`entries`): the chain changes some folders it lists,
-and only the names can tell its own changes from anyone else's. An open
-for reading of a missing file is a probe there, not a read: the chain
-tries files it may later write. A folder only the import system listed is
+and only the names can tell its own changes from anyone else's. A folder
+only the import system listed is
 'imported', not 'listed', and the record keeps the module names the
 process looked up (`import_names`): only an entry by one of those names
 can shadow a module, so a new top-level folder or a Finder `.DS_Store` is
@@ -326,8 +329,9 @@ class Recorder:
                 writing = mode not in READ_MODES and any(c in mode for c in 'wax+')
             else:
                 writing = bool(flags & WRITE_FLAGS)
-            if self.snap and not writing and not self.there(path):
-                # An open that will fail read nothing: it saw no file.
+            if not writing and not self.there(path):
+                # An open that will fail read nothing: it saw no file
+                # (module doc).
                 self.events.append(('probed', path, seen(None, True)))
                 return
             self.events.append(('writes' if writing else 'reads', path, time.monotonic_ns()))

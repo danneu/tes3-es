@@ -643,9 +643,11 @@ def completed(folder: Path, written: set[str],
 
 
 def traced_reads(folder: Path) -> set[str]:
-    """Every file a job's traces in `folder` read, outside the run's trace
-    files, whether or not its `manifest` can vouch: the runner holds them
-    against the other jobs' writes (tools/checks/runner.py#races)."""
+    """Every path a job's traces in `folder` read, probed or read the
+    status of, outside the run's trace files, whether or not its `manifest`
+    can vouch: the runner holds them against the other jobs' writes
+    (tools/checks/runner.py#races). A probe that found no file hung on
+    whether its writer ran first, as a read does."""
     traces = str(folder.parent) + os.sep
     found: set[str] = set()
     for path in folder.glob('*.json'):
@@ -653,20 +655,9 @@ def traced_reads(folder: Path) -> set[str]:
             record = json.loads(path.read_text())
         except (OSError, ValueError):
             continue  # `manifest` finds the missing record
-        found.update(p for p in record.get('reads', {}) if not p.startswith(traces))
+        for kind in ('reads', 'probed', 'stated'):
+            found.update(p for p in record.get(kind, {}) if not p.startswith(traces))
     return found
-
-
-def gone(path: str, started_ns: int) -> bool:
-    """Whether a file read by a check and missing now may have existed when
-    it was read: its nearest existing directory changed since the start."""
-    parent = os.path.dirname(path)
-    while parent and parent != os.path.dirname(parent):
-        try:
-            return os.stat(parent).st_mtime_ns >= started_ns
-        except OSError:
-            parent = os.path.dirname(parent)
-    return True
 
 
 def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: set[str],
@@ -759,12 +750,9 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         try:
             changed = os.stat(path).st_ctime_ns >= started_ns
         except OSError:
-            # Python opens a module's byte code before it falls back to the
-            # source, so a module with none leaves a read of a missing .pyc,
-            # and another process may write byte code beside it meanwhile.
-            if not path.endswith('.pyc') and gone(path, started_ns):
-                return f'{relative(root, path)} went missing after the check read it'
-            continue  # absent all along: the key holds it as missing
+            # A read found its file: an open of a missing one is a probe
+            # (trace.py module doc).
+            return f'{relative(root, path)} went missing after the check read it'
         # Python may rewrite the byte code of a module it found stale; the
         # key holds the byte code and its source as they are at the end.
         if changed and not path.endswith('.pyc'):
