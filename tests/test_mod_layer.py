@@ -3165,7 +3165,7 @@ class RunnerTests(Fixture):
 
     def test_a_linkmap_waits_for_what_its_game_with_the_layers_it_loads_after_reads(
             self) -> None:
-        # TOOL-XXXX: TD's set loads after `pp`; its games with pp read pp's
+        # TOOL-0869: TD's set loads after `pp`; its games with pp read pp's
         # dump and build (tools/links/linkmap.py#with_orders).
         self.make(extra=[Declared('pp', parent='core', mod='P.esm'),
                          Declared('td', parent='core', mod='T.esm', bundle=False,
