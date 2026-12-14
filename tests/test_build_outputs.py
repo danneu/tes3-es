@@ -112,6 +112,20 @@ class PluginTests(Temp):
         self.assertEqual(json.loads((self.tree.tmp('core') / 'Two.json').read_text())[-1]['id'],
                          'b')
 
+    def test_a_reader_of_the_joined_plugin_keeps_its_old_bytes(self) -> None:
+        # TOOL-XXXX: the joined plugin is joined and filled in the stage,
+        # then renamed into place, so a reader that opened it before a
+        # rebuild reads the old file whole, never a partly written one.
+        self.convert('cp "$1" "$2"')
+        joined = self.tree.tmp('core') / 'Two.json'
+        old = joined.read_bytes()
+        with joined.open('rb') as reader:
+            write(self.tree.plugin_dirs('core')[1] / '10_more.json',
+                  json.dumps([{'type': 'Book', 'id': 'b'}]))
+            self.convert('cp "$1" "$2"')
+            self.assertEqual(reader.read(), old)
+        self.assertEqual(json.loads(joined.read_text())[-1]['id'], 'b')
+
     def test_a_plugin_the_build_does_not_make_stays_as_it_was(self) -> None:
         # Regression: the build deleted the errata, which the errata build
         # writes after it, so that check's stored output never held. It

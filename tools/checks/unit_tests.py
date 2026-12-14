@@ -44,6 +44,7 @@ import sys
 import time
 import unittest
 
+from tools.build import lock
 from tools.repo import ROOT
 
 # Each module's last run time, for the order: a cache, never an input to
@@ -236,6 +237,11 @@ def main(argv: list[str] | None = None) -> int:
                         help='a module to split, in place of the built-in list')
     args = parser.parse_args(argv)
     split = SPLIT if args.split is None else frozenset(args.split)
+    # A check run marks its jobs as under its build lock (tools/build/lock.py).
+    # The tests build only fixture trees, each with a lock of its own, so
+    # they run unmarked, or a test of the lock would find it held.
+    for name in (lock.HELD, lock.STEP):
+        os.environ.pop(name, None)
     return run(args.start, max(1, args.jobs), args.times, split)
 
 

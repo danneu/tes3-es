@@ -1,10 +1,13 @@
-"""TOOL-0762: one build at a time writes a checkout's built files
-(tools/build/lock.py); a holder's own steps take no lock of their own."""
+"""TOOL-XXXX: one lock on a checkout's built files (tools/build/lock.py),
+held by every build, `just clean` and a whole check run; a holder's own
+steps take no lock of their own."""
 from __future__ import annotations
 
 import fcntl
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -12,7 +15,7 @@ from typing import TextIO
 import unittest
 from unittest import mock
 
-from fixture_layers import Declared, build
+from fixture_layers import Declared, build, checkout
 from tools.build import lock
 from tools.layout import TMP, Tree
 from tools.voice import rebuild
@@ -40,6 +43,7 @@ class LockTests(unittest.TestCase):
         environ.start()
         self.addCleanup(environ.stop)
         os.environ.pop(lock.HELD, None)
+        os.environ.pop(lock.STEP, None)
 
     def other_holder(self) -> TextIO:
         """Hold the lock through a handle of its own, as another process."""
@@ -59,7 +63,7 @@ class LockTests(unittest.TestCase):
         thread = threading.Thread(target=second)
         thread.start()
         self.assertFalse(entered.wait(0.3))
-        self.assertEqual(heard, ['waiting for another build to finish'])
+        self.assertEqual(heard, ['waiting for another build or check run to finish'])
         fcntl.flock(handle, fcntl.LOCK_UN)
         thread.join(10)
         self.assertTrue(entered.is_set())
@@ -83,8 +87,60 @@ class LockTests(unittest.TestCase):
         fcntl.flock(handle, fcntl.LOCK_UN)
 
     def test_every_rebuild_step_runs_as_the_holder(self) -> None:
-        self.assertEqual(rebuild.step_env({}, 1, None)[lock.HELD], '1')
-        self.assertEqual(rebuild.child_env(1)[lock.HELD], '1')
+        for env in (rebuild.step_env({}, 1, None), rebuild.child_env(1)):
+            self.assertEqual((env[lock.HELD], env[lock.STEP]), ('1', '1'))
+
+    def test_holding_marks_this_process_and_puts_it_back(self) -> None:
+        # A check run marks every child it starts with `HELD` alone: its
+        # checks are no build's steps (tools/build/record.py#building).
+        with lock.holding(self.tree, print):
+            self.assertEqual(os.environ.get(lock.HELD), '1')
+            self.assertNotIn(lock.STEP, os.environ)
+            with self.path.open('a') as handle, self.assertRaises(BlockingIOError):
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.assertNotIn(lock.HELD, os.environ)
+        self.other_holder()
+
+    def test_a_builder_under_a_holder_does_not_wait(self) -> None:
+        # No deadlock: a job of a run that holds the lock starts a builder,
+        # which finds the mark and takes no lock of its own.
+        checkout(self.root)
+        with lock.holding(self.tree, print):
+            done = subprocess.run(
+                [sys.executable, '-m', 'tools.build.lock', sys.executable, '-c',
+                 f'import os, sys; sys.exit(0 if os.environ.get({lock.STEP!r}) else 5)'],
+                cwd=self.root, stderr=subprocess.PIPE, text=True, timeout=60, check=False)
+        self.assertEqual((done.returncode, done.stderr), (0, ''))
+
+    @unittest.skipUnless(shutil.which('just'), 'just is required to run the recipe')
+    def test_just_clean_waits_for_the_holder(self) -> None:
+        checkout(self.root)
+        built = self.tree.out('core') / 'core.esp'
+        built.parent.mkdir(parents=True)
+        built.write_text('built')
+        handle = self.other_holder()
+        env = {k: v for k, v in os.environ.items() if k not in (lock.HELD, lock.STEP)}
+        clean = subprocess.Popen(['just', 'clean'], cwd=self.root, env=env,
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        try:
+            assert clean.stderr is not None
+            # The line comes as it starts to wait; the files are still there.
+            self.assertEqual(clean.stderr.readline().strip(),
+                             'waiting for another build or check run to finish')
+            self.assertTrue(built.is_file())
+            self.assertIsNone(clean.poll())
+            fcntl.flock(handle, fcntl.LOCK_UN)
+            self.assertEqual(clean.wait(60), 0)
+        finally:
+            if clean.poll() is None:
+                clean.kill()
+                clean.wait()
+            assert clean.stderr is not None
+            clean.stderr.close()
+        self.assertFalse(built.exists())
+        # The lock file outlives the clean, so the next holder locks the
+        # same file as a waiter still holding it.
+        self.assertTrue(self.path.is_file())
 
 
 if __name__ == '__main__':

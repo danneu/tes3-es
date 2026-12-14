@@ -48,7 +48,6 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 import contextlib
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import json
 import os
@@ -65,7 +64,7 @@ import time
 from collections.abc import Callable
 from typing import Any, TypeAlias
 
-from tools.build import companions
+from tools.build import companions, lock
 from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
@@ -903,7 +902,7 @@ def link_to(link: Path, target: Path, made: bool) -> None:
     one, which the first build made mid-run: every below record sealed in
     that run failed as "the repository root changed during the chain"
     (tools/build/record.py#Sealer.dirs), and the layers' runs no longer
-    shared their plugins (TOOL-0762)."""
+    shared their plugins (TOOL-0846)."""
     if made:
         target.mkdir(exist_ok=True)
     if not target.exists():
@@ -2086,12 +2085,12 @@ class Rebuild:
     (plan/261104-2045/D6, I3; plan/261104-1800/D1; plan/261105-0615/D3).
     The run's jobs that run a step of tools/voice/rebuild.py#steps (the
     parent's `align` and `build`, each mod layer's `mod-source`, `build`
-    and `pack`) are the two chains, one for both entries. While they run,
-    the run holds the build lock (tools/build/lock.py), so no other build
-    writes beside them, and only then reads which layers' records and
-    plugin files are stale. Each of those jobs runs as the lock's holder
-    (`lock.held_env`), one the chain skips or does not plan too, so its
-    `just build` or `just align` never waits on the run's own lock.
+    and `pack`) are the two chains, one for both entries. The run
+    holds the build lock throughout (tools/build/lock.py, `execute`), so
+    no other build writes beside them, and it reads which layers' records
+    and plugin files are stale under it. Each of those jobs runs as a step
+    of the build (`lock.held_env`), one the chain skips or does not plan
+    too.
 
     A product whose record holds is not built again: a layer's `build`
     passes unrun (`Job.skip`) while its records are current, and its
@@ -2120,10 +2119,9 @@ class Rebuild:
     chain (plan/261126-1044/D2)."""
 
     def __init__(self, layout: Tree, active: dict[str, list[str]]) -> None:
-        from tools.build import lock, record
+        from tools.build import record
         from tools.voice import rebuild
         self.layout = layout
-        self.lock = contextlib.ExitStack()
         # The run's mod layers built by the chain, those whose records and
         # whose plugin files are stale with why, and the chain's jobs not
         # yet ended.
@@ -2157,19 +2155,14 @@ class Rebuild:
             commands += [step[0] for step in rebuild.steps(layout, [layer], Path(), [layer],
                                                            with_parents=False)]
         self.pending = {name for name, command in active.items() if command in commands}
-        self.lock.enter_context(lock.held(layout, lambda text: print(text, flush=True)))
-        try:
-            # Only a layer whose pack is a job of the run has its plugin
-            # file made here: a run that reads only a layer's records (a
-            # mod layer's run over a layer its `load-order` reads,
-            # `alone`) leaves the plugin file to the runs that pack it.
-            packs = [layer for layer in self.layers if f'{layer}{SEP}{PACK}' in active]
-            with record.one_load():
-                self.stale = rebuild.why_stale(layout, self.layers)
-                self.unpacked = rebuild.why_stale(layout, packs, record.PLUGIN)
-        except BaseException:
-            self.lock.close()  # `execute` holds no Rebuild yet to let go of it
-            raise
+        # Only a layer whose pack is a job of the run has its plugin file
+        # made here: a run that reads only a layer's records (a mod layer's
+        # run over a layer its `load-order` reads, `alone`) leaves the
+        # plugin file to the runs that pack it.
+        packs = [layer for layer in self.layers if f'{layer}{SEP}{PACK}' in active]
+        with record.one_load():
+            self.stale = rebuild.why_stale(layout, self.layers)
+            self.unpacked = rebuild.why_stale(layout, packs, record.PLUGIN)
 
     def plan(self, steps: list[tuple[list[str], list[str], Path | None]],
              by_command: dict[str, str], chain: Callable[[str], str]) -> None:
@@ -2213,7 +2206,7 @@ class Rebuild:
         """The run's jobs, those of the chains made their steps (class doc)."""
         if not self.layers:
             return jobs
-        from tools.build import lock, outputs, record
+        from tools.build import outputs, record
         from tools.voice import rebuild
         current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
         packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
@@ -2261,8 +2254,8 @@ class Rebuild:
                     job = replace(job, chain=True)
                     self.lazy.add(job.name)
             elif job.name in self.pending:
-                # A parent step no chain plans runs all the same, while
-                # the run holds the lock (class doc).
+                # A parent step no chain plans runs all the same, as a
+                # step of the build (class doc).
                 job = replace(job, env=lock.held_env(job.env or os.environ))
             out.append(job)
         return out
@@ -2284,7 +2277,7 @@ class Rebuild:
 
     def ended(self, name: str, passed: bool) -> None:
         """Note a job's end; once the chain's last job ends, say how long
-        the rebuild took and let go of the lock."""
+        the rebuild took."""
         if name not in self.pending:
             return
         self.pending.discard(name)
@@ -2294,7 +2287,6 @@ class Rebuild:
         if self.rebuilt() and not self.failed and self.began is not None:
             self.seconds = round((time.time_ns() - self.began) / 1e9, 1)
             print(f"rebuilt {', '.join(self.rebuilt())} in {self.seconds}s", flush=True)
-        self.lock.close()
 
     def receipt(self) -> JsonObject:
         """What the receipt keeps of the rebuild: the layers whose records
@@ -2422,7 +2414,20 @@ def execute(layout: Tree, layer: str, out: Path,
 
     With `fork`, the checks that can run in the loader process do
     (`Forks`, tools/checks/zygote.py), sharing one parse of the plugin
-    tree and the English dumps."""
+    tree and the English dumps.
+
+    The whole run holds the build lock, waiting for it, with its mark in
+    the environment of every job (tools/build/lock.py#holding): no other
+    build or run writes `tmp/` or `out/` while the checks read them. A
+    snapshot's run takes none: its caller (`main`) holds it already."""
+    with lock.holding(layout, lambda text: print(text, flush=True)):
+        return execute_held(layout, layer, out, commands, tests, reuse, fork, origin)
+
+
+def execute_held(layout: Tree, layer: str, out: Path,
+                 commands: dict[str, list[str]] | None, tests: list[str] | None,
+                 reuse: bool, fork: bool, origin: Path | None) -> JsonObject:
+    """`execute`, the build lock held."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
@@ -2620,8 +2625,6 @@ def execute(layout: Tree, layer: str, out: Path,
         save(out / 'receipt.json', receipt)
         raise
     finally:
-        if rebuilding is not None:
-            rebuilding.lock.close()
         shutil.rmtree(out / 'trace', ignore_errors=True)
     receipt['finished'] = datetime.now(timezone.utc).isoformat()
     save(out / 'receipt.json', receipt)
@@ -2842,8 +2845,8 @@ def main(argv: list[str] | None = None) -> int:
             directory = args.out or receipts(layout, layer) / datetime.now(
                 timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
             if args.snapshot_of is not None:
-                # A snapshot's run: its caller holds the layer's lock, the
-                # same file through the snapshot's link. The receipt path
+                # A snapshot's run: its caller holds the build lock, and
+                # this process carries its mark. The receipt path
                 # stays unresolved, inside the snapshot, as every path of
                 # its run is.
                 directory = Path(os.path.abspath(directory))
@@ -2856,15 +2859,14 @@ def main(argv: list[str] | None = None) -> int:
                     print('The snapshot changed during checks: '
                           + ', '.join(result['changed_inputs']))
                 return 0 if result['passed'] else 1
-            lock_path = layout.tmp(layer) / 'checks.lock'
-            lock_path.parent.mkdir(parents=True, exist_ok=True)
-            with lock_path.open('a') as lock:
-                try:
-                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    raise ValueError('another checks runner is active')
-                directory = directory.resolve()
-                tree_id = worktree_tree(layout.root)
+            directory = directory.resolve()
+            # The tree as the run was asked for: an edit made while it
+            # waits for the lock is the next run's.
+            tree_id = worktree_tree(layout.root)
+            # Held from before the snapshot until the receipt is written,
+            # by the snapshot's runner and every job too, through the
+            # mark in their environment (tools/build/lock.py#holding).
+            with lock.holding(layout, lambda text: print(text, flush=True)):
                 if tree_id is not None:
                     return run_in_snapshot(layout, layer, tree_id, directory, args.reuse)
                 # No git checkout (a test's fixture): the checks read the

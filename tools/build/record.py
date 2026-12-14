@@ -903,11 +903,12 @@ def one_load() -> Iterator[None]:
 
 
 def building() -> bool:
-    """Whether this process is a step of a build: its ancestor holds the
-    build lock (tools/build/lock.py#HELD). Such a step reads products its
-    own chain is still making, which only the chain's seal vouches for."""
+    """Whether this process is a step of a build (tools/build/lock.py#STEP).
+    Such a step reads products its own chain is still making, which only
+    the chain's seal vouches for. A check run's checks run under the build
+    lock too, but are no build's steps, so they ask the record first."""
     from tools.build import lock
-    return bool(os.environ.get(lock.HELD))
+    return bool(os.environ.get(lock.STEP))
 
 
 def vouch(layout: Tree, layer: str) -> None:

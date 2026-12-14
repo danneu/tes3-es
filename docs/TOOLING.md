@@ -1238,7 +1238,7 @@ Rejected: judging every live line again, which repeats core's verdicts and keep 
 
 ## TOOL-0582. `just check` keeps every mod layer current through the recorded rebuild (2026-11-04)
 
-Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` hold its lock, then ask which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` then seals the record and checks it. A job that waits for a failed one is `not run`.
+Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` ask, under the run's build lock (TOOL-XXXX), which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` then seals the record and checks it. A job that waits for a failed one is `not run`.
 
 Why: after an edit to code a mod build imports, `voice-text` failed until both mods were rebuilt by hand, and the runner's own generation sealed no record (plan/261104-2045/D6, I3).
 
@@ -2438,7 +2438,7 @@ Rejected: a committed per-layer counts file (no finding keys, churn in every com
 
 ## TOOL-0752. A check run reads a snapshot of the tree as it began (2026-12-09)
 
-Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree (`tools/checks/runner.py#worktree_tree`) into a per-layer git worktree under `tmp/check-trees/` and runs there (`tools/checks/runner.py#run_in_snapshot`), under the checkout's lock. `tmp`, `out` and `references` are links to the checkout's own, so builds, the cache and receipts are shared. The receipt names the checkout as its root, and its baseline (TOOL-0751) by its path in the checkout, never through a snapshot's link.
+Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree (`tools/checks/runner.py#worktree_tree`) into a per-layer git worktree under `tmp/check-trees/` and runs there (`tools/checks/runner.py#run_in_snapshot`), under the checkout's build lock (TOOL-XXXX). `tmp`, `out` and `references` are links to the checkout's own, so builds, the cache and receipts are shared. The receipt names the checkout as its root, and its baseline (TOOL-0751) by its path in the checkout, never through a snapshot's link.
 
 Why: any edit during a run failed it with "Inputs changed during checks"; one day cost two reruns of a 10-minute set. Now an edit neither fails the run nor enters it.
 
@@ -2515,14 +2515,6 @@ Rule: a command-line `batch apply --dry-run` first takes one of `TES3ES_DRY_RUN_
 Why: two workflows' verifiers ran 16 dry runs at once; each loads a whole mod layer, and under that contention one took 5 to 18 minutes and all of them about 4 GB.
 
 Rejected: a server holding the layer warm (a long-lived process to keep current); dropping the verifiers' dry run (finish repeats it, but the verifier loses its early feedback); a lock in finish (it must never wait behind verifiers).
-
-## TOOL-0762. Every build holds one build lock (2026-12-09, extends TOOL-0752)
-
-Rule: every builder of a checkout holds `tmp/build.lock` while it writes `out/` and `tmp/`: `just build` and `just align` (each runs itself again under `python3 -m tools.build.lock`), a voice tool's rebuild and a check run's build jobs, from the chain's start to its last job. A holder's steps run with `TES3ES_BUILD_LOCK` set and take no lock of their own (`tools/build/lock.py`). A mod chain's record no longer counts the parent build's compare of a built plugin it then replaces as an input (`tools/build/record.py#Sealer.in_place`).
-
-Why: a snapshot links the checkout's `out/` and `tmp/`, and hand builds took no lock, so another build rewrote core's plugins under a run's chain and left TD and PfP "unverified".
-
-Rejected: a snapshot with its own `out/` and `tmp/` (a cold rebuild of every layer per snapshot, and the caches in `tmp/` split).
 
 ## TOOL-0763. `player_sex unsplit` undoes a mod layer's own splits (2026-12-09)
 
@@ -3135,7 +3127,7 @@ Rejected: one producer for the probe (which job writes it changes with each run'
 
 ## TOOL-0854. A reader of a mod layer's build stops on a stale build (2026-12-14, extends TOOL-0578)
 
-Rule: each reader of a mod layer's built products asks the layer's build record first (`tools/mods/generate.py#current`, `tools/build/record.py#vouch`) and raises `StaleBuild`, a `MissingBuild`, naming `just build <layer>`. A process checks once, or once per `one_load` block, while the built records keep their status. A build step, which runs as the build lock's holder (`tools/build/lock.py#HELD`), reads unchecked: its chain's seal vouches. `linkmap` reads a game's `below.json` only while that game's build holds too.
+Rule: each reader of a mod layer's built products asks the layer's build record first (`tools/mods/generate.py#current`, `tools/build/record.py#vouch`) and raises `StaleBuild`, a `MissingBuild`, naming `just build <layer>`. A process checks once, or once per `one_load` block, while the built records keep their status. A build step, marked `tools/build/lock.py#STEP`, reads unchecked: its chain's seal vouches. `linkmap` reads a game's `below.json` only while that game's build holds too.
 
 Why: twice an apply agent's `linkmap check` read the build made before its `batch-apply`, so its edits looked missing. The rule lived in one docstring, and only `strings` and the voice tools checked.
 
@@ -3196,3 +3188,11 @@ Rule: `tools/tree/align.py#publish` and the joined plugins of `tools/build/outpu
 Why: after a tools change, each mod's chain reran `just align core` and the core build with the same bytes. A sibling's `lint` and `linkmap` hold those files by their status through the linkmap record, so they missed on the second run.
 
 Rejected: ordering those checks after every build (other readers still miss); comparing by reading the file (a read, then a rewrite both recorders refuse); an exemption.
+
+## TOOL-XXXX. One lock on a checkout's built files, held for a whole check run (2026-12-14, extends TOOL-0752)
+
+Rule: `tmp/build.lock` (`tools/build/lock.py`) guards a checkout's `out/` and `tmp/`. `just build` (and its `bsa`), `just align`, `just clean` and a voice rebuild hold it while they run; a check run waits for it before its snapshot and holds it until its receipt is written (`tools/checks/runner.py#main`, `#execute`). A holder's children carry `TES3ES_BUILD_LOCK` and take none. A build's steps also carry `TES3ES_BUILD_STEP` and read unvouched products (`tools/build/record.py#building`); a check does not. A mod chain's record does not count the parent build's compare of a plugin it then replaces (`tools/build/record.py#Sealer.in_place`).
+
+Why: the checks lock was per layer and failed fast, and the build lock ended with the chain, so a TR run's core build rewrote core's plugins while core's run read them.
+
+Rejected: a read-write lock (macOS `flock` unlocks before it upgrades, a gap for another builder); a blocking checks lock (a hand build still writes under a run).

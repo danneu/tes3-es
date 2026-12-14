@@ -23,7 +23,7 @@ A rebuild holds the build lock (tools/build/lock.py), as every builder
 does, so no other build writes a layer's build files during its chain. A
 second request waits, then rebuilds only the layers still stale. The
 check runner runs the same `steps` as its own build jobs and holds the
-same lock while they run (plan/261104-2045/D6). Each step runs marked as
+same lock for its whole run (plan/261104-2045/D6). Each step runs marked as
 the holder's (`step_env`), so its `just build` takes no lock of its own.
 """
 from __future__ import annotations

@@ -17,6 +17,8 @@ from unittest.mock import patch
 
 from fixture_layers import Declared, build, checkout, write
 from tools import layout
+from tools.build import lock as build_lock
+from tools.layout import TMP
 from tools.repo import ROOT
 from tools.checks import runner as checks
 
@@ -493,7 +495,7 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(receipt['passed'])
         self.assertIsNone(receipt['checks'][2]['exit_code'])
 
-    def test_cli_failure_status_and_concurrent_runner_refusal(self) -> None:
+    def test_cli_failure_status(self) -> None:
         self.outputs['typecheck'] = 'typecheck: 1 kind mismatches'
         with layout.override(self.tree), \
                 patch.object(checks, 'commands_for', lambda layer: self.commands()), \
@@ -503,12 +505,79 @@ class ChecksTests(unittest.TestCase):
             before = (self.out / 'receipt.json').read_bytes()
             self.assertEqual(checks.main(['--status', str(self.out)]), 1)
             self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
-            lock_path = self.tree.tmp('core') / 'checks.lock'
-            with lock_path.open('a') as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                other = self.root / 'other'
-                self.assertEqual(checks.main(['--out', str(other)]), 1)
-                self.assertFalse(other.exists())
+
+    def unheld(self) -> None:
+        """No mark of a check run that runs these tests (tools/build/lock.py)."""
+        environ = patch.dict(os.environ)
+        environ.start()
+        self.addCleanup(environ.stop)
+        os.environ.pop(build_lock.HELD, None)
+
+    def test_a_second_runner_waits_for_the_first(self) -> None:
+        # TOOL-XXXX: one build lock per checkout, whatever the layer: a run
+        # waits for another layer's run, which holds the lock, and starts
+        # once it ends.
+        self.unheld()
+        (self.root / TMP).mkdir(exist_ok=True)
+        first = (self.root / TMP / build_lock.LOCK).open('a')
+        self.addCleanup(first.close)
+        fcntl.flock(first, fcntl.LOCK_EX | fcntl.LOCK_NB)  # another layer's run
+        printed = io.StringIO()
+        codes: list[int] = []
+
+        def second() -> None:
+            codes.append(checks.main(['--out', str(self.out)]))
+        with layout.override(self.tree), \
+                patch.object(checks, 'commands_for', lambda layer: self.commands()), \
+                contextlib.redirect_stdout(printed), \
+                contextlib.redirect_stderr(io.StringIO()):
+            thread = threading.Thread(target=second)
+            thread.start()
+            thread.join(1)
+            self.assertTrue(thread.is_alive())
+            self.assertFalse(self.out.exists())
+            fcntl.flock(first, fcntl.LOCK_UN)
+            thread.join(120)
+        # It ran once the lock was free: its receipt is written.
+        self.assertEqual(len(codes), 1)
+        self.assertTrue((self.out / 'receipt.json').is_file())
+        self.assertIn('waiting for another build or check run to finish', printed.getvalue())
+
+    def test_a_builder_waits_while_a_run_holds_the_lock(self) -> None:
+        # TOOL-XXXX: a hand build started during a run waits for its end.
+        self.unheld()
+        checkout(self.root)
+        inside, release = threading.Event(), threading.Event()
+
+        def running(*_args: Any) -> int:
+            inside.set()
+            release.wait(60)
+            return 0
+        env = {k: v for k, v in os.environ.items()
+               if k not in (build_lock.HELD, build_lock.STEP)}
+        with layout.override(self.tree), \
+                patch.object(checks, 'worktree_tree', lambda _root: 'T'), \
+                patch.object(checks, 'run_in_snapshot', running), \
+                contextlib.redirect_stdout(io.StringIO()):
+            thread = threading.Thread(target=checks.main, args=(['--out', str(self.out)],))
+            thread.start()
+            builder: subprocess.Popen[str] | None = None
+            try:
+                self.assertTrue(inside.wait(60))
+                builder = subprocess.Popen(
+                    [sys.executable, '-m', 'tools.build.lock', sys.executable, '-c', 'pass'],
+                    cwd=self.root, env=env, stderr=subprocess.PIPE, text=True)
+                assert builder.stderr is not None
+                self.assertEqual(builder.stderr.readline().strip(),
+                                 'waiting for another build or check run to finish')
+                self.assertIsNone(builder.poll())
+            finally:
+                release.set()
+                thread.join(60)
+                if builder is not None:
+                    self.assertEqual(builder.wait(60), 0)
+                    assert builder.stderr is not None
+                    builder.stderr.close()
 
     def test_esm_reverts_metric_parses_json_receipt(self) -> None:
         clean = {'reverts': 0, 'drift': 0, 'stale': 0, 'undeclared': 0}
@@ -900,21 +969,26 @@ class ChecksTests(unittest.TestCase):
 
     def test_the_cli_runs_a_checkout_in_its_snapshot_under_the_lock(self) -> None:
         # A git checkout's run goes to `run_in_snapshot` with the resolved
-        # receipt folder, while this runner holds the layer's lock.
-        lock_path = self.tree.tmp('core') / 'checks.lock'
-        calls: list[tuple[str, str, Path, bool]] = []
+        # receipt folder, while this runner holds the build lock and its
+        # mark is in the environment the snapshot's runner inherits.
+        self.unheld()
+        lock_path = self.root / TMP / build_lock.LOCK
+        calls: list[tuple[str, str, Path, bool, str | None]] = []
 
         def recorded(tree: layout.Tree, layer: str, tree_id: str, out: Path,
                      reuse: bool) -> int:
             with lock_path.open('a') as lock, self.assertRaises(BlockingIOError):
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            calls.append((layer, tree_id, out, reuse))
+            calls.append((layer, tree_id, out, reuse, os.environ.get(build_lock.HELD)))
             return 3
         with layout.override(self.tree), \
                 patch.object(checks, 'worktree_tree', lambda _root: 'T'), \
                 patch.object(checks, 'run_in_snapshot', recorded):
             self.assertEqual(checks.main(['--out', str(self.out), '--reuse']), 3)
-        self.assertEqual(calls, [('core', 'T', self.out.resolve(), True)])
+        self.assertEqual(calls, [('core', 'T', self.out.resolve(), True, '1')])
+        self.assertNotIn(build_lock.HELD, os.environ)
+        with lock_path.open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 class SnapshotTests(unittest.TestCase):

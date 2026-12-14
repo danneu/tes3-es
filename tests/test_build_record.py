@@ -600,10 +600,20 @@ class ReaderTests(ModLayer):
 
     def test_a_build_step_reads_with_no_check(self) -> None:
         self.stale()
-        with mock.patch.dict(os.environ, {lock.HELD: '1'}), \
+        with mock.patch.dict(os.environ, {lock.STEP: '1'}), \
                 mock.patch.object(record, 'check', side_effect=AssertionError('checked')):
             self.assertTrue(generate.read_built(self.tree, 'ed'))
             generate.read_strings(self.tree, 'ed')
+
+    def test_a_check_under_a_runs_build_lock_still_checks(self) -> None:
+        # TOOL-XXXX: a check run holds the build lock and marks every job
+        # with `HELD`; its checks are no build's steps, so they still stop
+        # on a stale build.
+        self.stale()
+        with mock.patch.dict(os.environ, {lock.HELD: '1'}), record.one_load(), \
+                self.assertRaises(generate.StaleBuild):
+            os.environ.pop(lock.STEP, None)
+            generate.read_built(self.tree, 'ed')
 
     def test_a_process_checks_once_and_each_load_again(self) -> None:
         real = record.check
@@ -795,8 +805,8 @@ class Chain(ModLayer):
         self.steps = self.root / 'steps.log'
         write(bin_dir / 'just', '#!/bin/sh\n'
               'echo "$1 $2" >> "$STEPS"\n'
-              # Whether the step runs as the build lock's holder (tools/build/lock.py).
-              '[ -z "$HELD_LOG" ] || echo "$1 $2 ${TES3ES_BUILD_LOCK:-unheld}" >> "$HELD_LOG"\n'
+              # Whether the step runs as a step of the build (tools/build/lock.py#STEP).
+              '[ -z "$HELD_LOG" ] || echo "$1 $2 ${TES3ES_BUILD_STEP:-unheld}" >> "$HELD_LOG"\n'
               'case "$1 $2" in\n'
               '"align core") [ -z "$BEFORE_ALIGN" ] || sh -c "$BEFORE_ALIGN"\n'
               '    python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
@@ -821,7 +831,8 @@ class Chain(ModLayer):
         self.env = {**os.environ, 'PATH': f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
                     'TES3CONV': str(self.converter), 'MW_DATA': str(data),
                     'STEPS': str(self.steps), 'PUBLISH': ''}
-        for name in (outputs.STARTED, trace.BUILD_ENV, 'OPENMW_DATA'):
+        # Nor the marks of a check run that runs these tests (tools/build/lock.py).
+        for name in (outputs.STARTED, trace.BUILD_ENV, 'OPENMW_DATA', lock.HELD, lock.STEP):
             self.env.pop(name, None)
 
 
@@ -1009,7 +1020,7 @@ class EntryTests(Chain):
         self.assert_plugin_current()
 
     def test_a_parent_plugin_the_chain_rebuilds_to_the_same_size_is_vouched_for(self) -> None:
-        # TOOL-0762: the parent's build compares each built plugin with the
+        # TOOL-XXXX: the parent's build compares each built plugin with the
         # new one before it replaces it (tools/build/outputs.py#publish),
         # and reads it only when the sizes match. Regression: that read
         # left the plugin's record unverified ("the chain read out/core/...

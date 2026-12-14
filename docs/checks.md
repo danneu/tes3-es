@@ -32,6 +32,12 @@ says where to go.
   in a log under `tmp/check-trees/` is the snapshot's copy of the file:
   fix it in the checkout. The receipt's `root` is the checkout and
   `snapshot` the worktree it ran in (TOOL-0752).
+- **Lock.** A run holds the checkout's one build lock, `tmp/build.lock`
+  (`tools/build/lock.py`), from before its snapshot until its receipt is
+  written. A second run, of any layer, a `just build`, `just align`,
+  `just clean` or a voice rebuild waits for it, and says so; none fails.
+  So nothing outside the run writes `tmp/` or `out/` while its checks
+  read them (TOOL-XXXX).
 - **Pass rule.** A check passes on its exit code and its counts at the
   thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
   are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run

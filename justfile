@@ -47,6 +47,9 @@ bsa layer="":
     # clip's bytes: a mod build's record leaves this step out, as `build`
     # runs it first (tools/build/record.py, plan/261104-1800/D1).
     unset TES3ES_BUILD_TRACE
+    # It writes the out folder, so it holds the build lock
+    # (tools/build/lock.py), unrecorded as the rest of it.
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps bsa "{{layer}}"
     command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
     L=$({{layout}} layer "{{layer}}")
     [ -z "$({{layout}} mod "$L")" ] || exit 0   # a mod layer ships no assets
@@ -68,7 +71,7 @@ bsa layer="":
 build layer="": (bsa layer)
     #!/usr/bin/env bash
     set -euo pipefail
-    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps build "{{layer}}"
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps build "{{layer}}"
     # The layer's id and what else this recipe asks of the layout, from one
     # process (tools/layout.py#build_facts); `declare` sets each value as
     # written, running nothing in it.
@@ -267,7 +270,7 @@ voice-effect group: _need-mw-data
 align layer="": _need-mw-data
     #!/usr/bin/env bash
     set -euo pipefail
-    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps align "{{layer}}"
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps align "{{layer}}"
     L=$({{layout}} layer "{{layer}}")
     paste <({{layout}} masters "$L") <({{layout}} english "$L") \
         | while IFS=$'\t' read -r master dump; do
@@ -517,10 +520,13 @@ glyphs layer="":
 typography layer="": (align layer)
     python3 -m tools.checks.typography --layer "{{layer}}"
 
-# Remove every layer's scratch outputs and built plugins
+# Remove every layer's scratch outputs and built plugins. It waits for the
+# build lock, as a build does, so it never pulls files from under a running
+# build or check run (tools/build/lock.py); the lock file stays.
 clean:
     #!/usr/bin/env bash
     set -euo pipefail
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps clean
     for L in $({{layout}} layers); do
         tmp=$({{layout}} tmp "$L")
         out=$({{layout}} out "$L")
@@ -656,10 +662,10 @@ export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/
 playtest-build:
     #!/usr/bin/env bash
     set -euo pipefail
-    # Its steps read records they seal no record for, so they run as the
-    # build lock's holder, which a reader takes as a build step
+    # Its steps read records they seal no record for, so they run as steps
+    # of a build under the build lock, which a reader takes as a build step
     # (tools/build/record.py#building).
-    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" playtest-build
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" playtest-build
     just align
     just build
     for L in $({{layout}} layers); do
