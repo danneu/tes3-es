@@ -1,0 +1,11 @@
+# Topic ids the layer's last release shipped that its topics.tsv no longer
+# carries, each allowed with why. OpenMW 0.51 cannot migrate a renamed id in a
+# save, so an old save loses the topic (plan 261210-2200 D5). Read by
+# `just topics` (tools/links/topics.py#shipped_problems); a row that allows
+# nothing fails as stale.
+#
+# Columns: topic<TAB>note
+#   topic  the Spanish topic id as the release shipped it
+#   note   why the id may go; required
+#
+# topic	note

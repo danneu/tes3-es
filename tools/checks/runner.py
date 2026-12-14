@@ -210,6 +210,11 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # layer's own load order (tools/checks/named_sex.py); a gate at 0.
         'named-sex': ['python3', '-m', 'tools.checks.named_sex', '--layer', layer],
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
+        # No topic id the layer's last release shipped has left its
+        # topics.tsv, since OpenMW drops it from old saves
+        # (tools/links/topics.py#shipped_problems); the rest of `topics`
+        # judges a translation layer's pairing only.
+        'topics': ['python3', '-m', 'tools.links.topics', 'check', '--layer', layer],
         # Every spoken line the plugin writes has a current player-sex
         # verdict: the layer's own, or the parent's while the line keeps its
         # text (tools/checks/player_sex_scan.py#mod_scan); and identical

@@ -58,6 +58,13 @@ What `check` reports (one line each, exit 1 if any):
     the master holds one Spanish record: it takes the Spanish id of the
     row of its master that cites the same DEV id (`fold_targets`), and a
     fold with no such id, or two, is `fold-target`.
+  * a Spanish Topic id the layer's last release shipped that no row
+    carries any more (`shipped`): OpenMW 0.51 cannot migrate a renamed id
+    in a save (plan 261210-2200 D5). The `releases` table names each
+    layer's last release and its commit; the registry at that commit is
+    what shipped, and a layer with no release is exempt. The layer's
+    `shipped-topics-keep` allows a drop with a reason; a row that allows
+    nothing is `stale-keep` (`shipped_problems`).
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
@@ -71,12 +78,14 @@ import argparse
 import collections
 import io
 import os
+import subprocess
 import sys
 from dataclasses import dataclass
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING
 
 from tools.checks import deviations
+from tools.tree import keeps
 from tools.tree import align  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 from tools.tree.protect import engine_fold  # noqa: E402
@@ -88,6 +97,11 @@ from tools.layout import Tree, tree  # noqa: E402
 
 COLUMNS = ("master", "kind", "topic_en", "topic_es", "note")
 TOPIC = "Topic"
+# The `releases` table (tools/build/release.py#COLUMNS, #BUILT_FROM).
+RELEASE_COLUMNS = ("layer", "version", "sha256", "note")
+BUILT_FROM = "built from "
+# A shipped topic id the registry may drop, and why (`shipped_problems`).
+SHIPPED_KEEP_COLUMNS = ("topic", "note")
 
 
 HEADER = """\
@@ -582,12 +596,114 @@ def fold_problems(registry: Registry, live: frozenset[str]) -> list[Problem]:
     return out
 
 
+@dataclass(frozen=True)
+class Release:
+    """A layer's last release: its version and the commit it was built from."""
+    layer: str
+    version: str
+    commit: str
+
+
+def last_release(table: str | os.PathLike[str], layer: str) -> Release | None:
+    """The layer's newest row of the `releases` table, or None for a layer
+    that never shipped. The columns and the note's `built from <commit>`
+    are the ones tools/build/release.py#COLUMNS and #BUILT_FROM write;
+    they are spelled here so this check does not import the release
+    tooling."""
+    found: list[tuple[tuple[int, ...], Release]] = []
+    for row in keeps.read(str(table), RELEASE_COLUMNS).rows.values():
+        name, version, _sha = row.values
+        if name != layer:
+            continue
+        if not row.note.startswith(BUILT_FROM):
+            raise ValueError(f"{row.where()}: the note does not say {BUILT_FROM!r}<commit>")
+        commit = row.note[len(BUILT_FROM):].split()[0]
+        found.append((tuple(int(part) for part in version.split(".")),
+                      Release(layer, version, commit)))
+    return max(found)[1] if found else None
+
+
+def shipped_text(root: str | os.PathLike[str], commit: str, path: str,
+                 env: dict[str, str] | None = None) -> str | None:
+    """The file at `path` (relative to `root`) as `commit` held it; None
+    when the commit had no such file. An unknown commit is an error. `env`
+    is git's environment (default: this process's)."""
+    listed = subprocess.run(["git", "ls-tree", "--name-only", commit, "--", path],
+                            cwd=root, capture_output=True, text=True, env=env)
+    if listed.returncode != 0:
+        raise ValueError(f"git cannot read release commit {commit}: {listed.stderr.strip()}")
+    if not listed.stdout.strip():
+        return None
+    return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=root, env=env,
+                          capture_output=True, text=True, check=True).stdout
+
+
+def shipped_problems(release: Release | None, shipped: Registry | None,
+                     registry: Registry, keep: keeps.Keeps) -> list[Problem]:
+    """A problem per Topic id the layer's last release shipped that its
+    registry no longer carries, unless a keep row allows it, and per keep
+    row that allows nothing.
+
+    OpenMW 0.51 keeps a save's known topics by id and cannot migrate one
+    (plan 261210-2200 D5), so a shipped id that is renamed or dropped
+    leaves old saves without that topic. A layer that never shipped
+    (`release` None) has no saves to break."""
+    out: list[Problem] = []
+    used: set[keeps.Key] = set()
+    if release is not None and shipped is not None:
+        current = {engine_fold(registry.spanish(row)) for row in registry.rows
+                   if row.kind == TOPIC}
+        gone: dict[str, Row] = {}
+        for row in shipped.rows:
+            if row.kind == TOPIC and row.topic_es and engine_fold(row.topic_es) not in current:
+                gone.setdefault(engine_fold(row.topic_es), row)
+        for row in gone.values():
+            key = keep.key(row.topic_es)
+            if key in keep:
+                used.add(key)
+                continue
+            out.append(Problem(
+                "shipped", row.master, row.kind, row.topic_en, row.topic_es,
+                f"{release.layer} {release.version} (built from {release.commit}) "
+                f"shipped this id and the registry no longer has it; OpenMW drops "
+                f"a renamed topic from old saves (plan 261210-2200 D5): keep the id "
+                f"and show the new word through phrase-forms, or allow it in "
+                f"{os.path.basename(keep.path)}"))
+    for row in keep.stale(used):
+        out.append(Problem("stale-keep", "", TOPIC, "", row.values[0],
+                           f"{row.where()} allows a removed shipped id, but the "
+                           f"last release did not ship it or the registry still has "
+                           f"it: {row.note}"))
+    return out
+
+
+def shipped_check(layout: Tree, layer: str | None, registry: Registry) -> list[Problem]:
+    """`shipped_problems` for the layer, read from its last release."""
+    name = layout.layer(layer).id
+    release = last_release(layout.place(layout.root_id, "releases"), name)
+    keep = keeps.read(str(layout.place(name, "shipped-topics-keep")), SHIPPED_KEEP_COLUMNS)
+    shipped: Registry | None = None
+    if release is not None:
+        relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
+        text = shipped_text(layout.root, release.commit, relative)
+        if text is not None:
+            shipped = registry_text(text, f"{release.commit}:{relative}",
+                                    layout.masters_everywhere())
+    return shipped_problems(release, shipped, registry, keep)
+
+
 def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool) -> int:
     registry = read_registry(path)
-    en_files, es_files = sides(layout, layer)
-    problems, warnings = check_files(registry, en_files, es_files, heuristics,
-                                     layout.file_master)
-    problems += fold_problems(registry, deviations.live_ids(layout, layer))
+    problems: list[Problem] = []
+    warnings: list[str] = []
+    if layout.layer(layer).mod is None:
+        en_files, es_files = sides(layout, layer)
+        problems, warnings = check_files(registry, en_files, es_files, heuristics,
+                                         layout.file_master)
+        problems += fold_problems(registry, deviations.live_ids(layout, layer))
+    # A mod layer's own pairing is its build's (tools/mods/renames.py#Maps.own_problems);
+    # here it is held only to the ids its last release shipped.
+    problems += shipped_check(layout, layer, registry)
     for warning in warnings:
         print(warning, file=sys.stderr)
     for problem in sorted(problems, key=lambda p: (p.kind, master_key(p.master),

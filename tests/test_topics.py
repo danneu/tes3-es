@@ -378,6 +378,94 @@ class RenameTest(unittest.TestCase):
             self.assertEqual(rename_topic.master_of_dir(str(directory) + "/"), "Tribunal")
 
 
+class ShippedTest(unittest.TestCase):
+    """A topic id the layer's last release shipped stays in its registry
+    (tools/links/topics.py#shipped_problems, plan 261210-2200 D5)."""
+
+    RELEASE = topics.Release("core", "0.0.10", "abc123")
+    SHIPPED = (("Morrowind", "Topic", "necromancy", "necromancia", ""),
+               ("Morrowind", "Topic", "faith", "fe verdadera", ""))
+    RENAMED = (("Morrowind", "Topic", "necromancy", "nigromancia", ""),
+               ("Morrowind", "Topic", "faith", "fe verdadera", ""))
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.keep_path = os.path.join(self.temp.name, "shipped-topics-keep.tsv")
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def keep(self, *lines: str) -> Any:
+        from tools.tree import keeps
+        if lines:
+            Path(self.keep_path).write_text(
+                "# topic\tnote\n" + "".join(f"{line}\n" for line in lines), encoding="utf-8")
+        return keeps.read(self.keep_path, topics.SHIPPED_KEEP_COLUMNS)
+
+    def found(self, release: topics.Release | None, current: topics.Registry,
+              *keep_lines: str) -> list[tuple[str, str]]:
+        return [(p.kind, p.topic_es) for p in topics.shipped_problems(
+            release, rows(*self.SHIPPED), current, self.keep(*keep_lines))]
+
+    def test_a_removed_shipped_id_fails(self) -> None:
+        self.assertEqual(self.found(self.RELEASE, rows(*self.RENAMED)),
+                         [("shipped", "necromancia")])
+
+    def test_a_kept_id_passes_in_any_a_to_z_case(self) -> None:
+        current = rows(("Morrowind", "Topic", "necromancy", "Necromancia", ""),
+                       ("Morrowind", "Topic", "faith", "fe verdadera", ""))
+        self.assertEqual(self.found(self.RELEASE, current), [])
+
+    def test_a_case_change_outside_a_to_z_is_a_rename(self) -> None:
+        shipped = rows(("Tribunal", "Topic", "orders", "Órdenes", ""))
+        current = rows(("Tribunal", "Topic", "orders", "órdenes", ""))
+        found = topics.shipped_problems(self.RELEASE, shipped, current, self.keep())
+        self.assertEqual([p.kind for p in found], ["shipped"])
+
+    def test_a_never_shipped_layer_may_rename(self) -> None:
+        self.assertEqual(self.found(None, rows(*self.RENAMED)), [])
+
+    def test_a_keep_row_allows_a_removed_id(self) -> None:
+        self.assertEqual(self.found(self.RELEASE, rows(*self.RENAMED),
+                                    "necromancia\tthe owner accepted the save loss"), [])
+
+    def test_a_keep_row_that_allows_nothing_is_stale(self) -> None:
+        self.assertEqual(self.found(self.RELEASE, rows(*self.SHIPPED),
+                                    "necromancia\tno longer needed"),
+                         [("stale-keep", "necromancia")])
+
+    def test_the_last_release_is_the_newest_version(self) -> None:
+        table = os.path.join(self.temp.name, "releases.tsv")
+        Path(table).write_text(
+            "# layer\tversion\tsha256\tnote\n"
+            "core\t0.0.9\taa\tbuilt from 111111111111\n"
+            "core\t0.0.10\tbb\tbuilt from 222222222222\n"
+            "pfp\t0.0.10\tcc\tbuilt from 222222222222\n", encoding="utf-8")
+        self.assertEqual(topics.last_release(table, "core"),
+                         topics.Release("core", "0.0.10", "222222222222"))
+        self.assertIsNone(topics.last_release(table, "tamriel-rebuilt"))
+
+    def test_the_shipped_registry_is_read_at_the_release_commit(self) -> None:
+        import subprocess
+        from fixture_layers import isolated_git_env
+        env = isolated_git_env()
+        root = self.temp.name
+
+        def git(*args: str) -> str:
+            return subprocess.run(["git", *args], cwd=root, env=env, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        git("init", "-q")
+        Path(root, "topics.tsv").write_text("shipped\n", encoding="utf-8")
+        git("add", "topics.tsv")
+        git("commit", "-q", "-m", "release")
+        commit = git("rev-parse", "--short=12", "HEAD")
+        Path(root, "topics.tsv").write_text("renamed\n", encoding="utf-8")
+        self.assertEqual(topics.shipped_text(root, commit, "topics.tsv", env), "shipped\n")
+        self.assertIsNone(topics.shipped_text(root, commit, "other.tsv", env))
+        with self.assertRaises(ValueError):
+            topics.shipped_text(root, "0" * 12, "topics.tsv", env)
+
+
 class AlignTest(unittest.TestCase):
     def test_align_reads_the_root_layers_registry(self) -> None:
         with fixture_tree() as layout:

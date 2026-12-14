@@ -101,6 +101,8 @@ KEEPS: dict[str, KeepShape | None] = {
     'cell-names-kept': None,
     # A row names a group of English names under one Spanish name.
     'shared-names-keep': None,
+    # A row names a topic id the registry dropped: no record carries it.
+    'shipped-topics-keep': None,
 }
 # The column that holds a keep row's reason, by header name.
 NOTE = 'note'

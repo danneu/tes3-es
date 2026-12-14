@@ -3309,3 +3309,11 @@ build imported the whole check cache for these definitions.
 
 Rejected: Excluding the cache from the trace would hide changes to code
 the build runs. Copying the definitions would let the two disagree.
+
+## TOOL-0874. `topics` holds every topic id the last release shipped (2026-12-14)
+
+Rule: `topics` fails a Spanish Topic id the layer's last release shipped that its `topics.tsv` no longer carries (`tools/links/topics.py#shipped_problems`). The `releases` table names each layer's last release and the commit it was built from; the registry at that commit is what shipped. Ids compare as the engine folds them. A layer that never shipped is exempt. The layer's `shipped-topics-keep.tsv` allows a drop with a reason; a row that allows nothing is stale. A mod layer runs `topics` for this rule alone.
+
+Why: OpenMW 0.51 cannot migrate a renamed id in a save (plan 261210-2200 D5). The "nigromancia" run renamed core's shipped "necromancia", and no check saw it.
+
+Rejected: reading the built plugins at the tag (the registry already pairs every record); every release, not the last (an id earlier dropped already broke those saves).

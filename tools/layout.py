@@ -171,6 +171,9 @@ PARTS: dict[str, Part] = {
     # A mod layer's scripts that name a holding cell yet move no player
     # there, each pinned with why (tools/mods/cells.py#hold_problems).
     'hold-keep': Part('keep/hold-keep.tsv', shown=KEEP),
+    # Topic ids the layer's last release shipped that its registry may drop,
+    # each with why (tools/links/topics.py#shipped_problems).
+    'shipped-topics-keep': Part('keep/shipped-topics-keep.tsv', shown=KEEP),
     'ratchet': Part('keep/ratchet.tsv', shown=KEEP),
     'links-baseline': Part('keep/links-baseline.tsv', shown=KEEP),
     'variety-keep': Part('keep/variety-keep.txt', shown=KEEP),
