@@ -3116,3 +3116,11 @@ Rule: `phrase_forms.conditional_targets` keys a row that names the dialogue of a
 Why: finding #2's G7. TR's row for core's reused id 292531804432634565 names "unirte al Gremio de Ladrones", yet the gate let its Fighters Guild copy mark "trabajos sueltos" too.
 
 Rejected: keying every row by dialogue (a blank one covers every line of the id in `linkmap`).
+
+## TOOL-XXXX. `typography` rules `signed` and `or-two` (2026-12-13)
+
+Rule: `signed` fails "Firmado," before a line break, a tag or a break as a script literal writes it: a Spanish signature takes a colon. `or-two` fails "otro X o dos" or "otra X o dos", the English "another X or two" word for word; a link marker on the noun counts as the noun. Both read every text `typography` reads (`tools/checks/typography.py#SIGNED`, `#OR_TWO`), and a `typography-keep` row excuses a real exception.
+
+Why: calque audit sample 1 led to 8 TR books signed "Firmado," where the other signed books of every layer write "Firmado:", and to 4 lines of "otro/otra X o dos". Both are fixed phrases; the 12 hits over all layers were all real, so a gate is cheaper than another audit.
+
+Rejected: a `variety` lexicon row (its keep file holds only the archaic register); limiting `signed` to Book records (a letter in a script literal reads the same).

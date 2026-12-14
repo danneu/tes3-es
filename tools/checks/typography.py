@@ -72,6 +72,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              such case takes a keep row.
   ah-question  "¿Ah," opening a question: the interjection stays outside
              the marks ("Ah, ¿sí?", DEC-0841).
+  signed     "Firmado," before a line break: a Spanish signature line
+             takes a colon ("Firmado:<BR>"), not the English comma of
+             "Signed,". "Firmado, sellado y lacrado" runs on and passes.
+  or-two     "otro X o dos" or "otra X o dos": the English "another X or
+             two" word for word. Spanish says "una o dos X más". A link
+             marker on the noun counts as the noun.
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -157,7 +163,7 @@ NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-
                                'series')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'magicka', 'member', 'breed', 'honorific', 'lake-river',
-                          'ah-question', 'numbers', 'gold', 'months', 'lord',
+                          'ah-question', 'signed', 'or-two', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -332,6 +338,12 @@ KEPT_PLACES = re.compile(r'\b(?:' + '|'.join(KEPT_PLACE_NAMES) + r')\b')
 LABEL_FIELDS = frozenset({'name', 'id'})
 # An interjection opening a question stays outside its marks (DEC-0841).
 AH_QUESTION = re.compile(r'¿[Aa]h,')
+# A word start, also after a script literal's escaped break ("\\nFirmado"),
+# and a line break as a book or a script literal writes it (`LINE_TAG`,
+# `LINE_BREAK`).
+WORD_START = r'(?:\b|(?<=\\n))'
+SIGNED = re.compile(WORD_START + r'Firmado,[ \t]*(?=<\s*(?:br|p)\b|\r?\n|\\r\\n|\\n)', re.IGNORECASE)
+OR_TWO = re.compile(WORD_START + r'[Oo]tr[oa]s?\s+@?[^\W\d_]+#?\s+o\s+dos\b')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -506,6 +518,10 @@ def problems_of(text: Text) -> list[Problem]:
             add('lake-river', at)
     for m in AH_QUESTION.finditer(prose):
         add('ah-question', m.start())
+    for m in SIGNED.finditer(prose):
+        add('signed', m.start())
+    for m in OR_TWO.finditer(prose):
+        add('or-two', m.start())
     bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())

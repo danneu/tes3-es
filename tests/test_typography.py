@@ -288,6 +288,28 @@ class MarkupTest(unittest.TestCase):
         # A tag question after a comma is another shape and passes.
         self.assertEqual(rules('¿Qué tal el frío?, ¿eh?'), [])
 
+    def test_a_signature_takes_a_colon(self) -> None:
+        # The English "Signed," before the signer's line (TR_m3_OE_DukePermission).
+        self.assertEqual(rules('Firmado,<BR>\r\n<BR>\r\nSu Excelencia Phyrios Mattimus'),
+                         ['signed'])
+        self.assertEqual(rules('FIRMADO, <br>\r\nJada'), ['signed'])
+        self.assertEqual(rules('Firmado,\r\nLlaerusi Varith'), ['signed'])
+        # A script literal writes its break escaped.
+        self.assertEqual(rules('Firmado,\\nUlmon'), ['signed'])
+        self.assertEqual(rules('Sello.\\nFirmado,\\nUlmon'), ['signed'])
+        self.assertEqual(rules('Pasa.\\notra noche o dos'), ['or-two'])
+        self.assertEqual(rules('Firmado:<BR>\r\nNethan<BR>'), [])
+        self.assertEqual(rules('Firmado<BR>\r\n<BR>\r\nC. Magius'), [])
+        self.assertEqual(rules('Firmado, sellado y lacrado. Y ahora, vete.'), [])
+
+    def test_another_noun_or_two_is_a_calque(self) -> None:
+        # "Complete another assignment or two" (core 2818394611675938).
+        self.assertEqual(rules('Completa otra @asignación# o dos y luego hablamos.'), ['or-two'])
+        self.assertEqual(rules('Tras otro minuto o dos, por fin habló.'), ['or-two'])
+        self.assertEqual(rules('Completa una o dos @asignaciones# más y luego hablamos.'), [])
+        self.assertEqual(rules('Pasó un día, y otro, o dos más.'), [])
+        self.assertEqual(rules('Elige uno u otro o dos de ellos.'), [])
+
     def test_lake_and_river_before_a_name_are_lower_case(self) -> None:
         # DEC-0840: the generic word before a name that stands alone.
         self.assertEqual(rules('en la orilla norte del Lago Amaya, rumbo a Pelagiad.'),

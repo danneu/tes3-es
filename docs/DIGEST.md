@@ -387,6 +387,7 @@ cites.
 - `typography`'s `breed` rule fails a Khajiit breed capitalized mid-sentence and any capital "-Raht"; a quote starts a sentence only after a start. (TOOL-0823)
 - `typography`'s name rule `series` holds a Book name to its English numbering (bare, ", vol. N", ", volumen N", a Spanish word) and a series sharing a Spanish stem to one shape, ancestors included. (TOOL-0824)
 - `typography`'s `single-quotes` fails a single-quoted span of four or more words in a Book's or line's text; script literals and spans nested in double quotes pass. (TOOL-0825)
+- `typography`'s `signed` fails "Firmado," before a line break (a signature takes a colon), and `or-two` fails "otro/otra X o dos", the calque of "another X or two" ("una o dos X más"). (TOOL-XXXX)
 - `twins` passes a copy no sex filter splits beside the halves of a speaker- or player-sex split when it keeps every clause the halves share and their sentence count, or, sharing no clause, their opening and closing words; a format frame keeps a "%" variable as a word. A line the parent lacks takes its English from its own topic first. (TOOL-0786, TOOL-0787)
 - `twins` reads a format or race frame's lines by group, variant and id, so an id reused across topics reads only its own topic's English and Spanish. (TOOL-0796)
 - `keeps.py` reads every TSV exception file; a stale row fails, save in `variety-keep.txt` and `spell-nofix.txt`; `reasons` fails a keep, errata or lead row with no reason; a row marks a no-fault finding, never unfinished work. (TOOL-0181, TOOL-0555)

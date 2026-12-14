@@ -3629,6 +3629,56 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "water-breathing.potion",
+      "english": {
+        "canonical": "water breathing potion",
+        "aliases": [
+          "water breathing potions",
+          "waterbreathing potions",
+          "potion of water breathing",
+          "potions of water breathing",
+          "potions of waterbreathing"
+        ],
+        "inflections": [],
+        "sense": "A potion of the Alteration effect Water Breathing, in prose. The item is core's \"Poción de respirar bajo el agua\" (p_water_breathing_s) and the effect sEffectWaterBreathing \"Respirar bajo el agua\"."
+      },
+      "spanish": {
+        "preferred": "respirar bajo el agua",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "water breathing potion",
+          "water breathing potions",
+          "waterbreathing potions",
+          "potion of water breathing",
+          "potions of water breathing",
+          "potions of waterbreathing"
+        ],
+        "forward_spanish_forms": [
+          "respirar bajo el agua"
+        ]
+      },
+      "rationale": "Prose names the potion as the item and the effect do (\"pociones de respirar bajo el agua\"); the Spanish form is the effect's words alone, so \"pociones normales de respirar bajo el agua\" passes. Two books had drifted to \"poción de respiración acuática\". Only potion forms are matched: TR's English writes the bare effect in other senses (\"the waterbreathing effect\"). It sits in this collection because core's English never writes the unhyphenated forms, which a core term would list as absent.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "respiración acuática",
+          "reason": "names no item or effect of the game"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
