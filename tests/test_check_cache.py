@@ -685,12 +685,12 @@ class UnitReuseTests(CacheFixture):
         super().setUp()
         write(self.root / 'tools' / 'driver.cpp', 'int main() {}\n')
 
-    def units(self, reuse: bool = True, exit_code: int = 0) -> JsonObject:
+    def units(self, reuse: bool = True, exit_code: int = 0, layer: str = 'core') -> JsonObject:
         self.runs += 1
         out = self.root / 'receipts' / f'run{self.runs}'
         script = self.TESTS + (f'; raise SystemExit({exit_code})' if exit_code else '')
         with contextlib.redirect_stdout(io.StringIO()):
-            return runner.execute(self.tree, 'core', out, self.commands(),
+            return runner.execute(self.tree, layer, out, self.commands(),
                                   [sys.executable, '-c', script], reuse=reuse)
 
     def ran(self) -> int:
@@ -701,7 +701,7 @@ class UnitReuseTests(CacheFixture):
         self.assertEqual(first['unit_tests']['stored'], True)
         second = self.units()
         row = second['unit_tests']
-        self.assertEqual((row['reused_from'], row['cache']), ('run1', 'hit'))
+        self.assertEqual((row['reused_from'], row['cache']), ('core/run1', 'hit'))
         self.assertTrue(row['passed'])
         self.assertTrue(second['passed'])
         self.assertEqual(self.ran(), 1)
@@ -710,6 +710,24 @@ class UnitReuseTests(CacheFixture):
                          'Ran 1 test\n')
         # A ratchet refuses it, as it refuses a reused check.
         self.assertEqual(runner.reused(second), 2)
+
+    def test_layers_share_one_pass_and_a_failure_expires_it_for_both(self) -> None:
+        from tools.mods import source
+        self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]),
+                          Declared('ed', parent='core', mod='Mod.esp'))
+        pin = source.Pin('Mod.esp', 'page', '1', 'hash', 1, 'notes.txt')
+        source.write_pin(self.tree.place('ed', 'mod-source'), pin)
+        home = self.tree.source('ed')
+        write(home / pin.file, 'a')
+        with patch.object(runner, 'fingerprint', return_value={'sources': {'ed': 'a'}}):
+            self.units(layer='ed')
+        self.assertEqual(self.units()['unit_tests']['reused_from'], 'ed/run1')
+        write(home / pin.readme, 'new title')
+        self.assertIsNone(self.units()['unit_tests']['reused_from'])
+        write(home / pin.file, 'b')
+        self.assertIsNone(self.units(layer='ed')['unit_tests']['reused_from'])
+        self.units(layer='ed', exit_code=1)
+        self.assertEqual(self.units()['unit_tests']['cache'], 'no entry')
 
     def test_a_tool_file_of_any_suffix_misses(self) -> None:
         self.units()

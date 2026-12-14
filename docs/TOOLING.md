@@ -3317,3 +3317,17 @@ Rule: `topics` fails a Spanish Topic id the layer's last release shipped that it
 Why: OpenMW 0.51 cannot migrate a renamed id in a save (plan 261210-2200 D5). The "nigromancia" run renamed core's shipped "necromancia", and no check saw it.
 
 Rejected: reading the built plugins at the tag (the registry already pairs every record); every release, not the last (an id earlier dropped already broke those saves).
+
+## TOOL-0875. Share a unit pass across layers of one checkout (2026-12-14, extends TOOL-0790)
+
+Rule: Each checkout keeps the suite's last pass with its root layer.
+`tools/checks/cache.py#layer_files` includes all mod pins, sources and
+the readmes the release tests read. These replace the selected layer's
+subset of sources in the unit key. Failure drops the shared pass.
+A full run still executes the suite.
+
+Why: The suite takes no layer argument. A tooling edit made a Tamriel
+Data run and the following core run execute the same tests twice.
+
+Rejected: Picking tests by imports misses commands launched by recipes
+and subprocesses. Ignoring source differences would lose input coverage.

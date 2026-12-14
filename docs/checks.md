@@ -72,9 +72,10 @@ says where to go.
   (TOOL-0647).
 - **Unit tests** run first in every `just check`
   (`tools/checks/unit_tests.py`); they are not a check name. A
-  `just check-quick` reuses their last pass while their declared key
+  `just check-quick` reuses their last pass across layers of the same
+  checkout while their declared key
   holds (`tools/checks/cache.py#unit_inputs`); the receipt's `unit_tests`
-  row then names the run in `reused_from`. A test reads fixtures: a rule
+  row names the layer and run in `reused_from`. A test reads fixtures: a rule
   on a real table belongs in a check (TOOL-0523, TOOL-0790).
 
 Each entry lists: **Guards** (what it protects), **Report** (beyond the

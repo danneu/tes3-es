@@ -42,8 +42,9 @@ Compare runs with the same tool paths (TOOL-0870) and the same job
 selection. The runner now avoids per-job receipt writes and expanding
 cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits alone leave mod builds current (TOOL-0873).
-Open measurement: time a warm wording edit and a tooling edit separately
-before deciding whether to narrow unit-test selection.
+Quick runs share the unit suite across layers (TOOL-0875). A core
+dialogue edit can still leave a game outside the bundle stale. Measure
+the build and linkmap work before narrowing the checks further.
 
 Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
 and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).

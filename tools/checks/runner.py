@@ -2542,7 +2542,8 @@ def execute_held(layout: Tree, layer: str, out: Path,
         checks_env = next((job.env for job in planned if job.name != UNIT and job.env), None)
         jobs = rebuilding.jobs(planned)
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
-        store = cache_dir(layout, layer)
+        layer_store = cache_dir(layout, layer)
+        unit_store = cache_dir(layout, layout.root_id)
         hashes = cache.Hashes(root, start.digests, kinds=start.kinds())
         # The unit tests' declared key as the run begins; `remember_units`
         # saves their entry only if it is the same at the end (TOOL-0790).
@@ -2559,7 +2560,9 @@ def execute_held(layout: Tree, layer: str, out: Path,
             the exit code it saved, or None."""
             if not reuse or not (job.traced and job.name in rows or job.name == UNIT):
                 return None
-            entry, why = cache.lookup(store, job.name, job.command, receipt['fingerprint'],
+            store = unit_store if job.name == UNIT else layer_store
+            key = unit_fingerprint(receipt) if job.name == UNIT else receipt['fingerprint']
+            entry, why = cache.lookup(store, job.name, job.command, key,
                                       envs[job.name], root, hashes)
             unsealed = None if entry is None else below_unsealed(layout, job.name, entry)
             if unsealed is not None:
@@ -2584,7 +2587,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
                 if row['reused_from'] is None:
                     row['seconds'] = pool.seconds(job.name)
                     if not row['passed']:
-                        cache.drop(store, UNIT)  # a failing result is never reused
+                        cache.drop(unit_store, UNIT)  # a failing result is never reused
                 row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
                 print(f"unit tests: {'passed' if row['passed'] else 'failed'}"
                       + (f" (reused from {row['reused_from']})" if row['reused_from'] else ''),
@@ -2663,7 +2666,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
             if row['passed']:
                 row.pop('draft', None)
                 row['passed'], row['status'], row['error'] = False, 'failed', '; '.join(lines)
-            cache.drop(store, name)
+            cache.drop(layer_store, name)
             for line in lines:
                 print(line, flush=True)
         if rebuilding.layers:
@@ -2802,6 +2805,12 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
     return found
 
 
+def unit_fingerprint(receipt: JsonObject) -> JsonObject:
+    # The run's sources cover only the selected layers. The suite keys
+    # every layer's sources directly (tools/checks/cache.py#layer_files).
+    return {k: v for k, v in receipt['fingerprint'].items() if k != 'sources'}
+
+
 def unit_sample(root: Path, envs: dict[str, dict[str, str]],
                 tests: list[str] | None) -> JsonObject | None:
     """The unit tests' declared key (tools/checks/cache.py#unit_inputs) and
@@ -2826,7 +2835,7 @@ def remember_units(layout: Tree, layer: str, out: Path, receipt: JsonObject, poo
     if not row['passed']:
         return  # `done` dropped the entry
     root = layout.root
-    store = cache_dir(layout, layer)
+    store = cache_dir(layout, layout.root_id)
     why = cache.blocked(envs[UNIT])
     if why is None and (before is None or unit_sample(root, envs, row['command']) != before):
         why = 'the declared inputs or programs moved while the tests ran, or could not be read'
@@ -2836,8 +2845,8 @@ def remember_units(layout: Tree, layer: str, out: Path, receipt: JsonObject, poo
     assert before is not None
     hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
     try:
-        cache.store(store, UNIT, row['command'], cache.Manifest(), receipt['fingerprint'],
-                    envs[UNIT], root, hashes, out.name, *logs(out, UNIT), inputs=before,
+        cache.store(store, UNIT, row['command'], cache.Manifest(), unit_fingerprint(receipt),
+                    envs[UNIT], root, hashes, f'{layer}/{out.name}', *logs(out, UNIT), inputs=before,
                     exit_code=0)
         row['stored'] = True
     except (OSError, subprocess.CalledProcessError) as error:

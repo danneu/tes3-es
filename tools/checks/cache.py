@@ -494,7 +494,7 @@ def layer_files(root: Path) -> list[str]:
     path, as the layout places them; each with the test that reads it."""
     from tools.build import buttons  # the layout imports much this module never needs
     from tools.layout import DECLARATION, Tree
-    from tools.mods import guard
+    from tools.mods import guard, source
     layout = Tree(root)
     core = layout.root_id
     found: list[Path] = []
@@ -507,6 +507,20 @@ def layer_files(root: Path) -> list[str]:
                   layout.place(layer.id, 'assets') / guard.MENU,
                   # tests/test_release.py: what each folder's notes tell.
                   layout.place(layer.id, 'leeme')]
+        if layer.mod is not None:
+            # The suite is the same for every layer. Cover the whole set
+            # of sources, including the readmes tests/test_release.py reads.
+            path = layout.place(layer.id, 'mod-source')
+            found.append(path)
+            if path.is_file():
+                pin = source.read_pin(path)
+                home = layout.source(layer.id)
+                found.append(home / pin.file)
+                if pin.readme:
+                    found.append(home / pin.readme)
+                for name in pin.files:
+                    if extra := source.file_place(layout, layer.id, name):
+                        found.append(extra)
     # tests/test_checks.py: the twins rows of the ratchet;
     # tests/test_rename_topic.py: the links manifest's order.
     found += [layout.place(core, part) for part in ('ratchet', 'links')]
@@ -541,14 +555,9 @@ def unit_inputs(root: Path, env: dict[str, str]) -> dict[str, Any]:
     `layer_files` by content, a missing one as None, and the link-oracle's
     inputs."""
     hashes = Hashes(root)
-    try:
-        real: list[str] | str = layer_files(root)
-    except (OSError, ValueError) as error:
-        real = f'unreadable: {error}'
     path = env.get('PATH')
     return {'files': {p: hashes.file(p) for p in unit_files(root, env)},
-            'layer files': real if isinstance(real, str)
-            else {p: hashes.file(p) for p in real},
+            'layer files': {p: hashes.file(p) for p in layer_files(root)},
             'link-oracle': oracle_inputs(root),
             'programs': {name: program(shutil.which(name, path=path)) for name in UNIT_PROGRAMS}}
 
