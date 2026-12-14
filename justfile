@@ -49,10 +49,10 @@ bsa layer="":
     unset TES3ES_BUILD_TRACE
     # It writes the out folder, so it holds the build lock
     # (tools/build/lock.py), unrecorded as the rest of it.
-    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps bsa "{{layer}}"
-    command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" bsa "{{layer}}"
     L=$({{layout}} layer "{{layer}}")
     [ -z "$({{layout}} mod "$L")" ] || exit 0   # a mod layer ships no assets
+    command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
     art=$({{layout}} path "$L" assets)
     out=$({{layout}} out "$L")
     tmp=$({{layout}} tmp "$L")
@@ -68,10 +68,13 @@ bsa layer="":
 # Packs the layer's ini source into its built ini text first (see
 # tools/build/ini_text.py), joins each plugin directory into <name>.esp in the
 # layer's out folder, and builds the layer's BSA.
-build layer="": (bsa layer)
+build layer="":
     #!/usr/bin/env bash
     set -euo pipefail
-    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps build "{{layer}}"
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" build "{{layer}}"
+    # The archive first, under the same hold of the build lock as the
+    # plugins, so no other holder runs between them.
+    just bsa "{{layer}}"
     # The layer's id and what else this recipe asks of the layout, from one
     # process (tools/layout.py#build_facts); `declare` sets each value as
     # written, running nothing in it.

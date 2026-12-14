@@ -804,6 +804,9 @@ class Chain(ModLayer):
         bin_dir = self.root / 'bin'
         self.steps = self.root / 'steps.log'
         write(bin_dir / 'just', '#!/bin/sh\n'
+              # A mod layer's archive step packs nothing (the real `bsa`
+              # exits first), so the stand-in skips it and logs no step.
+              '[ "$1" != bsa ] || exit 0\n'
               'echo "$1 $2" >> "$STEPS"\n'
               # Whether the step runs as a step of the build (tools/build/lock.py#STEP).
               '[ -z "$HELD_LOG" ] || echo "$1 $2 ${TES3ES_BUILD_STEP:-unheld}" >> "$HELD_LOG"\n'
@@ -1460,7 +1463,10 @@ class EntryTests(Chain):
         recipes = json.loads(subprocess.run(
             [str(shutil.which('just')), '--dump', '--dump-format', 'json'], cwd=ROOT,
             capture_output=True, check=True).stdout)['recipes']
-        self.assertEqual([d['recipe'] for d in recipes['build']['dependencies']], ['bsa'])
+        # TOOL-XXXX: run from the body, under the build's hold of the lock.
+        self.assertIn('just bsa "{{layer}}"', (ROOT / 'justfile').read_text().split(
+            '\nbuild layer="":', 1)[1].split('\n\n', 1)[0])
+        self.assertEqual(recipes['build']['dependencies'], [])
         subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
         write(self.root / 'bin' / 'dream_archivetool',
               '#!/bin/sh\n[ "$1" != create ] || : > "$2"\n').chmod(0o755)

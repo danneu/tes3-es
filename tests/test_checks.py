@@ -15,7 +15,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-from fixture_layers import Declared, build, checkout, write
+from fixture_layers import Declared, build, checkout, isolated_git_env, write
 from tools import layout
 from tools.build import lock as build_lock
 from tools.layout import TMP
@@ -522,7 +522,15 @@ class ChecksTests(unittest.TestCase):
         first = (self.root / TMP / build_lock.LOCK).open('a')
         self.addCleanup(first.close)
         fcntl.flock(first, fcntl.LOCK_EX | fcntl.LOCK_NB)  # another layer's run
-        printed = io.StringIO()
+        waits = threading.Event()
+
+        class Printed(io.StringIO):
+            """The console, which notes the runner's wait notice."""
+            def write(self, text: str) -> int:
+                if text.startswith('waiting for another build or check run to finish'):
+                    waits.set()
+                return super().write(text)
+        printed = Printed()
         codes: list[int] = []
 
         def second() -> None:
@@ -533,7 +541,7 @@ class ChecksTests(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             thread = threading.Thread(target=second)
             thread.start()
-            thread.join(1)
+            self.assertTrue(waits.wait(60))
             self.assertTrue(thread.is_alive())
             self.assertFalse(self.out.exists())
             fcntl.flock(first, fcntl.LOCK_UN)
@@ -933,9 +941,14 @@ class ChecksTests(unittest.TestCase):
         converter.chmod(0o755)
         # plan/261104-1610/PO2: the failure keeps the previous plugins.
         old = write(tree.out('core') / 'first.esp', 'old first')
-        # --no-deps skips the archive, which needs a git checkout of the assets.
-        command = ['just', '--no-deps', f'tes3conv={converter}', 'build']
-        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+        # The archive step runs first: a git checkout of the assets and a
+        # stand-in archive tool let it pass.
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True, env=isolated_git_env())
+        write(self.root / 'bin' / 'dream_archivetool',
+              '#!/bin/sh\n[ "$1" != create ] || : > "$2"\n').chmod(0o755)
+        env = {**os.environ, 'PATH': f"{self.root / 'bin'}{os.pathsep}{os.environ['PATH']}"}
+        command = ['just', f'tes3conv={converter}', 'build']
+        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True, env=env)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('returned non-zero exit status 17', result.stderr)
         self.assertIn('the previous output is kept', result.stderr)
@@ -943,7 +956,7 @@ class ChecksTests(unittest.TestCase):
         self.assertNotIn('build: second', result.stdout)
         self.assertEqual(old.read_text(), 'old first')
         write(first / 'records.json', 'invalid json')
-        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True, env=env)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('build: first', result.stdout)
         self.assertNotIn('build: second', result.stdout)
