@@ -45,13 +45,17 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
 rule M holds link counts (TOOL-0833) and rule J journal markers
 (TOOL-XXXA). Finding #2's gaps are closed (the plan's "Gaps after C10").
-Open: rule J fails `tamriel-rebuilt:linkmap` and
-`tamriel-rebuilt-factions:linkmap` (a live layer gates at 0; its ratchet
-lifts no gate). It needs a batch run on TR's game: core entries that name
-a TR topic plain, each read for sense as TR's dialogue rows were (D8 marks
-it with a TR `link` row, else an `en-accident` row); Spanish-only journal
-markers (D6); TR entries the repeat pass skipped. TR's first-mention-only
-names are marked (D3), and PO1's verdicts are rows.
+Rule J holds on every layer: the G2 run judged TR's and Factions' open
+journal findings by sense (owner, 2026-12-14), and `linkmap` is at 0 on
+TR and Factions. TR's first-mention-only names are marked (D3), and PO1's
+verdicts are rows.
+Open, from the G2 run: re-judge by sense the 226 journal rows of core's and
+TR's `links.tsv` that excuse a word by its referent (the G2 reconcile's
+list, final/referent-rows.tsv in the run's job folder), and
+about 74 TR dialogue `slave` en-accident rows, now that a generic slave is
+owed in TR (owner, 2026-12-14). PfP's copies of the core entries G2
+marked keep their old text; no check walks a game with PfP and TR
+together.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
 Next: PO5 on the C11 build.
