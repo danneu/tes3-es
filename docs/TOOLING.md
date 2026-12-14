@@ -3283,3 +3283,16 @@ progress.
 
 Rejected: Periodic saves would still rewrite the input list and leave
 readers guessing how current the partial results were.
+
+## TOOL-0872. Compare reads and writes in the cache's path format (2026-12-14, extends TOOL-0853)
+
+Rule: `tools/checks/runner.py#races` converts fresh traces to the paths
+`tools/checks/cache.py#relative` gives stored entries. A missing file
+list makes an entry unusable.
+
+Why: Expanding every cached read into an absolute path took seconds
+on a warm run. Most jobs already have their paths in the same form.
+Treating a missing list as empty could hide a read or write.
+
+Rejected: Skipping cached jobs would miss a dependency when a writer
+runs beside a reused reader, or the other way around.

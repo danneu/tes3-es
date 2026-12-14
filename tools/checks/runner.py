@@ -2761,14 +2761,15 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
     written: dict[str, set[str]] = {}
     for name, row in rows.items():
         if row['reused_from'] is not None and name in entries:
-            reads[name] = {str(root / p) for part in ('files', 'probes', 'stats')
-                           for p in entries[name].get(part, {})}
-            written[name] = {str(root / p) for p, sha in entries[name].get('outputs', {}).items()
-                             if sha not in GONE_OR_FOLDER}
+            entry = entries[name]
+            reads[name] = set(entry['files']).union(entry['probes'], entry['stats'])
+            written[name] = {p for p, sha in entry['outputs'].items() if sha not in GONE_OR_FOLDER}
         elif name in pool.started and cache.never(name) is None:
             if name not in chained:
-                reads[name] = cache.traced_reads(out / 'trace' / name)
-            written[name] = {p for p, sha in (pool.outputs.get(name) or {}).items()
+                reads[name] = {cache.relative(root, p)
+                               for p in cache.traced_reads(out / 'trace' / name)}
+            written[name] = {cache.relative(root, p)
+                             for p, sha in (pool.outputs.get(name) or {}).items()
                              if sha not in GONE_OR_FOLDER}
     after = {job.name: set(job.after) for job in jobs}
     for name in after:
@@ -2778,15 +2779,19 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
                 after[name].add(more)
                 pending.append(more)
     found: dict[str, list[str]] = {}
+    writers = sorted((name, paths) for name, paths in written.items() if paths)
     for name, read in reads.items():
         # Every such writer, so one run shows each missing wait.
-        for other, paths in sorted(written.items()):
-            shared = read & paths
-            if other == name or other in after.get(name, set()) or not shared:
+        for other, paths in writers:
+            if other == name or other in after.get(name, ()):
                 continue
+            shared = read & paths
+            if not shared:
+                continue
+            first = min(shared, key=lambda path: os.path.join(str(root), path))
             more = f' and {len(shared) - 1} more of its files' if len(shared) > 1 else ''
             found.setdefault(name, []).append(
-                f'{name} read {cache.relative(root, min(shared))}{more}, which {other} '
+                f'{name} read {first}{more}, which {other} '
                 'writes, without waiting for it; add the wait in '
                 'tools/checks/runner.py#after_of')
     return found

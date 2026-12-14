@@ -120,10 +120,17 @@ class ReviewFindingTests(CacheFixture):
                 self.assertTrue(ordered['passed'])
                 self.assertNotIn('raced', ordered['checks'][1])
                 if reuse:
+                    self.assertIsNotNone(ordered['checks'][0]['reused_from'])
+                    self.assertIsNone(ordered['checks'][1]['reused_from'])
                     # Both saved by the ordered run: reused, the pair still races.
                     again = self.run_race(commands)['checks']
                     self.assertIsNotNone(again[1]['reused_from'])
                     self.assertIn('which glyphs writes', again[1]['error'])
+                    # The failed reader runs again beside the cached writer.
+                    mixed = self.run_race(commands)['checks']
+                    self.assertIsNotNone(mixed[0]['reused_from'])
+                    self.assertIsNone(mixed[1]['reused_from'])
+                    self.assertEqual(mixed[1]['error'], again[1]['error'])
 
     def test_a_failed_open_of_a_file_an_unordered_job_writes_races(self) -> None:
         # TOOL-0856: a probe that found no file hung on whether its writer

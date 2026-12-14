@@ -39,6 +39,14 @@ class CacheTests(CacheFixture):
         status = runner.inspect(self.tree, self.root / 'receipts/run4', self.commands())
         self.assertTrue(status['passed'])
 
+    def test_a_missing_read_list_cannot_hide_a_race(self) -> None:
+        self.run_checks()
+        path = cache.entry_path(runner.cache_dir(self.tree, 'core'), 'typecheck')
+        entry = json.loads(path.read_text())
+        del entry['files']
+        path.write_text(json.dumps(entry))
+        self.assertIn('entry unusable', self.row(self.run_checks())['cache'])
+
     def test_a_changed_record_file_misses(self) -> None:
         self.assert_misses(lambda: write(self.plugin / 'dialogue.json', '[{}]'),
                            'file changed: ' + str((self.plugin / 'dialogue.json')

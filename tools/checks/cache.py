@@ -907,7 +907,7 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
         ('files', hashes.file), ('outputs', hashes.file), ('dirs', hashes.listing),
         ('probes', hashes.kind)]
     for part, measure in checks:
-        for path, value in entry.get(part, {}).items():
+        for path, value in entry[part].items():
             if measure(path) != value:
                 return None, f'{part[:-1]} changed: {path}'
     for path, value in entry['stats'].items():
