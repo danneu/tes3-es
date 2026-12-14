@@ -316,6 +316,11 @@ class Recorder:
                     found[kind].setdefault(importlib.util.source_from_cache(full), stamp)
                 except ValueError:
                     pass
+            elif kind == 'probed' and full.endswith('.pyc') and STORE_PART not in full:
+                # Byte code Python found none of: it may write it next, so
+                # a check's key holds it as it is at the end
+                # (tools/checks/cache.py#manifest).
+                found[kind].setdefault(full, stamp)
             elif not ignored(full):
                 found[kind].setdefault(full, stamp)
         return found

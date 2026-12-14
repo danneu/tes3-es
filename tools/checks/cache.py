@@ -763,6 +763,11 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         # key holds the byte code and its source as they are at the end.
         if changed and not path.endswith('.pyc'):
             return f'{relative(root, path)} changed while the check ran'
+    # Byte code a process found none of: the key holds it as it is at the
+    # end, as it holds byte code read, so byte code that appears later misses.
+    code = {p for p in result.probes if p.endswith('.pyc')}
+    result.probes -= code
+    result.files |= code
     for directory in result.dirs:
         try:
             if os.stat(directory).st_mtime_ns >= started_ns:

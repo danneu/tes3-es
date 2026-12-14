@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import py_compile
 from pathlib import Path
 import re
 import shutil
@@ -161,6 +162,20 @@ class CacheTests(CacheFixture):
         script = CHECK + ('import fixturepkg.mod\n'
                           'pathlib.Path("fixturepkg/__pycache__/other.pyc").write_bytes(b"")\n')
         self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+
+    def test_byte_code_that_appears_beside_a_module_run_from_source_misses(self) -> None:
+        # Codex: a failed open of byte code is a probe, which the trace
+        # drops for every other .pyc; the key must still hold it, since
+        # Python runs byte code that matches its source's time and size.
+        write(self.root / 'fixturepkg' / '__init__.py', '')
+        module = write(self.root / 'fixturepkg' / 'mod.py', 'VALUE = 1\n')
+        script = CHECK + 'sys.dont_write_bytecode = True\nimport fixturepkg.mod\n'
+        self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        py_compile.compile(str(module), doraise=True)
+        third = self.row(self.run_checks(script=script))
+        self.assertIsNone(third['reused_from'])
+        self.assertRegex(third['cache'], r'^file changed: fixturepkg/__pycache__/mod\..*\.pyc$')
 
     def test_the_plugin_build_is_reused_until_a_plugin_file_or_its_program_changes(
             self) -> None:
