@@ -1082,7 +1082,7 @@ class Scan:
 def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     """Hash the basis (`basis`). With `before`, an earlier scan of the same
     run, a regular file whose status is unchanged since it, and older than
-    its start by tools/checks/cache.py#RACY_NS, keeps its digest unread: a
+    its start by tools/build/in_place.py#RACY_NS, keeps its digest unread: a
     write changes the status, so only a file that did not change is
     skipped. `inspect` never takes this path: it reads every file."""
     root = layout.root

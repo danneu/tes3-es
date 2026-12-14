@@ -17,6 +17,7 @@ from unittest.mock import patch
 from fixture_cache import CHECK, CacheFixture, JsonObject
 from fixture_layers import write
 import record_fixture
+from tools.build import inputs
 from tools.checks import cache, runner, zygote
 from tools.repo import ROOT
 
@@ -420,11 +421,11 @@ class SecondReviewTests(CacheFixture):
 
     def test_a_shebang_interpreter_is_keyed(self) -> None:
         write(self.root / 'justfile', 'a:\n    #!/usr/bin/env bash\n    true\n')
-        found = cache.programs(dict(os.environ), self.root)
+        found = inputs.programs(os.environ.get('PATH'), self.root, cache.PROGRAMS)
         self.assertIn('/usr/bin/env', found)
         self.assertIn('env bash', found)
         # Imported commands must use an interpreter the root already keys.
-        keyed = cache.interpreters(ROOT)
+        keyed = inputs.interpreters(ROOT)
         for line in (ROOT / 'tools/commands.just').read_text().splitlines():
             if line.strip().startswith('#!'):
                 self.assertIn(line.strip()[2:].split(), keyed)

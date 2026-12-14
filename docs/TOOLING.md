@@ -879,7 +879,7 @@ Rejected: a process pool (each lookup needs the run's digests); keeping the thre
 
 ## TOOL-0525. The end-of-run basis rescans by status (2026-10-25)
 
-Rule: the end-of-run basis scan (`tools/checks/runner.py#scan`) keeps a file's start digest when its lstat is unchanged and its ctime is at least `tools/checks/cache.py#RACY_NS` older than the start; a change of kind counts as a change. Lookups take basis kinds from the start scan and remember a listing by its directory's stat. `basis` and `inspect` still read every file.
+Rule: the end-of-run basis scan (`tools/checks/runner.py#scan`) keeps a file's start digest when its lstat is unchanged and its ctime is at least `tools/build/in_place.py#RACY_NS` older than the start; a change of kind counts as a change. Lookups take basis kinds from the start scan and remember a listing by its directory's stat. `basis` and `inspect` still read every file.
 
 Why: a no-change `just check-quick` spent 0.9 CPU-s on the end scan and 3.6 on lookups, measuring the same paths again; now 0.2 and 1.3. Every write moves ctime, and a file written in the start's clock tick is read again (git's racy-clean rule).
 
@@ -1245,7 +1245,7 @@ Rejected: running `rebuild.py` before the checks, which builds again unsealed af
 
 ## TOOL-0583. danmw-inspect comes from danmw pinned by commit (2026-11-04)
 
-Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, at the commit named in `flake.nix`'s URL, so `nix flake update` never moves it. The check cache keys it as a program (`tools/checks/cache.py#PROGRAMS`), so a bump reruns the checks it feeds; the build record leaves it out (`tools/build/record.py#NOT_CHAIN`), since no build step runs it. The shell drops x86_64-darwin, which danmw does not build. Its stderr on a clean exit, the merge's warnings, goes to the check's stderr log (`tools/checks/inspector.py#run`) and fails nothing.
+Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, at the commit named in `flake.nix`'s URL, so `nix flake update` never moves it. The check cache keys it as a program (`tools/checks/cache.py#PROGRAMS`), so a bump reruns the checks it feeds; the build record leaves it out (`tools/build/inputs.py#CHAIN_PROGRAMS`), since no build step runs it. The shell drops x86_64-darwin, which danmw does not build. Its stderr on a clean exit, the merge's warnings, goes to the check's stderr log (`tools/checks/inspector.py#run`) and fails nothing.
 
 Why: the script gate, the locals and the merge check ask OpenMW's rules through danmw (plan/261104-2045/D2). From 369d0d65 it warns on stderr and exits 0, which no log showed (plan/261126-1044/FU11).
 
@@ -1909,7 +1909,7 @@ Rejected: reading the file in `sizes` (leaves errata and the next one); keying o
 
 ## TOOL-0680. A traced process copies only the variables it reads (2026-12-01)
 
-Rule: Code a check runs reads named variables, never a copy of `os.environ`; `tools/build/record.py#programs_now` hands `cache.programs` only PATH.
+Rule: Code a check runs reads named variables, never a copy of `os.environ`; `tools/build/record.py#programs_now` reads only the program settings it needs.
 
 Why: the copy put 189 session variables (TMPDIR, CLAUDE_*, NIX_BUILD_TOP) in every mod voice-text key, so it never reused: ten core jobs of 2–7 s, and 28 s plus 63 s per tamriel-rebuilt run.
 
@@ -2717,7 +2717,7 @@ Rejected: keep rows for the false groups (they hide the error and depend on row 
 
 ## TOOL-0792. The build keeps a BSA its note vouches for (2026-12-10)
 
-Rule: `just bsa` packs again only when the note beside the archive (`tools/build/bsa.py#NOTE`) no longer holds: its digest of the packed files' working-tree bytes by path, the archive tool, `tools/build/bsa.py` and `tools/build/outputs.py`, or its digest of the archive. The packed folders are `tools/checks/cache.py#PACKED`, which the check cache declares as the build's inputs. A rebuild stages by hard link in a `mkdtemp` folder and removes it.
+Rule: `just bsa` packs again only when the note beside the archive (`tools/build/bsa.py#NOTE`) no longer holds: its digest of the packed files' working-tree bytes by path, the archive tool, `tools/build/bsa.py` and `tools/build/outputs.py`, or its digest of the archive. The packed folders are `tools/build/inputs.py#PACKED`, which the check cache declares as the build's inputs. A rebuild stages by hard link in a `mkdtemp` folder and removes it.
 
 Why: the owner approved it on 2026-12-10. Every core build deleted, copied (179 MB, 6,498 files) and packed the stage. Interleaved at load 34–37, an unchanged `just build core` took 21.5–23.4 s before and 6.1–9.5 s after (3.2–4.6 s once no old stage is left to remove). A repacked archive is byte-identical.
 
@@ -3287,7 +3287,7 @@ readers guessing how current the partial results were.
 ## TOOL-0872. Compare reads and writes in the cache's path format (2026-12-14, extends TOOL-0853)
 
 Rule: `tools/checks/runner.py#races` converts fresh traces to the paths
-`tools/checks/cache.py#relative` gives stored entries. A missing file
+`tools/build/inputs.py#relative` gives stored entries. A missing file
 list makes an entry unusable.
 
 Why: Expanding every cached read into an absolute path took seconds
@@ -3296,3 +3296,16 @@ Treating a missing list as empty could hide a read or write.
 
 Rejected: Skipping cached jobs would miss a dependency when a writer
 runs beside a reused reader, or the other way around.
+
+## TOOL-0873. Keep check reuse code out of build records (2026-12-14)
+
+Rule: Builds and checks share file and program identities in
+`tools/build/inputs.py`. A check can add programs to its own key
+without changing the set the build records.
+
+Why: A build tracks every Python module it imports. Changing how checks
+handle a damaged cache entry made every mod build stale because the
+build imported the whole check cache for these definitions.
+
+Rejected: Excluding the cache from the trace would hide changes to code
+the build runs. Copying the definitions would let the two disagree.

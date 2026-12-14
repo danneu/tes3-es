@@ -407,6 +407,7 @@ cites.
 - Core's build waits for `align`, and every check outside `BESIDE_ALIGN` for `align` and the build; a mod layer's checks wait for core's build too, and `phrase-forms` for every `mod-source`. (TOOL-0837)
 - A check that read a file another job of the run writes, without waiting for that job, fails the run, cached or not, naming reader, file and writer; a rebuild step is judged by its seal. Each layer's `spell` keeps its own dev-shell probe; a sibling's `voice-text` waits for the ones before it when no `box-says` writes their cache. (TOOL-0853)
 - Compare reads and writes in the cache's path format. Rerun a check if its entry lacks a file list. (TOOL-0872)
+- Builds and checks share file and program identities in `tools/build/inputs.py`. A build must not import the check cache. (TOOL-0873)
 - A check run and `just build` dump each mod's source before they take the start their chains share, so a cold worktree's pack never sees the dump change during its chain. (TOOL-0789)
 - A check run's plugin chain (core's build, each pack) starts as its first job does, after `align`. (TOOL-0844)
 - No trace holds a dump's parse cache, a `.parsed` folder under tmp (`english.is_cache`): an entry is named by the dump bytes its reader hashes, and the trace holds that read. (TOOL-0855)

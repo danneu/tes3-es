@@ -80,6 +80,8 @@ import threading
 import time
 from typing import Any, Callable, Iterator, TypeAlias
 
+from tools.build.in_place import RACY_NS
+from tools.build.inputs import CHAIN_PROGRAMS, PACKED, program, programs, relative
 from tools.checks import trace
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -155,11 +157,8 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # recipes' shell and the programs the recipes and SPAWNS name
 # (tests/test_check_cache.py pins the recipes' against this). A program in
 # the nix store is its path; any other is keyed on its content.
-PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
-                             'mkdir', 'dirname', 'paste', 'rsync', 'dream_archivetool', 'rm',
-                             'chmod', 'cp', 'mv', 'basename', 'tail', 'head', 'danmw-inspect',
-                             'clang++', 'c++', 'link-oracle', 'ffprobe')
-STORE = '/nix/store/'
+PROGRAMS: tuple[str, ...] = (*CHAIN_PROGRAMS, 'hunspell', 'git', 'rsync', 'dream_archivetool',
+                             'rm', 'chmod', 'danmw-inspect')
 # The run's own byte code folder is new each run (`private_byte_code`).
 ENV_SKIP: frozenset[str] = frozenset({TRACE, trace.PYCACHE})
 # The repository files `just` reads out of every trace's sight.
@@ -207,70 +206,18 @@ def blocked(env: dict[str, str]) -> str | None:
     return None
 
 
-def program(where: str | None) -> str | None:
-    """A program file as a key holds it: its store path, or the content
-    digest of a file outside the store; None when there is none."""
-    if where is None:
-        return None
-    real = os.path.realpath(where)
-    if real.startswith(STORE):
-        return real
-    try:
-        with open(real, 'rb') as handle:
-            return f'{real} sha256:' + hashlib.file_digest(handle, 'sha256').hexdigest()
-    except OSError:
-        return f'{real} unreadable'
-
-
-def interpreters(root: Path) -> list[list[str]]:
-    """The interpreter of each shebang recipe in the root's justfile: its
-    path and the program `env` looks up, if it names one."""
-    found: list[list[str]] = []
-    try:
-        lines = (root / 'justfile').read_text().splitlines()
-    except OSError:
-        return found
-    for line in lines:
-        words = line.strip()[2:].split() if line.strip().startswith('#!') else []
-        if words and words not in found:
-            found.append(words)
-    return found
-
-
-def programs(env: dict[str, str], root: Path) -> dict[str, str | None]:
-    """Each program in `PROGRAMS` as the job's PATH finds it, and each
-    interpreter a shebang recipe names (`interpreters`): `/usr/bin/env`
-    by its path, and `env bash` as the PATH finds bash."""
-    path = env.get('PATH')
-    found: dict[str, str | None] = {name: program(shutil.which(name, path=path))
-                                    for name in PROGRAMS}
-    for words in interpreters(root):
-        found[words[0]] = program(words[0] if os.path.isabs(words[0])
-                                  else shutil.which(words[0], path=path))
-        if os.path.basename(words[0]) == 'env' and len(words) > 1:
-            found[f'env {words[1]}'] = program(shutil.which(words[1], path=path))
-    return found
-
-
 def sampled(name: str, root: Path, env: dict[str, str], command: list[str]) -> JsonObject:
     """The parts of a key no trace records, sampled when the check starts
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
     its programs and the programs themselves."""
     return {'declared': declared(name, root, env, command),
-            'programs': programs(env, root)}
+            'programs': programs(env.get('PATH'), root, PROGRAMS)}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
     """The key's environment: the fixed names, every prefixed one, and `names`."""
     chosen = set(ENV_NAMES) | names | {k for k in env if k.startswith(ENV_PREFIXES)}
     return {k: env.get(k) for k in sorted(chosen - ENV_SKIP)}
-
-
-# A file or directory whose status changed this close to a measure's start,
-# or later, is measured again whatever its status says: a write in the same
-# clock tick as the last one can leave every field as it was (git's "racy
-# clean" case). Two seconds covers a file system that keeps whole seconds.
-RACY_NS = 2_000_000_000
 
 
 class Hashes:
@@ -615,10 +562,6 @@ def first_difference(old: Any, new: Any, at: str = '') -> str:
     return at.lstrip('/') or 'the whole'
 
 
-# The asset folders the `bsa` recipe lists (justfile#bsa).
-PACKED: tuple[str, ...] = ('Bookart', 'Sound', 'Textures')
-
-
 def assets(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]:
     """The tracked assets a layer's archive packs: git's list of them, as
     the recipe asks for it, and each listed file's content."""
@@ -645,14 +588,6 @@ class Manifest:
     stats: dict[str, str] = field(default_factory=dict)
     outputs: set[str] = field(default_factory=set)
     env: set[str] = field(default_factory=set)
-
-
-def relative(root: Path, path: str) -> str:
-    """A path as an entry keeps it: relative to the root when inside it.
-    Both are normalized absolute paths (the traces' and the runner's), so a
-    prefix test answers; `Path.relative_to` cost seconds per run."""
-    prefix = str(root).rstrip(os.sep) + os.sep
-    return path[len(prefix):] if path.startswith(prefix) else path
 
 
 def digest(path: str) -> str | None:

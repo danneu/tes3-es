@@ -5,7 +5,7 @@ The `bsa` recipe pipes `git ls-files -z` of the layer's assets folder in,
 then an empty name (one more NUL) only once git has succeeded: a listing
 without that end is refused before anything is packed (`listing`), so a
 failed or cut-off git never packs a partial archive. This module picks the files the archive packs from that list: those under
-the folders `tools/checks/cache.py#PACKED` names, the one definition the
+the folders `tools/build/inputs.py#PACKED` names, the one definition the
 check cache also declares as the build's inputs (`cache.assets`). A listed
 file missing from the working tree is left out, as git still lists a
 file deleted but not yet staged.
@@ -42,7 +42,7 @@ import sys
 import tempfile
 
 from tools.build import outputs
-from tools.checks.cache import PACKED
+from tools.build.inputs import PACKED
 
 # The note's format; a new one packs every archive once.
 VERSION = 1

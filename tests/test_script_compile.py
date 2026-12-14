@@ -17,6 +17,7 @@ import mod_fixture
 from fixture_esp import Dialogue, Line, Script, plugin
 from fixture_layers import Declared, build, write
 from tools import layout as layout_module
+from tools.build import inputs
 from tools.checks import cache, script_compile
 from tools.mods import generate, merge
 from tools.mods import source as mod_source
@@ -333,9 +334,10 @@ class DeclaredInputTests(unittest.TestCase):
         tool = write(self.root / 'bin' / script_compile.PROGRAM, '#!/bin/sh\n')
         tool.chmod(0o755)
         env = dict(self.env, PATH=f'{tool.parent}{os.pathsep}{self.env["PATH"]}')
-        before = cache.programs(env, self.root)[script_compile.PROGRAM]
+        before = inputs.programs(env.get('PATH'), self.root, cache.PROGRAMS)[script_compile.PROGRAM]
         write(tool, '#!/bin/sh\nexit 0\n')
-        self.assertNotEqual(cache.programs(env, self.root)[script_compile.PROGRAM], before)
+        after = inputs.programs(env.get('PATH'), self.root, cache.PROGRAMS)[script_compile.PROGRAM]
+        self.assertNotEqual(after, before)
 
 
 if __name__ == '__main__':

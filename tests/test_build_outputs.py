@@ -15,7 +15,6 @@ from unittest import mock
 
 from fixture_layers import Declared, build, write
 from tools.build import in_place, outputs
-from tools.checks import cache
 
 
 def tool(path: Path, body: str) -> str:
@@ -241,10 +240,6 @@ class KeptDumpTests(Temp):
             self.assertEqual(self.quiet(outputs.main, ['convert', str(self.master),
                                                        str(self.dump)]), 0)
         return len(self.runs.read_text().splitlines())
-
-    def test_the_racy_window_is_the_cache_one(self) -> None:
-        self.assertEqual(outputs.RACY_NS, cache.RACY_NS)
-        self.assertEqual(outputs.STORE, cache.STORE)
 
     def test_an_unchanged_master_keeps_the_dump_untouched(self) -> None:
         self.assertEqual(self.convert(), 1)

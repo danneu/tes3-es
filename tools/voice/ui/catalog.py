@@ -52,7 +52,7 @@ import re
 import threading
 from typing import Any
 
-from tools.checks import cache as check_cache
+from tools.build.in_place import RACY_NS
 from tools.repo import ROOT
 from tools.tree import align
 from tools.voice.ui import audio
@@ -542,13 +542,13 @@ def english_with_states(dumps: Dumps) -> tuple[list[Source], list[DumpState]]:
 def same_dump(path: Path, held: DumpState, written: int) -> bool:
     """Whether a dump is still the one the English cache written at
     `written` parsed: its stat as held, older than the cache by the racy
-    window (tools/checks/cache.py#RACY_NS), or else its bytes' digest."""
+    window (tools/build/in_place.py#RACY_NS), or else its bytes' digest."""
     sha, sig = held
     try:
         now = signature(path)
     except OSError:
         return False
-    if now == sig and max(now[2], now[3]) < written - check_cache.RACY_NS:
+    if now == sig and max(now[2], now[3]) < written - RACY_NS:
         return True
     return file_sha(path) == sha
 

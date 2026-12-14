@@ -47,7 +47,10 @@ TMP_PREFIX = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), 'tmp') + os.sep
 # A note's name (`note_path`), its temporary, and a clock probe (`clock_ns`).
 ENTRY = re.compile(r'\.?[0-9a-f]{32}\.json(?:\.\d+\.tmp)?|\.clock\.\d+')
-# A status this close to now is not trusted (tools/checks/cache.py#RACY_NS).
+# A file or directory whose status changed this close to a measure's start,
+# or later, is measured again whatever its status says: a write in the same
+# clock tick as the last one can leave every field as it was (git's "racy
+# clean" case). Two seconds covers a file system that keeps whole seconds.
 RACY_NS = 2_000_000_000
 
 

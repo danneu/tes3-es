@@ -40,7 +40,8 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 Quick checks defer integration checks on text edits (TOOL-0867).
 Compare runs with the same tool paths (TOOL-0870) and the same job
 selection. The runner now avoids per-job receipt writes and expanding
-cached paths for the race check (TOOL-0871, TOOL-0872).
+cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
+edits alone leave mod builds current (TOOL-0873).
 Open measurement: time a warm wording edit and a tooling edit separately
 before deciding whether to narrow unit-test selection.
 

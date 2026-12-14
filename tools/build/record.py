@@ -32,7 +32,7 @@ turns a chain's traces into its record, beside the built records
 (`record_path`), once its last step has written its product. It also
 holds what no trace sees: for the records, the English masters tes3conv
 dumps, by name under `MW_DATA` and digest; the programs the chain runs
-(tools/checks/cache.py#programs, less the archive's), by what each name
+(tools/build/inputs.py#programs, less the archive's), by what each name
 resolves to; and the justfile. A check resolves the masters and programs
 again from its own environment. A folder only the import system listed
 is held to the entries that could import as a module name the chain
@@ -94,8 +94,9 @@ import sys
 import time
 from typing import Any
 
-from tools.build import outputs, products
-from tools.checks import cache, trace
+from tools.build import inputs, outputs, products
+from tools.build.in_place import RACY_NS
+from tools.checks import trace
 from tools.layout import Tree, tree
 
 Record = dict[str, Any]
@@ -112,23 +113,14 @@ KINDS: tuple[str, ...] = (RECORDS, PLUGIN)
 BELOW = 'below'
 # The trace folder under the layer's tmp folder.
 TRACE = 'build-trace'
-# A file changed this close to the seal, or later, is hashed at every check:
-# its stat may not show a second change in the same clock tick.
-RACY_NS = cache.RACY_NS
 # How long before a check's first read of a file a change to it still
 # counts as made during the check (`seal_check`): the file system's clock
 # and the monotonic one the trace stamps reads with may disagree by this.
 SINCE_NS = 50_000_000
-# The programs only the archive's step starts (justfile#bsa), the spell
-# check's and the checks' alone (danmw-inspect, so a pin bump reruns the
-# checks it feeds and leaves the mods current); the chain's record holds
-# the rest of the cache's list.
 # The layout parts a build step rewrites in place, reading them first:
 # `ini_text.py pack` packs the ini text into the built ini (justfile#build).
 # A translation layer's built plugins are rewritten so too (`Sealer.in_place`).
 IN_PLACE: tuple[str, ...] = ('ini-built',)
-NOT_CHAIN: frozenset[str] = frozenset({'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
-                                       'hunspell', 'danmw-inspect'})
 
 
 class StaleBuild(Exception):
@@ -202,7 +194,7 @@ def listed(found: list[list[str]] | None) -> str | None:
 def shown(root: str, path: str) -> str:
     """A path as the record and its messages show it: relative to the
     root, '.' for the root itself."""
-    return '.' if path.rstrip(os.sep) == root.rstrip(os.sep) else cache.relative(Path(root), path)
+    return '.' if path.rstrip(os.sep) == root.rstrip(os.sep) else inputs.relative(Path(root), path)
 
 
 def steady(st: os.stat_result, now: int) -> list[int] | None:
@@ -213,21 +205,16 @@ def steady(st: os.stat_result, now: int) -> list[int] | None:
 
 
 def program_path(found: str) -> str | None:
-    """The file a `cache.program` value names, when it is not in the store."""
+    """The file an `inputs.program` value names, when it is not in the store."""
     path, sep, _sha = found.rpartition(' sha256:')
     return path if sep else None
 
 
 def programs_now(root: Path) -> dict[str, str | None]:
     """What each program of the chain resolves to in this environment, as
-    the check cache keys them (tools/checks/cache.py#programs)."""
-    # Only PATH: `cache.programs` reads no other variable, and a copy of the
-    # whole environment would put every session variable in the key of
-    # each check that calls this (tools/checks/trace.py records reads).
-    path = {'PATH': os.environ['PATH']} if 'PATH' in os.environ else {}
-    found = {name: value for name, value in cache.programs(path, root).items()
-             if name not in NOT_CHAIN}
-    found['tes3conv'] = cache.program(shutil.which(os.environ.get('TES3CONV') or 'tes3conv'))
+    the check cache keys them (tools/build/inputs.py#programs)."""
+    found = inputs.programs(os.environ.get('PATH'), root, inputs.CHAIN_PROGRAMS)
+    found['tes3conv'] = inputs.program(shutil.which(os.environ.get('TES3CONV') or 'tes3conv'))
     return found
 
 

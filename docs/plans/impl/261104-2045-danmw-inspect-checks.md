@@ -203,10 +203,10 @@ conversation.
 ## Implementation notes
 
 - C2: the owner chose to keep `danmw-inspect` out of the build record
-  (`tools/build/record.py#NOT_CHAIN`): no build step runs it, so a pin
+  (`tools/build/inputs.py#CHAIN_PROGRAMS`): no build step runs it, so a pin
   bump reruns the checks it feeds and leaves the mods current. This
   narrows D2's and PO2's "the mods stale"; a build step that starts
-  running the tool must take it off that list.
+  running the tool must add it to that list.
 - C2: the rev sits in `flake.nix`'s URL, not only in `flake.lock`, so
   `nix flake update` never moves it. danmw keeps its own nixpkgs.
 - C2: the danmw side landed as `d0901fdda` on danmw master, rebased past

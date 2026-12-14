@@ -24,7 +24,7 @@ from fixture_layers import REAL_VOUCH, Declared, checkout, write
 from record_fixture import outside, recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
-from tools.build import lock, outputs, products, record
+from tools.build import inputs, lock, outputs, products, record
 from tools.checks import cache, trace
 from tools.mods import (generate, overrides as mod_overrides, pack, source as mod_source,
                         store as mod_store, strings as mod_strings)
@@ -394,7 +394,7 @@ class RecordTests(ModLayer):
     def test_masters_and_programs_resolve_again_at_each_check(self) -> None:
         # A check takes MW_DATA and TES3CONV from its own environment: the
         # same bytes elsewhere are the same master; a store program is its
-        # path (tools/checks/cache.py#program), so another one is a change.
+        # path (tools/build/inputs.py#program), so another one is a change.
         store = Path(os.path.realpath(self.root)) / 'store'
         old, new = (write(store / f'{h}-tes3conv/bin/tes3conv', '#!/bin/sh\nexec cp "$@"\n')
                     for h in ('aaa', 'bbb'))
@@ -404,7 +404,7 @@ class RecordTests(ModLayer):
         write(data / f'{fx.MASTER}.esm', 'master')
         other = self.root / 'other'
         write(other / f'{fx.MASTER}.esm', 'master')
-        with mock.patch.object(cache, 'STORE', str(store) + os.sep), \
+        with mock.patch.object(inputs, 'STORE', str(store) + os.sep), \
                 mock.patch.dict(os.environ, {'MW_DATA': str(data), 'TES3CONV': str(old)}):
             self.record_build()
             self.assertEqual(self.sealed()['programs']['tes3conv'], str(old))
@@ -941,9 +941,14 @@ class EntryTests(Chain):
         # changed module only the parent's plugin build imports, the plugin
         # file alone (plan/261105-0615/I3).
         self.by_hand()
+        with (self.root / 'tools/checks/cache.py').open('a') as f:
+            f.write('\n# unrelated check edit\n')
+        self.assert_current()
+        self.assert_plugin_current()
         parent_only = self.root / 'tools/build/master_sizes.py'
         for path, why, records in (
                 (self.root / 'tools/mods/generate.py', 'tools/mods/generate.py changed', True),
+                (self.root / 'tools/build/inputs.py', 'tools/build/inputs.py changed', True),
                 (parent_only, 'tools/build/master_sizes.py changed', False),
                 (self.master, f'the English master {fx.MASTER} changed', True),
                 (self.converter, 'the program tes3conv changed', True)):

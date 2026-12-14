@@ -61,6 +61,8 @@ import sys
 import tempfile
 
 from tools.build import in_place, products
+from tools.build.in_place import RACY_NS
+from tools.build.inputs import STORE
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.tree import split
@@ -72,12 +74,6 @@ STAGE = 'plugins-stage-'
 STARTED = 'BUILD_STARTED_NS'
 # The folder beside the dumps that holds each one's note (`convert`).
 CONVERTED = '.converted'
-# A stat this close to now may not show a second change in the same clock
-# tick; tools/checks/cache.py#RACY_NS, which a chain step does not import
-# (each module a step imports is an input of the chain's record).
-RACY_NS = 2_000_000_000
-# Where a program found outside the nix store lives (tools/checks/cache.py#STORE).
-STORE = '/nix/store/'
 
 
 class StepFailed(RuntimeError):
