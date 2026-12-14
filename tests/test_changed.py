@@ -3,6 +3,8 @@
 import json
 import os
 from pathlib import Path
+import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -12,6 +14,7 @@ from unittest import mock
 from fixture_layers import Declared, build, write
 
 from tools.edit import changed
+from tools.repo import ROOT
 
 HELLO = 'core/Morrowind (es)/31_Dialogue/0001_Hello.json'
 OTHER = 'core/Morrowind (es)/31_Dialogue/0002_Hello.json'
@@ -189,6 +192,51 @@ class GitTest(unittest.TestCase):
             changed.records(b'{"type": "Book"}', STORE)
         with self.assertRaisesRegex(changed.Unreadable, STORE):
             changed.records(b'[{"type": ', STORE)
+
+
+@unittest.skipUnless(shutil.which('just'), 'just runs the precommit recipe')
+class PrecommitRecipeTest(unittest.TestCase):
+    """The real `precommit` recipe, with a stand-in `just check-quick` on
+    PATH and a stand-in `tools.edit.changed`."""
+
+    def run_recipe(self, checks: int, listed: int) -> subprocess.CompletedProcess[str]:
+        just = shutil.which('just')
+        assert just is not None
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copy(ROOT / 'justfile', root / 'justfile')
+            (root / 'tools' / 'edit').mkdir(parents=True)
+            (root / 'tools' / '__init__.py').write_text('')
+            (root / 'tools' / 'edit' / '__init__.py').write_text('')
+            (root / 'tools' / 'edit' / 'changed.py').write_text(
+                f"import sys\nprint('changed: ' + ' '.join(sys.argv[1:]))\nsys.exit({listed})\n")
+            bin_folder = root / 'bin'
+            bin_folder.mkdir()
+            stub = bin_folder / 'just'
+            stub.write_text(f'#!/bin/sh\necho "stub just $*"\nexit {checks}\n')
+            stub.chmod(stub.stat().st_mode | stat.S_IXUSR)
+            env = {**os.environ, 'PATH': f"{bin_folder}{os.pathsep}{os.environ['PATH']}"}
+            return subprocess.run([just, '--justfile', str(root / 'justfile'), 'precommit'],
+                                  cwd=root, env=env, capture_output=True, text=True)
+
+    def test_a_failed_check_still_prints_the_list_and_fails_the_recipe(self) -> None:
+        # A TOOL-XXXX placeholder fails `cites` on purpose; the committer
+        # still needs the list (TOOL-0549).
+        result = self.run_recipe(checks=3, listed=0)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn('stub just check-quick', result.stdout)
+        self.assertIn('changed: HEAD', result.stdout)
+        self.assertIn('check-quick failed', result.stderr)
+
+    def test_a_list_it_cannot_read_fails_the_recipe_after_passing_checks(self) -> None:
+        result = self.run_recipe(checks=0, listed=2)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn('changed: HEAD', result.stdout)
+
+    def test_passing_checks_and_list_pass(self) -> None:
+        result = self.run_recipe(checks=0, listed=0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('confirm each record', result.stdout)
 
 
 if __name__ == '__main__':

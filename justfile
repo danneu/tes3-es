@@ -298,12 +298,22 @@ changed ref="HEAD":
 # The check set, reusing each stored result whose inputs are unchanged
 # (tools/checks/cache.py), then every visible text the working tree (staged
 # and unstaged) changes against HEAD, for the committer to hold against the
-# owner's request; a failed check stops it (TOOL-0549). Run before every
-# commit. A release and a ratchet change need the full `just check`.
+# owner's request. The list prints even when a check fails, and the recipe
+# exits with check-quick's status, else the list's (TOOL-0549). Run before
+# every commit. A release and a ratchet change need the full `just check`.
 precommit:
+    #!/usr/bin/env bash
+    set -uo pipefail
     just check-quick
-    @python3 -m tools.edit.changed HEAD
-    @echo "precommit: confirm each record listed above is in the owner's request."
+    checks=$?
+    python3 -m tools.edit.changed HEAD
+    listed=$?
+    echo "precommit: confirm each record listed above is in the owner's request."
+    if [ "$checks" -ne 0 ]; then
+        echo "precommit: check-quick failed (exit $checks); the list above still holds." >&2
+        exit "$checks"
+    fi
+    exit "$listed"
 
 # Everything needed to judge a record: `just ctx [<type>] <id> [--full] [--layer <id>]`,
 # or several `<type> <id>` pairs in one call, which read the layer once.
