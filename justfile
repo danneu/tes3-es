@@ -308,9 +308,13 @@ precommit:
     checks=$?
     python3 -m tools.edit.changed HEAD
     listed=$?
-    echo "precommit: confirm each record listed above is in the owner's request."
+    if [ "$listed" -eq 0 ]; then
+        echo "precommit: confirm each record listed above is in the owner's request."
+    else
+        echo "precommit: no list of changed records (exit $listed); fix what it names." >&2
+    fi
     if [ "$checks" -ne 0 ]; then
-        echo "precommit: check-quick failed (exit $checks); the list above still holds." >&2
+        echo "precommit: check-quick failed (exit $checks)." >&2
         exit "$checks"
     fi
     exit "$listed"

@@ -232,6 +232,14 @@ class PrecommitRecipeTest(unittest.TestCase):
         result = self.run_recipe(checks=0, listed=2)
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn('changed: HEAD', result.stdout)
+        self.assertNotIn('confirm each record', result.stdout)
+        self.assertIn('no list of changed records', result.stderr)
+
+    def test_with_no_list_the_check_status_stands_and_nothing_is_confirmed(self) -> None:
+        result = self.run_recipe(checks=1, listed=2)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertNotIn('confirm each record', result.stdout)
+        self.assertIn('no list of changed records', result.stderr)
 
     def test_passing_checks_and_list_pass(self) -> None:
         result = self.run_recipe(checks=0, listed=0)
