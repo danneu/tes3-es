@@ -3173,7 +3173,7 @@ Why: `changed.py` picked its parts by hand, so l10n, phrase-forms, bookart, butt
 
 Rejected: a hand list in `changed.py` with a test against PARTS (two lists for one fact); a plain file diff for every part (no keys for an l10n value).
 
-## TOOL-XXXX. Each cache's module tells the tracer which paths are its cache (2026-12-14, extends TOOL-0855)
+## TOOL-0859. Each cache's module tells the tracer which paths are its cache (2026-12-14, extends TOOL-0855)
 
 Rule: `tools/checks/trace.py#ignored` asks each cache's own module: `tools/tree/english.py#is_cache`, `tools/tree/align_cache.py#is_cache` and `tools/mods/source_cache.py#is_cache`. Each names its folder in this checkout's tmp (align's, in any tree's) and, in any tree's, the files only it writes there. Each imports only `tools.repo` of this repository, since the tracer imports it before its hook. The tracer still names byte code, `/dev` and the nix store, which no module here writes.
 
@@ -3181,7 +3181,7 @@ Why: the tracer hard-coded two folders, apart from their writers. A test's tree 
 
 Rejected: importing `tools/mods/source.py` from the tracer (about 18 ms per traced process, and an import cycle).
 
-## TOOL-XXXX. A build chain that found no file and then wrote it cannot vouch (2026-12-14, extends TOOL-0856)
+## TOOL-0860. A build chain that found no file and then wrote it cannot vouch (2026-12-14, extends TOOL-0856)
 
 Rule: the build record reads the 'tried' table too. A chain that found no file and then wrote it fails its seal, as the check manifest refuses it (`tools/build/record.py#Sealer.files`). The read rule's exception holds alike: a part the build rewrites in place (`IN_PLACE`, a built plugin), tried first by the process that rewrote it.
 
@@ -3189,7 +3189,7 @@ Why: the seal drops the probe of a path the chain writes as its own, so the reco
 
 Rejected: no exception (a part rewritten in place, missing, is the same step as one there).
 
-## TOOL-XXXX. A build writes a product only when its bytes change (2026-12-14, extends TOOL-0594)
+## TOOL-0861. A build writes a product only when its bytes change (2026-12-14, extends TOOL-0594)
 
 Rule: `tools/tree/align.py#publish` and the joined plugins of `tools/build/outputs.py#plugins` leave in place a file that holds its new bytes (`tools/build/in_place.py`). A note beside the file holds its status once written and its sha256. A file that still has that status, older than `RACY_NS`, is kept. The note never changes what a file holds, so no trace holds it. The runner declares them as outputs of `align` and `build` (`tools/checks/runner.py#declared_outputs`).
 
