@@ -202,27 +202,10 @@ def display(items: Sequence[Text], trie: protect.Trie, forms: Mapping[str, str],
 
 
 def journal_entries(files: Iterable[Iterable[Record]]) -> list[tuple[str, str, str]]:
-    """(id, journal, text) of each live journal entry body with a text, the
-    engine's last copy of each (a quest name is shown raw:
-    protect.links_text)."""
-    found: dict[tuple[str, str], tuple[str, str, str]] = {}
-    for records in files:
-        current = ''
-        for rec in records:
-            if rec.get('type') == 'Dialogue':
-                current = str(rec.get('id') or '')
-                continue
-            if rec.get('type') != 'DialogueInfo':
-                continue
-            key = (engine_fold(current), engine_fold(str(rec.get('id') or '')))
-            kind = (rec.get('data') or {}).get('dialogue_type')
-            text = rec.get('text')
-            if (align.deleted(rec) or kind != 'Journal' or not isinstance(text, str) or not text
-                    or not protect.links_text('DialogueInfo', kind, rec.get('quest_state'))):
-                found.pop(key, None)
-                continue
-            found[key] = (str(rec.get('id') or ''), current, text)
-    return list(found.values())
+    """(id, journal, text) of each live journal entry body with a text
+    (topic_graph.py#journal_records)."""
+    return [(str(rec.get('id') or ''), journal, str(rec['text']))
+            for rec, journal in topic_graph.journal_records(files)]
 
 
 def texts(side: topic_graph.Side, lines: Iterable[topic_graph.Line],

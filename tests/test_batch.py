@@ -922,6 +922,9 @@ class MarkupJournalLinkTests(unittest.TestCase):
         self.batch.write_text(json.dumps([{"type": "DialogueInfo", "id": "entry",
                                            "field": "text", "es_new": es_new}],
                                          ensure_ascii=False), encoding="utf-8")
+        return self.run_batch()
+
+    def run_batch(self) -> tuple[int, str]:
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             result = batch.main(["apply", str(self.batch), str(self.plugin),
@@ -969,6 +972,24 @@ class MarkupJournalLinkTests(unittest.TestCase):
             result, output = self.apply("Hay @contrabando# en @Bal Urr#.")
         self.assertEqual(result, 1, output)
         self.assertIn("opens no live topic", output)
+
+    def test_a_declaration_naming_a_dialogue_holds_for_that_dialogue_alone(self) -> None:
+        # G7: a row naming a reused id's dialogue declares that line only
+        # (phrase_forms.py#declared_for); an item without meta.topic names
+        # an id of one dialogue, so every row of the id applies.
+        before = self.dialogue.read_bytes()
+        for where, code in (("DialogueInfo entry@ms_smuggle", 0),
+                            ("DialogueInfo entry@otro", 1)):
+            with self.subTest(where=where), mock.patch.object(
+                    batch, "conditional_for_dirs", lambda _d, _l: {where: {"bal ur"}}):
+                for meta in ({"topic": "MS_Smuggle"}, None):
+                    self.dialogue.write_bytes(before)
+                    self.batch.write_text(json.dumps([dict(
+                        {"type": "DialogueInfo", "id": "entry", "field": "text",
+                         "es_new": "Hay @contrabando# en @Bal Ur#."},
+                        **({"meta": meta} if meta else {}))]), encoding="utf-8")
+                    result, output = self.run_batch()
+                    self.assertEqual(result, code if meta else 0, output)
 
     def test_declarations_are_read_only_for_a_marker_naming_no_topic(self) -> None:
         # They read the mods' sources, which a plain edit must not need.

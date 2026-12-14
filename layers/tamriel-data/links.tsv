@@ -1,5 +1,6 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
-# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
 #   link         the Spanish links `topic` on purpose, by a marker; `count`
 #                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
@@ -8,7 +9,7 @@
 #                carry it (gender, number...). Note required
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
-# line. `#` starts a comment line only; the note is free prose.
+# spoken line. `#` starts a comment line only; the note is free prose.
 # A mod layer's file also holds
 #   drop         the parent's `link` row of this id and topic does not hold
 #                here: the mod's English no longer makes the link. Note required
@@ -3143,6 +3144,7 @@ en-accident	1131822578280756820		questions		keeps: English accident, "questions"
 en-accident	17307209942579931248		questions		'questions' is the verb 'to doubt' here ('No one questions your loyalty'), not the topic of questions
 en-accident	33872207062983574		questions		keeps: English accident, "questions" as a verb ("no one questions your loyalty"); the topic is Vivec's list of curiosities.
 en-accident	4587264442857116207		questions		'questions' is the verb 'to doubt' here ('No one questions your skills'), not the topic of questions
+en-accident	14498261982605923289		sacred		the Ordinators' 'sacred duties' and 'sacred armor'; the topic sacred is why the Skaal hold Stalhrim holy
 en-accident	24592210621622613828		seen anything		"I have never seen anything like them" is the plain verb about the symptoms, not the Bloodmoon "seen anything" topic
 en-accident	23082197711181110234		slave		"I am a slave" is generic; the topic slave ("esclava") is Falura Llervu's quest topic, as on core's 1075292581314830
 en-accident	110001866029027218		Talk		keeps: English accident, plain verb ("talk to the right people"); same treatment as its core twin 20542870625208619.
@@ -3159,6 +3161,7 @@ en-accident	181262787252368224		Talk		ordinary verb "talk"/"hablar"; the topic T
 en-accident	1882299571765719376		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
 en-accident	19067114371296528391		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
 en-accident	20627274402325011500		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	2240665302699320123		Talk		the ordinary verb 'talk'; the topic Talk is the Urshilaku camp plea to speak with Sul-Matuul
 en-accident	225416793230857399		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
 en-accident	2305411705227179300		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
 en-accident	230652631865030846		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
@@ -3189,6 +3192,7 @@ en-accident	104272168236088414		work		English accident: "only work once" is the 
 en-accident	11245327551512531551		work		"work poorly" is the plain verb: worn weapons function badly; core twin 1876222912775829177 says "funcionan mal"
 en-accident	1125011860278346388		work		keeps: English accident, 'work' as the verb to function/act, not the topic's sense (a job an NPC commissions, e.g. Angaredhel's and Larrius Varro's 'work' lines); core twin 173387992191823361 has the same row
 en-accident	1390624281979013837		work		keeps: English accident, 'work' as the verb to function/act, not the topic's sense (a job an NPC commissions, e.g. Angaredhel's and Larrius Varro's 'work' lines); core twin 173387992191823361 has the same row
+en-accident	14498261982605923289		work		'the work of Almsivi'; the topic work is Angaredhel's paid job
 en-accident	147653028979213201		work		'should work for every broker' is the plain verb, in an editor section marker no player hears
 en-accident	1647727759250776079		work		"work to become the person you would be proud to be" is the plain verb, not the job topic
 en-accident	166763014817384342		work		"work to become the person you would be proud to be" is the plain verb, not the job topic
@@ -3206,10 +3210,14 @@ en-accident	2915180342959016167		work		keeps: English accident, "keep up the goo
 en-accident	29458240593228631784		work		"get back to work" is the plain noun for the job at hand, not the topic of finding work; the Spanish says "volvemos a trabajar"
 en-accident	307464049901830121		work		English accident: "work" here is the labor of the trade, not the topic "work" that asks for jobs ("with a little work" is mending)
 en-accident	310363616257205663		work		keeps: English accident, 'work' as the verb to function/act, not the topic's sense (a job an NPC commissions, e.g. Angaredhel's and Larrius Varro's 'work' lines); core twin 173387992191823361 has the same row
+en-accident	319821363068687792		work		the verb 'work to become'; the topic work is Angaredhel's paid job
 en-accident	3200874893200022936		work		"work a little harder" is the plain verb, not the topic
 en-accident	550425838853021246		work		"decided to work outside" is the verb; the line offers no job
 en-accident	6825167162148522812		work		English accident: "only work once" is the plain verb (scrolls "sirven"); the topic "work" asks for jobs
+en-accident	180049844315584906		works		the verb: the pick axe works; the topic works is good works, charity
+en-accident	2223323942593016577		works		the verb: 'this works in my favor'; the topic works is good works, charity
 en-accident	2924256871778917218		works		"you know how this works" is the plain verb, how the coffer functions; not the works topic
+en-accident	397837232801429215		works		the verb: she works in the Grand Bazaar; the topic works is good works, charity
 en-drop	1163225312487532468		bounty		"a bounty worth talking about" is the player's own, "precio a tu cabeza"; core's id "precio a su cabeza" cannot address the player
 en-drop	1391338134752957		duty		"One's first duty" is "El primer deber", singular, as its core twin; the topic id "deberes" is plural and the twins gate holds the copies to one text.
 en-drop	17089205471226917021		duty		"One's first duty" is "El primer deber", singular, as its core twin; the topic id "deberes" is plural and the twins gate holds the copies to one text.

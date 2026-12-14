@@ -1,5 +1,6 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
-# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
 #   link         the Spanish links `topic` on purpose, by a marker; `count`
 #                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
@@ -8,7 +9,7 @@
 #                carry it (gender, number...). Note required
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
-# line. `#` starts a comment line only; the note is free prose.
+# spoken line. `#` starts a comment line only; the note is free prose.
 # A mod layer's file also holds
 #   drop         the parent's `link` row of this id and topic does not hold
 #                here: the mod's English no longer makes the link. Note required
@@ -20,3 +21,4 @@ link	7271278952064618695		explorar estas ruinas
 link	25679227561317327199		honor familiar		
 link	292195281322747724		honor familiar		
 link	2699818230245425154		ruinas de Vas		
+en-accident	2849516201187924511		work		English accident: "work out their differences" is not the job topic

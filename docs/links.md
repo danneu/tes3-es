@@ -33,7 +33,7 @@ engine plays.
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> Every topic links only by marker, `@form#`: write one where the line links a topic, and nowhere else. A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`: a marker with no `link` row; add the row (kind, id, empty dialogue, Spanish topic, empty count, note) if the link is meant, or remove the marker if not; a `link` row the English line does not make needs a note. `unreachable`: mark the topic so the line still links it, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `miscounted`: the line marks a declared topic more or fewer times than the row's `count` (empty for one); mark it that often, or set the count. `stale`: delete the row. `not-carried`: carry the English link with a marker or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link` rows, the `dialogue` of every row). Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> Every topic links only by marker, `@form#`: write one where the line links a topic, and nowhere else. A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`: a marker with no `link` row; add the row (kind, id, empty dialogue, Spanish topic, empty count, note) if the link is meant, or remove the marker if not; a `link` row the English line does not make needs a note. `unreachable`: mark the topic so the line still links it, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `miscounted`: the line marks a declared topic more or fewer times than the row's `count` (empty for one); mark it that often, or set the count. `stale`: delete the row. `not-carried`: carry the English link with a marker or add an `en-*` row with a note. A journal entry marks what its English entry links: a finding that names a journal takes a marker fixed, or a noted row of the entry (`link` with the entry's count, or `en-*`). A Topic response never marks its own topic. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link` rows, the `dialogue` of every row). Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -97,7 +97,7 @@ Columns:
 | column | meaning |
 |---|---|
 | `kind` | `link`, `en-accident` or `en-drop` |
-| `id` | the DialogueInfo id. `*` is allowed only on `en-*` rows and covers every line |
+| `id` | the DialogueInfo id, a spoken line's or a journal entry's. `*` is allowed only on `en-*` rows and covers every spoken line |
 | `dialogue` | the line's own topic (Greeting 1, a Topic id...). Filled only for an INFO id Bethesda reused in two topics, the reused-id case (DEC-0045); empty otherwise |
 | `topic` | a Spanish topic id for `link`, an English topic id for `en-*` |
 | `count` | on a `link` row, how many markers of `topic` the line holds (rule M): empty for one, else an integer of at least 2. Empty on every other kind. The column held the word of the removed `accident` kind until rule M |
@@ -177,8 +177,31 @@ of one topic sit together (`tools/links/linkmap.py#sort_key`).
   Tribunal, Bloodmoon) is one key. Each copy is checked, and identical
   findings are printed once.
 - **Voice lines and books** are never walked (`protect.links_text`).
-  Only Topic, Greeting and Persuasion lines are
-  (`topic_collisions.LINE_TYPES`).
+  Topic, Greeting and Persuasion lines are
+  (`topic_collisions.LINE_TYPES`), and journal entries by their own rule.
+- **Journal entries** (rule J, `tools/links/linkmap.py#check_journals`).
+  The journal links any topic the player knows
+  (`journalviewmodel.cpp`), so neither side has a speaker, and an entry
+  marks what its English entry links (plan D6 of
+  `docs/plans/impl/261210-2200-core-markup-links.md`). The English side
+  is computed, so an entry needs a row only where it differs. Per Spanish
+  topic, it holds at most as many markers as the English links that
+  topic's English topics, prefix links included, since D2 marks such a
+  word whole; more is `undeclared` until a `link` row, which owes a note,
+  gives the entry's count. Per English topic linked as a whole word, it
+  holds at least as many markers of its Spanish ids; fewer is
+  `not-carried` until a noted `en-accident` or `en-drop` row of the entry
+  excuses it. A `*` row never applies to an entry, and a row the entry
+  does not need is stale. On a mod layer every entry of the game is
+  judged against the English game with the mod, so a parent's entry
+  whose English links a child's topic owes that marker (DEC-0814). The
+  child's file then holds a noted `link` row for it, since that row is
+  what lets the parent's `phrase-forms` gate accept a marker of a topic
+  the parent lacks; a `link` row of a topic the entry marks is used, its
+  count held. `seed` never writes an entry's rows and keeps those
+  written. Most rows that came in with the rule carry PO1's verdicts on
+  those entries (`3b113aae^:layers/<layer>/links-verdicts.tsv`); the rest
+  were judged with it.
 
 ## Commands
 
@@ -242,12 +265,14 @@ diagnosis it uses `protect.trie_matches` and `protect.resolve_overlaps`
 directly. The Spanish keyword walk reads the game's `.mrk` rows, so it
 finds a topic only in a marker. For each spoken Spanish line it computes
 the links (self-echo removed), looks up the line's rows (its own plus a
-sex-copy sibling's), and reports these classes, one line each on stdout:
+sex-copy sibling's), and reports these classes, one line each on stdout.
+A journal entry takes the same classes under rule J (see "Journal entries"
+under "Special lines"):
 
 | class | rule | when |
 |---|---|---|
 | `unreachable` | 1 | a `link` row's topic does not link in the line, or no actor's records let it say the line and answer the topic together (`linkmap.py#Tree.reached`) |
-| `undeclared` | 2 | a marker links a topic no `link` row declares |
+| `undeclared` | 2 | a marker links a topic no `link` row declares, or a Topic response marks its own topic (plan D4), which no row can declare |
 | `miscounted` | M | the line links a topic its `link` row declares for some speaker, but holds not as many markers of it as the row's `count` says |
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
@@ -299,6 +324,9 @@ id):
     linkmap: unreachable <where> <topic_es> -- the speaker has no response on this topic
     linkmap: unreachable <where> <topic_es> -- no actor who says the line can give a response on this topic: a Local its script lacks, or a Not filter
     linkmap: undeclared <where> <topic_es> "<word>" -- a marker is an intentional link: declare it as a link row
+    linkmap: undeclared <where> <topic_es> "<form>" -- a Topic response never marks its own topic (plan D4: the player just clicked it): strip the marker, keeping the word
+    linkmap: undeclared <id> <topic_es> -- journal <journal>: N markers of it, C English links: mark what the English entry links (plan D6), or declare a noted link row with the entry's count
+    linkmap: not-carried <id> <topic_en> -- journal <journal>: N whole-word English links of it, C markers of Spanish <topic_es; ...>: mark them, or excuse it with a noted en-drop or en-accident row
     linkmap: miscounted <where> <topic_es> -- N markers of it; the row link <where> <topic_es>[ xC] declares C: mark it that often, or give the row the line's count
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish does not link it
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish links it with no link row

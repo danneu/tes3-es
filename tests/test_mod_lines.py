@@ -436,7 +436,7 @@ class DeclaredMarkerTest(unittest.TestCase):
 
     def test_only_the_declared_line_passes(self) -> None:
         def found(iid: str) -> Any:
-            where = SimpleNamespace(id=iid, type='DialogueInfo', dialogue_type='Topic')
+            where = SimpleNamespace(id=iid, type='DialogueInfo', topic='t', dialogue_type='Topic')
             return SimpleNamespace(where=where, field='text')
 
         declared = {'DialogueInfo 10': {'punavit'}}
@@ -456,7 +456,7 @@ class DeclaredMarkerTest(unittest.TestCase):
         conditional_targets adds, so a speaker-split half `10W` of line 10
         failed a marker its line's links.tsv row declares."""
         def string(iid: str, twin_of: str) -> Any:
-            where = SimpleNamespace(id=iid, type='DialogueInfo', dialogue_type='Topic')
+            where = SimpleNamespace(id=iid, type='DialogueInfo', topic='t', dialogue_type='Topic')
             return SimpleNamespace(
                 where=where, field='text',
                 row=lambda: {'type': 'DialogueInfo', 'id': iid, 'twin_of': twin_of})

@@ -406,6 +406,10 @@ and **Rule** (the log entry that holds the why).
   unreachable, and a marker with no link row undeclared. A line marks
   each declared topic as many times as its row's `count` says (rule M,
   `tools/links/linkmap.py#marker_counts`), else it is miscounted. A
+  Topic response never marks its own topic (plan D4). A journal entry
+  marks what its English entry links, by count (rule J,
+  `tools/links/linkmap.py#check_journals`): an extra marker is
+  undeclared, a missing whole-word one not-carried. A
   draft's ratchet holds its counts at 0 as a live layer's gate does
   (TOOL-0835). On every layer it also fails a marker that links in no game showing its
   text (rule 6, `tools/links/linkmap.py#marker_verdicts`), outside the
@@ -425,7 +429,9 @@ and **Rule** (the log entry that holds the why).
   actor can say is unjudged; a line that lost a link another line still
   makes stays a finding for the text (`#text_fault`). A miscounted line:
   mark the topic as often as the row says, or give the row the line's
-  count (a batch item's `links_new` `count`). A batch keeps
+  count (a batch item's `links_new` `count`). A journal entry's row is
+  written by hand: a noted `link` row with the entry's count for an extra
+  marker, a noted `en-accident` or `en-drop` row for a missing one. A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
   declares its English link `en-accident`. A dead marker is stripped to its plain word,
@@ -437,7 +443,7 @@ and **Rule** (the log entry that holds the why).
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
   TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0830, TOOL-0832,
-  TOOL-0833, TOOL-0835.
+  TOOL-0833, TOOL-0835, TOOL-XXXA, TOOL-XXXB.
 
 ### `linkmap-learnable`
 
@@ -755,12 +761,13 @@ and **Rule** (the log entry that holds the why).
   `docs/plans/impl/261210-2200-core-markup-links.md`); no row goes unused.
   A marker or row may name no topic of its game only for a topic a layer
   outside its game declares that line links, in an order that defines it
-  (DEC-0814). A mod layer ships its own rows as `<overlay stem>.top`.
+  (DEC-0814); a row naming a reused id's dialogue declares that line alone.
+  A mod layer ships its own rows as `<overlay stem>.top`.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
 - Rule: DEC-0388, DEC-0639, DEC-0720, DEC-0814, TOOL-0640, TOOL-0723,
-  TOOL-0801, TOOL-0813.
+  TOOL-0801, TOOL-0813, TOOL-XXXC.
 
 ### `errata-build`
 

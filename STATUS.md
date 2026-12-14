@@ -43,16 +43,16 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
-rule M holds link counts (TOOL-0833). Finding #2's G3 is closed: TD and
-Factions are live, so their linkmap counts gate. Its other gaps are open
-tooling work:
-G2, a journal marker has no count or declaration guard, since `linkmap`
-reads only Topic, Greeting and Persuasion lines;
-G4, a self-echo marker passes, since
-`tools/links/linkmap.py#marker_verdicts` calls a marker of the line's own
-topic live;
-G7, `tools/links/phrase_forms.py#conditional_targets` keys a B+ target
-by INFO id alone, not by its dialogue. The calque-id pass is in too:
+rule M holds link counts (TOOL-0833) and rule J journal markers
+(TOOL-XXXA). Finding #2's gaps are closed (the plan's "Gaps after C10").
+Open: rule J fails `tamriel-rebuilt:linkmap` and
+`tamriel-rebuilt-factions:linkmap` (a live layer gates at 0; its ratchet
+lifts no gate). It needs a batch run on TR's game: core entries that name
+a TR topic plain, each read for sense as TR's dialogue rows were (D8 marks
+it with a TR `link` row, else an `en-accident` row); Spanish-only journal
+markers (D6); TR entries the repeat pass skipped. TR's first-mention-only
+names are marked (D3), and PO1's verdicts are rows.
+The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
 Next: PO5 on the C11 build.
 

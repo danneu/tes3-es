@@ -1381,7 +1381,7 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
         other = [form for form in other
                  if engine_fold(markers.standard_form(form, forms)) not in known]
     if other and declared is not None:
-        allowed = declared().get(f'DialogueInfo {found.where.id}', set())
+        allowed = phrase_forms.declared_for(declared(), found.where.id, found.where.topic)
         other = [form for form in other
                  if engine_fold(markers.standard_form(form, forms)) not in allowed]
     if not other:

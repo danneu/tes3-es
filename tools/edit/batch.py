@@ -1068,8 +1068,9 @@ def marker_problems(item: Mapping[str, Any], field: str, es: str, es_new: str,
                    not in vocab.topics})
     if dead:
         # A child layer's topic the line declares may name nothing here (DEC-0814).
-        allowed = vocab.conditional().get(
-            f"DialogueInfo {(rec or {}).get('id') or item.get('id')}", set())
+        allowed = phrase_forms.declared_for(
+            vocab.conditional(), str((rec or {}).get('id') or item.get('id')),
+            str((item.get("meta") or {}).get("topic") or ""))
         dead = [form for form in dead
                 if protect.engine_fold(markers.standard_form(form, vocab.forms))
                 not in allowed]

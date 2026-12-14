@@ -99,7 +99,8 @@ ANY = keeps.ANY
 
 HEADER = """\
 # The hyperlink manifest (docs/links.md). One row per declared link of a
-# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
 #   link         the Spanish links `topic` on purpose, by a marker; `count`
 #                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
@@ -108,7 +109,7 @@ HEADER = """\
 #                carry it (gender, number...). Note required
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
-# line. `#` starts a comment line only; the note is free prose.
+# spoken line. `#` starts a comment line only; the note is free prose.
 """
 
 LAYER_HEADER = """\
@@ -338,6 +339,8 @@ class Tree:
     # side holds only some of the game's scripts: a core batch reads the
     # translation's plugins alone (`Spoken.whole`).
     reach: bool = True
+    # The game's journal entries, each with its English entry (`journal_views`).
+    journals: list[View] = field(default_factory=list)
     _marked: dict[int, set[str]] = field(default_factory=dict, repr=False, compare=False)
 
     def paired(self, topic_es: str) -> set[str]:
@@ -726,9 +729,13 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     `respell` says `keywords` may hold a translation layer's rows
     (tools/links/topic_graph.py#scan_spanish_files)."""
     structural = registry is None
-    english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
+    en_journals: list[list[Record]] = []
+    es_journals: list[list[Record]] = []
+    english, en_topics, in_topic = topic_graph.scan_english_files(
+        kept_journals(en_files, en_journals), structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
-        es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
+        kept_journals(es_files, es_journals),
+        phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
         structural, keywords, english.actors.copy() if under else None, respell)
     if placed is not None:
         spanish.actors.place(placed)
@@ -759,7 +766,40 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
             view.en_ref, view.en_all = english_links(line, en_text, english, own)
             view.en_maybe = english_maybe(line, en_text, english, own)
         tree.views.append(view)
+    tree.journals = journal_views(en_journals, es_journals)
     return tree
+
+
+def kept_journals(files: Iterable[list[Record]], into: list[list[Record]]
+                  ) -> Iterator[list[Record]]:
+    """`files` as they come, with each file's Dialogue records and journal
+    entries kept in `into` for `journal_views`, so the files are read once."""
+    for records in files:
+        into.append([rec for rec in records if rec.get("type") == "Dialogue"
+                     or rec.get("type") == "DialogueInfo"
+                     and ((rec.get("data") or {}).get("dialogue_type") == "Journal"
+                          or align.deleted(rec))])
+        yield records
+
+
+def journal_views(en_files: Iterable[list[Record]], es_files: Iterable[list[Record]]
+                  ) -> list[View]:
+    """A View of each live Spanish journal entry (topic_graph.py#journal_records)
+    with its line's `topic` the journal, and the English entry of its
+    journal and id, else of its id alone where one English entry has it;
+    None where none does."""
+    by_key: dict[tuple[str, str], str] = {}
+    by_id: dict[str, str | None] = {}
+    for rec, journal in topic_graph.journal_records(en_files):
+        iid, text = engine_fold(str(rec.get("id") or "")), str(rec["text"])
+        by_key[(engine_fold(journal), iid)] = text
+        by_id[iid] = text if by_id.get(iid, text) == text else None
+    out: list[View] = []
+    for rec, journal in topic_graph.journal_records(es_files):
+        iid = engine_fold(str(rec.get("id") or ""))
+        en = by_key.get((engine_fold(journal), iid)) or by_id.get(iid)
+        out.append(View(topic_graph.Line(rec, journal), "", "", en, {}))
+    return out
 
 
 # --- check ------------------------------------------------------------------
@@ -819,6 +859,9 @@ NO_REACH = ("no actor who says the line can give a response on this topic: "
 # whose speaker cannot answer is no fault while another copy makes the
 # link (`check_views`, `text_fault`).
 SPEAKER_FAULTS = (NO_RESPONSE, NO_REACH)
+# A Topic response's marker of its own topic (`check_views` rule 2).
+SELF_ECHO = ("a Topic response never marks its own topic (plan D4: the player just "
+             "clicked it): strip the marker, keeping the word")
 
 
 def why_unreachable(tree: Tree, view: View, topic: str) -> str:
@@ -875,7 +918,8 @@ def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: b
     - when it names no topic: a child layer's conditional target, which
       the marker-resolution gate already judges (DEC-0814,
       tools/links/phrase_forms.py#conditional_targets);
-    - when it names the line's own topic (self-echo);
+    - when it names the line's own topic (self-echo), which `check_views`
+      rule 2 reports in every game;
     - when a `link` row declares it: rule 1 judges that row;
     - when the line is not `judged`: no modelled actor says it (DEC-0743)."""
     own = engine_fold(view.line.topic) if view.line.dialogue_type == "Topic" else None
@@ -967,6 +1011,17 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                 problems.append(Problem(
                     "undeclared", view, names_es.get(topic, topic), word,
                     "a marker is an intentional link: declare it as a link row"))
+        # ... and none of a Topic response's own topic (plan D4), which
+        # `spanish_links` leaves out: the window links it as it links any
+        # topic its actor offers (dialogue.cpp#Response::write), though the
+        # player just clicked it. No row can declare it (rule 1 calls such a
+        # row unreachable), so it is a finding whatever the rows say.
+        if line.live and line.dialogue_type == "Topic":
+            own_topic = engine_fold(line.topic)
+            for _beg, _end, form, phrase in tree.spanish.marker_topics(line.text):
+                if phrase == own_topic:
+                    problems.append(Problem(
+                        "undeclared", view, names_es.get(phrase, phrase), form, SELF_ECHO))
 
         # 6. no dead marker: each marker the game shows links for some
         # speaker (`marker_verdicts`); a game below may still link it
@@ -1017,6 +1072,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                 "not-carried", view, names_en.get(en_topic, en_topic), "",
                 f"English link; Spanish {shown_es}: {state}"))
 
+    problems += check_journals(tree, manifest)
     problems += [p for key, p in unreached.items() if key not in manifest.reached]
     # A marker is judged by its text: where another line of the game says
     # the same text and links it, neither is dead. A line no modelled actor
@@ -1027,6 +1083,86 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # carries are unused, hence stale, like any row that excuses nothing.
     for row in manifest.stale():
         problems.append(Problem("stale", None, row.topic, "", "", row))
+    return problems
+
+
+def check_journals(tree: Tree, manifest: Manifest) -> list[Problem]:
+    """Rule J: each journal entry marks what its English entry links (plan
+    D6), judged by count on the entry alone. The journal links any topic
+    the player knows (apps/openmw/mwgui/journalviewmodel.cpp), so no
+    speaker filters either side. For each Spanish topic, the entry holds
+    at most as many markers as the English links its English topics,
+    prefix links included (D2 marks such a word whole); more is
+    `undeclared` unless a `link` row, with a note, gives the entry's count.
+    A `link` row of a topic the entry marks is in use, its count held,
+    even where the English links it as often: a child layer's row declares
+    a parent's marker of the child's topic (DEC-0814), which the parent's
+    `phrase-forms` gate reads (phrase_forms.py#conditional_targets). For each English topic it links as a whole word, the
+    entry holds at least that many markers of its Spanish ids; fewer is
+    `not-carried` unless an `en-accident` or `en-drop` row of the entry,
+    with a note, excuses it. `*` rows never apply: each journal exception
+    is the entry's own. A row the entry does not need is stale."""
+    problems: list[Problem] = []
+    english, names_es, names_en = tree.english, tree.spanish.names, tree.english.names
+    for view in tree.journals:
+        line = view.line
+        rows = manifest.for_line(line.id, line.topic)
+        for row in rows:
+            manifest.seen.add(id(row))
+            manifest.spoken.add(id(row))
+        if view.en_text is None:
+            continue
+        found = [m for m in english.matches(view.en_text) if english.responses.get(m[2])]
+        whole = collections.Counter(p for _b, _e, p in
+                                    protect.whole_word_only(view.en_text, found))
+        every = collections.Counter(p for _b, _e, p in found)
+        marks = marker_counts(tree.spanish, line.text)
+        links: dict[str, Row] = {}
+        excuses: dict[str, Row] = {}
+        for row in rows:
+            (links if row.kind == LINK else excuses).setdefault(engine_fold(row.topic), row)
+        where = f"journal {line.topic}: "
+        for topic, n in sorted(marks.items()):
+            cap = sum(every[e] for e in tree.paired(topic))
+            row = links.get(topic)
+            if n <= cap and row is None:
+                continue
+            if row is None:
+                problems.append(Problem(
+                    "undeclared", view, names_es.get(topic, topic), "",
+                    where + f"{n} markers of it, {cap} English links: mark what the "
+                    "English entry links (plan D6), or declare a noted link row with the "
+                    "entry's count"))
+                continue
+            manifest.use(row)
+            manifest.reached.add(id(row))
+            if row.n != n:
+                problems.append(Problem(
+                    MISCOUNTED, view, row.topic, "",
+                    where + f"{n} markers of it; the row {row.shown()} declares {row.n}",
+                    row, found=n))
+            if not row.note and n > cap:
+                problems.append(Problem(
+                    "unnoted", view, row.topic, "",
+                    where + "a link the English entry does not make needs a note"))
+        for en_topic, n in sorted(whole.items()):
+            spanish_ids = tree.es_of.get(en_topic, [])
+            carried = sum(marks[t] for t in spanish_ids)
+            if carried >= n:
+                continue
+            row = excuses.get(en_topic)
+            if row is not None:
+                manifest.use(row)
+                if not row.note:
+                    problems.append(Problem("unnoted", view, row.topic, "",
+                                            where + f"an {row.kind} row needs a note"))
+                continue
+            shown_es = "; ".join(names_es.get(t, t) for t in spanish_ids) or "(none)"
+            problems.append(Problem(
+                "not-carried", view, names_en.get(en_topic, en_topic), "",
+                where + f"{n} whole-word English links of it, {carried} markers of "
+                f"Spanish {shown_es}: mark them, or excuse it with a noted en-drop or "
+                "en-accident row"))
     return problems
 
 
@@ -1686,6 +1822,14 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
             # reports the empty note as `unnoted`.
             emit(EN_DROP, shown, "", "")
     stats.lines_with_links = len(lines_with_links)
+    # A journal entry's rows are written by hand, never seeded (`check_journals`).
+    entries: dict[str, set[str]] = {}
+    for view in tree.journals:
+        entries.setdefault(engine_fold(view.line.id), set()).add(engine_fold(view.line.topic))
+    for row in existing:
+        journals = entries.get(engine_fold(row.id))
+        if journals and (not row.dialogue or engine_fold(row.dialogue) in journals):
+            put(row)
     rows = list(out.values())
     for row in rows:
         stats.rows[row.kind] = stats.rows.get(row.kind, 0) + 1

@@ -314,6 +314,26 @@ class ConditionalTest(unittest.TestCase):
         found, _stale = pf.check([], [other], set(), conditional)
         self.assertEqual([p.kind for p in found], ["unmapped"])
 
+    def test_a_row_naming_a_dialogue_declares_only_that_copy_of_a_reused_id(self) -> None:
+        """G7: linkmap applies a row with a `dialogue` only to the line of
+        that topic (linkmap.py#Manifest.for_line), as core's reused id
+        292531804432634565 has a TR row for one of its two dialogues."""
+        self.links("tr", "link\t70\tunirte\tguar de carga", "link\t71\t\tguar de carga")
+        conditional = pf.conditional_targets("core", set())
+        records = [{"type": "Dialogue", "id": "Unirte"},
+                   line("70", "Un @guar de carga#.", "Topic"),
+                   line("71", "Un @guar de carga#.", "Topic"),
+                   {"type": "Dialogue", "id": "otro"},
+                   line("70", "Un @guar de carga#.", "Topic"),
+                   line("71", "Un @guar de carga#.", "Topic")]
+        found, _stale = pf.check([], records, set(), conditional)
+        # Only the other dialogue's copy of 70 is unmapped; 71's row names
+        # no dialogue, so it declares every copy.
+        self.assertEqual([(p.kind, p.where) for p in found], [("unmapped", "DialogueInfo 70")])
+        self.assertTrue(pf.declared_for(conditional, "70", "UNIRTE"))
+        self.assertFalse(pf.declared_for(conditional, "70", "otro"))
+        self.assertEqual(pf.declared_for(conditional, "71", "otro"), {"guar de carga"})
+
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
         conditional = {"DialogueInfo 10": {"bal ur"}}
         live = {"bebida"}

@@ -221,19 +221,26 @@ SPOKEN = "spoken"
 JOURNAL = "journal"
 
 
-def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str]]:
-    """(where, text, parsed) for every text of the records that holds a
-    marker. `parsed` says where the engine parses it as hypertext: SPOKEN
-    for a Topic, Greeting or Persuasion line's text, JOURNAL for a journal
-    entry's (apps/openmw/mwgui/journalviewmodel.cpp), empty for any other
-    text, whose marks the player sees: a Voice subtitle, a quest name, a
-    script's or a result script's MessageBox or Choice, a book."""
+def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str, str]]:
+    """(where, text, parsed, dialogue) for every text of the records that
+    holds a marker. `parsed` says where the engine parses it as hypertext:
+    SPOKEN for a Topic, Greeting or Persuasion line's text, JOURNAL for a
+    journal entry's (apps/openmw/mwgui/journalviewmodel.cpp), empty for any
+    other text, whose marks the player sees: a Voice subtitle, a quest
+    name, a script's or a result script's MessageBox or Choice, a book.
+    `dialogue` is the Dialogue record an INFO follows, empty for any other
+    record (`declared_for`)."""
+    dialogue = ""
     for rec in records:
         rtype = str(rec.get("type") or "")
+        if rtype == "Dialogue":
+            dialogue = str(rec.get("id") or "")
+        elif rtype != "DialogueInfo":
+            dialogue = ""
         if rtype == "Script":
             for literal in script_literals(str(rec.get("text") or "")):
                 if markers.has_marker(literal):
-                    yield f"Script {rec.get('id')}", literal, ""
+                    yield f"Script {rec.get('id')}", literal, "", ""
             continue
         for field, text in align.texts(rec):
             if markers.has_marker(text):
@@ -246,18 +253,18 @@ def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str]]:
                             rtype, kind, rec.get("quest_state")):
                         parsed = JOURNAL
                 where = f"{rtype} {rec.get('id')}" + ("" if field == "text" else f" {field}")
-                yield where, text, parsed
+                yield where, text, parsed, dialogue if rtype == "DialogueInfo" else ""
         if rtype == "DialogueInfo":
             for literal in script_literals(str(rec.get("script_text") or "")):
                 if markers.has_marker(literal):
-                    yield f"DialogueInfo {rec.get('id')} script_text", literal, ""
+                    yield f"DialogueInfo {rec.get('id')} script_text", literal, "", dialogue
 
 
 def used_forms(records: Iterable[Record]) -> dict[str, str]:
     """form -> where: each form a marker writes in a text the engine
     parses, with the first such text."""
     out: dict[str, str] = {}
-    for where, text, parsed in marked_texts(records):
+    for where, text, parsed, _dialogue in marked_texts(records):
         if parsed:
             for _beg, _end, form in markers.explicit(text):
                 out.setdefault(markers.lookup_key(form), where)
@@ -296,7 +303,9 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
         if protect.engine_fold(row.topic) not in live | anywhere:
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
-    for where, text, parsed in marked_texts(records):
+    for where, text, parsed, dialogue in marked_texts(records):
+        declared = (declared_for(conditional, where.partition(" ")[2], dialogue)
+                    if where.startswith("DialogueInfo ") else set())
         for _beg, _end, form in markers.explicit(text):
             key = markers.lookup_key(form)
             if not parsed:
@@ -305,14 +314,13 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
             elif key in by_phrase:
                 used.add(key)
                 target = protect.engine_fold(by_phrase[key].topic)
-                if target not in live and target in anywhere \
-                        and target not in conditional.get(where, ()):
+                if target not in live and target in anywhere and target not in declared:
                     problems.append(Problem("unmapped", where,
                                             f"@{key}# opens {by_phrase[key].topic!r}, which "
                                             "this game lacks and no layer loaded with it "
                                             "declares for this line"))
             elif (protect.engine_fold(key) not in live
-                  and protect.engine_fold(key) not in conditional.get(where, ())):
+                  and protect.engine_fold(key) not in declared):
                 problems.append(Problem("unmapped", where,
                                         f"@{key}# has no phrase-forms row and names no "
                                         "live topic"))
@@ -442,14 +450,14 @@ def conditional_targets(layer: str | None, live: set[str],
     layout = layout or tree()
     own = layout.layer(layer).id
     game = {item.id for item in layout.ancestry(own)}
-    declared: dict[str, list[tuple[str, str]]] = {}
+    declared: dict[str, list[tuple[tuple[str, str], str]]] = {}
     for item in layout.ordered():
         if item.id in game or not layout.has(item.id, "links"):
             continue
         rows = linkmap.read_map(str(layout.place(item.id, "links")),
                                 layered=item.mod is not None)
-        declared[item.id] = [(row.id, protect.engine_fold(row.topic)) for row in rows
-                             if row.kind == "link"
+        declared[item.id] = [((row.id, row.dialogue), protect.engine_fold(row.topic))
+                             for row in rows if row.kind == "link"
                              and protect.engine_fold(row.topic) not in live]
     defined: dict[str, set[str]] = {}
     out: dict[str, set[str]] = {}
@@ -465,12 +473,36 @@ def conditional_targets(layer: str | None, live: set[str],
                 if lid not in defined:
                     defined[lid] = defined_topics(lid, layout)
                 topics |= defined[lid]
-        for _lid, (iid, topic) in wanted:
+        for _lid, ((iid, dialogue), topic) in wanted:
             if topic in topics:
                 # A female twin reads its male line's rows (TOOL-0276,
                 # linkmap.py#Manifest.for_line), so the row declares both.
                 for where in {iid, align.twin_id(iid)}:
-                    out.setdefault(f"DialogueInfo {where}", set()).add(topic)
+                    out.setdefault(where_key(where, dialogue), set()).add(topic)
+    return out
+
+
+def where_key(iid: str, dialogue: str = "") -> str:
+    """The key of `conditional_targets` for the rows of the line `iid`:
+    "DialogueInfo <id>", and "@<dialogue>" after it, folded, for a row that
+    names the dialogue of a reused id, which linkmap applies to that
+    dialogue's line alone (linkmap.py#Manifest.for_line)."""
+    return f"DialogueInfo {iid}" + (f"@{protect.engine_fold(dialogue)}" if dialogue else "")
+
+
+def declared_for(conditional: Mapping[str, set[str]], iid: str, dialogue: str) -> set[str]:
+    """The topics `conditional` declares for the line `iid` of the
+    dialogue `dialogue`: its rows that name no dialogue and those that name
+    this one. A caller that does not know the dialogue (a batch item with
+    no meta.topic, which names its record only while the id sits in one
+    dialogue: tools/edit/batch.py#copies_of) gets every row of the id."""
+    out = set(conditional.get(where_key(iid), ()))
+    if dialogue:
+        return out | set(conditional.get(where_key(iid, dialogue), ()))
+    prefix = where_key(iid) + "@"
+    for where, topics in conditional.items():
+        if where.startswith(prefix):
+            out |= topics
     return out
 
 
@@ -482,8 +514,12 @@ def with_owners(conditional: Mapping[str, set[str]], owners: Mapping[str, str]
     the walk follows it to the root apart from order, and a cycle stops it,
     as `topic_collisions.copy_owners` walks one."""
     out = {where: set(topics) for where, topics in conditional.items()}
-    by_id = {protect.engine_fold(where.partition(" ")[2]): topics
-             for where, topics in conditional.items() if where.startswith("DialogueInfo ")}
+    # id -> (the "@<dialogue>" of `where_key`, or "", -> topics)
+    by_id: dict[str, dict[str, set[str]]] = {}
+    for where, topics in conditional.items():
+        if where.startswith("DialogueInfo "):
+            iid, at, dialogue = where.partition(" ")[2].partition("@")
+            by_id.setdefault(protect.engine_fold(iid), {})[at + dialogue] = topics
     step = {protect.engine_fold(copy): parent for copy, parent in owners.items()}
     for copy in owners:
         root, seen = copy, {protect.engine_fold(copy)}
@@ -493,9 +529,9 @@ def with_owners(conditional: Mapping[str, set[str]], owners: Mapping[str, str]
                 break
             root = parent
             seen.add(protect.engine_fold(root))
-        declared = by_id.get(protect.engine_fold(root)) if root != copy else None
-        if declared:
-            out.setdefault(f"DialogueInfo {copy}", set()).update(declared)
+        declared = by_id.get(protect.engine_fold(root), {}) if root != copy else {}
+        for suffix, topics in declared.items():
+            out.setdefault(f"DialogueInfo {copy}{suffix}", set()).update(topics)
     return out
 
 

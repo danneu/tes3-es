@@ -753,6 +753,31 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
     return by_key, by_id, copies
 
 
+def journal_records(files: Iterable[Iterable[Record]]) -> list[tuple[Record, str]]:
+    """(record, journal) of each live journal entry body with a text, the
+    engine's last copy of each (a quest name is shown raw:
+    protect.links_text): a later file's deletion ends an earlier one's
+    entry."""
+    found: dict[tuple[str, str], tuple[Record, str]] = {}
+    for records in files:
+        current = ""
+        for rec in records:
+            if rec.get("type") == "Dialogue":
+                current = str(rec.get("id") or "")
+                continue
+            if rec.get("type") != "DialogueInfo":
+                continue
+            key = (engine_fold(current), engine_fold(str(rec.get("id") or "")))
+            kind = (rec.get("data") or {}).get("dialogue_type")
+            text = rec.get("text")
+            if (align.deleted(rec) or kind != "Journal" or not isinstance(text, str) or not text
+                    or not protect.links_text("DialogueInfo", kind, rec.get("quest_state"))):
+                found.pop(key, None)
+                continue
+            found[key] = (rec, current)
+    return list(found.values())
+
+
 def aligned_copies(layer: str | None) -> set[str]:
     """The ids (engine_fold) the layer's aligned.tsv pairs as speaker- or
     player-sex copies, which share their sibling's rows (TOOL-0276); none

@@ -157,6 +157,21 @@ recommendation unless the owner objects):
 - RI1. Core only (D1). RI2. Leaving core plain. RI3. Renaming ids with a
   Lua save migration (premises: 0.51 cannot).
 
+## Gaps after C10 (Codex finding #2)
+
+Holes in the guard left once `post-flip-links` went. The ones STATUS
+tracked, and how each closed:
+
+- G1, occurrence counts: rule M (TOOL-0833).
+- G2, journal entries had no count or declaration guard: rule J
+  (TOOL-XXXA, `tools/links/linkmap.py#check_journals`).
+- G3, TD and Factions did not gate linkmap: both are live layers, and
+  their ratchets hold every count at 0 (TOOL-0835).
+- G4, a self-echo marker passed: it is `undeclared` (TOOL-XXXB).
+- G7, `conditional_targets` keyed a row by INFO id alone: a row naming a
+  dialogue declares that dialogue's line alone (TOOL-XXXC), and a child's
+  row on a parent's journal entry is now used by rule J, not stale.
+
 ## Implementation discretion
 
 - The un-bending batches find candidates from link notes, dodged ids,

@@ -593,6 +593,21 @@ class MarkupTest(Fixture):
         self.assertEqual((problem, name), ("undeclared", "Vas"))
         self.assertIn("a marker is an intentional link", message)
 
+    def test_a_marker_of_the_response_s_own_topic_is_undeclared(self) -> None:
+        """G4 (plan D4): the window links a Topic response's own topic like
+        any other it offers (dialogue.cpp#Response::write), but the player
+        just clicked it, so the line never marks it; a row cannot declare it."""
+        self.seed()
+        self.assertEqual(self.found(), [])
+        self.rewrite("s1", "El @contrabando# es malo.")
+        [(problem, where, name, word, message)] = self.found()
+        self.assertEqual((problem, where, name, word),
+                         ("undeclared", "s1", "contrabando", "contrabando"))
+        self.assertIn("own topic", message)
+        # A plain mention of its own topic is no link, marked or declared.
+        self.rewrite("s1", "El contrabando es malo.")
+        self.assertEqual(self.found(), [])
+
     def test_learnable_counts_only_a_marked_line(self) -> None:
         # An English line that links Vas teaches it; the Spanish plain
         # mention teaches nothing once the topic takes its keyword.
@@ -1631,6 +1646,91 @@ class CountTest(Fixture):
                          {"link": ["contrabando", "contrabando", "Vas"], "en": [],
                           "count": {"Vas": 3}})
         self.assertNotIn("count", L.links_object(rows[:1]))
+
+
+class JournalTest(Fixture):
+    """Rule J (G2): a journal entry marks what its English entry links
+    (plan D6), held by count; a noted row on the entry is the exception."""
+
+    def entry(self, en: str, es: str, iid: str = "j1", quest: str = "MS_Smuggle") -> None:
+        self.english.extend(topic(quest, "Journal", info(iid, "Journal", en)))
+        self.spanish[quest] = topic(quest, "Journal", info(iid, "Journal", es))
+
+    def test_an_entry_marking_what_the_english_links_passes(self) -> None:
+        self.entry("Smuggling and more smuggling at Vas.",
+                   "@Contrabando# y más @contrabando# en @Vas#. @contrabando#.")
+        self.seed()
+        found = self.check()
+        self.assertEqual(found, [("undeclared", "j1", "contrabando", "")])
+        self.assertIn("3 markers of it, 2 English links", self.messages()[0])
+        self.rewrite("j1", "@Contrabando# y más @contrabando# en @Vas#.")
+        self.assertEqual(self.check(), [])
+
+    def test_a_dropped_marker_is_not_carried_until_a_noted_row_excuses_it(self) -> None:
+        self.entry("Smuggling is bad.", "El @contrabando# es malo.")
+        self.seed()
+        self.assertEqual(self.check(), [])
+        self.rewrite("j1", "El trapicheo es malo.")
+        self.assertEqual(self.check(), [("not-carried", "j1", "smuggling", "")])
+        self.edit_map(lambda r: True, [L.Row("en-drop", "j1", "", "smuggling", "", "")])
+        self.assertEqual(self.check(), [("unnoted", "j1", "smuggling", "")])
+        self.edit_map(lambda r: r.id != "j1",
+                      [L.Row("en-drop", "j1", "", "smuggling", "", "the word goes")])
+        self.assertEqual(self.check(), [])
+        # Marked again, the row excuses nothing.
+        self.rewrite("j1", "El @contrabando# es malo.")
+        self.assertEqual([p[0] for p in self.check()], ["stale"])
+
+    def test_a_prefix_link_may_be_marked_or_not(self) -> None:
+        # The English links "smuggling" inside "smugglings" (D2 marks the
+        # word whole), but owes only a whole word.
+        self.entry("Smugglings abound.", "Abundan los contrabandos.")
+        self.seed()
+        self.assertEqual(self.check(), [])
+        self.rewrite("j1", "Abundan los @contrabando#s.")
+        self.assertEqual(self.check(), [])
+
+    def test_a_spanish_only_link_takes_a_noted_row_with_the_entry_s_count(self) -> None:
+        self.entry("He went away.", "Se fue a @Vas#, a @Vas#.")
+        self.seed()
+        self.assertEqual(self.check(), [("undeclared", "j1", "Vas", "")])
+        self.edit_map(lambda r: True, [L.Row("link", "j1", "", "Vas", "", "the ruin")])
+        self.assertEqual(self.check(), [("miscounted", "j1", "Vas", "")])
+        self.edit_map(lambda r: r.id != "j1", [L.Row("link", "j1", "", "Vas", "2", "")])
+        self.assertEqual(self.check(), [("unnoted", "j1", "Vas", "")])
+        self.edit_map(lambda r: r.id != "j1",
+                      [L.Row("link", "j1", "", "Vas", "2", "the ruin")])
+        self.assertEqual(self.check(), [])
+
+    def test_a_link_row_on_a_marked_topic_holds_as_a_child_s_declaration(self) -> None:
+        """G7: a child layer's row declares a parent's marker of the child's
+        topic for the parent's phrase-forms gate (DEC-0814), so rule J uses
+        it, count held, though the English links the topic as often."""
+        self.entry("Vas is near.", "@Vas# está cerca.")
+        self.seed()
+        self.edit_map(lambda r: True, [L.Row("link", "j1", "", "Vas", "", "")])
+        self.assertEqual(self.check(), [])
+        self.rewrite("j1", "Vas está cerca.")
+        self.assertEqual([p[0] for p in self.check()], ["not-carried", "stale"])
+
+    def test_a_dialogue_wide_row_excuses_no_entry(self) -> None:
+        self.entry("Smuggling is bad.", "El trapicheo es malo.")
+        self.seed()
+        self.edit_map(lambda r: True, [L.Row("en-accident", "*", "", "smuggling", "", "n")])
+        self.assertIn(("not-carried", "j1", "smuggling", ""), self.check())
+
+    def test_seed_and_prune_keep_an_entry_s_rows(self) -> None:
+        self.entry("Smuggling is bad.", "El trapicheo es malo.")
+        self.seed()
+        row = L.Row("en-drop", "j1", "", "smuggling", "", "the word goes")
+        self.edit_map(lambda r: True, [row])
+        self.assertIn(("en-drop", "j1", "smuggling", ""), self.declared(self.seed()))
+        with patch.object(L, "descendants", lambda layer: []), \
+                contextlib.redirect_stderr(io.StringIO()), \
+                contextlib.redirect_stdout(io.StringIO()):
+            L.prune_main("core", False, self.map, self.aligned, [self.plugin],
+                         [self.en_path], None, None)
+        self.assertIn(("en-drop", "j1", "smuggling", ""), self.declared(L.read_map(self.map)))
 
 
 class DeadBaselineTest(unittest.TestCase):

@@ -1,5 +1,6 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
-# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
 #   link         the Spanish links `topic` on purpose, by a marker; `count`
 #                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
@@ -8,7 +9,7 @@
 #                carry it (gender, number...). Note required
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
-# line. `#` starts a comment line only; the note is free prose.
+# spoken line. `#` starts a comment line only; the note is free prose.
 # A mod layer's file also holds
 #   drop         the parent's `link` row of this id and topic does not hold
 #                here: the mod's English no longer makes the link. Note required
@@ -23,9 +24,15 @@ link	32478133982358118445		Andasreth
 link	14667284622761317333		Baladas		
 link	14218155321035625567		Balmora		
 link	14667284622761317333		Berandas		
+link	21798310821385523279		Berandas	2	core marks it (DEC-0814): Master Index's English links it here
 link	23355160821432215011		Berandas		
+link	247152866426488483		Berandas		core marks it (DEC-0814): Master Index's English links it here
 link	2554525040468637		Berandas		
+link	25980298942494824563		Berandas		core marks it (DEC-0814): Master Index's English links it here
+link	3191323054215899351		Berandas		core marks it (DEC-0814): Master Index's English links it here
 link	5358140132184718551		Berandas		
+link	54577667236223718		Berandas	2	core marks it (DEC-0814): Master Index's English links it here
+link	790627359187769190		Berandas	2	core marks it (DEC-0814): Master Index's English links it here
 link	1875325647288445966		Caldera		
 link	23355160821432215011		Caldera		
 link	3046249381472296		Caldera		
@@ -41,6 +48,7 @@ link	27820212262370130451		Dunmer
 link	29795105121702117571		Dunmer		
 link	1821232444801730616		Falasmaryon		
 link	182916691174130199		Falasmaryon		
+link	230959613553813218		Falasmaryon		core marks it (DEC-0814): Master Index's English links it here
 link	23355160821432215011		Falasmaryon		
 link	2554525040468637		Falasmaryon		
 link	21027141122167519323		Falensarano		
@@ -53,6 +61,7 @@ link	14667284622761317333		Gnisis	2
 link	14218155321035625567		Hlormaren		
 link	14378124993178824558		Hlormaren		
 link	1875325647288445966		Hlormaren		
+link	2100416252997656		Hlormaren		core marks it (DEC-0814): Master Index's English links it here
 link	23355160821432215011		Hlormaren		
 link	2554525040468637		Hlormaren		
 link	14667284622761317333		Indoranyon		
@@ -78,12 +87,16 @@ link	29795105121702117571		Suran
 link	10578302781805425225		tareas		
 link	17495165722579623008		tareas		
 link	2146127315156412736		tareas		
+link	102281911584112318		Telasero	2	core marks it (DEC-0814): Master Index's English links it here
+link	1493217123157019148		Telasero		core marks it (DEC-0814): Master Index's English links it here
+link	193070821415320794		Telasero		core marks it (DEC-0814): Master Index's English links it here
 link	23355160821432215011		Telasero		
 link	2554525040468637		Telasero		
 link	27820212262370130451		Telasero		
 link	28009126602517219086		Telasero		
 link	29795105121702117571		Telasero	2	
 link	882713976215622955		Telasero		
+link	99377753286383361		Telasero		core marks it (DEC-0814): Master Index's English links it here
 link	10578302781805425225		trabajo		
 link	111402261359917831		trabajo		
 link	12297226801330610596		trabajo		
@@ -110,6 +123,7 @@ link	182916691174130199		índice propylon
 link	1875325647288445966		índice propylon		
 link	194974407318995109		índice propylon		
 link	21027141122167519323		índice propylon		
+link	23095286971140228299		índice propylon		core marks it (DEC-0814): Master Index's English links it here
 link	27552107252387018016		índice propylon		
 link	27820212262370130451		índice propylon		
 link	29795105121702117571		índice propylon		
@@ -124,5 +138,14 @@ link	626216801711623824		índice propylon
 link	673821472106711099		índice propylon	2	
 link	785732822678819521		índice propylon	2	
 link	9094119383018911976		índice propylon		
+en-accident	1262032611271120297		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	132591344352143527		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	1419216633316847514		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	1621294992722025146		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	1784519246761225725		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	256192751730832936		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	26505221271893117980		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	27364444976122592		need		English accident: "need" is the verb, not the prophecy topic
+en-accident	26505221271893117980		tip		English accident: "southern tip" is not the gratuity topic
 en-drop	147528851240478515		Falasmaryon		core's line opens with "¿Falasmaryon": OpenMW starts a link only after a separator, and "¿" is none (tools/tree/protect.py#LINK_SEPARATORS); master_index.esp adds the topic, the line is core's
 en-drop	2350313426131210090		Falasmaryon		core's line opens with "¿Falasmaryon": OpenMW starts a link only after a separator, and "¿" is none (tools/tree/protect.py#LINK_SEPARATORS); master_index.esp adds the topic, the line is core's

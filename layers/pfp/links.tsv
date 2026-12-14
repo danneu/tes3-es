@@ -1,5 +1,6 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
-# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
 #   link         the Spanish links `topic` on purpose, by a marker; `count`
 #                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
@@ -8,7 +9,7 @@
 #                carry it (gender, number...). Note required
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
-# line. `#` starts a comment line only; the note is free prose.
+# spoken line. `#` starts a comment line only; the note is free prose.
 # A mod layer's file also holds
 #   drop         the parent's `link` row of this id and topic does not hold
 #                here: the mod's English no longer makes the link. Note required
@@ -31,12 +32,17 @@ link	24913246582699210348		Ashlands
 link	3921184082667829299		Ashlands		
 link	2930717461225830735		asuntos delicados		
 link	30596207802665423297		asuntos delicados		
+link	118965566497012515		Bal Ur		core marks it (DEC-0814): PfP's English links "Bal Ur" here
 link	15144254001868310276		Bal Ur		
+link	1922446231583025364		Bal Ur		core marks it (DEC-0814): PfP's English links "Bal Ur" here
+link	205745775971924366		Bal Ur		core marks it (DEC-0814): PfP's English links "Bal Ur" here
+link	2357629848218903453		Bal Ur		core marks it (DEC-0814): PfP's English links "Bal Ur" here
 link	30258310671584713696		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
 link	3093529840607520818		Bal Ur	2	core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
 link	669713939781825880		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
 link	7104163042119422624		Bal Ur		
 link	82213225131910383		Bal Ur		
+link	9922187322699931682		Bal Ur	2	core marks it (DEC-0814): PfP's English links "Bal Ur" here twice
 link	11514224612669130081		Balmora		
 link	27252016817948736		Balmora		
 link	3731293239155459		Balmora		
@@ -333,15 +339,37 @@ link	20900164932097518628		Uryn Maren
 link	2492547921215315		Vivec		
 link	252869918238779866		Vivec		
 link	256041812384511341		Vivec		
+en-accident	69195711590812320		business		English accident: 'not a good business' is an affair; the topic business is the Hlaalu job-giving topic
+en-accident	16401073192832605		collector		English accident: a tax collector; the topic collector is the Mournhold rare-item collector
 en-accident	17198140892923219804		Daedric		keeps: English accident, "Daedric ruins" is the plain adjective; the topic "Daedric"/"Daédrico" is about Daedric weapons (Ra'Virr, Garothmuk gro-Muzgub; Morrowind 31_Dialogue/3407_Daédrico.json), and the ruins need the feminine plural "daédricas"
 en-accident	1085125169764525191		dreugh		keeps: English accident, PfP's corrected 'Dreugh' sits inside the name of Gnaar Mok's tradehouse, not the creature topic dreugh; the Spanish keeps the cell's own spelling, Descanso de Druegh-jigger (core cell-names.tsv 'Gnaar Mok, Druegh-jigger's Rest'), which the door shows.
 en-accident	1085125169764525191F		dreugh		keeps: English accident, PfP's corrected 'Dreugh' sits inside the name of Gnaar Mok's tradehouse, not the creature topic dreugh; the Spanish keeps the cell's own spelling, Descanso de Druegh-jigger (core cell-names.tsv 'Gnaar Mok, Druegh-jigger's Rest'), which the door shows.
 en-accident	14719301421719719905		dreugh		keeps: English accident, PfP's corrected 'Dreugh' sits inside the name of Gnaar Mok's tradehouse, not the creature topic dreugh; the Spanish keeps the cell's own spelling, Descanso de Druegh-jigger (core cell-names.tsv 'Gnaar Mok, Druegh-jigger's Rest'), which the door shows.
 en-accident	2327160341901424594		dreugh		keeps: English accident, "Dreugh" here is part of the inn's name; PfP fixes the English spelling, but the cell id stays "Gnaar Mok, Druegh-jigger's Rest" and its Spanish name is "Descanso de Druegh-jigger" (layers/core/tables/cell-names.tsv); the topic "dreugh" is the sea creature
+en-accident	2100630069111459365		Hlaalu Hortator		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	10881105001890121856		lost prophecies		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	16722126721893122100		lost prophecies		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	224189315136662787		lost prophecies		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	2852429914292997974		lost prophecies		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	996142912988528146		mead		English accident: "mead" sits in "mead hall", not the drink
+en-accident	10881105001890121856		Mehra Milo		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	16722126721893122100		Mehra Milo		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	224189315136662787		Mehra Milo		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	2852429914292997974		Mehra Milo		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	14216123352450715515		My judgement		English accident: "my judgement" here is not Nibani Maesa's decision topic
 en-accident	31680167861960029215		Orders		keeps: English accident, Lorbumol's own orders, not the faction-orders topic (Caius Cosades, the Legion); the Spanish row says the same
+en-accident	1903823755589731353		pilgrimages		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
 en-accident	17050314003122724181		recalled		keeps: English accident, 'recalled' is the legions being called back; the topic recalled is one NPC's own recall to the capital over his sugar business (20813494252707603), as twin 1452824297219661921.
+en-accident	755624979744931033		report		English accident: "report this" is the verb, not the courier's report
+en-accident	1903823755589731353		Seven Graces		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-accident	2213950292322026833		snow		English accident: "Snow" sits in the name Svenja Snow-Song
+en-accident	1903823755589731353		Temple		the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+en-drop	27079269852291119033		Addhiranirr		the Spanish names it once, each marked, where the English says it 3 times: it does not repeat the name
 en-drop	2515643532504519053		Argonian		Spanish agreement puts the adjective in the plural, "abolicionistas argonianos", which links the sibling topic "Argonianos" on the same subject; PfP's "Argonian abolitionists" only fixes core's typo
 en-drop	2676369343225521846		Argonian		Spanish agreement puts the adjective in the plural, "abolicionistas argonianos", which links the sibling topic "Argonianos" on the same subject; PfP's "Argonian abolitionists" only fixes core's typo
+en-drop	1202084651789320467		Ienas Sarandas		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
+en-drop	2686615537379029842		Ienas Sarandas		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
+en-drop	16834195661152712638		Madura Seran		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
 drop	11817181141395430906		Almalexia		PfP's English names Mournhold, not Almalexia
 drop	16166129550895167		Almalexia		PfP's English names Mournhold, not Almalexia
 drop	16403466167527813		Almalexia		PfP's English names Mournhold, not Almalexia
