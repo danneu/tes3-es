@@ -765,7 +765,8 @@ def answer_of(item: Any, chain: Chain) -> Answer:
     # An answer equal to the English writes no row, so nothing shows it.
     problems = [] if es == english else [
         *cell_names.value_problems(Row(english, es, '')),
-        *(p.line() for p in typography.problems_of(typography.Text(f'Cell:{es}', FIELD, es, None)))]
+        *(p.line() for p in typography.problems_of(typography.Text(f'Cell:{es}', FIELD, es, None),
+                                                   typography.calque_rows(chain.layer)))]
     if item.get('rationale'):
         problems.append('a cell-names row has no note: put the reason in `note` for this run, '
                         'or drop `rationale`')

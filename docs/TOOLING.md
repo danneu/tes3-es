@@ -3207,8 +3207,8 @@ Rejected: a check comparing the two copies (it finds drift after the fact and ke
 
 ## TOOL-0865. `typography` rule `calque`: fixed calques as table rows (2026-12-14, extends TOOL-0851)
 
-Rule: `calque` fails a text where a row of the `calque-lexicon` table (`layers/core/keep/calque-lexicon.tsv`, inherited, so a mod layer may add rows) matches the Spanish with its link markers dropped. A row's optional English regex must also match the field's English, so a text with no English never meets it (`tools/checks/typography.py#calque_rows`). The finding names the row's id; a `typography-keep` row with rule `calque` excuses a real exception. `or-two` is now a row.
+Rule: `calque` fails a text where a row of the `calque-lexicon` table (`layers/core/keep/calque-lexicon.tsv`, inherited, so a mod layer may add rows) matches the Spanish with its link markers dropped. A row's optional English regex must also match the field's English, so a text with no English never meets it (`tools/checks/typography.py#calque_rows`); a mod layer's batch apply reads the same rows. The finding names the row's id; a `typography-keep` row with rule `calque` excuses a real exception. `or-two` is now a row.
 
-Why: the 2026-12-14 calque pass found seven fixed phrases whose scans hit at 80% precision or better. One rule per phrase would grow the code, its docstring and docs/checks.md each time; a row costs a line and a test.
+Why: the 2026-12-14 calque pass found seven fixed phrases scanned at 80% precision or better. A rule per phrase would grow the code and docs each time; a row costs a line and a test.
 
 Rejected: one rule per phrase; a separate check like `variety` (typography already pairs the English and has the keep file); "estar feliz de" (owner allowed it) and "cumplir con éxito" (common Latin American usage).

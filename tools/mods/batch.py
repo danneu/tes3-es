@@ -1319,19 +1319,22 @@ def encoded(es: str) -> tuple[list[str], int]:
 
 
 def typography_problems(location: str, name: str, es: str, english: str,
-                        kept: keeps.Keeps | None = None) -> list[str]:
+                        kept: keeps.Keeps | None = None,
+                        lexicon: Sequence[typography.Calque] | None = None) -> list[str]:
     """The `typography` problems of a text that the layer's keep rows
-    `kept` leave, as the layer's check filters them (typography.py#unkept)."""
-    found = typography.problems_of(typography.Text(location, name, es, english))
+    `kept` leave, as the layer's check filters them (typography.py#unkept);
+    `lexicon` is the layer's `calque` rows (typography.py#calque_rows)."""
+    found = typography.problems_of(typography.Text(location, name, es, english), lexicon)
     if kept is not None:
         found = typography.unkept(found, kept)
     return [problem.line() for problem in found]
 
 
 def text_problems(location: str, name: str, es: str, english: str,
-                  kept: keeps.Keeps | None = None) -> list[str]:
+                  kept: keeps.Keeps | None = None,
+                  lexicon: Sequence[typography.Calque] | None = None) -> list[str]:
     """What the plugin's encoding and `typography` say of a Spanish text."""
-    return encoded(es)[0] + typography_problems(location, name, es, english, kept)
+    return encoded(es)[0] + typography_problems(location, name, es, english, kept, lexicon)
 
 
 def rationale_problems(rationale: Any) -> list[str]:
@@ -1391,9 +1394,11 @@ def marker_problems(found: generate.Resolved, es: str, marked: set[str],
 
 def problems_of(item: dict[str, Any], found: generate.Resolved | None,
                 budgets: mod_widths.Budgets | None = None,
-                rec: Record | None = None, kept: keeps.Keeps | None = None) -> list[str]:
+                rec: Record | None = None, kept: keeps.Keeps | None = None,
+                lexicon: Sequence[typography.Calque] | None = None) -> list[str]:
     """Why an item cannot be written; with `budgets`, a name is measured
-    against its record `rec`; `kept` are the layer's typography keep rows."""
+    against its record `rec`; `kept` are the layer's typography keep rows
+    and `lexicon` its `calque` rows."""
     es = item.get('es_new')
     if found is None:
         return ['names no visible string of the source now (meta.key, field and '
@@ -1407,7 +1412,7 @@ def problems_of(item: dict[str, Any], found: generate.Resolved | None,
         out.append(f'{size} bytes; the header holds {generate.DESCRIPTION_BYTES}')
     # A header has no id: the layer check and its keep rows name it `Header`.
     record = f'{found.where.type}:{found.where.id}' if found.where.id else found.where.type
-    out += typography_problems(record, found.field, es, found.english, kept)
+    out += typography_problems(record, found.field, es, found.english, kept, lexicon)
     if found.field == mod_names.FIELD:
         out += width_problems(budgets, es, [(found.where.shown, rec)])
     return out + rationale_problems(item.get('rationale'))
@@ -1434,7 +1439,8 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
                 others: dict[mod_names.Key, list[generate.Resolved]], names: mod_names.Names,
                 source: dict[str, Record], store: mod_store.Store,
                 budgets: mod_widths.Budgets | None = None,
-                kept: keeps.Keeps | None = None) -> NameAnswer:
+                kept: keeps.Keeps | None = None,
+                lexicon: Sequence[typography.Calque] | None = None) -> NameAnswer:
     """Judge one grouped name item (`name_item`): `es_new` becomes the
     layer's row for the name, with `rationale` as its note ("" drops it,
     absent keeps the row's). An answer that says what the lookup gives
@@ -1461,7 +1467,7 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
     if not isinstance(es, str) or not es.strip():
         return NameAnswer(['es_new is empty'])
     problems = text_problems(f'{NAMES_TYPE}:{kind}:{english}', mod_names.FIELD, es, english,
-                             kept)
+                             kept, lexicon)
     rationale = item.get('rationale')
     problems += rationale_problems(rationale)
     if any(c in text for text in (es, rationale or '') if isinstance(text, str)
@@ -1496,7 +1502,8 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
         if own_es == es:
             problems.append(f'{where}: says what the row says; drop the entry')
         problems += [f'{where}: {p}' for p in text_problems(
-            f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english, kept)]
+            f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english, kept,
+            lexicon)]
         problems += [f'{where}: {p}' for p in rationale_problems(why)]
         problems += [f'{where}: {p}' for p in width_problems(
             budgets, own_es, [(found.where.shown, source.get(found.where.record))])]
@@ -1636,6 +1643,7 @@ class Loaded:
     members: dict[mod_names.Key, list[generate.Resolved]]
     others: dict[mod_names.Key, list[generate.Resolved]]
     kept: keeps.Keeps      # the layer's typography keep rows
+    lexicon: tuple[typography.Calque, ...]   # its `calque` rows (typography.py#calque_rows)
     # The topics the game's mod layers define, which link only by markup,
     # by engine_fold, and the phrase forms their markers resolve through
     # (tools/links/markup.py#topics, tools/links/phrase_forms.py#forms).
@@ -1808,6 +1816,7 @@ def load(layout: Tree, layer: str, maps: Maps,
     members, others = shared_names(made.strings, source)
     return Loaded(layout, layer, maps, made, current, source, mod_store.read(layout, layer),
                   budgets, members, others, typography.keep_rows(layer),
+                  typography.calque_rows(layer),
                   markup.topics(markup.keywords(layer, layout)), phrase_forms.forms(layer))
 
 
@@ -2085,7 +2094,7 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace,
     for item in items:
         if isinstance(item, dict) and item.get('type') == NAMES_TYPE:
             answer = name_answer(item, members, others, names, source, store, budgets,
-                                 state.kept)
+                                 state.kept, state.lexicon)
             where = f"{NAMES_TYPE}:{item.get('id')}"
             if answer.key is not None and answer.key in named_keys:
                 answer.problems.append('a second item of the name')
@@ -2125,7 +2134,8 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace,
                 touched.tables.add(('names', *found.shared))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
         problems = problems_of(item, found, budgets,
-                               source.get(found.where.record) if found else None, state.kept)
+                               source.get(found.where.record) if found else None, state.kept,
+                               state.lexicon)
         if found is not None and isinstance(item.get('es_new'), str):
             problems += marker_problems(found, item['es_new'], state.marked, state.forms,
                                        source.get(found.where.record), state.live,

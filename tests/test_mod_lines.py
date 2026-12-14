@@ -466,7 +466,7 @@ class DeclaredMarkerTest(unittest.TestCase):
         where = SimpleNamespace(id='10W', type='DialogueInfo', topic='t', dialogue_type='Topic')
         copy = SimpleNamespace(where=where, field='text')
         loaded = mod_batch.Loaded(
-            None, 'ed', None, None, {}, {}, None, None, {}, {}, None,  # type: ignore[arg-type]
+            None, 'ed', None, None, {}, {}, None, None, {}, {}, None, (),  # type: ignore[arg-type]
             live_topics=set(), owners={('10w', 't'): '10'})
         with patch.object(mod_batch.phrase_forms, 'conditional_targets',
                           lambda *args: self.declared().manifest.rows):

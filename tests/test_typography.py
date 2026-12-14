@@ -513,5 +513,29 @@ class LayerTest(unittest.TestCase):
             self.run_check()
 
 
+class ModLexiconTest(unittest.TestCase):
+    """A mod layer's own `calque-lexicon` rows join its parents' in the
+    check and in the mod batch apply alike (tools/mods/batch.py#typography_problems)."""
+
+    def test_a_mod_row_counts_in_the_batch_apply_too(self) -> None:
+        from tools.mods import batch as mod_batch
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        tree = build(Path(temp.name), Declared('core', masters=['M'], plugins=[('core', 'M')]),
+                     Declared('tr', parent='core', mod='TR.esm'))
+        write(tree.place('core', 'calque-lexicon'),
+              'id\tpattern\tenglish\tnote\nwrong-hands\tmanos equivocadas\t\ten malas manos\n')
+        write(tree.place('tr', 'calque-lexicon'),
+              'id\tpattern\tenglish\tnote\nfor-the-day\tpor el día\t\tpor hoy\n')
+        with layout.override(tree):
+            rows = typography.calque_rows('tr')
+            self.assertEqual([row.id for row in rows], ['wrong-hands', 'for-the-day'])
+            self.assertEqual([row.id for row in typography.calque_rows('core')], ['wrong-hands'])
+            found = mod_batch.typography_problems('Book:b', 'text', 'Tuya por el día.',
+                                                  'Yours for the day.', None, rows)
+        self.assertEqual(len(found), 1)
+        self.assertIn('calque Book:b text: for-the-day', found[0])
+
+
 if __name__ == '__main__':
     unittest.main()
