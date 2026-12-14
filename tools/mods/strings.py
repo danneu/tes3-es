@@ -100,7 +100,6 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from tools.build import record as build_record
 from tools.layout import Tree, tree
 from tools.mods import (cells, generate, names as mod_names, overrides, quests,
                         source as mod_source, store as mod_store, units as mod_units)
@@ -230,11 +229,9 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool],
     name = layout.layer(layer).id
     splits = overrides.read(layout, name).speaker_splits()
     try:
-        build_record.check(layout, name)
-    except build_record.StaleBuild:
-        first = '' if os.environ.get('MW_DATA') else 'set MW_DATA, then '
-        print(f'strings: {name} has no current build, so this is a slow fresh run; '
-              f'{first}run `just build {name}` once', file=sys.stderr, flush=True)
+        rows = generate.read_strings(layout, name)
+    except generate.MissingBuild:
+        stale_note(name)
         made = generated(layout, name)
         assert made.source is not None
         found = [row for row in (item.row() for item in made.strings) if keep(row)]
@@ -245,13 +242,21 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool],
         records = {key: rec for key, rec in mod_source.keyed(made.source.records)
                    if key in wanted} if wanted else {}
         return Current(found, records, held, True)
-    found = [row for row in generate.read_strings(layout, name) if keep(row)]
+    found = [row for row in rows if keep(row)]
     pinned = mod_source.pin_of(layout, name).records
     held = [key for key in pinned if keys(key)]
     wanted = {row['record'] for row in found if not outside_pin(row, pinned, splits, name)}
     wanted.update(held)
     return Current(found, mod_source.load_records(layout, name, wanted) if wanted else {},
                    held, False)
+
+
+def stale_note(name: str) -> None:
+    """Say on stderr that the layer's build is missing or stale
+    (tools/mods/generate.py#current), so a slow fresh run stands in."""
+    first = '' if os.environ.get('MW_DATA') else 'set MW_DATA, then '
+    print(f'strings: {name} has no current build, so this is a slow fresh run; '
+          f'{first}run `just build {name}` once', file=sys.stderr, flush=True)
 
 
 def outside_pin(row: Row, pin: Collection[str], splits: list[overrides.Override],
@@ -481,15 +486,13 @@ def planned(layout: Tree, layer: str, run: Run | None = None) -> Planned:
         maps = run.maps
     else:
         try:
-            build_record.check(layout, name)
-        except build_record.StaleBuild:
-            first = '' if os.environ.get('MW_DATA') else 'set MW_DATA, then '
-            print(f'strings: {name} has no current build, so this is a slow fresh run; '
-                  f'{first}run `just build {name}` once', file=sys.stderr, flush=True)
+            rows = generate.read_strings(layout, name)
+        except generate.MissingBuild:
+            stale_note(name)
             return planned(layout, name, fresh(layout, name))
         records = mod_source.load(layout, name, world=False).records
         resolved = [(row['record'], row['field'], row['english'], row['status'])
-                    for row in generate.read_strings(layout, name)]
+                    for row in rows]
         refused = generate.read_refused(layout, name)
         maps = Maps(layout, name, world=False)
     plan = mod_units.plan(records)

@@ -2590,12 +2590,15 @@ def write_below(layer: str, below: Below) -> None:
 def read_below(layer: str) -> Below | str:
     """What the mod layer's game makes of the rows, from the file its own
     check wrote (`write_below`), or why that file cannot vouch: it is
-    missing, or its record is missing, unsealed or no longer holds."""
+    missing, its record is missing, unsealed or no longer holds, or the
+    game's own build is stale (tools/mods/generate.py#current)."""
     from tools.build import record  # noqa: E402
+    from tools.mods import generate  # noqa: E402
     layout = layout_tree()
     try:
         with record.one_load():
             held = record.sealed(layout, layer, record.BELOW)
+            generate.current(layout, layer)
     except record.StaleBuild as error:
         return str(error)
     path = record.product(layout, layer, record.BELOW)
@@ -2634,8 +2637,8 @@ def needed_below(layer: str) -> dict[str, Below]:
 
 def game_below(layer: str, child: str) -> Below:
     """What `child`'s game makes of the rows (`mod_problems`), computed
-    here. A game whose build is missing raises MissingGame, naming
-    `layer`, whose check reads it."""
+    here. A game whose build is missing or stale raises MissingGame,
+    naming `layer`, whose check reads it."""
     from tools.mods import generate  # noqa: E402
     from tools.mods.renames import MapError  # noqa: E402
     try:
@@ -2648,7 +2651,7 @@ def game_below(layer: str, child: str) -> Below:
         # Judging the rows without that game could delete a row it
         # needs (`prune`), so the check stops in one line (TOOL-0798).
         raise MissingGame(
-            f"{layer}'s check reads {child}'s game, whose build is missing "
+            f"{layer}'s check reads {child}'s game, whose build is missing or stale "
             f"({missing}); run `just check-quick {child}` first") from error
     return below_of(manifest)
 
@@ -3006,10 +3009,20 @@ def baseline_report(layer: str, found: set[tuple[str, ...]], write: bool) -> int
 
 
 def main(argv: list[str]) -> int:
+    from tools.mods import generate  # noqa: E402
+    from tools.mods.renames import MapError  # noqa: E402
     try:
         return run_main(argv)
     except MissingGame as error:
         print(f"linkmap: {error}", file=sys.stderr)
+        return 2
+    except (generate.GenerateError, MapError) as error:
+        # A stale build, the layer's or a mod ancestor's (`Maps.spanish`
+        # wraps it), ends the check in one line (generate.py#current).
+        stale = error if isinstance(error, generate.StaleBuild) else error.__cause__
+        if not isinstance(stale, generate.StaleBuild):
+            raise
+        print(f"linkmap: {stale}", file=sys.stderr)
         return 2
 
 

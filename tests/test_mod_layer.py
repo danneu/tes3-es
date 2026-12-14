@@ -3607,12 +3607,10 @@ class SpeakerSplitRowTests(Fixture):
                 ) -> Any:
         """`strings.current` on the build path (the report given as `rows`)
         or the fresh one."""
-        from tools.build import record as build_record
         from tools.mods import strings as mod_strings
-        stale = build_record.StaleBuild('no build')
-        with patch.object(build_record, 'check',
+        stale = generate.StaleBuild('no build')
+        with patch.object(generate, 'read_strings', return_value=rows or [],
                           side_effect=stale if fresh else None), \
-                patch.object(generate, 'read_strings', return_value=rows or []), \
                 contextlib.redirect_stderr(io.StringIO()):
             return mod_strings.current(self.tree, 'ed', lambda _row: True)
 

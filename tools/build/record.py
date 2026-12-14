@@ -864,6 +864,11 @@ _LOAD: ContextVar[dict[tuple[str, str, str], str | None] | None] = ContextVar('_
 # What the chain's programs resolve to now, once per check or per load.
 _PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PROGRAMS',
                                                                           default=None)
+# The layers whose records `vouch` found current, by root and layer id,
+# with their built records' status then: one load's inside `one_load`,
+# else the process's (`_VOUCHED`).
+_LAYERS: ContextVar[dict[tuple[str, str], Any] | None] = ContextVar('_LAYERS', default=None)
+_VOUCHED: dict[tuple[str, str], Any] = {}
 
 
 @contextmanager
@@ -876,11 +881,53 @@ def one_load() -> Iterator[None]:
         return
     token = _LOAD.set({})
     programs = _PROGRAMS.set({})
+    layers = _LAYERS.set({})
     try:
         yield
     finally:
+        _LAYERS.reset(layers)
         _PROGRAMS.reset(programs)
         _LOAD.reset(token)
+
+
+def building() -> bool:
+    """Whether this process is a step of a build: its ancestor holds the
+    build lock (tools/build/lock.py#HELD). Such a step reads products its
+    own chain is still making, which only the chain's seal vouches for."""
+    from tools.build import lock
+    return bool(os.environ.get(lock.HELD))
+
+
+def vouch(layout: Tree, layer: str) -> None:
+    """Raise StaleBuild unless the mod layer's records hold (`check`),
+    once per process, or once per `one_load` block inside one, while the
+    built records keep their status: a long process outlives a build, and
+    its loads check again. A layer found current vouches for its mod
+    ancestors too, as `check` holds them. A build step checks nothing
+    (`building`)."""
+    if building():
+        return
+    seen = _LAYERS.get()
+    if seen is None:
+        seen = _VOUCHED
+    root = str(layout.root)
+    name = layout.layer(layer).id
+    key = (root, name)
+    if key in seen and seen[key] == status_of(product(layout, name, RECORDS)):
+        return
+    check(layout, name)
+    item: str | None = name
+    while item is not None and layout.layer(item).mod is not None:
+        seen[(root, item)] = status_of(product(layout, item, RECORDS))
+        item = layout.layer(item).parent
+
+
+def status_of(path: Path) -> tuple[int, int, int] | None:
+    """The file's size, change time and inode, which no trace records
+    (tools/tree/shared.py#signature), or None when it is missing."""
+    from tools.tree import shared
+    found = shared.signature(os.path.abspath(path))
+    return None if found is None else tuple(found)[:3]
 
 
 def program_now(root: str, name: str) -> str | None:

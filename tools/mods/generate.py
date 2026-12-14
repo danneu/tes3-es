@@ -112,6 +112,7 @@ import sys
 import tempfile
 from typing import Any
 
+from tools.build import record as build_record
 from tools.checks import trace
 from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
@@ -170,8 +171,14 @@ class GenerateError(ValueError):
 
 
 class MissingBuild(GenerateError):
-    """A built product of the layer is absent: the layer was never built
-    (tools/links/linkmap.py#needed_below says so in one line)."""
+    """A built product of the layer is absent, or stale (`StaleBuild`):
+    the layer must be built first (tools/links/linkmap.py#needed_below
+    says so in one line)."""
+
+
+class StaleBuild(MissingBuild, build_record.StaleBuild):
+    """The layer's built products are there, but their build record does
+    not vouch for them (`current`)."""
 
 
 # Refusal reasons the generator gives in more than one place; the rest are
@@ -2174,6 +2181,7 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     file, and any read after it changed, is traced as before."""
     if not path.is_file():
         raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    current(layout, layer)
     where = os.path.abspath(path)
     key = (where, world, tracer())
     lists = _LISTS if mod_source.HELD_LISTS is None else mod_source.HELD_LISTS
@@ -2192,6 +2200,18 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     return list(records)
 
 
+def current(layout: Tree, layer: str) -> None:
+    """Raise StaleBuild unless the layer's build record vouches for its
+    built products (tools/build/record.py#vouch): every reader of them
+    here asks first, so no tool reads a build older than its inputs. A
+    process checks once, or once per `one_load` block, and a build step
+    checks nothing, its chain's seal vouching instead."""
+    try:
+        build_record.vouch(layout, layer)
+    except build_record.StaleBuild as error:
+        raise StaleBuild(str(error)) from error
+
+
 def read_built(layout: Tree, layer: str, world: bool = True) -> list[Record]:
     """The records of the last build; without `world`, without the world's
     bulk (tools/mods/source.py#WORLD_FIELDS)."""
@@ -2208,6 +2228,7 @@ def quest_name_keys(layout: Tree, layer: str) -> set[Key]:
     path = built_json(layout, layer)
     if not path.is_file():
         raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    current(layout, layer)
     out: set[Key] = set()
     topic = ''
     for rec in mod_source.read_kinds(path, ('Dialogue', 'DialogueInfo')):
@@ -2288,6 +2309,7 @@ def read_refused(layout: Tree, layer: str) -> dict[str, str]:
     path = refusal_report(layout, layer)
     if not path.is_file():
         raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    current(layout, layer)
     out: dict[str, str] = {}
     for line in path.read_text(encoding='utf-8').splitlines():
         if line and not line.startswith('#'):
@@ -2306,6 +2328,7 @@ def read_strings(layout: Tree, layer: str) -> list[dict[str, Any]]:
     path = strings_report(layout, layer)
     if not path.is_file():
         raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    current(layout, layer)
     data = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(data, list):
         raise GenerateError(f'{path}: not a list')

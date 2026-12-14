@@ -656,6 +656,10 @@ export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/
 playtest-build:
     #!/usr/bin/env bash
     set -euo pipefail
+    # Its steps read records they seal no record for, so they run as the
+    # build lock's holder, which a reader takes as a build step
+    # (tools/build/record.py#building).
+    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" playtest-build
     just align
     just build
     for L in $({{layout}} layers); do

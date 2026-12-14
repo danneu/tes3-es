@@ -13,6 +13,19 @@ from pathlib import Path
 import shutil
 
 from tools import layout
+from tools.build import record
+
+# A fixture writes its mod layers' builds by hand, and they seal no record,
+# so the tests read them unchecked; the readers' check
+# (tools/build/record.py#vouch) has its own tests, which call `REAL_VOUCH`.
+REAL_VOUCH = record.vouch
+
+
+def unchecked(_layout: layout.Tree, _layer: str) -> None:
+    """`record.vouch` in the tests: every build vouches."""
+
+
+setattr(record, 'vouch', unchecked)
 
 
 @dataclass

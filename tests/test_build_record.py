@@ -20,11 +20,11 @@ import unittest
 from unittest import mock
 
 import mod_fixture as fx
-from fixture_layers import Declared, checkout, write
+from fixture_layers import REAL_VOUCH, Declared, checkout, write
 from record_fixture import outside, recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
-from tools.build import outputs, products, record
+from tools.build import lock, outputs, products, record
 from tools.checks import cache, trace
 from tools.mods import (generate, overrides as mod_overrides, pack, source as mod_source,
                         store as mod_store, strings as mod_strings)
@@ -224,8 +224,10 @@ class RecordTests(ModLayer):
     def test_ctx_takes_the_report_only_while_its_record_holds(self) -> None:
         # The report stands for a fresh run only when the two are equal: an
         # edited store, and a report that is not the build's, run afresh.
+        # Each call is a load of its own, as a process checks only once.
         def current() -> tuple[list[Record], dict[str, Record]]:
-            got = mod_strings.current(self.tree, 'ed', lambda _row: True)
+            with mock.patch.object(record, 'vouch', REAL_VOUCH), record.one_load():
+                got = mod_strings.current(self.tree, 'ed', lambda _row: True)
             return got.rows, got.records
         fresh = [item.row() for item in mod_strings.resolve(self.tree, 'ed')]
         source = mod_source.load(self.tree, 'ed')
@@ -551,6 +553,75 @@ class RecordTests(ModLayer):
             self.assert_current()  # outside a load, each check looks again
             self.assertEqual(len(calls), 2 * once)
         self.assertEqual(len(set(calls)), once)
+
+
+class ReaderTests(ModLayer):
+    """TOOL-XXXX: every reader of a mod layer's built products asks its
+    record first (tools/mods/generate.py#current), so none reads a build
+    older than its inputs; a build step reads unchecked."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        vouch = mock.patch.object(record, 'vouch', REAL_VOUCH)
+        vouch.start()
+        self.addCleanup(vouch.stop)
+
+    def stale(self) -> None:
+        """An edit to the store with no build, as `batch-apply` makes."""
+        own = sorted(mod_store.home(self.tree, 'ed').glob('*.json'))[0]
+        own.write_bytes(own.read_bytes() + b'\n')
+
+    def readers(self) -> dict[str, Callable[[], object]]:
+        return {'read_built': lambda: generate.read_built(self.tree, 'ed'),
+                'read_shipped': lambda: generate.read_shipped(self.tree, 'ed'),
+                'read_placed': lambda: generate.read_placed(self.tree, 'ed', world=False),
+                'read_strings': lambda: generate.read_strings(self.tree, 'ed'),
+                'quest_name_keys': lambda: generate.quest_name_keys(self.tree, 'ed')}
+
+    def test_a_fresh_build_reads_in_each_reader(self) -> None:
+        for name, read in self.readers().items():
+            with self.subTest(name), record.one_load():
+                read()
+        self.assertTrue(generate.read_built(self.tree, 'ed'))
+
+    def test_a_stale_build_raises_in_each_reader(self) -> None:
+        # Regression: an apply agent's `linkmap check` read the build made
+        # before its `batch-apply`, so its edits looked missing.
+        self.stale()
+        for name, read in self.readers().items():
+            with self.subTest(name), record.one_load(), \
+                    self.assertRaisesRegex(generate.StaleBuild,
+                                           r'is stale: .* changed.*run `just build ed`'):
+                read()
+        # One error for each kind of caller: the build's, a missing build's
+        # and a stale record's.
+        self.assertTrue(issubclass(generate.StaleBuild, generate.MissingBuild))
+        self.assertTrue(issubclass(generate.StaleBuild, record.StaleBuild))
+
+    def test_a_build_step_reads_with_no_check(self) -> None:
+        self.stale()
+        with mock.patch.dict(os.environ, {lock.HELD: '1'}), \
+                mock.patch.object(record, 'check', side_effect=AssertionError('checked')):
+            self.assertTrue(generate.read_built(self.tree, 'ed'))
+            generate.read_strings(self.tree, 'ed')
+
+    def test_a_process_checks_once_and_each_load_again(self) -> None:
+        real = record.check
+        calls: list[str] = []
+
+        def counted(layout: Any, layer: str, kind: str = record.RECORDS) -> Path:
+            calls.append(layer)
+            return real(layout, layer, kind)
+        with mock.patch.object(record, 'check', side_effect=counted), \
+                mock.patch.dict(record._VOUCHED, clear=True):
+            generate.read_built(self.tree, 'ed')
+            generate.read_strings(self.tree, 'ed')
+            self.assertEqual(calls, ['ed'])
+            self.stale()
+            with record.one_load():  # a long process's next load sees the edit
+                with self.assertRaises(generate.StaleBuild):
+                    generate.read_built(self.tree, 'ed')
+            self.assertEqual(calls, ['ed', 'ed'])
 
 
 class TraceRuleTests(ModLayer):

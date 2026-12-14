@@ -999,7 +999,9 @@ the records are stale (TOOL-0578), then seals their record, and passes unrun whe
 current; `pack` does the same for the plugin file (TOOL-0588), and
 writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
 and its `.mrk` from the layer's own `topics.tsv` and its English mod's
-topics no row names (TOOL-0721, TOOL-0725).
+topics no row names (TOOL-0721, TOOL-0725). Outside a build, every reader
+of the built records stops on a stale build and names `just build
+<layer>` (`tools/mods/generate.py#current`, TOOL-XXXX).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin files,
 and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
@@ -1053,11 +1055,11 @@ has:
   writes it otherwise, so the layer's `linkmap` reads it instead of
   computing each game in turn (`tools/checks/runner.py#below_jobs`).
 - Report: `tmp/<layer>/linkmap/below.json`.
-- Fix: it fails only on a crash; a game with no build ends it with a note,
-  and the reading `linkmap` stops on that game: run `just check-quick
-  <layer>` for it.
+- Fix: it fails only on a crash; a game with no build, or a stale one,
+  ends it with a note, and the reading `linkmap` stops on that game: run
+  `just check-quick <layer>` for it.
 - Keep: none.
-- Rule: TOOL-0794, TOOL-0836.
+- Rule: TOOL-0794, TOOL-0836, TOOL-XXXX.
 
 ### `mod-coverage`
 

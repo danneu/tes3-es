@@ -295,11 +295,15 @@ def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
 
 def built_looks(layout: Tree, layer: str) -> set[Look]:
     """The live Scripts and INFOs a mod layer's last build wrote."""
-    from tools.mods.generate import built_json
+    from tools.mods import generate
     from tools.mods.source import read_records
-    path = built_json(layout, layer)
+    path = generate.built_json(layout, layer)
     if not path.is_file():
         raise InspectError(f'{path.relative_to(layout.root)} is missing; build {layer} first')
+    try:
+        generate.current(layout, layer)
+    except generate.StaleBuild as error:
+        raise InspectError(str(error)) from error
     out: dict[Look, str] = {}
     defined(read_records(path, world=False), out)
     return set(out)

@@ -3140,3 +3140,11 @@ Rule: after the jobs end, `tools/checks/runner.py#races` holds each check's trac
 Why: a raced read only kept the check out of the cache, so a result that hung on timing passed. TR's and Factions' `spell` read `tmp/spell-shell.json`, which TD's wrote in place.
 
 Rejected: one producer for the probe (which job writes it changes with each run's set).
+
+## TOOL-XXXX. A reader of a mod layer's build stops on a stale build (2026-12-14, extends TOOL-0578)
+
+Rule: each reader of a mod layer's built products asks the layer's build record first (`tools/mods/generate.py#current`, `tools/build/record.py#vouch`) and raises `StaleBuild`, a `MissingBuild`, naming `just build <layer>`. A process checks once, or once per `one_load` block, while the built records keep their status. A build step, which runs as the build lock's holder (`tools/build/lock.py#HELD`), reads unchecked: its chain's seal vouches. `linkmap` reads a game's `below.json` only while that game's build holds too.
+
+Why: twice an apply agent's `linkmap check` read the build made before its `batch-apply`, so its edits looked missing. The rule lived in one docstring, and only `strings` and the voice tools checked.
+
+Rejected: a check in each caller (about 20 modules); rebuilding on demand (the caller's choice, as the voice tools make it).

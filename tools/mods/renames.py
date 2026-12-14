@@ -515,8 +515,8 @@ class Maps:
         ancestor walks as its built records, its lines in their place with
         their sex copies after them, and loads as its shipped records, the
         overlay on its English mod (tools/mods/overlay.py), which restates
-        each line twice; its build must be current, which `just build` and
-        the rebuild see to (tools/build/record.py#check). A split line its
+        each line twice; a stale build raises, as every reader of it does
+        (tools/mods/generate.py#current). A split line its
         build moves holds its copies before it in the file
         (tools/mods/generate.py#Generator.carry), so the walk reads them in
         the engine's order (`carried_in_place`)."""

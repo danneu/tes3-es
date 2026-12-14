@@ -295,6 +295,7 @@ cites.
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids in a second topic. (DEC-0045)
 - Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent; a mod layer may sit on its English mod's master's layer; `[mod] bundle = false` heads a set the bundle and core's checks leave out; a changed field takes the child's term scope. (TOOL-0369, TOOL-0643, TOOL-0647)
 - Filenames keep Spanish letters; ini text is core's `Ini` records; build outputs land whole; a mod's records and plugin stay current while their reads hold. (TOOL-0575, TOOL-0578, TOOL-0588, TOOL-0591, TOOL-0592)
+- Every reader of a mod layer's built products asks its build record first and stops on a stale build, naming `just build <layer>`, once per process or `one_load` block; a build step, run under the build lock, reads unchecked. (TOOL-XXXX)
 - `align.py` writes atomically; ctx drops a stale candidates sidecar; rerun a cut align. Spell asks `hunspell -l`, never `-a`.
 - One `voice-ui` for all layers voices by tone and direction and reviews clips; `voice-fill` and voice-ui's "Rebuild mods" rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0593, TOOL-0595)
 - Characters own the voices: a group names a default character, a `voice-tones` or `videos.tsv` row may pick another, and a character may borrow another's voice IDs, one hop. (TOOL-0611)
