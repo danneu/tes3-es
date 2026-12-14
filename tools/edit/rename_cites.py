@@ -346,6 +346,10 @@ def run(layout: Tree, files: list[str], write: bool,
              for layer in layout.ordered()}
     for path, how in live_files(layout, files).items():
         full = root / path
+        if how == 'tests':
+            # A test's fixtures name old spellings on purpose, and the gate
+            # reads only its prose (tools/checks/cites.py#prose).
+            continue
         raw = read(full)
         if how == 'notes' and b'"_' not in raw:
             continue

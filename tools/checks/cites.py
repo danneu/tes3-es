@@ -101,9 +101,9 @@ DATA_SUFFIXES: tuple[str, ...] = ('.tsv', '.txt', '.toml')
 # The tests, whose prose alone is live, and the problems it is held to.
 TESTS = 'tests/'
 TEST_KINDS: frozenset[str] = frozenset({'dead', 'malformed'})
-# The tokens around a string that is a statement of its own.
-STATEMENT_START = frozenset({tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT})
+# The tokens that end a statement, and those no statement's text holds.
 STATEMENT_END = frozenset({tokenize.NEWLINE, tokenize.ENDMARKER})
+SKIPPED = frozenset({tokenize.NL, tokenize.COMMENT, tokenize.INDENT, tokenize.DEDENT})
 
 
 @dataclass(frozen=True)
@@ -240,18 +240,26 @@ def problems_in(text: str, entries: Entries, *, digest: bool = False,
 def prose(source: str) -> str:
     """The comments and docstrings of `source`, a Python file, with each
     line break between them kept, so a problem keeps its line number. A
-    docstring is read as any string that is a statement of its own, which
-    is the same test with no parse. A file that does not tokenize is read
+    docstring is read as any string that is a statement of its own, maybe
+    grouped in parentheses or joined to the next, which is the same test
+    with no parse. A file that does not tokenize is read
     whole, so nothing in it is skipped."""
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
     except (SyntaxError, tokenize.TokenError):
         return source
-    code = [t for t in tokens if t.type not in (tokenize.NL, tokenize.COMMENT)]
-    kept: set[int] = {id(t) for i, t in enumerate(code)
-                      if t.type == tokenize.STRING
-                      and (i == 0 or code[i - 1].type in STATEMENT_START)
-                      and i + 1 < len(code) and code[i + 1].type in STATEMENT_END}
+    # A statement whose tokens are all strings and parentheses is a string
+    # of its own, grouped or implicitly joined.
+    kept: set[int] = set()
+    statement: list[tokenize.TokenInfo] = []
+    for token in tokens:
+        if token.type in STATEMENT_END:
+            if statement and all(t.type == tokenize.STRING or t.string in '()'
+                                 for t in statement):
+                kept.update(id(t) for t in statement if t.type == tokenize.STRING)
+            statement = []
+        elif token.type not in SKIPPED:
+            statement.append(token)
     parts: list[str] = []
     row = 1
     for token in tokens:

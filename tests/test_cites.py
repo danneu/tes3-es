@@ -253,6 +253,17 @@ class GateTreeTest(unittest.TestCase):
         self.assertEqual(cites.prose(source).split('\n'),
                          [' """One', 'two."""', ' # three', '', ' """Four."""'])
         self.assertEqual(cites.prose('x = (\n'), 'x = (\n')
+        # Regression (Codex's review): a grouped or joined docstring.
+        self.assertEqual(cites.prose('def f():\n    ("One")\n    "two" "three"\n    g("no")\n'),
+                         '\n "One"\n "two" "three"')
+
+    def test_the_rename_leaves_the_tests_alone(self) -> None:
+        # Regression (Codex's review): the rename reads the gate's live
+        # files, and a test's fixtures keep old spellings on purpose.
+        self.put('tests/test_b.py', '# DECISIONS 1\nX = "DECISIONS 1"\n')
+        self.put('tools/a.py', '# DECISIONS 1\n')
+        report = rc.run(self.tree, self.files, write=False)
+        self.assertEqual(sorted({path for path, _ in report.counts}), ['tools/a.py'])
 
     def test_each_record_note_keeps_its_own_line_number(self) -> None:
         text = '[{\n  "_note": "a"\n}, {\n\n  "text": "x",\n  "_note": "b"\n}]\n  "_x": 1\n'
