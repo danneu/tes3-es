@@ -999,13 +999,13 @@ Rejected: "anillo de los antepasados" in lower case. The name "Sabiduría tamri�
 
 ## DEC-0295. An English capital on a common noun is not copied: "nuestro arte" (2026-09-24)
 
-Rule: An English capital on a common noun is not copied: the necromancer's Art is "las artes de la necromancia", "nuestro arte", "nuestras artes". Where the lower case would read as the fine arts, the wording carries the sense ("el estudio de nuestro arte" for "the study of the Art").
+Rule: An English capital on a common noun is not copied: the necromancer's Art is "las artes de la nigromancia", "nuestro arte", "nuestras artes". Where the lower case would read as the fine arts, the wording carries the sense ("el estudio de nuestro arte" for "the study of the Art").
 
 Why: The capital is an English typographic habit. The corpus already writes "las artes necrománticas" and "las artes oscuras".
 
 Rejected:
 - "Arte"/"Artes" with the capital.
-- "las Artes de la necromancia", which mixes two cases in one phrase.
+- "las Artes de la nigromancia", which mixes two cases in one phrase.
 
 ## DEC-0296. Recipes, the Stranger verses, the guild charters (2026-09-24)
 
@@ -1829,3 +1829,11 @@ Rule: In a journal entry, an English link whose word has the topic's sense is ow
 Why: The owner, 2026-12-14, with Codex agreeing. A journal entry has no speaker, and TR's own journals mark by sense ("mina" in about 100 entries across many mines). The G2 run's judges split on this.
 
 Rejected: judging by referent, which contradicts TR's journals and unlinks about 105 entries; reading "slave" in TR as Falura Llervu's quest alone, as core's answers do.
+
+## DEC-0862. "aedra" is lower case, and the art is "nigromancia" (2026-12-14, extends DEC-0030)
+
+Rule: "aedra" is a class word in prose, lower case like "daedra" ("los aedra y los daedra"); a title or a quoted word keeps its capital. The art of the dead is "nigromancia" and "nigromántico", sharing the root of "nigromante"; "necromancia" is rejected, topics included.
+
+Why: The owner, 2026-12-14. Codex agreed on "aedra"; the book "Aedra y daedra" treats the two as parallel classes, and DEC-0030 already lowers "daedra". On the art Codex preferred the corpus majority, "necromancia" (252 uses against 41), but the practitioner is "nigromante" in 442 uses, the RAE pairs nigromante with nigromancia, and every Spanish game localization found (Blizzard, D&D 5e) uses the nigro- forms.
+
+Rejected: keeping "Aedra" as a pantheon name, which leaves "los Aedra y los daedra" unequal; "necromancia", which splits the art and its practitioner across two roots.

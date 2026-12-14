@@ -133,6 +133,7 @@ cites.
 ## Names
 
 - Record names use sentence case; demonyms and race adjectives are lower case in names and prose, save in an organization's or place's name ("Legión Imperial"). (DEC-0026, DEC-0030)
+- "aedra" is lower case like "daedra"; the art is "nigromancia"/"nigromántico", never "necromancia". (DEC-0030, DEC-0862)
 - Ranks, classes, titles and member nouns are lower case in prose, before a name and in the vocative, save DEC-0046's list. A hyphen is no sentence boundary: "lord-mago". (DEC-0046, DEC-0233, DEC-0298)
 - A rank greeting names the Faction record's rank, lower case after a comma; Morag Tong is feminine; Redoran's ranks are "Padre/Hermano/Primo de la Casa de Redoran". (DEC-0219)
 - An NPC label keeps a leading title's capital ("Duque Vedam Dren"); prose lowers it. Generic labels are sentence case and follow the female flag. (DEC-0046, DEC-0155)
