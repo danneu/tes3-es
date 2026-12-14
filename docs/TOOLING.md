@@ -3125,7 +3125,7 @@ Why: calque audit sample 1 led to 8 TR books signed "Firmado," where the other s
 
 Rejected: a `variety` lexicon row (its keep file holds only the archaic register); limiting `signed` to Book records (a letter in a script literal reads the same).
 
-## TOOL-XXXX. `typography` rule `signature`: no hyphen before a signer (2026-12-14)
+## TOOL-0852. `typography` rule `signature`: no hyphen before a signer (2026-12-14)
 
 Rule: `signature` fails a single hyphen before a signature or a quote's source (`tools/checks/typography.py#signature_hyphens`): a line of one to four capitalized words after "-" ("-K", "- Shenk"), or a closing quote, a spaced hyphen and a capital ('..." - Grugbob G.'). A signature is "—Name" (DEC-0313). A hyphen line next to another hyphen line is a list item and passes, as do lower-case and colon-ended lines.
 
