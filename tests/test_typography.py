@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,6 +17,12 @@ from tools.checks.typography import Text, marks, problems_of
 
 def rules(es: str, en: str | None = None) -> list[str]:
     return [p.rule for p in problems_of(Text('Book:b', 'text', es, en))]
+
+
+def calques(es: str, en: str | None = None) -> list[str]:
+    """The ids of the core `calque-lexicon` rows the text meets."""
+    return [p.snippet.split()[0] for p in problems_of(Text('Book:b', 'text', es, en))
+            if p.rule == 'calque']
 
 
 class MarksTest(unittest.TestCase):
@@ -297,7 +304,6 @@ class MarkupTest(unittest.TestCase):
         # A script literal writes its break escaped.
         self.assertEqual(rules('Firmado,\\nUlmon'), ['signed'])
         self.assertEqual(rules('Sello.\\nFirmado,\\nUlmon'), ['signed'])
-        self.assertEqual(rules('Pasa.\\notra noche o dos'), ['or-two'])
         self.assertEqual(rules('Firmado:<BR>\r\nNethan<BR>'), [])
         self.assertEqual(rules('Firmado<BR>\r\n<BR>\r\nC. Magius'), [])
         self.assertEqual(rules('Firmado, sellado y lacrado. Y ahora, vete.'), [])
@@ -328,18 +334,67 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Bienes duraderos - +15% <p>\r\nArmas - +8% <p>'), [])
 
     def test_another_noun_or_two_is_a_calque(self) -> None:
-        # "Complete another assignment or two" (core 2818394611675938).
-        self.assertEqual(rules('Completa otra @asignación# o dos y luego hablamos.'), ['or-two'])
-        self.assertEqual(rules('Tras otro minuto o dos, por fin habló.'), ['or-two'])
+        # "Complete another assignment or two" (core 2818394611675938), now
+        # the `or-two` row of core's calque-lexicon.tsv.
+        self.assertEqual(calques('Completa otra @asignación# o dos y luego hablamos.'), ['or-two'])
+        self.assertEqual(calques('Tras otro minuto o dos, por fin habló.'), ['or-two'])
         self.assertEqual(rules('Completa una o dos @asignaciones# más y luego hablamos.'), [])
         self.assertEqual(rules('Pasó un día, y otro, o dos más.'), [])
         self.assertEqual(rules('Elige uno u otro o dos de ellos.'), [])
-        self.assertEqual(rules('OTRA NOCHE O DOS'), ['or-two'])
-        self.assertEqual(rules('Quédate otra noche o dos más.'), ['or-two'])
-        self.assertEqual(rules('completa otra @asignación# o dos antes de que piense'), ['or-two'])
+        self.assertEqual(calques('OTRA NOCHE O DOS'), ['or-two'])
+        self.assertEqual(calques('Quédate otra noche o dos más.'), ['or-two'])
+        self.assertEqual(calques('completa otra @asignación# o dos antes de que piense'),
+                         ['or-two'])
+        # A script literal's escaped break before the phrase.
+        self.assertEqual(calques('Pasa.\\notra noche o dos'), ['or-two'])
         # A choice between two things, not the calque.
         self.assertEqual(rules('Trae otras pociones o dos pergaminos.'), [])
         self.assertEqual(rules('Trae otra poción o dos pergaminos.'), [])
+
+    def test_the_core_calque_rows_hit_and_miss(self) -> None:
+        # One hit and one near miss for each row of core's table.
+        for es, en, row in (
+                ('Bueno, reglas son reglas.', None, 'rules-are-rules'),
+                ('Si cae en manos equivocadas, ardemos.', None, 'wrong-hands'),
+                ('Afirmó haberla logrado con éxito, sobre todo.', None, 'success-redundant'),
+                ('La cama es tuya por el día.', 'The bed is yours for the day.', 'for-the-day'),
+                ('¿Pero qué...? Es decir, ¡ese tipo!', 'What the -- I mean, that guy!',
+                 'i-mean'),
+                ('Sus seguidores lo sirven de pies y manos.', None, 'hand-and-foot'),
+                ('Se hablaba a sí mismo.', None, 'talk-to-oneself')):
+            self.assertEqual(calques(es, en), [row], es)
+        for es, en in (
+                ('Bueno, las reglas son las reglas.', None),
+                ('Sus agentes son agentes del rey.', None),
+                ('Si cae en malas manos, ardemos.', None),
+                ('Terminó con éxito.', None),
+                ('Cumpliste con éxito la tarea.', None),
+                ('Ardo por el día en que vuelva.', 'I burn for the day when he returns.'),
+                ('La cama es tuya por el día.', 'The bed is yours by day.'),
+                ('Busca dónde estuvo, es decir, qué le pasó.', 'Find where he was, I mean, what '
+                 'happened.'),
+                ('Es decir, la ciudad.', 'That is, the city.'),
+                ('Lo ataron de pies y manos.', None),
+                ('Hablaba consigo mismo.', None)):
+            self.assertEqual(calques(es, en), [], es)
+
+    def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
+        row = typography.Calque('day', re.compile(r'por el día'), re.compile(r'for the day'), 'n')
+        bare = typography.Calque('hands', re.compile(r'manos equivocadas'), None, 'n')
+
+        def found(es: str, en: str | None) -> list[str]:
+            return [p.snippet.split()[0] for p in problems_of(Text('Book:b', 'text', es, en),
+                                                              [row, bare])]
+        self.assertEqual(found('Tuya por el día.', 'Yours for the day.'), ['day'])
+        self.assertEqual(found('Tuya por el día.', 'Yours by day.'), [])
+        # A text with no English never meets a row that names one.
+        self.assertEqual(found('Tuya por el día.', None), [])
+        self.assertEqual(found('Tuya por el día.', ''), [])
+        # A row with no English pattern reads any text, English or none.
+        self.assertEqual(found('En manos equivocadas.', None), ['hands'])
+        self.assertEqual(found('En manos equivocadas.', 'In the wrong hands.'), ['hands'])
+        # The markers are dropped before the match.
+        self.assertEqual(found('En @manos# equivocadas.', None), ['hands'])
 
     def test_lake_and_river_before_a_name_are_lower_case(self) -> None:
         # DEC-0840: the generic word before a name that stands alone.
@@ -437,6 +492,25 @@ class LayerTest(unittest.TestCase):
         left, stale = self.run_check()
         self.assertEqual(left, [])
         self.assertEqual(stale, ['marks Book:b'])
+
+    def test_a_calque_row_is_read_and_a_calque_keep_row_excuses_it(self) -> None:
+        write(self.tree.place('core', 'calque-lexicon'),
+              '# a comment\nid\tpattern\tenglish\tnote\n'
+              'wrong-hands\t(?i)\\bmanos equivocadas\\b\t\ten malas manos\n')
+        write(self.plugin / '01_Book.json', json.dumps([
+            {'type': 'Book', 'id': 'b', 'name': 'B', 'text': 'En @manos# equivocadas.'},
+            {'type': 'Book', 'id': 'c', 'name': 'C', 'text': 'En manos equivocadas.'}]))
+        write(self.tree.place('core', 'typography-keep'),
+              '# rule\trecord\tnote\ncalque\tBook:c\ta quoted English speaker\n')
+        left, stale = self.run_check()
+        self.assertEqual(left, ["typography: calque Book:b text: wrong-hands 'En manos equivocadas.'"])
+        self.assertEqual(stale, [])
+
+    def test_a_bad_calque_row_fails_with_its_id(self) -> None:
+        write(self.tree.place('core', 'calque-lexicon'),
+              'id\tpattern\tenglish\tnote\nbroken\t(?i)manos (\t\tnote\n')
+        with self.assertRaisesRegex(ValueError, 'row broken'):
+            self.run_check()
 
 
 if __name__ == '__main__':

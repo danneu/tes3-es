@@ -82,11 +82,15 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   signed     "Firmado," before a line break: a Spanish signature line
              takes a colon ("Firmado:<BR>"), not the English comma of
              "Signed,". "Firmado, sellado y lacrado" runs on and passes.
-  or-two     "otro X o dos" or "otra X o dos", any case: the English
-             "another X or two" word for word. Spanish says "una o dos X
-             más". A link marker on the noun counts as the noun; a "dos"
-             before a plural of its own ("otra poción o dos pergaminos")
-             passes.
+  calque     a fixed English phrase copied word for word ("otra noche o
+             dos", "manos equivocadas"): a row of the layer's
+             `calque-lexicon` table, read along its ancestry, whose
+             pattern matches the text with its link markers dropped and,
+             where the row names an English pattern, whose English matches
+             it ("por el día" only for "for the day"). A text with no
+             English never meets a row that names one. The finding names
+             the row's id. A new fixed calque is a row, not code
+             (GUIDELINES "No calques").
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -148,10 +152,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import re
 import sys
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -173,7 +178,7 @@ NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'signature',
                           'magicka', 'member', 'breed', 'honorific', 'lake-river',
-                          'ah-question', 'signed', 'or-two', 'numbers', 'gold', 'months', 'lord',
+                          'ah-question', 'signed', 'calque', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -360,13 +365,65 @@ AH_QUESTION = re.compile(r'¿[Aa]h,')
 # `LINE_BREAK`).
 WORD_START = r'(?:\b|(?<=\\n))'
 SIGNED = re.compile(WORD_START + r'Firmado,[ \t]*(?=<\s*(?:br|p)\b|\r?\n|\\r\\n|\\n)', re.IGNORECASE)
-# "dos" before a plural of its own ("otra poción o dos pergaminos") is a
-# choice between two things, not the calque; a word in -s that is no noun
-# ("o dos antes de", "o dos más") still follows the calque.
-NOT_PLURAL_NOUNS = r'(?:más|antes|después|pues|entonces|los|las|les|sus|mis|tus|nos|os|es)'
-OR_TWO = re.compile(WORD_START + r'otr[oa]\s+@?[^\W\d_]+#?\s+o\s+dos\b'
-                    r'(?!\s+(?!' + NOT_PLURAL_NOUNS + r'\b)[^\W\d_]+s\b)', re.IGNORECASE)
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
+
+
+@dataclass(frozen=True)
+class Calque:
+    """One row of a `calque-lexicon` table: a fixed English phrase copied
+    word for word, and the English it is a calque of, if only of one."""
+    id: str
+    pattern: re.Pattern[str]
+    english: re.Pattern[str] | None
+    note: str
+
+
+CALQUE_COLUMNS: tuple[str, ...] = ('id', 'pattern', 'english', 'note')
+
+
+def read_calques(path: Path) -> list[Calque]:
+    """A `calque-lexicon` file's rows; a bad header, regex or row fails
+    with its line and id."""
+    rows: list[Calque] = []
+    header = False
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        where = f'{path}:{number}'
+        if not header:
+            if tuple(cells) != CALQUE_COLUMNS:
+                raise ValueError(f'{where}: the header must be {" ".join(CALQUE_COLUMNS)}')
+            header = True
+            continue
+        if len(cells) != len(CALQUE_COLUMNS) or not cells[0] or not cells[1] or not cells[3]:
+            raise ValueError(f'{where}: a row needs an id, a pattern, an English column '
+                             '(may be empty) and a note')
+        name, pattern, english, note = cells
+        try:
+            rows.append(Calque(name, re.compile(pattern),
+                               re.compile(english) if english else None, note))
+        except re.error as error:
+            raise ValueError(f'{where}: row {name}: {error}') from error
+    return rows
+
+
+@functools.lru_cache(maxsize=None)
+def _calques(files: tuple[tuple[Path, int], ...]) -> tuple[Calque, ...]:
+    rows = [row for path, _stamp in files for row in read_calques(path)]
+    twice = sorted(name for name, n in Counter(row.id for row in rows).items() if n > 1)
+    if twice:
+        raise ValueError(f'calque-lexicon: an id names two rows: {", ".join(twice)}')
+    return tuple(rows)
+
+
+def calque_rows(layer: str | None = None) -> tuple[Calque, ...]:
+    """The `calque-lexicon` rows along the layer's ancestry, parents first,
+    read once per file version; a tree with no table has none."""
+    layout = tree()
+    paths = [layout.place(one.id, 'calque-lexicon') for one in layout.ancestry(layer)
+             if layout.has(one.id, 'calque-lexicon')]
+    return _calques(tuple((path, path.stat().st_mtime_ns) for path in paths))
 
 
 # A numeral standing alone (no letter, digit, point or comma touching it):
@@ -535,7 +592,9 @@ def breeds(text: str) -> list[int]:
     return sorted(found)
 
 
-def problems_of(text: Text) -> list[Problem]:
+def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Problem]:
+    """The text's problems; the `calque` rule reads `lexicon`, by default
+    the root layer's table (`calque_rows`)."""
     found: list[Problem] = []
 
     def add(rule: str, at: int, note: str = '') -> None:
@@ -572,8 +631,13 @@ def problems_of(text: Text) -> list[Problem]:
         add('ah-question', m.start())
     for m in SIGNED.finditer(prose):
         add('signed', m.start())
-    for m in OR_TWO.finditer(prose):
-        add('or-two', m.start())
+    bare_links = prose.replace('@', '').replace('#', '')
+    for row in calque_rows() if lexicon is None else lexicon:
+        if row.english is not None and (not text.en or row.english.search(text.en) is None):
+            continue
+        for m in row.pattern.finditer(bare_links):
+            found.append(Problem('calque', text.record, text.field,
+                                 f'{row.id} {snippet(bare_links, m.start())!r}'))
     bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())
@@ -806,7 +870,8 @@ def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
     kept = keep_rows(layer)
     used: set[keeps.Key] = set()
     own = list(texts(layer))
-    found = [problem for text in own for problem in problems_of(text)]
+    lexicon = calque_rows(layer)
+    found = [problem for text in own for problem in problems_of(text, lexicon)]
     left = unkept(found + name_problems(layer, own), kept, used)
     return left, kept.stale(used), len(kept)
 

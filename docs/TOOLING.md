@@ -3103,7 +3103,7 @@ Rejected: keying every row by dialogue (a blank one covers every line of the id 
 
 ## TOOL-0851. `typography` rules `signed` and `or-two` (2026-12-13)
 
-Rule: `signed` fails "Firmado," before a line break, a tag or a break as a script literal writes it: a Spanish signature takes a colon. `or-two` fails "otro X o dos" or "otra X o dos", the English "another X or two" word for word; a link marker on the noun counts as the noun. Both read every text `typography` reads (`tools/checks/typography.py#SIGNED`, `#OR_TWO`), and a `typography-keep` row excuses a real exception.
+Rule: `signed` fails "Firmado," before a line break, a tag or a break as a script literal writes it: a Spanish signature takes a colon (`tools/checks/typography.py#SIGNED`). "otro/otra X o dos", the English "another X or two", is now the `or-two` row of the `calque` table (TOOL-0865). A `typography-keep` row excuses a real exception.
 
 Why: calque audit sample 1 led to 8 TR books signed "Firmado," where the other signed books of every layer write "Firmado:", and to 4 lines of "otro/otra X o dos". Both are fixed phrases; the 12 hits over all layers were all real, so a gate is cheaper than another audit.
 
@@ -3204,3 +3204,11 @@ Rule: `tools/links/phrase_forms.py#conditional_targets` returns `link` rows, and
 Why: `phrase_forms` restated linkmap's rule as string keys, and four callers found a line's owners four ways; seven fixes in two days chased the drift. A mod layer's check still gave a speaker-split half `<id>W` none of its line's rows, which linkmap gives it.
 
 Rejected: a check comparing the two copies (it finds drift after the fact and keeps both).
+
+## TOOL-0865. `typography` rule `calque`: fixed calques as table rows (2026-12-14, extends TOOL-0851)
+
+Rule: `calque` fails a text where a row of the `calque-lexicon` table (`layers/core/keep/calque-lexicon.tsv`, inherited, so a mod layer may add rows) matches the Spanish with its link markers dropped. A row's optional English regex must also match the field's English, so a text with no English never meets it (`tools/checks/typography.py#calque_rows`). The finding names the row's id; a `typography-keep` row with rule `calque` excuses a real exception. `or-two` is now a row.
+
+Why: the 2026-12-14 calque pass found seven fixed phrases whose scans hit at 80% precision or better. One rule per phrase would grow the code, its docstring and docs/checks.md each time; a row costs a line and a test.
+
+Rejected: one rule per phrase; a separate check like `variety` (typography already pairs the English and has the keep file); "estar feliz de" (owner allowed it) and "cumplir con éxito" (common Latin American usage).

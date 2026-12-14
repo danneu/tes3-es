@@ -1,0 +1,23 @@
+# Fixed English phrases copied word for word: the `calque` rule of
+# tools/checks/typography.py reads this table along the layer's ancestry, so
+# a mod layer may add rows in its own keep/calque-lexicon.tsv.
+#
+# Columns, tab separated:
+#   id       the name a finding prints
+#   pattern  a Python regex over the Spanish with the link markers "@" and
+#            "#" dropped; a row sets its own flags ("(?i)")
+#   english  optional: a regex the field's English must match for the row
+#            to fire; a text with no English never meets such a row
+#   note     the usual fix, in neutral Latin American Spanish (DEC-0039)
+#
+# A true exception is a typography-keep row with the rule `calque`. A new
+# row needs a test in tests/test_typography.py.
+id	pattern	english	note
+or-two	(?i)(?:\b|(?<=\\n))otr[oa]\s+[^\W\d_]+\s+o\s+dos\b(?!\s+(?!(?:más|antes|después|pues|entonces|los|las|les|sus|mis|tus|nos|os|es)\b)[^\W\d_]+s\b)		"another X or two": una o dos X más; a "dos" before a plural of its own ("otra poción o dos pergaminos") is a choice and passes
+rules-are-rules	(?i)(?<![\w@])(?<!las )(?<!los )(?<!sus )(?<!mis )(?<!tus )(?<!unas )(?<!unos )([^\W\d_]{3,}s) son \1\b		"rules are rules": las reglas son las reglas
+wrong-hands	(?i)\bmanos equivocadas\b		"in the wrong hands": en malas manos
+success-redundant	(?i)\b(?:consegu|consig|logr|super)\w*\b[^.!?;:]{0,60}\bcon éxito\b		the verb already says success: drop "con éxito"; "cumplir con éxito" is common Latin American usage and is no row
+for-the-day	(?i)\bpor el día\b	(?i)\bfor the day\b(?! (?:when|that|of|on))	"yours for the day": por hoy
+i-mean	(?:^|(?<=[.!?…] )|(?<=[.!?…]  )|(?<=[¡¿]))Es decir,	(?:^|[.!?-]\s*)I mean,	the filler "I mean,": o sea, or digo,; "es decir" only restates
+hand-and-foot	(?i)\b(?:serv|sirv|atend|atiend)\w*\s+de pies y manos\b		"wait on hand and foot": atender a cuerpo de rey
+talk-to-oneself	(?i)\bhabl\w*\s+a\s+sí\s+mism[oa]s?\b		"talked to himself": hablaba solo; "hablar consigo mismo" is good Spanish

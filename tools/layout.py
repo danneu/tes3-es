@@ -178,6 +178,9 @@ PARTS: dict[str, Part] = {
     'spell-skip': Part('keep/spell-skip.txt', shown=KEEP),
     'spell-allow': Part('keep/spell-allow.txt', INHERITED, shown=KEEP),
     'variety-lexicon': Part('keep/variety-lexicon.tsv', INHERITED, shown=KEEP),
+    # Fixed English phrases copied word for word: the rows of `typography`'s
+    # `calque` rule (tools/checks/typography.py#calque_rows).
+    'calque-lexicon': Part('keep/calque-lexicon.tsv', INHERITED, shown=KEEP),
     'twins-sex-words': Part('keep/twins-sex-words.tsv', INHERITED, shown=KEEP),
     'proper-nouns': Part('tables/proper-nouns.tsv', INHERITED, shown=TOOL_INPUT),
     'case-exceptions': Part('tables/case-exceptions.tsv', shown=TOOL_INPUT),

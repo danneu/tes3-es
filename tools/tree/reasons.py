@@ -89,6 +89,7 @@ KEEPS: dict[str, KeepShape | None] = {
     'spell-skip': KeepShape((0,), twins=True),
     'spell-allow': None,
     'variety-lexicon': None,
+    'calque-lexicon': None,
     'twins-sex-words': None,
     'ratchet': None,
     # A layer's dead markers by identity, recorded by `linkmap check --baseline`
