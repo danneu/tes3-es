@@ -1832,7 +1832,7 @@ Rejected: judging by referent, which contradicts TR's journals and unlinks about
 
 ## DEC-0862. "aedra" is lower case, and the art is "nigromancia" (2026-12-14, extends DEC-0030)
 
-Rule: "aedra" is a class word in prose, lower case like "daedra" ("los aedra y los daedra"); a title or a quoted word keeps its capital. The art of the dead is "nigromancia" and "nigromántico", sharing the root of "nigromante"; "necromancia" is rejected, topics included.
+Rule: "aedra" is a class word in prose, lower case like "daedra" ("los aedra y los daedra"); a title or a quoted word keeps its capital. The art of the dead is "nigromancia" and "nigromántico", sharing the root of "nigromante"; "necromancia" is rejected in text. The topic id stays "necromancia", as release 0.0.10 shipped it (plan 261210-2200 D5): its lines show "nigromancia" through a phrase-forms row.
 
 Why: The owner, 2026-12-14. Codex agreed on "aedra"; the book "Aedra y daedra" treats the two as parallel classes, and DEC-0030 already lowers "daedra". On the art Codex preferred the corpus majority, "necromancia" (252 uses against 41), but the practitioner is "nigromante" in 442 uses, the RAE pairs nigromante with nigromancia, and every Spanish game localization found (Blizzard, D&D 5e) uses the nigro- forms.
 

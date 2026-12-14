@@ -179,6 +179,16 @@ earlier owner call go to the owner.
 - **Gate the name mentions** (orchestrator; TOOL-0843). They report
   without failing; `docs/checks.md#lint` says what gating takes. Left:
   a review of the lenient passes.
+- **Rename the held topic ids** (owner; far future, after a save
+  converter). OpenMW 0.51 cannot migrate a renamed topic id in a save, so
+  four ids keep their 0.0.10 form while their lines show the new word:
+  "necromancia" (nigromancia), "asistentes" (limosneros), "Corky"
+  (Corchito) and "Protección de Eleidon" (Amparo de Eleidon, taught by
+  MuseumScript's AddTopic) (plan 261210-2200 D5, TOOL-0874). The
+  phrase-forms rows that cite D5 list the first three. Unblocked by an
+  owner-hosted converter (the owner's website) that rewrites the ids in an
+  .omwsave offline; then rename each with `tools/edit/rename_topic.py`,
+  drop its phrase-forms row and add a `shipped-topics-keep.tsv` row.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
