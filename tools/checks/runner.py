@@ -433,7 +433,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             # core's `box-says` writes when it is stale
             # (tools/voice/lines.py#english_played, TOOL-0838). Without
             # that writer in the run, each sibling's `voice-text` writes the
-            # cache when stale, so it waits for those before it (TOOL-XXXX).
+            # cache when stale, so it waits for those before it (TOOL-0853).
             layout = tree()
             above = layout.layer(layer).parent if layer in layout.layers else None
             if 'box-says' in active and above == layout.translation(layer):
@@ -2666,7 +2666,7 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
     with a line per such writer: what it read hung on timing. The test
     reads the traces, and a reused job's saved entry (`entries`), so a
     missing wait shows whether or not the run may use the cache
-    (TOOL-XXXX). A writer that cannot vouch for itself still wrote: what
+    (TOOL-0853). A writer that cannot vouch for itself still wrote: what
     it left at its end (TOOL-0837). A step of the recorded rebuild is a
     writer only: its seal fails when an input of its chain changed during
     the chain, and the seal's own read of a sibling's record

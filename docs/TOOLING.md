@@ -3030,7 +3030,7 @@ Rejected: leaving TR out of core's `linkmap` (it would prune a row a TR game nee
 
 ## TOOL-0837. A check waits for the build, and the build for `align` (2026-12-12)
 
-Rule: core's `build` waits for `align`, whose English dumps its markup step reads. Every check outside `BESIDE_ALIGN` waits for `align` and the build, and a mod layer's for core's build too. `phrase-forms` waits for every mod layer's `mod-source` (`tools/checks/runner.py#after_of`). A check that reads such an output without waiting fails (TOOL-XXXX).
+Rule: core's `build` waits for `align`, whose English dumps its markup step reads. Every check outside `BESIDE_ALIGN` waits for `align` and the build, and a mod layer's for core's build too. `phrase-forms` waits for every mod layer's `mod-source` (`tools/checks/runner.py#after_of`). A check that reads such an output without waiting fails (TOOL-0853).
 
 Why: PO9. 66 jobs reran in every warm run: they read files a job they did not wait for rewrote, so the cache could not vouch. Since TOOL-0809, a translation layer's keywords read the joined plugins the build rewrites (`tools/links/markup.py#translation_rows`).
 
@@ -3133,7 +3133,7 @@ Why: calque audit sample 2 found core books signed with the English hyphen; the 
 
 Rejected: folding it into `dashes` (a keep row for a stutter would excuse a signature too); reading only the last line (a letter can sign before its list, as `bk_letterfromllaalam` does).
 
-## TOOL-XXXX. A check that reads what an unordered job writes fails the run (2026-12-14, extends TOOL-0837)
+## TOOL-0853. A check that reads what an unordered job writes fails the run (2026-12-14, extends TOOL-0837)
 
 Rule: after the jobs end, `tools/checks/runner.py#races` holds each check's traced reads (a reused one's from its entry) against the files every other job wrote, and fails the check, and so the run, for each writer it does not wait for, naming the reader, the file and the writer. It runs whether or not the run may use the cache. A rebuild step counts only as a writer: its seal guards its reads. `spell` keeps its dev-shell probe per layer and replaces it whole; a sibling's `voice-text` waits for the ones before it when no `box-says` writes their cache.
 
