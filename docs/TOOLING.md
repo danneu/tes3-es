@@ -3071,7 +3071,7 @@ Rejected: a new tool (it would read lint's texts again); terms per name (no term
 
 ## TOOL-0844. A run's plugin chain starts after `align`, and no trace holds the English parse cache (2026-12-13, extends TOOL-0789)
 
-Rule: the check runner's plugin chain (core's `build` and each pack) takes its start as its first job starts, after `align` (`tools/checks/runner.py#Rebuild.jobs`, `PLUGIN_CHAIN`); the records' chain still starts at launch. No build or check trace holds `tmp/en/.parsed/` (`tools/checks/trace.py#PARSED_FOLDER`): an entry is named by the sha256 of the dump bytes its reader hashes and records.
+Rule: the check runner's plugin chain (core's `build` and each pack) takes its start as its first job starts, after `align` (`tools/checks/runner.py#Rebuild.jobs`, `PLUGIN_CHAIN`); the records' chain still starts at launch. No build or check trace holds the English parse cache (TOOL-XXXX).
 
 Why: in a cold worktree every pack failed its seal, "tmp/en/.parsed/<sha>.marshal changed during the chain". `align`, in the records' chain, wrote the dumps and their parse after the start both chains shared, and core's build read them (`tests/test_check_rebuild.py#RecordedRebuildTests`). Whichever chain parses first writes the entry, so ordering alone could not settle it.
 
@@ -3148,3 +3148,11 @@ Rule: each reader of a mod layer's built products asks the layer's build record 
 Why: twice an apply agent's `linkmap check` read the build made before its `batch-apply`, so its edits looked missing. The rule lived in one docstring, and only `strings` and the voice tools checked.
 
 Rejected: a check in each caller (about 20 modules); rebuilding on demand (the caller's choice, as the voice tools make it).
+
+## TOOL-XXXX. No trace holds any dump's parse cache (2026-12-14, extends TOOL-0844)
+
+Rule: no build or check trace holds a `.parsed` folder under the checkout's tmp folder, or a file in one. `tools/tree/english.py#is_cache` names them and `tools/checks/trace.py#ignored` asks it. An entry is named by the sha256 of the dump bytes its reader hashes, and the trace records that read, so an entry adds no input. Entries are written whole (`english.write` replaces a temporary).
+
+Why: TOOL-0844 exempted only `tmp/en/.parsed`, but `tools/mods/widths.py#lint_widths` parses each mod layer's source dump through the same cache. With a cold cache, TD's and Factions' `lint` "read and then rewrote" their entry, and TR's `lint` read TD's entry without waiting for TD's `lint`, which failed the run.
+
+Rejected: a reader of the source dumps of its own (two caches of one rule); a wait between the layers' `lint` jobs.

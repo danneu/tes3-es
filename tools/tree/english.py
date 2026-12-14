@@ -10,12 +10,20 @@ hashes the bytes it read, so an entry can only ever hold what those bytes
 parse to: a changed dump is a new name, never a stale hit. Every call
 returns a fresh object, so a caller may change what it gets.
 
-Only the English dumps go through here, and only by name: a size
-threshold on every JSON read would be implicit and would write caches
-for any large JSON a test reads. The plugin files keep their parse in a
-cache of their own (tools/tree/shared.py#read_json). This cache sits
-beside its dump, not in one place for every checkout, so it goes with the
-dump.
+Only tes3conv dumps go through here, and only by name: the English
+dumps, and a mod layer's source dump for a reader that needs its records
+whole (tools/mods/widths.py#lint_widths). A size threshold on every JSON
+read would be implicit and would write caches for any large JSON a test
+reads. The plugin files keep their parse in a cache of their own
+(tools/tree/shared.py#read_json). This cache sits beside its dump, not in
+one place for every checkout, so it goes with the dump.
+
+No build or check trace holds this cache (`is_cache`,
+tools/checks/trace.py#ignored): an entry adds no input, since its reader
+hashes the dump bytes it read, and a trace records that read. Any process
+may write an entry, so a trace that held one would hang on which process
+parsed first. The tracer imports this module before its hook goes in, so
+the module imports nothing of this repository at its top.
 """
 from __future__ import annotations
 
@@ -25,17 +33,29 @@ import json
 import marshal
 import os
 from pathlib import Path
+import sys
 from typing import Any
 
-from tools.build import products
-from tools.tree import shared
-
 FOLDER = '.parsed'
+# This checkout's tmp folder (tools/layout.py#TMP; in a check snapshot, the
+# snapshot's), spelled as a trace spells a path: absolute, links kept.
+TMP_PREFIX = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), 'tmp') + os.sep
 # The entries kept per folder: one set of dumps and the one before it.
 KEEP = 8
 # The parse a cached entry stands for; a new Python or marshal format is a
 # new name.
-VERSION = shared.VERSION
+VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.version}'
+
+
+def is_cache(path: str) -> bool:
+    """Whether `path`, absolute and normalized (a trailing separator
+    allowed), is this module's cache: a `FOLDER` under this checkout's tmp
+    folder, or a file in one (an entry, or `write`'s temporary)."""
+    if FOLDER not in path or not path.startswith(TMP_PREFIX):
+        return False
+    folder, name = os.path.split(path.rstrip(os.sep))
+    return name == FOLDER or os.path.basename(folder) == FOLDER
 
 
 def entry(path: Path, data: bytes) -> Path:
@@ -51,6 +71,7 @@ def entry_of(path: Path, digest: str) -> Path:
 def load(path: str | os.PathLike[str]) -> Any:
     """The parsed JSON of one English dump (see the module docstring);
     in a forked check, the loader's (tools/tree/shared.py)."""
+    from tools.tree import shared  # module doc: no import at the top
     return shared.english(path, parse)
 
 
@@ -58,6 +79,7 @@ def parse(path: str | os.PathLike[str]) -> Any:
     """`load` without the loader's store. In a build chain whose alignment
     wrote the dump, the bytes must be the ones it wrote
     (tools/build/products.py#bound)."""
+    from tools.build import products  # module doc: no import at the top
     source = Path(path)
     data = source.read_bytes()
     digest = hashlib.sha256(data).hexdigest()

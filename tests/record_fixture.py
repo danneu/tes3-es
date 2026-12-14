@@ -70,13 +70,14 @@ def _rmtree_by_path(path: Any, ignore_errors: bool = False, onerror: Any = None,
 
 
 @contextmanager
-def recording(folder: Path) -> Iterator[trace.Recorder]:
-    """Record what the block reads into `folder` as one process would."""
+def recording(folder: Path, snap: bool = True) -> Iterator[trace.Recorder]:
+    """Record what the block reads into `folder` as one process would: of
+    a build chain, or with `snap` False, of a check job."""
     if not _HOOKED:
         sys.addaudithook(_dispatch)
         _HOOKED.append(True)
     folder.mkdir(parents=True, exist_ok=True)
-    recorder = trace.Recorder(str(folder), snap=True)
+    recorder = trace.Recorder(str(folder), snap=snap)
     recorder.pid = next(_NUMBERS)
     trace.start(str(folder), recorder.pid)
     saved = os.stat, os.lstat

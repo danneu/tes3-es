@@ -32,12 +32,12 @@ import json
 import marshal
 import os
 from pathlib import Path
-import sys
 from typing import Any, Callable, TypeAlias
 
 from tools.checks import trace
 from tools.layout import LAYERS_DIR, TMP
 from tools.repo import ROOT
+from tools.tree import english
 
 Signature: TypeAlias = tuple[int, int, int, int]
 
@@ -50,8 +50,8 @@ _TAKEN: set[str] = set()
 # The files whose parse `read_json` keeps, and where it keeps them.
 LAYERS = str(ROOT / LAYERS_DIR) + os.sep
 CACHE = ROOT / TMP / 'parsed'
-# The parse an entry stands for; a new Python or marshal format is a new name.
-VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.version}'
+# The parse an entry stands for, as the English dumps' cache names it.
+VERSION = english.VERSION
 # The entries past which `prune` drops the oldest no record names, down to
 # half: a few versions of the whole core tree.
 KEEP = 40_000

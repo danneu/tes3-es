@@ -1,9 +1,13 @@
 """The English dump cache returns what json.load returns, never a stale parse."""
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import record_fixture
+from tools.checks import trace
 from tools.tree import english
 
 
@@ -80,3 +84,44 @@ class EnglishCacheTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NoTraceHoldsTheCacheTest(unittest.TestCase):
+    """TOOL-XXXX: a mod layer's lint parses its source dump through this
+    cache too, so a trace that held an entry read and then rewrote it on a
+    cold run, and a sibling's lint read what it wrote."""
+
+    def test_every_parse_folder_under_the_checkouts_tmp_and_only_those(self) -> None:
+        tmp = english.TMP_PREFIX
+        name = f'{"0" * 64}-{english.VERSION}.marshal'
+        for path in (f'{tmp}en/.parsed', f'{tmp}en/.parsed/', f'{tmp}en/.parsed/{name}',
+                     f'{tmp}tamriel-data/source/.parsed/{name}',
+                     f'{tmp}tamriel-data/source/.parsed/.{name}.123.tmp'):
+            with self.subTest(path):
+                self.assertTrue(english.is_cache(path))
+                self.assertTrue(trace.ignored(path))
+        # tmp/parsed is tools/tree/shared.py#read_json's, which no traced
+        # process touches.
+        for path in (f'{tmp}parsed/{name}', f'{tmp}en/.parsedx/{name}',
+                     f'{tmp}en/.parsed/sub/{name}', f'/elsewhere/tmp/en/.parsed/{name}',
+                     f'{tmp}en/Morrowind.json', f'{tmp}en/.parsed.json'):
+            with self.subTest(path):
+                self.assertFalse(english.is_cache(path))
+
+    def test_a_cold_parse_of_a_source_dump_leaves_only_the_dump_in_a_check_trace(
+            self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            dump = root / 'tmp' / 'mod' / 'source' / 'abc.json'
+            dump.parent.mkdir(parents=True)
+            dump.write_text('[{"id": "a"}]', encoding='utf-8')
+            folder = root / 'trace'
+            with patch.object(english, 'TMP_PREFIX', str(root / 'tmp') + os.sep):
+                with record_fixture.recording(folder, snap=False) as recorder:
+                    self.assertEqual(english.parse(dump), [{'id': 'a'}])
+                    self.assertEqual(english.parse(dump), [{'id': 'a'}])
+                record = json.loads((folder / f'{recorder.pid}.json').read_text())
+            self.assertTrue((dump.parent / english.FOLDER).is_dir())
+        held = [p for kind in trace.KINDS for p in record[kind] if english.FOLDER in p]
+        self.assertEqual(held, [])
+        self.assertIn(str(dump), record['reads'])
