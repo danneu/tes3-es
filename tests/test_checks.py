@@ -984,6 +984,23 @@ class SnapshotTests(unittest.TestCase):
         shutil.rmtree(place)
         self.assertEqual((self.take() / 'layers' / 'a.txt').read_text(), 'two\n')
 
+    def test_a_checkout_without_out_gets_one_that_its_snapshot_links(self) -> None:
+        # A build writes `out` mid-run: a private folder made then changed
+        # the snapshot's root under every below record sealed in that run,
+        # and no two layers' runs shared their plugins.
+        shutil.rmtree(self.root / checks.OUT)
+        shutil.rmtree(self.root / 'references')
+        place = self.take()
+        self.assertTrue((self.root / checks.OUT).is_dir())
+        self.assertEqual((place / checks.OUT).readlink(), self.root / checks.OUT)
+        self.assertFalse((place / 'references').exists(), 'the references stay optional')
+        # A private folder an earlier run left gives way to the link.
+        (place / checks.OUT).unlink()
+        write(place / checks.OUT / 'stale.esp', 'x')
+        self.take()
+        self.assertEqual((place / checks.OUT).readlink(), self.root / checks.OUT)
+        self.assertFalse((self.root / checks.OUT / 'stale.esp').exists())
+
     def test_the_tree_holds_an_edit_racily_clean_in_the_index(self) -> None:
         # A same-size edit in the second the index was written leaves
         # stat data git cannot tell apart, so git compares content for an

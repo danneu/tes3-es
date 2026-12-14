@@ -330,6 +330,48 @@ class DraftTests(CacheFixture):
         self.assertEqual((row['status'], row.get('stored')), ('failed', None))
 
 
+class BelowRecordReuseTests(CacheFixture):
+    """A mod layer's check that seals a below record its parent reads
+    (tools/build/record.py#seal_check) is reused only while that record
+    can vouch: a run that reused one that cannot left every later parent
+    run computing the game itself."""
+
+    # Writes the mod layer's below file and a record whose problem is argv[2].
+    SEALS = '''
+import json, pathlib, sys
+import tools
+folder = pathlib.Path("tmp/mod/linkmap")
+folder.mkdir(parents=True, exist_ok=True)
+(folder / "below.json").write_text("{}\\n")
+problem = sys.argv[2] or None
+(folder / "below.record.json").write_text(json.dumps({"version": 3, "problem": problem}))
+print("typecheck: 0 kind mismatches")
+'''
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.tree = build(self.root, Declared('mod', parent='core', mod='M2.esp'))
+        self.problem = ''
+
+    def commands(self, script: str = CHECK) -> dict[str, list[str]]:
+        return {'mod:typecheck': [sys.executable, '-c', self.SEALS, str(self.plugin),
+                                  self.problem]}
+
+    def test_a_check_whose_below_record_cannot_vouch_runs_again(self) -> None:
+        self.problem = 'the repository root changed during the chain'
+        first = self.row(self.run_checks())
+        self.assertEqual(first['stored'], True)
+        second = self.row(self.run_checks())
+        self.assertIsNone(second['reused_from'])
+        self.assertEqual(second['cache'], 'its below record cannot vouch: '
+                                          'the repository root changed during the chain')
+
+    def test_a_check_whose_below_record_vouches_is_reused(self) -> None:
+        self.run_checks()
+        second = self.row(self.run_checks())
+        self.assertEqual((second['reused_from'], second['cache']), ('run1', 'hit'))
+
+
 class DeclaredInputTests(unittest.TestCase):
     """The inputs of programs no trace sees."""
 

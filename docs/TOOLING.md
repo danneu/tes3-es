@@ -3084,3 +3084,11 @@ Rule: `tools/checks/cache.py#manifest` takes a `.pyc` a check read and that is m
 Why: Python opens a module's byte code before its source, so a module with none leaves a read of a missing file. Another process writing byte code beside it moved the folder, and the reuse test failed under precommit's parallel unit tests alone.
 
 Rejected: dropping the trace's read of a missing file (it hides a real deleted input).
+
+## TOOL-XXXX. A snapshot links `tmp` and `out`, and a check whose below record cannot vouch runs again (2026-12-13, extends TOOL-0752, TOOL-0836)
+
+Rule: `snapshot` makes the checkout's `tmp` and `out` when they are missing, and replaces a snapshot's own folder there with the link (`tools/checks/runner.py#link_to`). A saved result of a mod layer's check whose below record cannot vouch is not reused (`runner.py#below_unsealed`).
+
+Why: a worktree with no `out/` gave each snapshot a private one, made by the first build mid-run. Every below record sealed then failed, "the repository root changed during the chain", and the cache kept those checks' results, so core's `linkmap` computed 10 games in every later run: 160 s against 15 to 32 s after the fix.
+
+Rejected: a seal that ignores the root's listing (a new file there can be an input); not storing such a result (entries already saved would still be reused).

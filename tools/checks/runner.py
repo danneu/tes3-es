@@ -839,7 +839,7 @@ def snapshot(root: Path, layer: str, tree_id: str) -> Path:
     repository, kept between runs, so a run rewrites only the files that
     changed since the last; anything else in it that git does not ignore
     is removed, so it holds exactly the tree. Each folder of `LINKED` is
-    a link to the checkout's own."""
+    a link to the checkout's own (`link_to`)."""
     place = root / SNAPSHOTS / layer
     env = {**without_git_env(), **SNAPSHOT_IDENTITY}
     try:
@@ -871,10 +871,39 @@ def snapshot(root: Path, layer: str, tree_id: str) -> Path:
         git(root, 'worktree', 'add', '--force', '--detach', '--quiet', str(place), commit,
             env=env)
     for name in LINKED:
-        link, target = place / name, root / name
-        if target.exists() and not link.is_symlink():
-            link.symlink_to(target)
+        link_to(place / name, root / name, made=name in MADE)
     return place
+
+
+# The `LINKED` folders a snapshot links though the checkout lacks them: the
+# run writes there, so the checkout gets them first (`link_to`).
+MADE: frozenset[str] = frozenset({TMP, OUT})
+
+
+def link_to(link: Path, target: Path, made: bool) -> None:
+    """Make `link` a link to `target`, the checkout's own folder; with
+    `made`, make that folder first when it is missing. A folder of the
+    snapshot's own there is a private copy an earlier run wrote, when the
+    checkout had none: it goes.
+
+    Without this, a checkout with no `out` gave each snapshot a private
+    one, which the first build made mid-run: every below record sealed in
+    that run failed as "the repository root changed during the chain"
+    (tools/build/record.py#Sealer.dirs), and the layers' runs no longer
+    shared their plugins (TOOL-0762)."""
+    if made:
+        target.mkdir(exist_ok=True)
+    if not target.exists():
+        return
+    if link.is_symlink():
+        if link.readlink() == target:
+            return
+        link.unlink()
+    elif link.is_dir():
+        shutil.rmtree(link)
+    elif link.exists():
+        link.unlink()
+    link.symlink_to(target)
 
 
 def in_snapshot(root: Path, place: Path, path: Path) -> Path:
@@ -2274,6 +2303,24 @@ def cache_dir(layout: Tree, layer: str) -> Path:
     return layout.tmp(layer) / 'checks-cache'
 
 
+def below_unsealed(layout: Tree, name: str, entry: JsonObject) -> str | None:
+    """Why a saved result of a mod layer's check that wrote the layer's
+    below record (tools/build/record.py#seal_check) must run again: the
+    record it left cannot vouch. Reused, it would leave every later parent
+    run computing that game itself (tools/links/linkmap.py#needed_below);
+    run again, the check seals the record afresh. None otherwise."""
+    from tools.build import record
+    layer, sep, _base = name.rpartition(SEP)
+    if not sep or layer not in layout.layers:
+        return None
+    path = record.record_path(layout, layer, record.BELOW)
+    if cache.relative(layout.root, str(path)) not in entry.get('outputs', {}):
+        return None
+    found = record.load(path)
+    problem = None if found is None else found.get('problem')
+    return None if not problem else f'its below record cannot vouch: {problem}'
+
+
 def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     """Files a check writes out of its traces' sight, which its key then
     holds as outputs: `align`'s tes3conv dumps; a build's plugins, archive
@@ -2414,6 +2461,9 @@ def execute(layout: Tree, layer: str, out: Path,
                 return None
             entry, why = cache.lookup(store, job.name, job.command, receipt['fingerprint'],
                                       envs[job.name], root, hashes)
+            unsealed = None if entry is None else below_unsealed(layout, job.name, entry)
+            if unsealed is not None:
+                entry, why = None, unsealed
             if entry is not None:
                 for source, target in zip(cache.logs(store, job.name), logs(out, job.name)):
                     shutil.copyfile(source, target)
