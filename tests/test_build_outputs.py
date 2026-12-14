@@ -113,7 +113,7 @@ class PluginTests(Temp):
                          'b')
 
     def test_a_reader_of_the_joined_plugin_keeps_its_old_bytes(self) -> None:
-        # TOOL-XXXX: the joined plugin is joined and filled in the stage,
+        # TOOL-0863: the joined plugin is joined and filled in the stage,
         # then renamed into place, so a reader that opened it before a
         # rebuild reads the old file whole, never a partly written one.
         self.convert('cp "$1" "$2"')

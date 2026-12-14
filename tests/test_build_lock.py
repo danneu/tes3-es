@@ -1,4 +1,4 @@
-"""TOOL-XXXX: one lock on a checkout's built files (tools/build/lock.py),
+"""TOOL-0863: one lock on a checkout's built files (tools/build/lock.py),
 held by every build, `just clean` and a whole check run; a holder's own
 steps take no lock of their own."""
 from __future__ import annotations

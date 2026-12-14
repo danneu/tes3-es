@@ -606,7 +606,7 @@ class ReaderTests(ModLayer):
             generate.read_strings(self.tree, 'ed')
 
     def test_a_check_under_a_runs_build_lock_still_checks(self) -> None:
-        # TOOL-XXXX: a check run holds the build lock and marks every job
+        # TOOL-0863: a check run holds the build lock and marks every job
         # with `HELD`; its checks are no build's steps, so they still stop
         # on a stale build.
         self.stale()
@@ -1023,7 +1023,7 @@ class EntryTests(Chain):
         self.assert_plugin_current()
 
     def test_a_parent_plugin_the_chain_rebuilds_to_the_same_size_is_vouched_for(self) -> None:
-        # TOOL-XXXX: the parent's build compares each built plugin with the
+        # TOOL-0863: the parent's build compares each built plugin with the
         # new one before it replaces it (tools/build/outputs.py#publish),
         # and reads it only when the sizes match. Regression: that read
         # left the plugin's record unverified ("the chain read out/core/...
@@ -1463,7 +1463,7 @@ class EntryTests(Chain):
         recipes = json.loads(subprocess.run(
             [str(shutil.which('just')), '--dump', '--dump-format', 'json'], cwd=ROOT,
             capture_output=True, check=True).stdout)['recipes']
-        # TOOL-XXXX: run from the body, under the build's hold of the lock.
+        # TOOL-0863: run from the body, under the build's hold of the lock.
         self.assertIn('just bsa "{{layer}}"', (ROOT / 'justfile').read_text().split(
             '\nbuild layer="":', 1)[1].split('\n\n', 1)[0])
         self.assertEqual(recipes['build']['dependencies'], [])

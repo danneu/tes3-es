@@ -37,7 +37,7 @@ says where to go.
   written. A second run, of any layer, a `just build`, `just align`,
   `just clean` or a voice rebuild waits for it, and says so; none fails.
   So nothing outside the run writes `tmp/` or `out/` while its checks
-  read them (TOOL-XXXX).
+  read them (TOOL-0863).
 - **Pass rule.** A check passes on its exit code and its counts at the
   thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
   are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run

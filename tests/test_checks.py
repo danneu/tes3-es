@@ -514,7 +514,7 @@ class ChecksTests(unittest.TestCase):
         os.environ.pop(build_lock.HELD, None)
 
     def test_a_second_runner_waits_for_the_first(self) -> None:
-        # TOOL-XXXX: one build lock per checkout, whatever the layer: a run
+        # TOOL-0863: one build lock per checkout, whatever the layer: a run
         # waits for another layer's run, which holds the lock, and starts
         # once it ends.
         self.unheld()
@@ -552,7 +552,7 @@ class ChecksTests(unittest.TestCase):
         self.assertIn('waiting for another build or check run to finish', printed.getvalue())
 
     def test_a_builder_waits_while_a_run_holds_the_lock(self) -> None:
-        # TOOL-XXXX: a hand build started during a run waits for its end.
+        # TOOL-0863: a hand build started during a run waits for its end.
         self.unheld()
         checkout(self.root)
         inside, release = threading.Event(), threading.Event()

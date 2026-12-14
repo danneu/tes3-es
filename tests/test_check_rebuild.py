@@ -214,7 +214,7 @@ class RecordedRebuildTests(Chain):
         self.assertTrue((dump.parent / english.FOLDER).is_dir())
 
     def test_every_parent_step_runs_as_the_build_locks_holder(self) -> None:
-        # TOOL-XXXX: the run holds the build lock while its parent steps
+        # TOOL-0863: the run holds the build lock while its parent steps
         # run, so each runs as a step of the build, or its own `just build`
         # would take the lock again and its readers would ask records its
         # chain is still making: in a run that rebuilds, and in one that
