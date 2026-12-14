@@ -64,10 +64,12 @@ class DigestCheckTests(unittest.TestCase):
         self.assertEqual(result, {"missing": ["DEC-0003"], "unknown": ["DEC-0005"], "empty": []})
 
     def test_a_placeholder_token_fails_in_any_of_the_three_files(self) -> None:
+        # <!-- history-note -->
         # Regression (review of C21's tool fixes): a branch's `TOOL-XXXX`
         # heading and cite were neither an entry nor a cite, so the other
         # counts passed them. The heading template `NNNN` and a history
         # note's example are no placeholders.
+        # <!-- /history-note -->
         note = "<!-- history-note -->\n> `TOOL-XXXX` was a placeholder\n<!-- /history-note -->\n"
         docs = {"DECISIONS.md": "## DEC-NNNN. Title\nsee DEC-XXXX\n",
                 "TOOLING.md": note + "## TOOL-XXXX. New\n",

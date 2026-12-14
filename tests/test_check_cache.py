@@ -237,7 +237,7 @@ class CacheTests(CacheFixture):
         rows = {row['name']: row for row in receipt['checks']}
         self.assertEqual(rows['typecheck']['stored'], True)
         # Whichever ran first: a read of the file, there or not yet, races
-        # its writer (TOOL-XXXX).
+        # its writer (TOOL-0853).
         self.assertFalse(receipt['passed'])
         self.assertIn('spell read tmp/report.tsv, which typecheck writes', rows['spell']['error'])
         self.assertNotIn('stored', rows['spell'])

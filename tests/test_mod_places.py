@@ -650,7 +650,7 @@ class ByTopicTests(unittest.TestCase):
         return files, parts
 
     def test_topic_states_are_freed_without_the_collector(self) -> None:
-        """The runner turns the cyclic collector off (TOOL-0411), so a
+        """The runner turns the cyclic collector off (TOOL-0405), so a
         topic's states must be freed by reference counts alone once
         dropped, or every topic's would stay to the end."""
         files, parts = self.chain(3)

@@ -556,7 +556,7 @@ class RecordTests(ModLayer):
 
 
 class ReaderTests(ModLayer):
-    """TOOL-XXXX: every reader of a mod layer's built products asks its
+    """TOOL-0854: every reader of a mod layer's built products asks its
     record first (tools/mods/generate.py#current), so none reads a build
     older than its inputs; a build step reads unchecked."""
 
@@ -993,7 +993,7 @@ class EntryTests(Chain):
         self.assert_plugin_current()
 
     def test_a_parent_plugin_the_chain_rebuilds_to_the_same_size_is_vouched_for(self) -> None:
-        # TOOL-XXXX: the parent's build compares each built plugin with the
+        # TOOL-0762: the parent's build compares each built plugin with the
         # new one before it replaces it (tools/build/outputs.py#publish),
         # and reads it only when the sizes match. Regression: that read
         # left the plugin's record unverified ("the chain read out/core/...

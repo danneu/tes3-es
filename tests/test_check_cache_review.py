@@ -101,7 +101,7 @@ class ReviewFindingTests(CacheFixture):
             'add the wait in tools/checks/runner.py#after_of'])
 
     def test_an_unordered_read_of_a_written_file_fails_the_run_cached_or_not(self) -> None:
-        # TOOL-XXXX: a raced read only kept the check out of the cache, so
+        # TOOL-0853: a raced read only kept the check out of the cache, so
         # the run passed though its result hung on timing; and the cache's
         # gate (a known tree) hid it from a run that cannot use the cache.
         commands = {
@@ -126,7 +126,7 @@ class ReviewFindingTests(CacheFixture):
                     self.assertIn('which glyphs writes', again[1]['error'])
 
     def test_a_failed_open_of_a_file_an_unordered_job_writes_races(self) -> None:
-        # TOOL-YYYY: a probe that found no file hung on whether its writer
+        # TOOL-0856: a probe that found no file hung on whether its writer
         # ran first, as a read does; reused, its entry's probe still races.
         commands = {
             'typecheck': [sys.executable, '-c',
@@ -375,7 +375,7 @@ class SecondReviewTests(CacheFixture):
                        'except OSError:\n    pass\n')
 
     def test_an_input_missing_all_along_still_saves(self) -> None:
-        # TOOL-YYYY: an open of a missing file is a probe that saw none, so
+        # TOOL-0856: an open of a missing file is a probe that saw none, so
         # the file appearing later misses.
         self.assertEqual(self.row(self.run_checks(script=self.MISSING))['stored'], True)
         self.assertEqual(self.row(self.run_checks(script=self.MISSING))['cache'], 'hit')
@@ -400,7 +400,7 @@ class SecondReviewTests(CacheFixture):
         self.assertEqual(row['stored'], 'tmp/missing.txt changed after the check probed it')
 
     def test_the_check_recorder_keeps_a_failed_open_as_a_probe(self) -> None:
-        # TOOL-YYYY: the build recorder did; the check recorder kept a read
+        # TOOL-0856: the build recorder did; the check recorder kept a read
         # and guessed from the folder's time whether the file was there.
         folder = self.root / 'trace-unit'
         missing = self.root / 'tmp' / 'missing.txt'

@@ -220,8 +220,9 @@ class PrecommitRecipeTest(unittest.TestCase):
                                   cwd=root, env=env, capture_output=True, text=True)
 
     def test_a_failed_check_still_prints_the_list_and_fails_the_recipe(self) -> None:
-        # A TOOL-XXXX placeholder fails `cites` on purpose; the committer
-        # still needs the list (TOOL-0549).
+        # A <!-- history-note -->TOOL-XXXX<!-- /history-note --> placeholder
+        # fails `cites` on purpose; the committer still needs the list
+        # (TOOL-0549).
         result = self.run_recipe(checks=3, listed=0)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn('stub just check-quick', result.stdout)

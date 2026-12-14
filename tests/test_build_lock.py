@@ -1,4 +1,4 @@
-"""TOOL-XXXX: one build at a time writes a checkout's built files
+"""TOOL-0762: one build at a time writes a checkout's built files
 (tools/build/lock.py); a holder's own steps take no lock of their own."""
 from __future__ import annotations
 

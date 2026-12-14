@@ -921,12 +921,14 @@ and **Rule** (the log entry that holds the why).
 - Guards: every `DEC-`, `TOOL-`, `RUN-` and `DEV-` cite in a live file is
   one well-formed token naming a live entry, and a sub-item (`DEC-0390(4)`,
   `DEC-0390(4-6)`) names items its entry's Rule defines: an `(n)` that
-  opens the Rule, a line or a sentence.
+  opens the Rule, a line or a sentence. Of a test it reads only the
+  comments and docstrings, for dead and malformed tokens.
 - Report: none.
 - Fix: correct the token, reading the entry for the item meant;
   `python3 -m tools.edit.rename_cites` rewrites retired spellings.
-- Keep: text between `<!-- history-note -->` markers is exempt.
-- Rule: TOOL-0448.
+- Keep: text between `<!-- history-note -->` markers is exempt, in a
+  test's comments too.
+- Rule: TOOL-0448, TOOL-XXXX.
 
 ### `deviations`
 

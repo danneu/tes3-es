@@ -52,7 +52,7 @@ class SpellEnvTest(unittest.TestCase):
         self.assertEqual(self.calls[-1], ['just', 'spell', 'core'])
         self.assertEqual(self.probes(), 1)
         # The layer's own copy, replaced whole: no other layer's spell
-        # writes the file this one reads (TOOL-XXXX).
+        # writes the file this one reads (TOOL-0853).
         folder = self.tree.tmp('core')
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ['spell-shell.json'])
 

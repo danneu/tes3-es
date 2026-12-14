@@ -87,7 +87,7 @@ if __name__ == '__main__':
 
 
 class NoTraceHoldsTheCacheTest(unittest.TestCase):
-    """TOOL-XXXX: a mod layer's lint parses its source dump through this
+    """TOOL-0855: a mod layer's lint parses its source dump through this
     cache too, so a trace that held an entry read and then rewrote it on a
     cold run, and a sibling's lint read what it wrote."""
 

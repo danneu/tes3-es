@@ -227,6 +227,33 @@ class GateTreeTest(unittest.TestCase):
                           f'cites: {rel(self.tree.place("core", "terms"))}:1 dead DEC-0002',
                           'cites: tools/a.py:1 old TOOLING 9'])
 
+    def test_a_tests_prose_fails_on_a_dead_or_placeholder_cite(self) -> None:
+        """TOOL-XXXX: placeholders and dead cites in test comments outlived
+        the docs' renumbering, since the gate read no test. Fixtures, old
+        spellings and marked notes still pass."""
+        place = 'TOOL-' + 'X' * 4
+        self.put('tests/test_b.py',
+                 f'"""Module {place}."""\n'
+                 f'FIXTURE = "{place} DEC-0009 <!-- history-note -->"\n'
+                 'def test() -> None:\n'
+                 '    """Cites TOOL-0002 and DEC-0009."""\n'
+                 f'    x = f("{place}")  # STATUS A385, DECISIONS 9, {place}\n'
+                 f'    # <!-- history-note -->\n    # {place} on purpose\n'
+                 '    # <!-- /history-note -->\n'
+                 '    "a bare string RUN-385"\n')
+        self.assertEqual(cites.check(self.tree, self.files),
+                         [f'cites: tests/test_b.py:1 malformed {place}',
+                          'cites: tests/test_b.py:4 dead DEC-0009',
+                          f'cites: tests/test_b.py:5 malformed {place}',
+                          'cites: tests/test_b.py:9 malformed RUN-385'])
+
+    def test_prose_keeps_comments_and_statement_strings_on_their_lines(self) -> None:
+        source = ('"""One\ntwo."""\nx = "no"  # three\n'
+                  'class A:\n    """Four."""\n    y = ("no"\n         "no")\n')
+        self.assertEqual(cites.prose(source).split('\n'),
+                         [' """One', 'two."""', ' # three', '', ' """Four."""'])
+        self.assertEqual(cites.prose('x = (\n'), 'x = (\n')
+
     def test_each_record_note_keeps_its_own_line_number(self) -> None:
         text = '[{\n  "_note": "a"\n}, {\n\n  "text": "x",\n  "_note": "b"\n}]\n  "_x": 1\n'
         self.assertEqual(cites.notes(text), [(2, '  "_note": "a"'), (6, '  "_note": "b"'),

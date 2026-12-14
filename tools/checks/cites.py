@@ -22,8 +22,12 @@ Live files: the docs tools/checks/doc_paths.py#live_docs reads, the tracked
 code and recipes (tools/, .claude/, the justfile), each
 layer's term rows (but their `legacy_notes`, quotes of the frozen legacy
 ledger), keep and table files, and the `_`-keyed lines of its plugins
-(record notes). The tests are not live: their fixtures name old spellings
-on purpose. Text between the markers `<!-- history-note -->` and
+(record notes). Of the tests only the prose is read, their comments and
+docstrings (`prose`), and only for dead and malformed tokens, so a
+placeholder such as four X fails there as in the docs (TOOL-XXXX): their
+code and string literals are fixtures that name old, dead and placeholder
+spellings on purpose, and their comments still hold old spellings the
+rename never read. Text between the markers `<!-- history-note -->` and
 `<!-- /history-note -->` is exempt (markers, not line numbers, which move):
 the header note of plan/261022-1259/D2 names the old spellings on purpose.
 
@@ -34,9 +38,11 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, field, replace
+import io
 from pathlib import Path
 import re
 import sys
+import tokenize
 from typing import Literal
 
 from tools.checks import deviations
@@ -56,7 +62,8 @@ RULE = re.compile(r'^Rule:(.*?)(?=^(?:Why|Rejected):|\Z)', re.MULTILINE | re.DOT
 ITEM = re.compile(r'(?:^(?:- )?|(?<=[.:;!?]\s)|(?<=[.:;!?]["\')]\s))\((\d{1,2})\)',
                   re.MULTILINE)
 OLD_HEADING = re.compile(r'^## \d+\. ', re.MULTILINE)
-MARKED = re.compile(r'<!-- history-note -->.*?<!-- /history-note -->', re.DOTALL)
+HISTORY_OPEN = '<!-- history-note -->'
+MARKED = re.compile(re.escape(HISTORY_OPEN) + r'.*?<!-- /history-note -->', re.DOTALL)
 # What follows a token's prefix, up to the first space or prose mark, with
 # an optional parenthesized sub-item; checked whole, so a doubled hyphen or
 # a sub-item that is not a number (or a range of them) is malformed.
@@ -91,6 +98,12 @@ CODE_SUFFIXES: tuple[str, ...] = ('.py', '.sh', '.js', '.html', '.md', '')
 LEGACY_NOTES = re.compile(r'"legacy_notes": \[(?:\s*"(?:[^"\\]|\\.)*",?)*\s*\]')
 # A layer's data files outside its plugins whose notes may cite.
 DATA_SUFFIXES: tuple[str, ...] = ('.tsv', '.txt', '.toml')
+# The tests, whose prose alone is live, and the problems it is held to.
+TESTS = 'tests/'
+TEST_KINDS: frozenset[str] = frozenset({'dead', 'malformed'})
+# The tokens around a string that is a statement of its own.
+STATEMENT_START = frozenset({tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT})
+STATEMENT_END = frozenset({tokenize.NEWLINE, tokenize.ENDMARKER})
 
 
 @dataclass(frozen=True)
@@ -224,6 +237,30 @@ def problems_in(text: str, entries: Entries, *, digest: bool = False,
     return sorted(found)
 
 
+def prose(source: str) -> str:
+    """The comments and docstrings of `source`, a Python file, with each
+    line break between them kept, so a problem keeps its line number. A
+    docstring is read as any string that is a statement of its own, which
+    is the same test with no parse. A file that does not tokenize is read
+    whole, so nothing in it is skipped."""
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
+    except (SyntaxError, tokenize.TokenError):
+        return source
+    code = [t for t in tokens if t.type not in (tokenize.NL, tokenize.COMMENT)]
+    kept: set[int] = {id(t) for i, t in enumerate(code)
+                      if t.type == tokenize.STRING
+                      and (i == 0 or code[i - 1].type in STATEMENT_START)
+                      and i + 1 < len(code) and code[i + 1].type in STATEMENT_END}
+    parts: list[str] = []
+    row = 1
+    for token in tokens:
+        if token.type == tokenize.COMMENT or id(token) in kept:
+            parts.append('\n' * (token.start[0] - row) + ' ' + token.string)
+            row = token.end[0]
+    return ''.join(parts)
+
+
 NOTE_LINE = re.compile(r'^[ \t]*"_.*$', re.MULTILINE)
 
 
@@ -242,13 +279,15 @@ def notes(text: str) -> list[tuple[int, str]]:
 
 def live_files(layout: Tree, files: list[str]) -> dict[str, str]:
     """Each live file, repository-relative, with how it is read: 'doc',
-    'code', 'data' or 'notes' (a plugin file, of which only the record
-    notes count)."""
+    'code', 'data', 'notes' (a plugin file, of which only the record
+    notes count) or 'tests' (a test, of which only the prose counts)."""
     root = layout.root
     found: dict[str, str] = {doc: 'doc' for doc in live_docs(layout, files)}
     for f in files:
         if (f in CODE_FILES or f.startswith(CODE)) and Path(f).suffix in CODE_SUFFIXES:
             found.setdefault(f, 'code')
+        elif f.startswith(TESTS) and f.endswith('.py'):
+            found.setdefault(f, 'tests')
     for layer in layout.ordered():
         home = str(layer.home.relative_to(root)) + '/'
         plugins = str(layout.place(layer.id, 'plugins').relative_to(root)) + '/'
@@ -292,6 +331,16 @@ def check(layout: Tree, files: list[str]) -> list[str]:
         text = raw.decode('utf-8')
         if f in terms:
             text = LEGACY_NOTES.sub(lambda m: '\n' * m.group(0).count('\n'), text)
+        if how == 'tests':
+            # Parsing a test for its prose costs more than the rest of the
+            # check, so only a test whose whole text, with no note exempt,
+            # holds a problem token is parsed: its prose can hold no other.
+            if any(kind in TEST_KINDS for _, kind, _ in problems_in(
+                    text.replace(HISTORY_OPEN, ''), entries, bare_items=False)):
+                for number, kind, token in problems_in(prose(text), entries, bare_items=False):
+                    if kind in TEST_KINDS:
+                        problems.append(f'cites: {f}:{number} {kind} {token}')
+            continue
         if how == 'notes':
             for at, line in notes(text):
                 for _, kind, token in problems_in(line, entries):

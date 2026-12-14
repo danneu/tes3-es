@@ -3156,3 +3156,11 @@ Rule: an open for reading of a missing file is a probe that saw no file, in both
 Why: the check trace kept a failed open as a read, and the cache guessed from the folder's time whether the file had been there (`gone`), with an exception for byte code.
 
 Rejected: keeping the guess; counting folders a job made as writes (`mkdir` of one already there).
+
+## TOOL-XXXX. `cites` reads the tests' comments and docstrings (2026-12-14, extends TOOL-0448)
+
+Rule: `cites` reads each tracked test's prose, its comments and any string that is a statement of its own (`tools/checks/cites.py#prose`), and fails a dead or malformed token there, so a four-X placeholder too. Code, string literals and retired spellings in a test pass; a deliberate token sits in a history note.
+
+Why: test comments kept four-X placeholders and a cite of a deleted entry after the docs were numbered, since no gate read the tests. The check reads a test's prose only when its whole text holds a problem token: about 0.15 s on 1.7.
+
+Rejected: reading tests whole (their fixtures cite dead and old tokens on purpose); `digest` (it reads only the logs and the digest); failing old spellings in test comments (about 80, the rename's job).
