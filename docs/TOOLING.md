@@ -3157,7 +3157,7 @@ Why: the check trace kept a failed open as a read, and the cache guessed from th
 
 Rejected: keeping the guess; counting folders a job made as writes (`mkdir` of one already there).
 
-## TOOL-XXXX. `cites` reads the tests' comments and docstrings (2026-12-14, extends TOOL-0448)
+## TOOL-0857. `cites` reads the tests' comments and docstrings (2026-12-14, extends TOOL-0448)
 
 Rule: `cites` reads each tracked test's prose, its comments and any string that is a statement of its own (`tools/checks/cites.py#prose`), and fails a dead or malformed token there, so a four-X placeholder too. Code, string literals and retired spellings in a test pass; a deliberate token sits in a history note.
 

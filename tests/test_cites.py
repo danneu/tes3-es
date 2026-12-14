@@ -228,7 +228,7 @@ class GateTreeTest(unittest.TestCase):
                           'cites: tools/a.py:1 old TOOLING 9'])
 
     def test_a_tests_prose_fails_on_a_dead_or_placeholder_cite(self) -> None:
-        """TOOL-XXXX: placeholders and dead cites in test comments outlived
+        """TOOL-0857: placeholders and dead cites in test comments outlived
         the docs' renumbering, since the gate read no test. Fixtures, old
         spellings and marked notes still pass."""
         place = 'TOOL-' + 'X' * 4

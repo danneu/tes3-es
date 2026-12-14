@@ -24,7 +24,7 @@ layer's term rows (but their `legacy_notes`, quotes of the frozen legacy
 ledger), keep and table files, and the `_`-keyed lines of its plugins
 (record notes). Of the tests only the prose is read, their comments and
 docstrings (`prose`), and only for dead and malformed tokens, so a
-placeholder such as four X fails there as in the docs (TOOL-XXXX): their
+placeholder such as four X fails there as in the docs (TOOL-0857): their
 code and string literals are fixtures that name old, dead and placeholder
 spellings on purpose, and their comments still hold old spellings the
 rename never read. Text between the markers `<!-- history-note -->` and

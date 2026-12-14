@@ -928,7 +928,7 @@ and **Rule** (the log entry that holds the why).
   `python3 -m tools.edit.rename_cites` rewrites retired spellings.
 - Keep: text between `<!-- history-note -->` markers is exempt, in a
   test's comments too.
-- Rule: TOOL-0448, TOOL-XXXX.
+- Rule: TOOL-0448, TOOL-0857.
 
 ### `deviations`
 
