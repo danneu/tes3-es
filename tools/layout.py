@@ -43,172 +43,227 @@ OWN = 'own'
 INHERITED = 'inherited'
 
 
+# How tools/edit/changed.py reads a part whose text the player sees
+# (`Shown`), each form a reader there (tools/edit/changed.py#FORMS): JSON
+# records, a cell-names or names table, l10n YAML keys, a table's rows
+# (comments left out), or a plain file's lines.
+RECORDS = 'records'
+CELLS = 'cells'
+NAMES = 'names'
+YAML = 'yaml'
+ROWS = 'rows'
+LINES = 'lines'
+
+
+@dataclass(frozen=True)
+class Shown:
+    """A part whose text reaches the player, which `just changed` lists in
+    its `form`."""
+    form: str
+
+
+@dataclass(frozen=True)
+class Unlisted:
+    """A part `just changed` does not list, and why: the player never sees
+    its text, or another part lists it."""
+    why: str
+
+
+# The reasons several parts share.
+KEEP = Unlisted('findings a check accepts, or data it reads; nothing ships it')
+VOICE = Unlisted('an input of voice synthesis; the shipped clips are `audio`, not text')
+TOOL_INPUT = Unlisted('the input of a tool that writes the records, which list the result')
+
+
 @dataclass(frozen=True)
 class Part:
-    """Where one part of a layer lives, relative to the layer's home."""
+    """Where one part of a layer lives, relative to the layer's home, and
+    whether the player sees its text. Every part must say (`shown`), so a new
+    part cannot slip past `just changed` (tools/edit/changed.py)."""
     path: str
     scope: str = OWN
+    shown: Shown | Unlisted = field(kw_only=True)
 
 
 # The per-layer convention: every part a layer can have.
 PARTS: dict[str, Part] = {
-    'plugins': Part('plugins'),
-    'ini': Part('ini'),
-    'ini-source': Part('ini/Morrowind.json'),
-    'assets': Part('assets'),
-    'ini-built': Part('assets/Morrowind.ini'),
-    'audio': Part('assets/Sound/Vo'),
-    'l10n': Part('assets/l10n'),
+    'plugins': Part('plugins', shown=Shown(RECORDS)),
+    'ini': Part('ini', shown=Shown(RECORDS)),
+    'ini-source': Part('ini/Morrowind.json',
+                       shown=Unlisted('the file of `ini` the build reads, which `ini` lists')),
+    'assets': Part('assets', shown=Unlisted('the folder of the asset parts; its own files are '
+                                            'built art and fonts, whose text `bookart` and '
+                                            '`buttons` list')),
+    'ini-built': Part('assets/Morrowind.ini',
+                      shown=Unlisted('built from `ini-source`, which `ini` lists')),
+    'audio': Part('assets/Sound/Vo', shown=Unlisted('recorded clips, not text')),
+    'l10n': Part('assets/l10n', shown=Shown(YAML)),
     # A set head's OpenMW Lua scripts, its in-game warning (tools/mods/guard.py).
-    'scripts': Part('assets/scripts'),
+    'scripts': Part('assets/scripts', shown=Shown(LINES)),
     # The default font's MyGUI resource; its stem is the Fonts_Font_0 value,
     # and the .ttf and the licence sit beside it (tools/build/font.py).
-    'font': Part('assets/Fonts/TES3ES_Cards.omwfont'),
-    'terms': Part('terms/collection.json'),
-    'term-ledger': Part('terms/legacy'),
-    'migration-report': Part('terms/legacy/migration-report.json'),
-    'topics': Part('topics.tsv'),
-    'links': Part('links.tsv'),
+    'font': Part('assets/Fonts/TES3ES_Cards.omwfont', shown=Unlisted('glyph shapes, not text')),
+    'terms': Part('terms/collection.json',
+                  shown=Unlisted('the glossary the tools read; its words ship in the records')),
+    'term-ledger': Part('terms/legacy', shown=Unlisted('the frozen old glossary')),
+    'migration-report': Part('terms/legacy/migration-report.json',
+                             shown=Unlisted('a report on the old glossary')),
+    'topics': Part('topics.tsv', shown=Shown(ROWS)),
+    'links': Part('links.tsv',
+                  shown=Unlisted('the links a check holds the lines to; the markers are in '
+                                  'the records')),
     # The characters that own the voices (tools/voice/characters.py) and
     # the respellings, read along the ancestry, the nearer layer winning: a
     # mod layer speaks with core's characters (plan/261103-1304/D5).
-    'characters': Part('voice/characters.json', INHERITED),
-    'voice-provenance': Part('voice/provenance.json'),
-    'voice-progress': Part('voice/progress.svg'),
+    'characters': Part('voice/characters.json', INHERITED, shown=VOICE),
+    'voice-provenance': Part('voice/provenance.json', shown=VOICE),
+    'voice-progress': Part('voice/progress.svg', shown=Unlisted('a chart of the voice work')),
     # Per-line tone and direction overrides (tools/voice/tones.py).
-    'voice-tones': Part('voice/tones.tsv'),
+    'voice-tones': Part('voice/tones.tsv', shown=VOICE),
     # Invented names respelled for synthesis (tools/voice/pronounce.py).
-    'voice-pronunciations': Part('voice/pronunciations.tsv', INHERITED),
+    'voice-pronunciations': Part('voice/pronunciations.tsv', INHERITED, shown=VOICE),
     # The English and Spanish of clips no record or Say line plays
     # (tools/voice/unscripted.py, TOOL-0598).
-    'voice-unscripted': Part('voice/unscripted.tsv'),
+    'voice-unscripted': Part('voice/unscripted.tsv', shown=VOICE),
     # The Says whose clip speaks the MessageBox before them, read along the
     # ancestry: a mod's copy of the script plays the same clip
     # (tools/voice/box_says.py).
-    'voice-box-says': Part('voice/box-says.tsv', INHERITED),
+    'voice-box-says': Part('voice/box-says.tsv', INHERITED, shown=VOICE),
     # The spoken videos' lines, mix settings and promoted clips, from
     # which the build makes the Spanish videos
     # (tools/video/table.py, plan/261107-1250/D1).
-    'video': Part('video'),
-    'leeme': Part('dist/LEEME.txt'),
+    'video': Part('video',
+                  shown=Unlisted('the spoken videos\' lines and mix, from which the build makes '
+                                  'video, not text')),
+    'leeme': Part('dist/LEEME.txt', shown=Shown(LINES)),
     # The bundle's player notes (tools/build/release.py#assemble_bundle).
-    'leeme-bundle': Part('dist/LEEME-completo.txt'),
+    'leeme-bundle': Part('dist/LEEME-completo.txt', shown=Shown(LINES)),
     # The Nexus Mods page: its text, header and screenshots, and the
     # scripts that make them.
-    'nexus': Part('nexus'),
-    'coverage-keep': Part('keep/coverage-keep.tsv'),
-    'dupes-keep': Part('keep/dupes-keep.tsv'),
-    'link-keep': Part('keep/link-keep.tsv'),
-    'esm-drift-keep': Part('keep/esm-drift-keep.tsv'),
-    'twins-keep': Part('keep/twins-keep.tsv'),
-    'typography-keep': Part('keep/typography-keep.tsv'),
+    'nexus': Part('nexus', shown=Unlisted('the mod\'s page on Nexus Mods, not the game')),
+    'coverage-keep': Part('keep/coverage-keep.tsv', shown=KEEP),
+    'dupes-keep': Part('keep/dupes-keep.tsv', shown=KEEP),
+    'link-keep': Part('keep/link-keep.tsv', shown=KEEP),
+    'esm-drift-keep': Part('keep/esm-drift-keep.tsv', shown=KEEP),
+    'twins-keep': Part('keep/twins-keep.tsv', shown=KEEP),
+    'typography-keep': Part('keep/typography-keep.tsv', shown=KEEP),
     # Spoken lines whose masculine words are not about their speaker
     # (tools/checks/speaker_sex.py).
-    'speaker-sex-keep': Part('keep/speaker-sex-keep.tsv'),
+    'speaker-sex-keep': Part('keep/speaker-sex-keep.tsv', shown=KEEP),
     # Titles before a name whose sex is no fault (tools/checks/named_sex.py).
-    'named-sex-keep': Part('keep/named-sex-keep.tsv'),
+    'named-sex-keep': Part('keep/named-sex-keep.tsv', shown=KEEP),
     # Names in prose that rightly differ from their record's, or another
     # sense of the name (tools/terms/name_mentions.py).
-    'name-mentions-keep': Part('keep/name-mentions-keep.tsv'),
+    'name-mentions-keep': Part('keep/name-mentions-keep.tsv', shown=KEEP),
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
-    'voice-text-keep': Part('keep/voice-text-keep.tsv'),
+    'voice-text-keep': Part('keep/voice-text-keep.tsv', shown=KEEP),
     # Lines whose audience differs between shipped builds on one text, each
     # judged to read right to every player who hears it
     # (tools/checks/audience.py).
-    'audience-keep': Part('keep/audience-keep.tsv'),
+    'audience-keep': Part('keep/audience-keep.tsv', shown=KEEP),
     # Cell name parts that show another Spanish part than the rest of the
     # chain's, each a difference in kind (tools/tree/cell_parts.py, DEC-0631).
-    'cell-parts-keep': Part('keep/cell-parts-keep.tsv'),
+    'cell-parts-keep': Part('keep/cell-parts-keep.tsv', shown=KEEP),
     # A mod layer's own cells that keep their English name, each with why
     # (tools/mods/cells.py#kept_problems).
-    'cell-names-kept': Part('keep/cell-names-kept.tsv'),
+    'cell-names-kept': Part('keep/cell-names-kept.tsv', shown=KEEP),
     # A mod layer's scripts that name a holding cell yet move no player
     # there, each pinned with why (tools/mods/cells.py#hold_problems).
-    'hold-keep': Part('keep/hold-keep.tsv'),
-    'ratchet': Part('keep/ratchet.tsv'),
-    'links-baseline': Part('keep/links-baseline.tsv'),
-    'variety-keep': Part('keep/variety-keep.txt'),
-    'spell-nofix': Part('keep/spell-nofix.txt'),
-    'spell-skip': Part('keep/spell-skip.txt'),
-    'spell-allow': Part('keep/spell-allow.txt', INHERITED),
-    'variety-lexicon': Part('keep/variety-lexicon.tsv', INHERITED),
-    'twins-sex-words': Part('keep/twins-sex-words.tsv', INHERITED),
-    'proper-nouns': Part('tables/proper-nouns.tsv', INHERITED),
-    'case-exceptions': Part('tables/case-exceptions.tsv'),
-    'prose-plan': Part('tables/prose-plan.tsv'),
-    'book-sections': Part('tables/book-sections.tsv'),
-    'font-coverage': Part('tables/font-coverage.txt'),
-    'font-widths': Part('tables/font-widths.txt'),
+    'hold-keep': Part('keep/hold-keep.tsv', shown=KEEP),
+    'ratchet': Part('keep/ratchet.tsv', shown=KEEP),
+    'links-baseline': Part('keep/links-baseline.tsv', shown=KEEP),
+    'variety-keep': Part('keep/variety-keep.txt', shown=KEEP),
+    'spell-nofix': Part('keep/spell-nofix.txt', shown=KEEP),
+    'spell-skip': Part('keep/spell-skip.txt', shown=KEEP),
+    'spell-allow': Part('keep/spell-allow.txt', INHERITED, shown=KEEP),
+    'variety-lexicon': Part('keep/variety-lexicon.tsv', INHERITED, shown=KEEP),
+    'twins-sex-words': Part('keep/twins-sex-words.tsv', INHERITED, shown=KEEP),
+    'proper-nouns': Part('tables/proper-nouns.tsv', INHERITED, shown=TOOL_INPUT),
+    'case-exceptions': Part('tables/case-exceptions.tsv', shown=TOOL_INPUT),
+    'prose-plan': Part('tables/prose-plan.tsv', shown=TOOL_INPUT),
+    'book-sections': Part('tables/book-sections.tsv', shown=TOOL_INPUT),
+    'font-coverage': Part('tables/font-coverage.txt',
+                          shown=Unlisted('glyph data the font tools write and the checks read')),
+    'font-widths': Part('tables/font-widths.txt',
+                        shown=Unlisted('glyph data the font tools write and the checks read')),
     # The book and journal buttons tools/build/buttons.py draws.
-    'buttons': Part('tables/buttons.tsv'),
+    'buttons': Part('tables/buttons.tsv', shown=Shown(ROWS)),
     # The scroll maps tools/build/bookart.py redraws.
-    'bookart': Part('tables/bookart.tsv'),
+    'bookart': Part('tables/bookart.tsv', shown=Shown(ROWS)),
     # The shown form of each explicit `@form#` link and its topic, built into
     # each plugin's .top (tools/links/phrase_forms.py, DEC-0388(2)).
-    'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED),
+    'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED, shown=Shown(ROWS)),
     # The name the player sees for each cell whose name it changes, by the
     # cell's English name, from which the build writes each of core's
     # plugins' .cel (tools/tree/cell_names.py, tools/tree/cel_files.py,
     # plan/261112-1733/D1).
-    'cell-names': Part('tables/cell-names.tsv', INHERITED),
+    'cell-names': Part('tables/cell-names.tsv', INHERITED, shown=Shown(CELLS)),
     # The lines split by player sex and the hashes their halves were
     # accepted with (tools/checks/player_sex.py, DEC-0388(1), (5)).
-    'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),
+    'player-sex-pairs': Part('tables/player-sex-pairs.tsv',
+                             shown=Unlisted('the hashes each split line was accepted with; its '
+                                             'halves are in the records')),
     # One verdict per spoken line a player-sex sweep judged
     # (tools/checks/player_sex_review.py).
-    'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
+    'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv',
+                                shown=Unlisted('a sweep\'s verdicts, which a check reads')),
     # The errata log: each row one field of a vanilla record
     # the game's own data shows is wrong (DEC-0431). A layer that has
     # it gets the generated errata (tools/build/errata.py).
-    'errata': Part('tables/errata.tsv'),
+    'errata': Part('tables/errata.tsv',
+                   shown=Unlisted('fixes to fields that are not text (DEC-0431)')),
     # The records of the errata log the owner lets yield when their base
     # lacks the filter slots their fix adds (tools/build/errata.py#judge).
-    'errata-keep': Part('keep/errata-keep.tsv'),
+    'errata-keep': Part('keep/errata-keep.tsv', shown=KEEP),
     # Every clean release: layer, version and the content hash of its
     # assembled folder, kept by the root layer for the whole tree
     # (tools/build/release.py).
-    'releases': Part('tables/releases.tsv'),
+    'releases': Part('tables/releases.tsv', shown=Unlisted('the record of each release')),
     # What a voiced line's recording says where its record says otherwise:
     # the English the line translates (tools/tree/said.py, DEC-0538).
-    'said': Part('tables/said.tsv', INHERITED),
+    'said': Part('tables/said.tsv', INHERITED,
+                 shown=Unlisted('the English a voiced line translates, which the checks read')),
     # A mod layer's rewrites of voiced lines its parent does not follow,
     # each with why (tools/tree/said.py#keep_rows).
-    'said-keep': Part('keep/said-keep.tsv'),
+    'said-keep': Part('keep/said-keep.tsv', shown=KEEP),
     # Our verdict on each Patch for Purists lead, so a new PfP version shows
     # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
-    'pfp-leads': Part('tables/pfp-leads.tsv'),
+    'pfp-leads': Part('tables/pfp-leads.tsv',
+                      shown=Unlisted('our verdicts on Patch for Purists leads')),
     # A mod layer's pin of its English source: file, page, version, sha256,
     # size and one fingerprint per record (tools/mods/source.py).
-    'mod-source': Part('mod/source.toml'),
+    'mod-source': Part('mod/source.toml', shown=Unlisted('the pin of a mod\'s English source')),
     # A mod layer's format-only strings an Opus review cleared to take core's
     # Spanish (tools/mods/store.py#reviewed). A mod layer's own Spanish is
     # its `plugins` part, sparse records (tools/mods/store.py).
-    'format-reviewed': Part('keep/format-reviewed.tsv'),
+    'format-reviewed': Part('keep/format-reviewed.tsv', shown=KEEP),
     # Records two mod layers both emit, which the later one accepts
     # (tools/checks/layer_clash.py).
-    'clash-keep': Part('keep/clash-keep.tsv'),
+    'clash-keep': Part('keep/clash-keep.tsv', shown=KEEP),
     # Where the layer's shipped plugin behaves or reads differently from
     # its source beyond the translation, one `DEV-<TAG>-N` entry each
     # (tools/checks/deviations.py); `Layer.deviations` is the tag.
-    'deviations': Part('DEVIATIONS.md'),
+    'deviations': Part('DEVIATIONS.md',
+                       shown=Unlisted('the doc of each deviation; `overrides` and the records '
+                                       'carry them')),
     # A mod layer's declared changes to the mod's logic, each naming its
     # DEV entry (tools/mods/overrides.py).
-    'overrides': Part('overrides.tsv'),
+    'overrides': Part('overrides.tsv', shown=Unlisted('changes to a mod\'s logic, not its text')),
     # A mod layer's destination for each use of a topic its parent renames
     # per master, with the English evidence (tools/mods/split_topics.py).
-    'split-topics': Part('tables/split-topics.tsv'),
+    'split-topics': Part('tables/split-topics.tsv', shown=Shown(ROWS)),
     # A mod layer's Spanish for an object name, once per English name and
     # kind (tools/mods/names.py).
-    'names': Part('tables/names.tsv'),
+    'names': Part('tables/names.tsv', shown=Shown(NAMES)),
     # A mod layer's script lines that name a record its `names` table keeps
     # English as unseen, each pinned with why no value reaches it
     # (tools/mods/names.py#script_problems).
-    'unseen-keep': Part('keep/unseen-keep.tsv'),
+    'unseen-keep': Part('keep/unseen-keep.tsv', shown=KEEP),
     # A mod layer's different English names that share one Spanish name on
     # purpose, each row pinned to the names it judged
     # (tools/terms/glossary.py#shared_spanish).
-    'shared-names-keep': Part('keep/shared-names-keep.tsv'),
+    'shared-names-keep': Part('keep/shared-names-keep.tsv', shown=KEEP),
 }
 # The folder of a layer's keep files: findings a check accepts, each row
 # with its reason (tools/tree/reasons.py#KEEPS).
@@ -660,7 +715,7 @@ class Tree:
 
     def chain(self, name: str | None, part: str) -> list[Path]:
         """An inherited part along the ancestry, parents first; none at all is an error."""
-        if PARTS.get(part, Part('')).scope != INHERITED:
+        if part not in PARTS or PARTS[part].scope != INHERITED:
             raise LayoutError(f'{part!r} is not an inherited part')
         found = [self.place(layer.id, part) for layer in self.ancestry(name)
                  if self.has(layer.id, part)]

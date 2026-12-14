@@ -13,6 +13,7 @@ from unittest import mock
 
 from fixture_layers import Declared, build, write
 
+from tools import layout
 from tools.edit import changed
 from tools.repo import ROOT
 
@@ -167,6 +168,53 @@ class GitTest(unittest.TestCase):
              '  - Pilar de soporte', '  + Puntal'],
             ['tamriel-rebuilt/names Weapon Axe name', '  + Hacha']])
 
+    def commit_then_edit(self, tree: Any, part: str, before: str, after: str,
+                         layer: str = 'core') -> list[list[str]]:
+        table = tree.place(layer, part)
+        write(table, before)
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', part)
+        write(table, after)
+        return [c.lines() for c in changed.table_changes(self.root, 'HEAD', tree)]
+
+    def test_an_l10n_value_edit_is_listed_by_file_and_key(self) -> None:
+        tree = build(self.root, Declared('core', masters=['M']))
+        catalog = tree.place('core', 'l10n') / 'Interface' / 'es.yaml'
+        write(catalog, 'Yes: "Sí"\nNo: "No"\n')
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'l10n')
+        write(catalog, 'Yes: "Vale"\nNo: "No"\nCancel: "Cancelar"\n')
+        found = changed.table_changes(self.root, 'HEAD', tree)
+        self.assertEqual([c.lines() for c in found], [
+            ['core/l10n Interface/es.yaml Cancel', '  + Cancelar'],
+            ['core/l10n Interface/es.yaml Yes', '  - Sí', '  + Vale']])
+
+    def test_a_table_row_edit_shows_the_row_and_skips_comments(self) -> None:
+        tree = build(self.root, Declared('core', masters=['M']))
+        self.assertEqual(
+            self.commit_then_edit(tree, 'phrase-forms',
+                                  '# head\nforastera\tforastero\tnote\n',
+                                  '# new head\n\nforastera\tforastero\tnota\nb\tc\td\n'),
+            [['core/phrase-forms line 3', '  - forastera\tforastero\tnote',
+              '  + forastera\tforastero\tnota'],
+             ['core/phrase-forms line 4', '  + b\tc\td']])
+
+    def test_a_script_line_edit_shows_its_file_and_line(self) -> None:
+        tree = build(self.root, Declared('core', masters=['M']))
+        script = tree.place('core', 'scripts') / 'tes3es' / 'guard.lua'
+        write(script, '-- a\nlocal m = "Hola"\nreturn m\n')
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'script')
+        write(script, '-- a\nreturn m\n')
+        self.assertEqual([c.lines() for c in changed.table_changes(self.root, 'HEAD', tree)],
+                         [['core/scripts tes3es/guard.lua line 2', '  - local m = "Hola"']])
+
+    def test_a_catalog_that_is_no_mapping_stops_the_run(self) -> None:
+        with self.assertRaisesRegex(changed.Unreadable, 'not a mapping'):
+            changed.yaml_values(b'- a\n- b\n', 'x/es.yaml')
+        with self.assertRaisesRegex(changed.Unreadable, 'not UTF-8'):
+            changed.numbered(bytes([255]), 'x.tsv', rows=True)
+
     def test_a_names_table_it_cannot_read_stops_the_run(self) -> None:
         tree = build(self.root, Declared('core', masters=['M']),
                      Declared('tamriel-rebuilt', parent='core', mod='TR_Mainland.esm'))
@@ -192,6 +240,40 @@ class GitTest(unittest.TestCase):
             changed.records(b'{"type": "Book"}', STORE)
         with self.assertRaisesRegex(changed.Unreadable, STORE):
             changed.records(b'[{"type": ', STORE)
+
+
+class PartsTest(unittest.TestCase):
+    """Every part of tools/layout.py#PARTS says whether the player sees its
+    text, and each shown part has a reader here, so none is missed."""
+
+    def test_every_part_says_whether_the_player_sees_it(self) -> None:
+        for name, part in layout.PARTS.items():
+            with self.subTest(part=name):
+                self.assertIsInstance(part.shown, (layout.Shown, layout.Unlisted))
+                if isinstance(part.shown, layout.Unlisted):
+                    self.assertTrue(part.shown.why.strip(), 'an unlisted part says why')
+        self.assertEqual(changed.unread(), [])
+
+    def test_a_part_with_no_declaration_is_refused(self) -> None:
+        with self.assertRaises(TypeError):
+            layout.Part('tables/new.tsv')  # type: ignore[call-arg]
+
+    def test_a_shown_part_in_a_form_with_no_reader_stops_the_run(self) -> None:
+        parts = dict(layout.PARTS, new=layout.Part('tables/new.tsv',
+                                                   shown=layout.Shown('pictures')))
+        with mock.patch.object(changed, 'PARTS', parts), \
+                mock.patch('sys.stderr') as err:
+            self.assertEqual(changed.main([]), 2)
+        self.assertIn('new', ''.join(str(c.args[0]) for c in err.write.call_args_list))
+
+    def test_no_shown_part_lies_inside_another(self) -> None:
+        # One file read by two readers would list its changes twice.
+        places = {name: part.path for name, part in layout.PARTS.items()
+                  if isinstance(part.shown, layout.Shown)}
+        for name, path in places.items():
+            for other, inner in places.items():
+                if other != name:
+                    self.assertFalse(inner.startswith(path + '/'), f'{other} is in {name}')
 
 
 @unittest.skipUnless(shutil.which('just'), 'just runs the precommit recipe')

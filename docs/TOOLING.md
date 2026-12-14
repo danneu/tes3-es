@@ -3164,3 +3164,11 @@ Rule: `cites` reads each tracked test's prose, its comments and any string that 
 Why: test comments kept four-X placeholders and a cite of a deleted entry after the docs were numbered, since no gate read the tests. The check reads a test's prose only when its whole text holds a problem token: about 0.15 s on 1.7.
 
 Rejected: reading tests whole (their fixtures cite dead and old tokens on purpose); `digest` (it reads only the logs and the digest); failing old spellings in test comments (about 80, the rename's job).
+
+## TOOL-XXXX. Each part says whether the player sees it, and `just changed` lists every shown one (2026-12-14, extends TOOL-0549)
+
+Rule: every part in `tools/layout.py#PARTS` declares `shown`: `Shown(form)`, or `Unlisted(why)` when the player never sees its text or another part lists it. A part without one fails at import. `tools/edit/changed.py` lists every shown part through its `FORMS` reader: an l10n key's value, a table row that is no comment, a script or player note line. It stops (exit 2) on a form with no reader.
+
+Why: `changed.py` picked its parts by hand, so l10n, phrase-forms, bookart, buttons, split-topics, topics, scripts and the player notes changed unseen, and precommit confirmed a clean scope.
+
+Rejected: a hand list in `changed.py` with a test against PARTS (two lists for one fact); a plain file diff for every part (no keys for an l10n value).

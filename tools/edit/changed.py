@@ -2,18 +2,22 @@
 
 Usage: python3 -m tools.edit.changed [<ref>]     (`just changed [ref]`)
 
-Reads each JSON file under a layer's `plugins` part (a translation layer's
-plugins, a mod layer's store, tools/mods/store.py) or its ini source
-(tools/build/ini_text.py) that differs from `ref`
-(default HEAD), staged or not, untracked files included, and prints each
-text a player can see that changed: the record, the old text and the new.
-A player sees a record's text fields (tools/tree/align.py#texts), a
-Topic's id, the literals of a script
-(tools/tree/literals.py#script_literals), a store's own literals, a
-cell's shown name, which each layer's cell-names table holds, not its Cell
-record (plan/261112-1915/D8), and a mod layer's object names, which its
-names table holds, not its store (`tables`). A file of these it cannot read
-stops the run rather than drop its texts from the list.
+Reads each file of a part whose text the player sees that differs from
+`ref` (default HEAD), staged or not, untracked files included, and prints
+each text that changed: where it is, the old text and the new. Each part of
+tools/layout.py#PARTS says whether the player sees it (`Shown`, in a form
+`FORMS` reads) or why not (`Unlisted`), so a new part cannot be missed.
+
+The records (a translation layer's plugins, a mod layer's store,
+tools/mods/store.py, and the ini source, tools/build/ini_text.py) show a
+record's text fields (tools/tree/align.py#texts), a Topic's id, the
+literals of a script (tools/tree/literals.py#script_literals) and a store's
+own literals. A cell's shown name is its layer's cell-names row, not its
+Cell record (plan/261112-1915/D8), and a mod layer's object names are its
+names rows, not its store. An l10n file shows each key's value; a table,
+each row that is no comment; a script or player note, each line. A file of
+these it cannot read stops the run rather than drop its texts from the
+list.
 
 Texts are compared per plugin directory (a mod layer's store is one), so a
 record that only moves between the files of one plugin is no change. An
@@ -24,8 +28,12 @@ Output, one block per changed text, then a summary:
       - <old text>        (absent for a new text)
       + <new text>        (absent for a removed one)
     changed: N texts in M records against <ref>
-A long text shows only the words around its changes. Exit 0, or 2 when
-git cannot read the ref or a file is `Unreadable`.
+A table's name is `<layer>/<part> <Type> <English> name`, an l10n key's
+`<layer>/l10n <file> <key>`, and a row's or line's `<layer>/<part> [<file>]
+line <n>`, n counting in the new file, or the old for a removed line; a
+file of these counts as one record. A long text shows only the words
+around its changes. Exit 0, or 2 when git cannot read the ref, a file is
+`Unreadable` or a shown part has no reader (`unread`).
 """
 from __future__ import annotations
 
@@ -39,7 +47,7 @@ import subprocess
 import sys
 from typing import Any
 
-from tools.layout import Tree, tree
+from tools.layout import CELLS, LINES, NAMES, PARTS, RECORDS, ROWS, YAML, Shown, Tree, tree
 from tools.repo import ROOT
 from tools.tree import align, cell_table
 from tools.tree.literals import script_literals
@@ -53,15 +61,27 @@ AROUND = 6      # words of context on each side of a change
 CODE = {'Script': 'text', 'DialogueInfo': 'script_text'}
 
 
+def shown(form: str) -> list[str]:
+    """The parts whose text the player sees in this form, in PARTS order."""
+    return [name for name, part in PARTS.items()
+            if isinstance(part.shown, Shown) and part.shown.form == form]
+
+
 def homes(layout: Tree) -> list[tuple[str, str]]:
     """(directory relative to the root, label) of each place that holds
-    records: a translation layer's plugin as `<layer>/<plugin>`, a mod
-    layer's store as `<layer>`, a layer's ini source as `<layer>/ini`."""
+    records (`RECORDS`): a translation layer's plugin as
+    `<layer>/<plugin>`, a mod layer's store as `<layer>`, any other part as
+    `<layer>/<part>`, such as the ini source as `<layer>/ini`."""
     out: list[tuple[str, str]] = []
     for layer in layout.ordered():
-        found = ([(layout.place(layer.id, 'plugins'), layer.id)] if layer.mod is not None
-                 else [(d, f'{layer.id}/{d.name}') for d in layout.plugin_dirs(layer.id)])
-        found.append((layout.place(layer.id, 'ini'), f'{layer.id}/ini'))
+        found: list[tuple[Path, str]] = []
+        for part in shown(RECORDS):
+            if part != 'plugins':
+                found.append((layout.place(layer.id, part), f'{layer.id}/{part}'))
+            elif layer.mod is not None:
+                found.append((layout.place(layer.id, part), layer.id))
+            else:
+                found += [(d, f'{layer.id}/{d.name}') for d in layout.plugin_dirs(layer.id)]
         out += [(path.relative_to(layout.root).as_posix(), label) for path, label in found]
     return out
 
@@ -172,14 +192,18 @@ def git(root: Path, *args: str, data: bytes | None = None) -> bytes:
     return found.stdout
 
 
-def changed_paths(root: Path, ref: str, places: list[tuple[str, str]]) -> list[str]:
-    """The JSON files of these places (`homes`) that differ from `ref`,
-    deleted and untracked ones included."""
-    spec = [home for home, _label in places]
+def changed_files(root: Path, ref: str, spec: list[str]) -> list[str]:
+    """The files under these paths that differ from `ref`, deleted and
+    untracked ones included."""
     tracked = git(root, 'diff', '--name-only', '-z', ref, '--', *spec)
     untracked = git(root, 'ls-files', '--others', '--exclude-standard', '-z', '--', *spec)
-    names = {n for n in (tracked + untracked).decode('utf-8').split('\0') if n}
-    return sorted(n for n in names if n.endswith('.json'))
+    return sorted({n for n in (tracked + untracked).decode('utf-8').split('\0') if n})
+
+
+def changed_paths(root: Path, ref: str, places: list[tuple[str, str]]) -> list[str]:
+    """The JSON files of these places (`homes`) that differ from `ref`."""
+    return [n for n in changed_files(root, ref, [home for home, _label in places])
+            if n.endswith('.json')]
 
 
 def at_ref(root: Path, ref: str, paths: list[str]) -> dict[str, bytes]:
@@ -244,21 +268,112 @@ def row_changes(label: str, old: dict[RowKey, str], new: dict[RowKey, str]) -> l
             for key in sorted(old.keys() | new.keys()) if old.get(key) != new.get(key)]
 
 
-def tables(layout: Tree) -> list[tuple[str, str, str, Reader]]:
-    """(label, path relative to the root, layer, reader) of each table that
-    holds names a player sees in place of its records: every layer's cell
-    names, since a Cell record goes back to English at research/2 roadmap
-    C1 (plan/261112-1915/D8), and a mod layer's object names, which its
-    store does not hold (tools/mods/names.py)."""
-    out: list[tuple[str, str, str, Reader]] = []
-    for layer in layout.ordered():
-        found: list[tuple[str, Reader]] = [(cell_table.PART, cell_rows)]
-        if layer.mod is not None:
-            found.append(('names', name_rows))
-        out += [(f'{layer.id}/{part}',
-                 layout.place(layer.id, part).relative_to(layout.root).as_posix(),
-                 layer.id, reader) for part, reader in found]
+def text_of(data: bytes, path: str) -> str:
+    try:
+        return data.decode('utf-8')
+    except UnicodeDecodeError as error:
+        raise Unreadable(f'{path}: not UTF-8 ({error.reason} at byte {error.start})') from error
+
+
+def yaml_values(data: bytes, path: str) -> dict[str, str]:
+    """Key -> value of an l10n YAML file, read as OpenMW reads it, every
+    value a string (tools/checks/l10n_check.py#load_yaml). Anything but a
+    mapping is `Unreadable`."""
+    import yaml
+    try:
+        found = yaml.load(text_of(data, path), Loader=yaml.BaseLoader)
+    except yaml.YAMLError as error:
+        raise Unreadable(f'{path}: {error}') from error
+    if found is None:
+        return {}
+    if not isinstance(found, dict):
+        raise Unreadable(f'{path}: not a mapping of keys to texts')
+    return {str(key): value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            for key, value in found.items()}
+
+
+def numbered(data: bytes, path: str, rows: bool) -> list[tuple[int, str]]:
+    """(line number, line) of a file; with `rows`, a table's, without its
+    blank and `#` comment lines."""
+    return [(n, line) for n, line in enumerate(text_of(data, path).splitlines(), 1)
+            if not rows or (line.strip() and not line.startswith('#'))]
+
+
+def line_changes(label: str, inner: str, old: list[tuple[int, str]],
+                 new: list[tuple[int, str]]) -> list[Change]:
+    """Each line that differs between two versions of a file, a changed
+    line paired with the one it replaced."""
+    a, b = [line for _n, line in old], [line for _n, line in new]
+    out: list[Change] = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == 'equal':
+            continue
+        for k in range(max(i2 - i1, j2 - j1)):
+            before = old[i1 + k] if i1 + k < i2 else None
+            after = new[j1 + k] if j1 + k < j2 else None
+            number = (after or before or (0, ''))[0]
+            out.append(Change(label, ('', '', inner), f'line {number}',
+                              before[1] if before else None, after[1] if after else None))
     return out
+
+
+# A form's reader of one changed file: (label, the file's path inside its
+# part, '' for a file part, the path from the root, layer, bytes at the ref,
+# bytes now; None where absent) -> its changes.
+Differ = Callable[[str, str, str, str, bytes | None, bytes | None], list[Change]]
+
+
+def table_differ(reader: Reader) -> Differ:
+    def differ(label: str, _inner: str, path: str, layer: str, before: bytes | None,
+               after: bytes | None) -> list[Change]:
+        return row_changes(label, {} if before is None else reader(before, path, layer),
+                           {} if after is None else reader(after, path, layer))
+    return differ
+
+
+def yaml_differ(label: str, inner: str, path: str, _layer: str, before: bytes | None,
+                after: bytes | None) -> list[Change]:
+    old = {} if before is None else yaml_values(before, path)
+    new = {} if after is None else yaml_values(after, path)
+    return [Change(label, ('', '', inner), key, old.get(key), new.get(key))
+            for key in sorted(old.keys() | new.keys()) if old.get(key) != new.get(key)]
+
+
+def lines_differ(rows: bool) -> Differ:
+    def differ(label: str, inner: str, path: str, _layer: str, before: bytes | None,
+               after: bytes | None) -> list[Change]:
+        return line_changes(label, inner,
+                            [] if before is None else numbered(before, path, rows),
+                            [] if after is None else numbered(after, path, rows))
+    return differ
+
+
+# The reader of each form a part can be shown in (tools/layout.py#Shown);
+# records are read apart, by `homes` and `texts_of`.
+FORMS: dict[str, Differ] = {
+    CELLS: table_differ(cell_rows),
+    NAMES: table_differ(name_rows),
+    YAML: yaml_differ,
+    ROWS: lines_differ(rows=True),
+    LINES: lines_differ(rows=False),
+}
+
+
+def sources(layout: Tree) -> list[tuple[str, str, str, str]]:
+    """(label, path relative to the root, layer, form) of every shown part
+    of every layer that is no records part (`homes`), the label
+    `<layer>/<part>`. A part a layer lacks has no changed files."""
+    return [(f'{layer.id}/{part}',
+             layout.place(layer.id, part).relative_to(layout.root).as_posix(),
+             layer.id, form)
+            for layer in layout.ordered() for form in FORMS for part in shown(form)]
+
+
+def unread() -> list[str]:
+    """The shown parts in a form no reader here reads, whose changes would
+    go unlisted: `main` refuses to run while there is one."""
+    return [name for name, part in PARTS.items() if isinstance(part.shown, Shown)
+            and part.shown.form != RECORDS and part.shown.form not in FORMS]
 
 
 def current(root: Path, path: str) -> bytes | None:
@@ -273,17 +388,20 @@ def current(root: Path, path: str) -> bytes | None:
 
 
 def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
-    """The shown names each table (`tables`) changes against `ref`. A table
-    whose bytes did not change is not parsed."""
-    found = tables(layout)
-    old = at_ref(root, ref, [path for _label, path, _layer, _reader in found])
+    """The texts each shown part that holds no records (`sources`) changes
+    against `ref`, part by part in `sources` order, file by file. Only a
+    file git finds changed is read."""
+    found = sources(layout)
+    names = changed_files(root, ref, [path for _label, path, _layer, _form in found])
+    old = at_ref(root, ref, names)
     out: list[Change] = []
-    for label, path, layer, reader in found:
-        before = old.get(path)
-        after = current(root, path)
-        if before != after:
-            out += row_changes(label, {} if before is None else reader(before, path, layer),
-                               {} if after is None else reader(after, path, layer))
+    for label, place, layer, form in found:
+        for name in names:
+            if name != place and not name.startswith(place + '/'):
+                continue
+            before, after = old.get(name), current(root, name)
+            if before != after:
+                out += FORMS[form](label, name[len(place) + 1:], name, layer, before, after)
     return out
 
 
@@ -303,6 +421,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('ref', nargs='?', default='HEAD', help='the git ref (default HEAD)')
     args = parser.parse_args(argv)
+    missing = unread()
+    if missing:
+        print(f'changed: no reader for the form of {", ".join(missing)} '
+              '(tools/layout.py#PARTS); add one to FORMS', file=sys.stderr)
+        return 2
     layout = tree()
     places = homes(layout)
     try:
