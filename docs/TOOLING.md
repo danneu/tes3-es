@@ -3151,9 +3151,9 @@ Rejected: a reader of the source dumps of its own (two caches of one rule); a wa
 
 ## TOOL-0856. A failed open is a probe in both recorders, and a probe races as a read (2026-12-14, extends TOOL-0853)
 
-Rule: an open for reading of a missing file is a probe that saw no file, in both recorders (`tools/checks/trace.py#Recorder.hook`). So every read found its file, and `tools/checks/cache.py#manifest` takes a read file missing now as gone. A file that appears changes the probe, so the entry is not stored or misses. A job that found no file and then wrote it stores nothing ('tried'). The key holds byte code found missing as it is at the end, as byte code read. `runner.py#races` counts a probe or status read of a file as a read, and no folder as written.
+Rule: opening a missing file to read is a probe that saw no file, in both recorders (`tools/checks/trace.py#Recorder.hook`). So every read found its file, and `tools/checks/cache.py#manifest` takes one missing now as gone. A file that appears changes the probe: the entry misses or is not stored. A job that found no file, then wrote it, stores nothing ('tried'). The key holds byte code found missing as read at the end. `runner.py#races` counts a probe or status read as a read, and no folder as written. Accepted (owner, 2026-12-14): another process writing different but valid byte code between a check's fallback to source and the store.
 
-Why: the check trace kept a failed open as a read, and the cache guessed from the folder's time whether the file had been there (`gone`), with an exception for byte code.
+Why: the trace kept a failed open as a read, and the cache guessed from the folder's time whether the file had existed (`gone`), except for byte code.
 
 Rejected: keeping the guess; counting folders a job made as writes (`mkdir` of one already there).
 
