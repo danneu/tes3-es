@@ -2000,6 +2000,16 @@ class LinkCheckTests(Fixture):
             'drop\t+pp:j1\t\tcontrabando\t\thides nothing\n'),
             ["linkmap: stale links.tsv:3 drop +pp:j1 contrabando -- hides nothing"])
 
+    def test_a_row_of_one_spoken_copy_counts_that_copy_alone(self) -> None:
+        """Codex's review of e8d47716: as for a journal entry (TOOL-0881), a
+        `pp:k1` row counts pp's copy of a spoken line in the game with pp,
+        where it replaces the plain row."""
+        core = 'link\tk1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
+        twice = '¡El @maldito#, el @maldito#!'
+        self.assertEqual(self.journal_with(
+            twice, rows=core + 'link\tpp:k1\t\tmaldito\t2\tpp\'s copy marks it twice\n',
+            journal=False), [])
+
     def test_a_game_below_marks_the_rows_the_full_check_marks(self) -> None:
         """With `below_only` (a parent's check reading this game), the walk
         with pp marks the rows the full check marks and adds no finding

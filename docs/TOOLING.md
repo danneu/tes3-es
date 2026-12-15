@@ -3412,7 +3412,7 @@ Rejected: keeping a rename's file order (ec09f61b), right only while some stores
 
 ## TOOL-0881. A `links.tsv` row can cover one layer's copy of an entry (2026-12-14, extends TOOL-0869)
 
-Rule: in the game with what a mod layer loads after, a journal entry shows the copy of the last layer that writes it. A row whose id reads `<layer>:<id>` covers that layer's copy alone: it replaces the plain row of its side, dialogue and topic there (`tools/links/linkmap.py#Manifest.for_line`), and no other game reads it. It lives in the file of the layer whose topic it names (DEC-0814) and is stale when unused.
+Rule: in the game with what a mod layer loads after, a journal entry or spoken line shows the copy of the last layer that writes it. A row whose id reads `<layer>:<id>` covers that layer's copy alone: it replaces the plain row of its side, dialogue and topic there (`tools/links/linkmap.py#Manifest.for_line`), and no other game reads it. It lives in the file of the layer whose topic it names (DEC-0814) and is stale when unused.
 
 Why: one row counted every copy of an id. Core's IC17_Witch entries mark "mina" twice and PfP's once, so TR en-dropped "mine" for PfP's copy.
 

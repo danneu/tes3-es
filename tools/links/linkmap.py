@@ -1092,8 +1092,9 @@ def check_views(tree: Tree, manifest: Manifest,
     actors = tree.spanish.actors
     for view in tree.views:
         line = view.line
-        rows = manifest.without_drops(
-            manifest.for_line(line.id, line.topic, view.sibling, loaded=loaded))
+        rows = manifest.without_drops(manifest.for_line(
+            line.id, line.topic, view.sibling,
+            text_of=(text_of or {}).get(engine_fold(line.id), ""), loaded=loaded))
         # A line a later file replaced or deleted is never said
         # (`topic_graph.Line.live`).
         # An NPC never says a line an earlier INFO answering every NPC

@@ -433,7 +433,7 @@ and **Rule** (the log entry that holds the why).
   (`tools/links/linkmap.py#with_findings`), where each line and entry is
   the last layer's copy; such a finding says "in the game with <layers>",
   a spoken line's answers to the baseline (`with-spoken`), a
-  `<layer>:<id>` row covers that layer's copy of an entry alone
+  `<layer>:<id>` row covers that layer's copy of an entry or line alone
   (TOOL-0881), and a `+<layer>:<id>` row covers the line only in a game
   that loads that layer (TOOL-0885); a `drop` row so written hides the
   row of its topic there. That game skips a row no actor can reach with
