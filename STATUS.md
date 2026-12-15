@@ -241,9 +241,9 @@ earlier owner call go to the owner.
   note, as nobody uses the mod yet; reopen if a player reports one.
 - **Next release's notes** (owner, 2026-12-15). LEEME/changelog: 0.0.10
   saves lose the topics necromancia, asistentes, Corky, Protección de
-  Eleidon until an NPC says them again. The owner renamed them to
-  nigromancia, limosneros, Corchito and Amparo de Eleidon
-  (`layers/core/keep/shipped-topics-keep.tsv`).
+  Eleidon and línea de trabajo until an NPC says them again. The owner
+  renamed them to nigromancia, limosneros, Corchito, Amparo de Eleidon
+  and oficio (`layers/core/keep/shipped-topics-keep.tsv`).
 
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
