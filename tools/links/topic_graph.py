@@ -304,7 +304,7 @@ class Side:
     def note_cell(self, rec: Record) -> None:
         """Remember one INFO's cell filter by its id and by its text
         (`cell_of`); a key two INFOs of different cells share is dropped."""
-        cell = topic_collisions.speaker(rec)["speaker_cell"]
+        cell = engine_fold(str(rec.get("speaker_cell") or "").strip())
         text = rec.get("text")
         keys = ["id:" + engine_fold(str(rec.get("id") or ""))]
         if isinstance(text, str) and text:

@@ -367,7 +367,7 @@ class CompatibleTest(unittest.TestCase):
                                                     speaker_cell="Balmora")),
                    *topic("Greeting 1", "Greeting", dict(
                        info("g1", "Greeting", "Business is slow."),
-                       speaker_cell="Mournhold"))]
+                       speaker_cell="  Mournhold  "))]
         english = topic_graph.scan_english_files([records], structural=False)[0]
         spanish_line = topic_graph.Line(dict(info("g1", "Greeting", "Los negocios."),
                                              speaker_cell="Mournhold, Gran Bazar"),

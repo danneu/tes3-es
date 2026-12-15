@@ -3354,7 +3354,9 @@ Rejected: a binary header reader (the fingerprint pass already parses the header
 
 ## TOOL-0877. Skip searches that cannot affect a link (2026-12-14)
 
-Rule: `tools/links/topic_graph.py#Side.possible` checks what the player
+Rule: `tools/links/topic_graph.py#Side.note_cell` reads the English cell
+directly. Only a topic response needs all the speaker filters.
+`tools/links/topic_graph.py#Side.possible` checks what the player
 learns only when one match could hide another. Use each resolved match
 directly in `tools/links/linkmap.py#spanish_links`. A journal-only check
 skips the spoken lines' English index and copy owners. Keep the Spanish
