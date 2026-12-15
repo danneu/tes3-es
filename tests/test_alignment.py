@@ -187,7 +187,7 @@ class AlignmentTests(unittest.TestCase):
         self.layer("core", None, [self.book()], [self.book("Book", "Text")])
         tree = self.build()
         rel = (tree.plugin_dirs("core")[0] / "0001_t.json").relative_to(tree.root).as_posix()
-        copy = f"/elsewhere/repo/{layout.SNAPSHOTS}/core/{rel}"
+        copy = f"/elsewhere/repo/{layout.SNAPSHOTS}/slot-2/{rel}"
         nested = f"/r/{layout.SNAPSHOTS}/core/tmp/x/{layout.SNAPSHOTS}/td/{rel}"
         header = "type\tid\tfield\ten\tes\tmatch\ttopic\tlayer\tscope\ten_sources\tes_sources\n"
         table = header + "".join(

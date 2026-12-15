@@ -387,7 +387,9 @@ class Child:
 class Loader:
     """The runner's handle on the loader process, started on first use."""
 
-    def __init__(self, root: Path, layer: str, env: dict[str, str], log: Path) -> None:
+    def __init__(self, root: Path, layer: str, env: dict[str, str], log: Path,
+                 lease: tuple[int, ...] = ()) -> None:
+        self.lease = lease
         self.root, self.layer, self.env, self.log = root, layer, env, log
         self.lock = threading.Lock()
         self.process: subprocess.Popen[bytes] | None = None
@@ -405,7 +407,7 @@ class Loader:
                  '--layer', self.layer,
                  '--requests', str(read_requests), '--replies', str(write_replies)],
                 cwd=self.root, env=self.env, stdout=log, stderr=log,
-                pass_fds=(read_requests, write_replies), start_new_session=True)
+                pass_fds=(read_requests, write_replies, *self.lease), start_new_session=True)
         os.close(read_requests)
         os.close(write_replies)
         threading.Thread(target=self.listen, args=(read_replies,), daemon=True).start()

@@ -19,7 +19,7 @@ Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
 In a git checkout the checks never read the live tree: `main` writes the
-tree as the run begins into the layer's snapshot (`snapshot`) and runs
+tree as the run begins into a borrowed snapshot (`snapshot`) and runs
 there (`run_in_snapshot`), so an edit made during the run neither fails
 it nor enters it (TOOL-0752). Only a tree that is no git checkout (a
 test's fixture) is checked in place, where an edit fails the run.
@@ -45,11 +45,15 @@ Every count printed shows its change since HEAD's receipt, and under it
 the findings that are new or fixed since then (tools/checks/since.py).
 """
 import argparse
+from collections.abc import Callable, Iterator
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 import contextlib
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
+import fcntl
+from functools import partial
 import hashlib
+import itertools
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -62,7 +66,6 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Callable
 from typing import Any, TypeAlias
 
 from tools.build import companions, lock
@@ -70,7 +73,7 @@ from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
 from tools.layout import (KEEP_DIR, LAYERS_DIR, MOD_SOURCES, OUT, PARTS, SNAPSHOTS, TMP,
-                          Layer, Tree, tree)
+                          Layer, Tree, shared_root, tree)
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -801,8 +804,8 @@ def without_git_env() -> dict[str, str]:
 
 
 def git(root: Path, *args: str, env: dict[str, str] | None = None,
-        stdin: bytes | None = None) -> bytes:
-    return subprocess.run(['git', *args], cwd=root, env=env, input=stdin,
+        stdin: bytes | None = None, pass_fds: tuple[int, ...] = ()) -> bytes:
+    return subprocess.run(['git', *args], cwd=root, env=env, input=stdin, pass_fds=pass_fds,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
 
 
@@ -847,8 +850,6 @@ def worktree_tree(root: Path) -> str | None:
         return None
 
 
-# Where a run checks a frozen copy of the tree (`snapshot`), SNAPSHOTS: one
-# git worktree per layer under the checkout's Git-ignored tmp folder.
 # The Git-ignored folders a run reads and writes in place, which a snapshot
 # links to the checkout's own: the outputs and caches (tmp, out) and the
 # references (the OpenMW checkout, the mod sources). Their .gitignore
@@ -862,46 +863,74 @@ SNAPSHOT_IDENTITY: dict[str, str] = {
     'GIT_AUTHOR_DATE': '@0 +0000', 'GIT_COMMITTER_DATE': '@0 +0000'}
 
 
-def snapshot(root: Path, layer: str, tree_id: str) -> Path:
-    """Check out `tree_id` (`worktree_tree`) into the layer's snapshot and
-    return its folder. The snapshot is a detached git worktree of the
-    repository, kept between runs, so a run rewrites only the files that
-    changed since the last; anything else in it that git does not ignore
-    is removed, so it holds exactly the tree. Each folder of `LINKED` is
-    a link to the checkout's own (`link_to`)."""
-    place = root / SNAPSHOTS / layer
-    env = {**without_git_env(), **SNAPSHOT_IDENTITY}
+@contextlib.contextmanager
+def snapshot(root: Path, tree_id: str) -> Iterator[tuple[Path, int]]:
+    """Borrow one detached worktree across checkouts and layers. Only
+    close the descriptor: unlocking it would release a surviving child's
+    hold on the same open file description."""
+    home = shared_root(root)
+    pool = home / SNAPSHOTS
+    if pool.resolve() != home.resolve() / SNAPSHOTS:
+        raise ValueError(f'refusing a linked snapshot pool: {pool}')
+    pool.mkdir(parents=True, exist_ok=True)
+    for number in itertools.count(1):
+        place = pool / f'slot-{number}'
+        with place.with_suffix('.lock').open('a') as lease:
+            fd = lease.fileno()
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                continue
+            # Leave an unrecognized folder or a broken registration alone.
+            # A later slot can serve the run without touching it.
+            if place.is_symlink() or (place.exists() and not owned_snapshot(home, place)):
+                continue
+            prepare_snapshot(root, place, tree_id, fd)
+            yield place, fd
+            return
+
+
+def owned_snapshot(home: Path, place: Path) -> bool:
+    """Only a linked checkout registered here can be cleaned."""
+    marker = place / '.git'
+    if marker.is_symlink() or not marker.is_file():
+        return False
     try:
-        parents = ['-p', git(root, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}',
-                             env=env).decode().strip()]
+        gitdir = Path(git(place, 'rev-parse', '--absolute-git-dir',
+                          env=without_git_env()).decode().strip()).resolve()
+        return (gitdir.parent == (home / '.git/worktrees').resolve()
+                and Path((gitdir / 'gitdir').read_text().strip()).resolve() == marker.resolve())
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return False
+
+
+def prepare_snapshot(root: Path, place: Path, tree_id: str, fd: int) -> None:
+    """Move a held slot to this run's tree. Clean ignored files too:
+    the last checkout's links and byte code must not reach this one."""
+    env = {**without_git_env(), **SNAPSHOT_IDENTITY}
+    run = partial(git, env=env, pass_fds=(fd,))
+    try:
+        head = run(root, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}')
+        parents = ['-p', head.decode().strip()]
     except subprocess.CalledProcessError:
         parents = []  # a repository with no commit yet
-    commit = git(root, 'commit-tree', tree_id, *parents, '-m', 'checks: the tree a run checked',
-                 env=env).decode().strip()
-    try:
-        top = git(place, 'rev-parse', '--show-toplevel', env=env).decode().strip()
-        current = (place / '.git').is_file() and Path(top).resolve() == place.resolve()
-    except (OSError, subprocess.CalledProcessError):
-        current = False
-    if current:
-        try:
-            git(place, 'checkout', '--force', '--detach', '--quiet', commit, env=env)
-            git(place, 'clean', '-d', '--force', '--quiet', env=env)
-        except subprocess.CalledProcessError:
-            current = False  # a lock left by a killed run, say: make it afresh
-    if not current:
-        if place.is_symlink() or place.is_file():
-            place.unlink()
-        elif place.exists():
-            shutil.rmtree(place)
-        place.parent.mkdir(parents=True, exist_ok=True)
-        # `--force`: a snapshot whose folder went (tmp was cleared) is still
-        # registered, and git refuses its path without it.
-        git(root, 'worktree', 'add', '--force', '--detach', '--quiet', str(place), commit,
-            env=env)
+    commit = run(root, 'commit-tree', tree_id, *parents, '-m',
+                 'checks: the tree a run checked').decode().strip()
+    if place.exists():
+        gitdir = Path(run(place, 'rev-parse', '--absolute-git-dir').decode().strip())
+        # All git processes operating on the slot inherit the lease.
+        for name in ('index.lock', 'HEAD.lock'):
+            (gitdir / name).unlink(missing_ok=True)
+        run(place, 'checkout', '--force', '--detach', '--quiet', commit)
+        run(place, 'clean', '-fdx', '--quiet')
+    else:
+        # Git may still have a registration after tmp was cleared.
+        with (place.parent / 'create.lock').open('a') as creating:
+            fcntl.flock(creating, fcntl.LOCK_EX)
+            git(root, 'worktree', 'add', '--force', '--detach', '--quiet', str(place),
+                commit, env=env, pass_fds=(fd, creating.fileno()))
     for name in LINKED:
         link_to(place / name, root / name, made=name in MADE)
-    return place
 
 
 # The `LINKED` folders a snapshot links though the checkout lacks them: the
@@ -922,17 +951,8 @@ def link_to(link: Path, target: Path, made: bool) -> None:
     shared their plugins (TOOL-0846)."""
     if made:
         target.mkdir(exist_ok=True)
-    if not target.exists():
-        return
-    if link.is_symlink():
-        if link.readlink() == target:
-            return
-        link.unlink()
-    elif link.is_dir():
-        shutil.rmtree(link)
-    elif link.exists():
-        link.unlink()
-    link.symlink_to(target)
+    if target.exists():
+        link.symlink_to(target)
 
 
 def in_snapshot(root: Path, place: Path, path: Path) -> Path:
@@ -953,19 +973,20 @@ def run_in_snapshot(layout: Tree, layer: str, tree_id: str, out: Path,
     enters it. The snapshot's own runner runs them (`--snapshot-of`); the
     receipt lands in `out` through the snapshot's link and names this
     checkout as its root."""
-    place = snapshot(layout.root, layer, tree_id)
-    command = [sys.executable, '-m', 'tools.checks.runner', '--layer', layer,
-               '--out', str(in_snapshot(layout.root, place, out)),
-               '--snapshot-of', str(layout.root), *(['--reuse'] if reuse else [])]
-    env = {**without_git_env(), 'PWD': str(place)}
-    process = subprocess.Popen(command, cwd=place, env=env)
-    try:
-        return process.wait()
-    except KeyboardInterrupt:
-        # The terminal's interrupt reached the child too; let it mark its
-        # receipt interrupted rather than kill it.
-        process.wait()
-        raise
+    with snapshot(layout.root, tree_id) as (place, fd):
+        command = [sys.executable, '-m', 'tools.checks.runner', '--layer', layer,
+                   '--out', str(in_snapshot(layout.root, place, out)),
+                   '--slot-fd', str(fd), '--snapshot-of', str(layout.root),
+                   *(['--reuse'] if reuse else [])]
+        env = {**without_git_env(), 'PWD': str(place)}
+        process = subprocess.Popen(command, cwd=place, env=env, pass_fds=(fd,))
+        try:
+            return process.wait()
+        except KeyboardInterrupt:
+            # The terminal's interrupt reached the child too; let it mark its
+            # receipt interrupted rather than kill it.
+            process.wait()
+            raise
 
 
 def file_sha(path: Path) -> str:
@@ -1752,14 +1773,15 @@ class Forks:
     """The run's loader process (tools/checks/zygote.py) and how each
     check runs in it, worked out on first use."""
 
-    def __init__(self, root: Path, layer: str, env: dict[str, str], out: Path) -> None:
+    def __init__(self, root: Path, layer: str, env: dict[str, str], out: Path,
+                 lease: tuple[int, ...] = ()) -> None:
         self.root = root
         self.lock = threading.Lock()
         self.known: tuple[JsonObject | None, dict[str, str]] | None = None
         folder = out / 'trace' / '_loader'
         folder.mkdir(parents=True)
         self.loader = zygote.Loader(root, layer, dict(env, **{cache.TRACE: str(folder)}),
-                                    out / '_loader.log')
+                                    out / '_loader.log', lease)
 
     def plan(self, job: Job) -> tuple[zygote.Plan, dict[str, str]] | None:
         """How to fork the job and the variables `just` would export for
@@ -1787,7 +1809,8 @@ class Pool:
 
     def __init__(self, root: Path, out: Path,
                  reuse: Callable[[Job], int | None] | None = None,
-                 forks: Forks | None = None) -> None:
+                 forks: Forks | None = None, lease: tuple[int, ...] = ()) -> None:
+        self.lease = lease
         self.root, self.out = root, out
         self.lock = threading.Lock()
         self.live: set[subprocess.Popen[bytes]] = set()
@@ -1941,7 +1964,7 @@ class Pool:
                         self.started[job.name] = time.time_ns()
                     process = subprocess.Popen(command, cwd=self.root, env=step_env,
                                                stdout=stdout, stderr=stderr,
-                                               start_new_session=True)
+                                               start_new_session=True, pass_fds=self.lease)
                     self.live.add(process)
                 try:
                     code = process.wait()
@@ -2421,7 +2444,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
 def execute(layout: Tree, layer: str, out: Path,
             commands: dict[str, list[str]] | None = None,
             tests: list[str] | None = None, reuse: bool = False,
-            fork: bool = False, origin: Path | None = None) -> JsonObject:
+            fork: bool = False, origin: Path | None = None,
+            lease: tuple[int, ...] = ()) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes.
 
     `origin` is the checkout the tree under `layout.root` is a snapshot of
@@ -2456,7 +2480,7 @@ def execute(layout: Tree, layer: str, out: Path,
     run's own (tools/checks/cache.py#private_byte_code)."""
     with (lock.holding(layout, lambda text: print(text, flush=True)),
           cache.private_byte_code()):
-        return execute_held(layout, layer, out, commands, tests, reuse, fork, origin)
+        return execute_held(layout, layer, out, commands, tests, reuse, fork, origin, lease)
 
 
 def deferred_checks(root: Path) -> set[str]:
@@ -2489,7 +2513,8 @@ def deferred_checks(root: Path) -> set[str]:
 
 def execute_held(layout: Tree, layer: str, out: Path,
                  commands: dict[str, list[str]] | None, tests: list[str] | None,
-                 reuse: bool, fork: bool, origin: Path | None) -> JsonObject:
+                 reuse: bool, fork: bool, origin: Path | None,
+                 lease: tuple[int, ...]) -> JsonObject:
     """`execute`, the build lock held."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
@@ -2635,7 +2660,10 @@ def execute_held(layout: Tree, layer: str, out: Path,
                     stdout = stdout_path.read_text()
                 except (OSError, ValueError):
                     stdout = ''
-                for line in failure_lines(job.name, row, stdout_path, stderr_path, stdout):
+                # The slot may point at a different checkout by the time
+                # the reader follows a failure's log path.
+                shown_logs = logs(out.resolve(), job.name)
+                for line in failure_lines(job.name, row, *shown_logs, stdout):
                     print(line, flush=True)
                 if job.chain:  # the build's own error, which every check after it waits on
                     for line in tail(stderr_path, SHOWN_LINES) or tail(stdout_path, SHOWN_LINES):
@@ -2644,8 +2672,8 @@ def execute_held(layout: Tree, layer: str, out: Path,
             rebuilding.ended(job.name, bool(row['passed']))
             return bool(row['passed'])
 
-        forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
-        pool = Pool(root, out, reused, forks)
+        forks = Forks(root, layer, checks_env or dict(os.environ), out, lease) if fork else None
+        pool = Pool(root, out, reused, forks, lease)
         pool.drafts = frozenset(name for name in active if is_draft(layout, name))
         weights = {job.name: weight(layout, job.name) for job in jobs}
         pool.weight, pool.budget = lambda job: weights[job.name], budget()
@@ -2903,6 +2931,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--reuse', action='store_true',
                         help='reuse a stored result whose inputs are unchanged (`just '
                         'check-quick`); `--ratchet` refuses such a receipt')
+    parser.add_argument('--slot-fd', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--snapshot-of', type=Path, metavar='CHECKOUT',
                         help=argparse.SUPPRESS)  # set by `run_in_snapshot` alone
     args = parser.parse_args(argv)
@@ -2931,7 +2960,8 @@ def main(argv: list[str] | None = None) -> int:
                 # its run is.
                 directory = Path(os.path.abspath(directory))
                 result = execute(layout, layer, directory, commands_for(layer), UNIT_TESTS,
-                                 reuse=args.reuse, fork=True, origin=args.snapshot_of)
+                                 reuse=args.reuse, fork=True, origin=args.snapshot_of,
+                                 lease=() if args.slot_fd is None else (args.slot_fd,))
                 shown = args.snapshot_of / directory.relative_to(layout.root) \
                     if directory.is_relative_to(layout.root) else directory
                 print(f"Checks {result['status']}; receipt: {shown / 'receipt.json'}")

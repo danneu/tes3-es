@@ -30,11 +30,12 @@ says where to go.
   baseline (TOOL-0751).
 - **Snapshot.** A run checks the tree as it began, not the live files:
   `tools/checks/runner.py#run_in_snapshot` writes it into a git worktree
-  under `tmp/check-trees/<layer>` and runs the checks there, so you may
+  under the main checkout's `tmp/check-trees/slot-<n>`. You may
   edit while a run goes on; the edit is judged by the next run. A path
   in a log under `tmp/check-trees/` is the snapshot's copy of the file:
   fix it in the checkout. The receipt's `root` is the checkout and
-  `snapshot` the worktree it ran in (TOOL-0752).
+  `snapshot` the worktree it ran in. Another run may use that slot
+  once the first run ends (TOOL-0752).
 - **Lock.** A run holds the checkout's one build lock, `tmp/build.lock`
   (`tools/build/lock.py`), from before its snapshot until its receipt is
   written. A second run, of any layer, a `just build`, `just align`,

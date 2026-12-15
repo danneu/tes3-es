@@ -756,8 +756,8 @@ class ChecksTests(unittest.TestCase):
         with contextlib.redirect_stdout(printed):
             checks.execute(self.tree, 'core', self.out, commands)
         text = printed.getvalue()
-        self.assertIn(f"  log: {self.out / 'lint.stdout.log'}", text)
-        self.assertIn(f"  log: {self.out / 'lint.stderr.log'}", text)
+        self.assertIn(f"  log: {self.out.resolve() / 'lint.stdout.log'}", text)
+        self.assertIn(f"  log: {self.out.resolve() / 'lint.stderr.log'}", text)
         self.assertNotIn('typecheck.stdout.log', text)
 
     def test_typography_is_a_gate_in_the_check_set(self) -> None:
@@ -1028,7 +1028,51 @@ class SnapshotTests(unittest.TestCase):
     def take(self) -> Path:
         tree_id = checks.worktree_tree(self.root)
         assert tree_id is not None
-        return checks.snapshot(self.root, 'core', tree_id)
+        with checks.snapshot(self.root, tree_id) as (place, _):
+            return place
+
+    def test_slots_follow_checkouts_without_rewriting_unchanged_files(self) -> None:
+        other = self.root.parent / 'other'
+        self.git(self.root, 'worktree', 'add', '-q', '--detach', str(other))
+        write(other / layout.LAYERS_DIR / 'a.txt', 'changed')
+        sentinel = write(self.root / checks.TMP / 'keep', 'mine')
+        place = self.take()
+        kept = place / 'tools/x.py'
+        before = kept.stat()
+        write(place / 'tools/__pycache__/junk.pyc', 'old')
+        gitdir = Path(self.git(place, 'rev-parse', '--absolute-git-dir').strip())
+        write(gitdir / 'index.lock', '')
+        tree_id = checks.worktree_tree(other)
+        assert tree_id is not None
+        with checks.snapshot(other, tree_id) as (second, _):
+            self.assertEqual(second, place)
+            self.assertEqual((place / layout.LAYERS_DIR / 'a.txt').read_text(), 'changed')
+            self.assertEqual((kept.stat().st_ino, kept.stat().st_mtime_ns),
+                             (before.st_ino, before.st_mtime_ns))
+            self.assertFalse((place / 'tools/__pycache__/junk.pyc').exists())
+            self.assertEqual((place / checks.TMP).readlink(), other / checks.TMP)
+            self.assertFalse((place / 'references').is_symlink())
+            self.assertEqual(sentinel.read_text(), 'mine')
+            with checks.snapshot(self.root, tree_id) as (third, _):
+                self.assertNotEqual(third, place)
+                self.assertNotIn(self.take(), (place, third))
+
+    def test_a_job_keeps_its_slot_after_the_caller_closes_it(self) -> None:
+        tree_id = checks.worktree_tree(self.root)
+        assert tree_id is not None
+        with checks.snapshot(self.root, tree_id) as (place, fd):
+            job = subprocess.Popen([sys.executable, '-c', 'import sys; sys.stdin.read()'],
+                                   cwd=place, stdin=subprocess.PIPE, pass_fds=(fd,),
+                                   start_new_session=True)
+        with job:
+            self.assertNotEqual(self.take(), place)
+        self.assertEqual(self.take(), place)
+
+    def test_a_foreign_folder_is_never_cleaned(self) -> None:
+        foreign = self.root / checks.SNAPSHOTS / 'slot-1'
+        sentinel = write(foreign / 'mine', 'keep')
+        self.assertNotEqual(self.take(), foreign)
+        self.assertEqual(sentinel.read_text(), 'keep')
 
     def test_quick_checks_follow_the_snapshot_edit(self) -> None:
         layer = self.root / layout.LAYERS_DIR / 'core'
@@ -1133,6 +1177,12 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(receipt['root'], str(self.root))
         self.assertEqual(receipt['baseline'], {'commit': 'HEAD', 'receipt': str(before)})
         self.assertIn(f'baseline: HEAD, {before}', shown.getvalue())
+        other = self.root.parent / 'other'
+        self.git(self.root, 'worktree', 'add', '-q', '--detach', str(other))
+        with checks.snapshot(other, head) as (borrowed, _):
+            self.assertEqual(borrowed, place)
+            self.assertEqual((borrowed / checks.TMP).readlink(), other / checks.TMP)
+            self.assertTrue((Path(receipt['baseline']['receipt']) / 'receipt.json').exists())
         # The receipt landed in the checkout's tmp, through the link.
         self.assertTrue((checks.receipts(origin, 'core') / 'b' / 'receipt.json').is_file())
 

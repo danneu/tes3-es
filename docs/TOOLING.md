@@ -2437,9 +2437,11 @@ Rejected: a committed per-layer counts file (no finding keys, churn in every com
 
 ## TOOL-0752. A check run reads a snapshot of the tree as it began (2026-12-09)
 
-Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree (`tools/checks/runner.py#worktree_tree`) into a per-layer git worktree under `tmp/check-trees/` and runs there (`tools/checks/runner.py#run_in_snapshot`), under the checkout's build lock (TOOL-0863). `tmp`, `out` and `references` are links to the checkout's own, so builds, the cache and receipts are shared. The receipt names the checkout as its root, and its baseline (TOOL-0751) by its path in the checkout, never through a snapshot's link.
+Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree (`tools/checks/runner.py#worktree_tree`) into a free worktree under the main checkout's `tmp/check-trees/` and runs there (`tools/checks/runner.py#run_in_snapshot`), under the checkout's build lock (TOOL-0863). `tmp`, `out` and `references` are links to the checkout's own, so builds, the cache and receipts are shared. The receipt names the checkout as its root, and its baseline (TOOL-0751) by its path in the checkout, never through a snapshot's link.
 
-Why: any edit during a run failed it with "Inputs changed during checks"; one day cost two reruns of a 10-minute set. Now an edit neither fails the run nor enters it.
+Each run holds its own slot by a file lock. The snapshot runner, jobs and loader inherit the descriptor. On reuse, git replaces changed files and cleans untracked and ignored files before the runner links the new checkout's folders. An unrecognized folder is left alone.
+
+Why: A private snapshot per layer and checkout wrote a full tree for each first run. Most runs differ by only a few files. Before snapshots, any edit during a run failed it with "Inputs changed during checks"; one day cost two reruns of a 10-minute set. Now an edit neither fails the run nor enters it.
 
 Rejected: checks reading blobs (every tool would change); rerunning affected checks (they would judge a mixed tree); a copy per run (slow; a cold cache).
 

@@ -42,7 +42,8 @@ Compare runs with the same tool paths (TOOL-0870) and the same job
 selection. The runner now avoids per-job receipt writes and expanding
 cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits alone leave mod builds current (TOOL-0873).
-Quick runs share the unit suite across layers (TOOL-0875). A core
+Checkouts now share snapshot slots (TOOL-0752). Quick runs share
+the unit suite across layers of one checkout (TOOL-0875). A core
 dialogue edit can still leave a game outside the bundle stale. Measure
 the build and linkmap work before narrowing the checks further.
 
