@@ -47,26 +47,35 @@ class CacheTests(CacheFixture):
         path.write_text(json.dumps(entry))
         self.assertIn('entry unusable', self.row(self.run_checks())['cache'])
 
-    def test_a_changed_record_file_misses(self) -> None:
-        self.assert_misses(lambda: write(self.plugin / 'dialogue.json', '[{}]'),
-                           'file changed: ' + str((self.plugin / 'dialogue.json')
-                                                  .relative_to(self.root)))
+    def test_each_input_change_invalidates_the_latest_pass(self) -> None:
+        # Each miss must save a fresh entry that sees the next edit.
+        first = self.run_checks()
+        self.assertTrue(first['passed'])
+        self.assertIs(self.row(first)['stored'], True)
+        hit = self.row(self.run_checks())
+        self.assertEqual((hit['reused_from'], hit['cache']), ('run1', 'hit'))
 
-    def test_a_new_file_in_a_listed_directory_misses(self) -> None:
-        self.assert_misses(lambda: write(self.plugin / 'new.json', '[]'),
-                           'dir changed: ' + str(self.plugin.relative_to(self.root)))
+        def miss(reason: str) -> None:
+            row = self.row(self.run_checks())
+            self.assertIsNone(row['reused_from'])
+            self.assertIn(reason, row['cache'])
+            self.assertIs(row['stored'], True)
 
-    def test_a_changed_tool_module_misses(self) -> None:
-        self.assert_misses(lambda: write(self.root / 'fixturemod.py', 'COUNT = 0  # x\n'),
-                           'file changed: fixturemod.py')
-
-    def test_a_changed_keep_file_misses(self) -> None:
-        self.assert_misses(lambda: write(self.root / 'rules' / 'check-keep.tsv', 'x\ty\n'),
-                           'file changed: rules/check-keep.tsv')
-
-    def test_a_new_keep_file_the_check_only_probed_misses(self) -> None:
-        self.assert_misses(lambda: write(self.root / 'rules' / 'optional-keep.tsv', 'x\n'),
-                           'probe changed: rules/optional-keep.tsv')
+        plugin = self.plugin.relative_to(self.root)
+        for path, text, reason in (
+                (plugin / 'dialogue.json', '[{}]', f'file changed: {plugin}/dialogue.json'),
+                (plugin / 'new.json', '[]', f'dir changed: {plugin}'),
+                ('fixturemod.py', 'COUNT = 0  # x\n', 'file changed: fixturemod.py'),
+                ('rules/check-keep.tsv', 'x\ty\n', 'file changed: rules/check-keep.tsv'),
+                ('rules/optional-keep.tsv', 'x\n', 'probe changed: rules/optional-keep.tsv')):
+            with self.subTest(path=path):
+                write(self.root / path, text)
+                miss(reason)
+        # One variable the check read, one on the fixed list it never read.
+        for name, value in (('FIXTURE_SETTING', 'b'), ('OPENMW_DATA', '/elsewhere')):
+            with self.subTest(variable=name):
+                os.environ[name] = value
+                miss('environment changed')
 
     def test_a_file_the_check_only_stated_misses_when_its_size_changes(self) -> None:
         # The sizes check read STATUS.md's size by stat alone and was
@@ -86,10 +95,6 @@ class CacheTests(CacheFixture):
         write(self.root / 'rules' / 'flag.txt', 'longer\n')
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
 
-    def test_an_environment_variable_the_check_read_misses(self) -> None:
-        self.assert_misses(lambda: os.environ.update(FIXTURE_SETTING='b'),
-                           'environment changed')
-
     def test_session_settings_do_not_hide_a_tool_path_change(self) -> None:
         path = os.environ['PATH']
         helpers = '/tmp/arg0-macos/codex-arg0abc:/home/me/.codex/releases/v1/codex-path'
@@ -106,10 +111,6 @@ assert '/tmp/arg0-macos/codex-arg0abc' not in os.environ['PATH'].split(':')
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
         os.environ['PATH'] = f'/other/bin:{path}'
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'environment changed')
-
-    def test_a_variable_on_the_fixed_list_misses_unread(self) -> None:
-        self.assert_misses(lambda: os.environ.update(OPENMW_DATA='/elsewhere'),
-                           'environment changed')
 
     def test_a_changed_fingerprint_misses(self) -> None:
         self.run_checks()

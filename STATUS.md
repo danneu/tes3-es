@@ -45,7 +45,8 @@ edits and changes to ffprobe or the link oracle leave mod builds
 current (TOOL-0873).
 Checkouts now share snapshot slots (TOOL-0752). Quick runs share
 the unit suite across layers of one checkout (TOOL-0875) and read its
-key once on a hit. Link checks skip redundant searches and speaker
+key once on a hit. Cache tests reuse the latest pass between edits.
+Link checks skip redundant searches and speaker
 filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877).
 The runner verifies each build record in the process that writes it

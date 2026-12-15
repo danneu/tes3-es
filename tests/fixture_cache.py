@@ -101,17 +101,3 @@ class CacheFixture(unittest.TestCase):
 
     def row(self, receipt: JsonObject) -> JsonObject:
         return receipt['checks'][0]
-
-    def assert_misses(self, change: Any, reason: str) -> None:
-        """A first run saves an entry, a second reuses it; after `change`,
-        the third runs the check again and says why."""
-        first = self.run_checks()
-        self.assertTrue(first['passed'])
-        self.assertEqual(self.row(first)['stored'], True)
-        second = self.row(self.run_checks())
-        self.assertEqual((second['reused_from'], second['cache']), ('run1', 'hit'))
-        change()
-        third = self.row(self.run_checks())
-        self.assertIsNone(third['reused_from'])
-        self.assertIn(reason, third['cache'])
-        self.assertEqual(third['stored'], True)
