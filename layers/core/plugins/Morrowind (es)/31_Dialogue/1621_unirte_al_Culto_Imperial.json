@@ -701,53 +701,6 @@
     "flags": "",
     "id": "2037310632894118071",
     "prev_id": "1068023481210125110",
-    "next_id": "2037310632894118071F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": 4,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "Imperial Cult",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Has sido expulsado del @Culto Imperial#. Si te arrepientes sinceramente de tus fechorías, te daremos una segunda oportunidad, solo una segunda oportunidad, para volver a ser un miembro de nuestra comunidad. ¿Deseas enmendar tus culpas?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcExpelled",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Choice \"Sí, por favor, perdóname\" 3 \"No\" 4"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2037310632894118071F",
-    "prev_id": "2037310632894118071",
     "next_id": "2454416001137612162",
     "data": {
       "dialogue_type": "Topic",
@@ -763,23 +716,12 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsada del @Culto Imperial#. Si te arrepientes sinceramente de tus fechorías, te daremos una segunda oportunidad, solo una segunda oportunidad, para volver a ser un miembro de nuestra comunidad. ¿Deseas enmendar tus culpas?",
+    "text": "Te han expulsado del @Culto Imperial#. Si te arrepientes sinceramente de tus fechorías, te daremos una segunda oportunidad, solo una segunda oportunidad, para volver a ser un miembro de nuestra comunidad. ¿Deseas enmendar tus culpas?",
     "filters": [
       {
         "index": 0,
         "filter_type": "Function",
         "function": "PcExpelled",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {
@@ -794,7 +736,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2454416001137612162",
-    "prev_id": "2037310632894118071F",
+    "prev_id": "2037310632894118071",
     "next_id": "3075047641370210028",
     "data": {
       "dialogue_type": "Topic",

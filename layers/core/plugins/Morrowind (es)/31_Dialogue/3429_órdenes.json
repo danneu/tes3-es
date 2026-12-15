@@ -4684,53 +4684,6 @@
     "flags": "",
     "id": "12062700090844276",
     "prev_id": "1506122032762213967",
-    "next_id": "12062700090844276F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": 6,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "Fighters Guild",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Has sido expulsado del @Gremio de Luchadores# por romper las reglas. Tendrás que @expiar# tus culpas antes de que pueda darte órdenes.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcExpelled",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "12062700090844276F",
-    "prev_id": "12062700090844276",
     "next_id": "142514973160017662",
     "data": {
       "dialogue_type": "Topic",
@@ -4746,23 +4699,12 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsada del @Gremio de Luchadores# por romper las reglas. Tendrás que @expiar# tus culpas antes de que pueda darte órdenes.",
+    "text": "Te han expulsado del @Gremio de Luchadores# por romper las reglas. Tendrás que @expiar# tus culpas antes de que pueda darte órdenes.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Function",
         "function": "PcExpelled",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {
@@ -4777,7 +4719,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "142514973160017662",
-    "prev_id": "12062700090844276F",
+    "prev_id": "12062700090844276",
     "next_id": "2947815097119619743",
     "data": {
       "dialogue_type": "Topic",
