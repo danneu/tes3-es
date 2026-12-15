@@ -488,23 +488,18 @@ and **Rule** (the log entry that holds the why).
   Spanish id joins two English topics unless it is a declared fold. No
   topic id the layer's last release shipped leaves the registry
   (`shipped`): OpenMW drops a renamed id from old saves. A mod layer runs
-  only this rule and the next; a layer that never shipped is exempt. Each
-  `held-topic-ids.tsv` row (shipped, wanted, release, note) holds
-  (`held`): its shipped id is a Topic id now and at its release, its
-  wanted id is none, and every phrase-forms row whose phrase is the wanted
-  id opens the shipped id; with no such row, no marker writes the wanted
-  word (a mod layer, whose lines it does not read, needs the row).
+  only this rule; a layer that never shipped is exempt.
 - Report: `tmp/<layer>/topics.tsv`. Heuristic warnings are ratcheted.
 - Fix: rename with `tools/edit/rename_topic.py`, which rewrites the row;
   an unsettled pairing is a hand edit of the row. For `shipped`, rename
   back to the shipped id and show the new word through a phrase-forms
-  row (plan 261210-2200 D5), and hold the id in `held-topic-ids.tsv`.
+  row (plan 261210-2200 D5), or allow the drop in the keep file.
 - Keep: a fold is a row whose note is `<DEV id>: <why>`. A topic one
   master ships twice keeps one of its rows without a Spanish id; it takes
   the id of the row citing the same DEV id (`fold-target` fails none or
   two). A shipped id may go by a `shipped-topics-keep.tsv` row (topic,
   note); a row that allows nothing is `stale-keep`.
-- Rule: TOOL-0488, DEC-0176, TOOL-0730, TOOL-0874, TOOL-0880.
+- Rule: TOOL-0488, DEC-0176, TOOL-0730, TOOL-0874.
 
 ### `coverage`
 

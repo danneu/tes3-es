@@ -65,15 +65,6 @@ What `check` reports (one line each, exit 1 if any):
     what shipped, and a layer with no release is exempt. The layer's
     `shipped-topics-keep` allows a drop with a reason; a row that allows
     nothing is `stale-keep` (`shipped_problems`).
-  * a row of the layer's `held-topic-ids` table that does not hold
-    (`held`, `held_problems`): a shipped id kept while its lines show a
-    new word. Its shipped id must be a Topic id of the registry and of
-    the registry at the release the row names; its wanted id must be no
-    Topic id of the registry; and the layer's phrase-forms rows must show
-    the wanted word as the shipped id: every row whose phrase folds to the
-    wanted id opens the shipped id, and one such row exists while a
-    marker of the layer's lines writes the wanted word. A held id no line
-    marks by its new word (one an AddTopic teaches) needs no row.
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
@@ -111,8 +102,6 @@ RELEASE_COLUMNS = ("layer", "version", "sha256", "note")
 BUILT_FROM = "built from "
 # A shipped topic id the registry may drop, and why (`shipped_problems`).
 SHIPPED_KEEP_COLUMNS = ("topic", "note")
-# A shipped topic id kept while its lines show a new word (`held_problems`).
-HELD_COLUMNS = ("shipped", "wanted", "release", "note")
 
 
 HEADER = """\
@@ -695,117 +684,34 @@ def shipped_problems(release: Release | None, shipped: Registry | None,
     return out
 
 
-def held_problems(held: keeps.Keeps, registry: Registry,
-                  shipped: Callable[[str], Registry | None],
-                  forms: Iterable[tuple[str, str]],
-                  marked: Callable[[], set[str]] | None) -> list[Problem]:
-    """A problem per row of the `held-topic-ids` table that does not hold
-    (the module docstring).
-
-    `shipped` gives the registry a release of the layer shipped, by its
-    version, or None for a version the layer never released. `forms` is
-    the (phrase, topic) of each phrase-forms row of the layer's ancestry.
-    `marked` gives the forms the layer's markers write, folded; None when
-    the check does not read the layer's lines (a mod layer), and then
-    every held row needs its phrase-forms row. Ids compare as the engine
-    folds them."""
-    out: list[Problem] = []
-    current = {engine_fold(registry.spanish(row)) for row in registry.rows
-               if row.kind == TOPIC}
-    pairs = list(forms)
-    seen: dict[str, keeps.Row] = {}
-    marks: set[str] | None = None
-    for row in held.rows.values():
-        name, wanted, version = row.values
-        details: list[str] = []
-        if engine_fold(name) in seen:
-            details.append(f"the shipped id is held twice, also at "
-                           f"{seen[engine_fold(name)].where()}")
-        seen.setdefault(engine_fold(name), row)
-        if engine_fold(name) not in current:
-            details.append("the registry has no Topic id of the held shipped id")
-        then = shipped(version)
-        if then is None:
-            details.append(f"the layer has no release {version} whose registry "
-                           f"the check can read")
-        elif engine_fold(name) not in {engine_fold(r.topic_es) for r in then.rows
-                                       if r.kind == TOPIC}:
-            details.append(f"release {version} did not ship the id")
-        taken = engine_fold(wanted) in current
-        if taken:
-            details.append(f"the wanted id {wanted!r} is already a Topic id of the registry")
-        opens = [(phrase, topic) for phrase, topic in pairs
-                 if engine_fold(phrase) == engine_fold(wanted)]
-        details += [f"the phrase-forms row {phrase!r} opens {topic!r}, not the held id"
-                    for phrase, topic in opens if engine_fold(topic) != engine_fold(name)]
-        # With no row, the wanted word must show through no marker: a mod
-        # layer's lines are not read here, so there it needs its row.
-        if not opens and not taken:
-            if marked is None:
-                details.append(f"no phrase-forms row shows {wanted!r} as the held id")
-            else:
-                if marks is None:
-                    marks = marked()
-                if engine_fold(wanted) in marks:
-                    details.append(f"a marker writes {wanted!r}, but no phrase-forms "
-                                   f"row opens the held id")
-        out += [Problem("held", "", TOPIC, "", name, f"{row.where()}: {detail}")
-                for detail in details]
-    return out
-
-
 def shipped_inputs(layout: Tree, name: str, env: dict[str, str] | None = None
-                   ) -> tuple[Release | None, keeps.Keeps | None, dict[str, tuple[str, str | None]]]:
-    """The latest release, held ids and each registry the check reads from Git,
-    by version. The cache keys the same texts, including an absent file."""
-    released = releases(layout.place(layout.root_id, "releases"), name)
-    latest = released[-1] if released else None
-    wanted = {latest.version} if latest else set()
-    held = None
-    if layout.has(name, "held-topic-ids"):
-        held = keeps.read(str(layout.place(name, "held-topic-ids")), HELD_COLUMNS)
-        wanted.update(row.values[2] for row in held.rows.values())
+                   ) -> tuple[Release | None, tuple[str, str | None] | None]:
+    """The layer's last release and the registry it shipped, as the check
+    reads it from Git: its source and text, the text None for an absent
+    file. The cache keys the same text."""
+    latest = last_release(layout.place(layout.root_id, "releases"), name)
+    if latest is None:
+        return None, None
     relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
-    texts: dict[str, tuple[str, str | None]] = {}
-    for release in released:
-        if release.version in wanted and release.version not in texts:
-            text = shipped_text(layout.root, release.commit, relative, env)
-            texts[release.version] = (f"{release.commit}:{relative}", text)
-    return latest, held, texts
+    return latest, (f"{latest.commit}:{relative}",
+                    shipped_text(layout.root, latest.commit, relative, env))
 
 
-def shipped_check(layout: Tree, layer: str | None, registry: Registry,
-                  es_files: list[SourceFile] | None = None) -> list[Problem]:
-    """`shipped_problems` for the layer, read from its last release, and
-    `held_problems` for its `held-topic-ids` table. `es_files` are the
-    layer's Spanish files, for the forms its markers write; None for a
-    mod layer, whose lines this check does not read."""
+def shipped_check(layout: Tree, layer: str | None, registry: Registry) -> list[Problem]:
+    """`shipped_problems` for the layer, read from its last release."""
     name = layout.layer(layer).id
-    release, held, texts = shipped_inputs(layout, name)
+    release, read = shipped_inputs(layout, name)
     keep = keeps.read(str(layout.place(name, "shipped-topics-keep")), SHIPPED_KEEP_COLUMNS)
-    read = {version: registry_text(text, source, layout.masters_everywhere())
-            for version, (source, text) in texts.items() if text is not None}
-    out = shipped_problems(release, read.get(release.version) if release else None,
-                           registry, keep)
-    if held is not None:
-        from tools.links import phrase_forms
-        forms = [(r.phrase, r.topic) for r in phrase_forms.layer_rows(layer)]
-
-        def marked() -> set[str]:
-            assert es_files is not None
-            used = phrase_forms.used_forms(rec for _path, records in es_files
-                                           for rec in records)
-            return {engine_fold(form) for form in used}
-        out += held_problems(held, registry, read.get, forms,
-                             marked if es_files is not None else None)
-    return out
+    shipped = None
+    if read is not None and read[1] is not None:
+        shipped = registry_text(read[1], read[0], layout.masters_everywhere())
+    return shipped_problems(release, shipped, registry, keep)
 
 
 def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool) -> int:
     registry = read_registry(path)
     problems: list[Problem] = []
     warnings: list[str] = []
-    es_files: list[SourceFile] | None = None
     if layout.layer(layer).mod is None:
         en_files, es_files = sides(layout, layer)
         problems, warnings = check_files(registry, en_files, es_files, heuristics,
@@ -813,7 +719,7 @@ def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool
         problems += fold_problems(registry, deviations.live_ids(layout, layer))
     # A mod layer's own pairing is its build's (tools/mods/renames.py#Maps.own_problems);
     # here it is held only to the ids its last release shipped.
-    problems += shipped_check(layout, layer, registry, es_files)
+    problems += shipped_check(layout, layer, registry)
     for warning in warnings:
         print(warning, file=sys.stderr)
     for problem in sorted(problems, key=lambda p: (p.kind, master_key(p.master),

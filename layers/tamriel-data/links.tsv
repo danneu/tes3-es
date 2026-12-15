@@ -15,6 +15,9 @@
 #                here: the mod's English no longer makes the link. Note required
 # A parent's rows follow a text the mod moves to another INFO id
 # (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# An id written `<layer>:<id>` names that layer's copy of the journal entry, in
+# a game that loads it with this one (Manifest.for_line): the row replaces the
+# plain row of its side (link or en-*) and topic for that copy alone.
 # kind	id	dialogue	topic	count	note
 link	1706015857917326536		aburrido		
 link	19067114371296528391		aburrido		
@@ -1773,18 +1776,6 @@ link	95155370885416067		mujeres
 link	18696103032938919640		multas y compensación		
 link	22378175802535815040		multas y compensación		
 link	3151024514317257238		necesidad		
-link	10142138642303617235		necromancia		
-link	1186620181129583298		necromancia		
-link	1396214976309939979		necromancia		
-link	1456261552995222433		necromancia		
-link	15053131172803018376		necromancia		
-link	1558711012260951574		necromancia		
-link	157522661786924932		necromancia		
-link	2015572882057616662		necromancia		
-link	2044730358141306911		necromancia		
-link	2616528930221062840		necromancia		
-link	2780121956118019962		necromancia		
-link	29366132262952430879		necromancia		
 link	4274105822787232521		negociar acciones		
 link	1063626481179726733		negocio		"do business" is the bank taking clients; the Spanish says it with the plain "hacer negocios", which carries the core topic as the English line links "business"
 link	10731829745114405		negocio		"do business" is the bank taking clients; "hacemos negocios" carries the core topic as the English links "business"
@@ -1818,6 +1809,18 @@ link	1177221220700114373		Nerevarine
 link	1216225141980918515		Nerevarine		
 link	2500731697208569279		Nerevarine		
 link	62831416834757710		Nerevarine		
+link	10142138642303617235		nigromancia		
+link	1186620181129583298		nigromancia		
+link	1396214976309939979		nigromancia		
+link	1456261552995222433		nigromancia		
+link	15053131172803018376		nigromancia		
+link	1558711012260951574		nigromancia		
+link	157522661786924932		nigromancia		
+link	2015572882057616662		nigromancia		
+link	2044730358141306911		nigromancia		
+link	2616528930221062840		nigromancia		
+link	2780121956118019962		nigromancia		
+link	29366132262952430879		nigromancia		
 link	17236750446441682		nigromantes		
 link	1849513127316785495		nigromantes	2	
 link	217543239067164497		nigromantes		

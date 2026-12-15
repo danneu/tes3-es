@@ -189,15 +189,6 @@ earlier owner call go to the owner.
 - **Gate the name mentions** (orchestrator; TOOL-0843). They report
   without failing; `docs/checks.md#lint` says what gating takes. Left:
   a review of the lenient passes.
-- **Rename the held topic ids** (owner; far future, after a save
-  converter). OpenMW 0.51 cannot migrate a renamed topic id in a save, so
-  some shipped ids stay while their lines show a new word (plan 261210-2200
-  D5, TOOL-0874). `layers/core/tables/held-topic-ids.tsv` lists them, each
-  shipped id with the id it wants: the map the converter needs. Unblocked
-  by an owner-hosted converter (the owner's website) that rewrites the ids
-  in an .omwsave offline; then rename each with `tools/edit/rename_topic.py`,
-  drop its phrase-forms rows and its held row, and add a
-  `shipped-topics-keep.tsv` row.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
@@ -246,6 +237,11 @@ earlier owner call go to the owner.
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release (doors, HUD). No
   note, as nobody uses the mod yet; reopen if a player reports one.
+- **Next release's notes** (owner, 2026-12-15). LEEME/changelog: 0.0.10
+  saves lose the topics necromancia, asistentes, Corky, Protección de
+  Eleidon until an NPC says them again. The owner renamed them to
+  nigromancia, limosneros, Corchito and Amparo de Eleidon
+  (`layers/core/keep/shipped-topics-keep.tsv`).
 
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are

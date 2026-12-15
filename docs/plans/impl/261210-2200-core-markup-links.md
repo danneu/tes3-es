@@ -76,6 +76,9 @@ recommendation unless the owner objects):
   if 0.51 Lua could do it; it cannot (premises), so the owner's fallback
   applies. Rejected: renaming without a migration, which erases old
   saves' known topics and conversation pages.
+  Owner override (2026-12-15): the four ids held under D5 (necromancia,
+  asistentes, Corky, Protección de Eleidon) were renamed anyway; D5 still
+  governs any other shipped id.
 - D6. Journals mark the occurrences that mirror the English. Rejected:
   marking the Spanish-only links.
 - D7. Untranslated English mods lose plain links to the 440 topic ids

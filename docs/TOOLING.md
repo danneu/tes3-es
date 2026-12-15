@@ -3329,9 +3329,8 @@ the build runs. Copying the definitions would let the two disagree.
 Rule: `topics` fails a Spanish Topic id the layer's last release shipped that its `topics.tsv` no longer carries (`tools/links/topics.py#shipped_problems`). The `releases` table names each layer's last release and the commit it was built from; the registry at that commit is what shipped. Ids compare as the engine folds them. A layer that never shipped is exempt. The layer's `shipped-topics-keep.tsv` allows a drop with a reason; a row that allows nothing is stale. A mod layer runs `topics` for this rule alone.
 
 The check and its cache share `tools/links/topics.py#shipped_inputs`.
-The cache hashes the text Git returns for each registry, including
-older releases named by held ids (TOOL-0880). A missing file differs
-from an empty file. If Git cannot read the commit, the runner cannot
+The cache hashes the text Git returns for the last release's registry.
+A missing file differs from an empty file. If Git cannot read the commit, the runner cannot
 reuse a pass.
 
 Why: OpenMW 0.51 cannot migrate a renamed id in a save (plan 261210-2200 D5). The "nigromancia" run renamed core's shipped "necromancia", and no check saw it.
@@ -3395,14 +3394,6 @@ Rule: `mod-coverage` reports a store file whose text is not its records' canonic
 Why: a rename kept the renamed topic where its old id sorted, and a links commit appended PfP's journal lines to their topics. Nothing checked the order, so TR's and PfP's Dialogue.json drifted 600 lines, which the next canonical write would have moved.
 
 Rejected: keeping a rename's file order (ec09f61b), right only while some stores were not canonical; failing the read, which would stop every tool on a hand edit.
-
-## TOOL-0880. `topics` checks the held topic ids (2026-12-14, extends TOOL-0874)
-
-Rule: a shipped topic id kept while its lines show a new word has a `held-topic-ids.tsv` row (shipped, wanted, release, note). `topics` fails it (`tools/links/topics.py#held_problems`) unless the shipped id is a Topic id of the registry and of the registry at that release, the wanted id is none, and every phrase-forms row whose phrase folds to the wanted id opens the shipped id. With no such row, no marker may write the wanted word; a mod layer, whose lines `topics` does not read, needs the row.
-
-Why: a save converter needs the map shipped id to wanted id, which lived only in prose.
-
-Rejected: a held row for each phrase-forms row citing D5, which also covers plain forms of qualified ids ("favor" for "un favor"); a note flag for Eleidon's no-marker case, which the lines settle.
 
 ## TOOL-0881. A `links.tsv` row can cover one layer's copy of an entry (2026-12-14, extends TOOL-0869)
 

@@ -200,10 +200,6 @@ PARTS: dict[str, Part] = {
     # The shown form of each explicit `@form#` link and its topic, built into
     # each plugin's .top (tools/links/phrase_forms.py, DEC-0388(2)).
     'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED, shown=Shown(ROWS)),
-    # Shipped topic ids kept while their lines show a new word, and the id
-    # each would take (tools/links/topics.py#held_problems, plan 261210-2200 D5).
-    'held-topic-ids': Part('tables/held-topic-ids.tsv',
-                           shown=Unlisted('data a check reads; the ids ship in the records')),
     # The name the player sees for each cell whose name it changes, by the
     # cell's English name, from which the build writes each of core's
     # plugins' .cel (tools/tree/cell_names.py, tools/tree/cel_files.py,

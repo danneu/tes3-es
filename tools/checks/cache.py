@@ -412,10 +412,10 @@ def declared(name: str, root: Path, env: dict[str, str],
         from tools.links import topics
         layout = Tree(root)
         layer = layout.layer(command[-1] if command else None).id
-        _, _, texts = topics.shipped_inputs(layout, layer, env)
-        return {'shipped topics': {source: hashlib.sha256(text.encode()).hexdigest()
-                                   if text is not None else None
-                                   for source, text in texts.values()}}
+        _, read = topics.shipped_inputs(layout, layer, env)
+        return {'shipped topics': {} if read is None else {
+            read[0]: hashlib.sha256(read[1].encode()).hexdigest()
+            if read[1] is not None else None}}
     if name in ('doc-paths', 'cites', 'orphans'):
         # tools/checks/doc_paths.py#tracked, tools/checks/cites.py#check and
         # tools/checks/orphans.py#main list the tracked files through

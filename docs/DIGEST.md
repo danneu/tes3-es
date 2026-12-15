@@ -133,7 +133,7 @@ cites.
 ## Names
 
 - Record names use sentence case; demonyms and race adjectives are lower case in names and prose, save in an organization's or place's name ("Legión Imperial"). (DEC-0026, DEC-0030)
-- "aedra" is lower case like "daedra"; the art is "nigromancia"/"nigromántico", never "necromancia", except the shipped topic id. (DEC-0030, DEC-0862)
+- "aedra" is lower case like "daedra"; the art is "nigromancia"/"nigromántico", never "necromancia". (DEC-0030, DEC-0862)
 - Ranks, classes, titles and member nouns are lower case in prose, before a name and in the vocative, save DEC-0046's list. A hyphen is no sentence boundary: "lord-mago". (DEC-0046, DEC-0233, DEC-0298)
 - A rank greeting names the Faction record's rank, lower case after a comma; Morag Tong is feminine; Redoran's ranks are "Padre/Hermano/Primo de la Casa de Redoran". (DEC-0219)
 - An NPC label keeps a leading title's capital ("Duque Vedam Dren"); prose lowers it. Generic labels are sentence case and follow the female flag. (DEC-0046, DEC-0155)
@@ -195,7 +195,6 @@ cites.
 - The split-topic speaker test gives a line with a speaker cell only the NPCs placed in a cell whose name (an unnamed exterior's region's name) starts with it, case aside; one placed nowhere, in a cell it cannot name, or that a script can move or make follow passes anywhere. (TOOL-0767)
 - A topic one master ships under two English ids keeps one row with no Spanish id, its note citing the DEV id its partner row cites; a mod's line or AddTopic of it takes the partner's Spanish id. (TOOL-0730)
 - `topics` fails a topic id the layer's last release shipped (the `releases` table's commit) that its `topics.tsv` dropped, unless `shipped-topics-keep.tsv` allows it; a never-shipped layer is exempt, and a mod layer runs this rule alone. The cache hashes each shipped registry the check reads from Git. (TOOL-0874)
-- A shipped id kept while its lines show a new word takes a `held-topic-ids.tsv` row (shipped, wanted, release): `topics` fails it unless the id is a Topic id now and at that release, the wanted id is none, and each phrase-forms row of the wanted word opens the shipped id; with no row, no marker may write the word. (TOOL-0880)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
 - Every layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line or journal body writes `@form#` on each owed occurrence through the end of the word, and a form that is not the id takes a `.top` row; self-echo stays plain, a journal marks only what mirrors the English, and no plain mention links or teaches. (DEC-0720)
 - A new topic's id is the plain word, never reworded, qualified or recased to dodge plain text; a shipped id stays, and a bent line writes the plain word marked to it. A chance English match in an unrelated sense is not owed; a gender, person or number difference takes an alias on the existing wording. (DEC-0727)

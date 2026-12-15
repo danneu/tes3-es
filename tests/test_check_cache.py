@@ -488,7 +488,7 @@ class DeclaredInputTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'b.md'], cwd=root, env=env, check=True)
             self.assertNotEqual(cache.declared('doc-paths', root, env), before)
 
-    def test_topics_keys_the_latest_and_held_registries_as_git_reads_them(self) -> None:
+    def test_topics_keys_the_latest_registry_as_git_reads_it(self) -> None:
         from fixture_layers import isolated_git_env
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -506,20 +506,18 @@ class DeclaredInputTests(unittest.TestCase):
             git('add', '.')
             git('commit', '-qm', 'release')
             commit = git('rev-parse', 'HEAD')
-            # A moving name lets Git return another file without a table edit.
+            # A moving name lets Git return another file without a table edit;
+            # only the last release's registry is read.
             write(layout.place('core', 'releases'), '# layer\tversion\tsha256\tnote\n'
-                  'core\t1\taa\tbuilt from HEAD\n'
-                  f'core\t2\tbb\tbuilt from {commit}\n')
+                  f'core\t1\taa\tbuilt from {commit}\n'
+                  'core\t2\tbb\tbuilt from HEAD\n')
             latest = cache.declared('topics', root, env, command)
-            write(layout.place('core', 'held-topic-ids'), '# shipped\twanted\trelease\tnote\n'
-                  'nieve\tnevada\t1\told saves\n')
-            both = cache.declared('topics', root, env, command)
-            self.assertEqual(len(latest['shipped topics']), 1)
-            self.assertEqual(len(both['shipped topics']), 2)
+            self.assertEqual(list(latest['shipped topics']),
+                             [f'HEAD:{path.relative_to(root).as_posix()}'])
             write(path, 'second\n')
-            self.assertEqual(cache.declared('topics', root, env, command), both)
+            self.assertEqual(cache.declared('topics', root, env, command), latest)
             git('commit', '-qam', 'another registry')
-            self.assertNotEqual(cache.declared('topics', root, env, command), both)
+            self.assertNotEqual(cache.declared('topics', root, env, command), latest)
 
     def test_build_keys_on_the_assets_git_lists_and_their_content(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
