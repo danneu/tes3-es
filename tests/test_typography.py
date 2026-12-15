@@ -379,7 +379,9 @@ class MarkupTest(unittest.TestCase):
                 ('Se hablaba a sí mismo.', None, 'talk-to-oneself'),
                 ('Muchos desprecian las armas en favor de sus garras.',
                  'Many disdain weapons in favor of their claws.', 'in-favor-of'),
-                ('Un hombre en mi @línea de trabajo# tiene que vivir.', None, 'line-of-work')):
+                ('Un hombre en mi @línea de trabajo# tiene que vivir.', None, 'line-of-work'),
+                ('Quizá quieras hablar con el @archimago#.', None, 'quiza-quieras'),
+                ('¿O quizás quieres saber más?', None, 'quiza-quieras')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -397,7 +399,9 @@ class MarkupTest(unittest.TestCase):
                 ('Perdió su poder en favor de la Casa Hlaalu.',
                  'It lost its power to House Hlaalu.'),
                 ('Abdicó en favor de su hija.', 'He abdicated in favor of his daughter.'),
-                ('Un hombre de mi @oficio# tiene que vivir.', None)):
+                ('Un hombre de mi @oficio# tiene que vivir.', None),
+                ('Deberías hablar con el @archimago#.', None),
+                ('Quizá quiera unirse a nuestra familia.', None)):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
