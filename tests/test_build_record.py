@@ -578,6 +578,24 @@ class RecordTests(ModLayer):
                 self.assert_stale(re.escape(f'{path} changed'))
             self.assert_current()
 
+    def test_plugin_and_records_keep_their_own_verdicts_in_one_load(self) -> None:
+        # Two snapshots can hold the same bytes under different inodes.
+        path = self.core_file().relative_to(self.root).as_posix()
+        packed = self.record_pack()
+        digest, stamp = self.sealed()['files'][path]
+        other = None if stamp else record.signature(self.core_file().stat())
+        packed['files'][path] = [digest, other]
+        target = record.record_path(self.tree, 'ed', record.PLUGIN)
+        target.write_text(json.dumps(packed))
+        with record.one_load(), mock.patch.object(record, 'differs', wraps=record.differs) as check:
+            self.assert_plugin_current()
+            check.reset_mock()
+            self.assert_plugin_current()
+            check.assert_not_called()
+            packed['files'][path] = ['other digest', None]
+            target.write_text(json.dumps(packed))
+            self.assert_plugin_stale(re.escape(f'{path} changed'))
+
     def test_a_layer_checked_twice_in_one_load_checks_each_path_once(self) -> None:
         # PO3: the parent's reads are checked once per catalog load, whichever
         # layer's record names them.

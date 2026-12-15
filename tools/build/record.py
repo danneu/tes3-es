@@ -63,9 +63,9 @@ held by the digest the pack read, not as a source file.
 the first difference. A file whose stat is the one sealed is taken as
 unchanged unless it changed within `RACY_NS` of the seal; otherwise its
 digest decides, so a retake over an existing clip, whose bytes the chain
-never read, leaves the layer current (I2). Inside `one_load`, a path
-checked for one layer is not checked again for the next, so the parent's
-shared reads cost once per catalog load (plan/261104-1800/PO3).
+never read, leaves the layer current (I2). Inside `one_load`, siblings
+that agree on a shared input check it once per product kind
+(plan/261104-1800/PO3).
 
 A third kind, `BELOW`, holds no build: a mod layer's `linkmap check`
 writes what its game makes of the rows above it, and seals that file's
@@ -872,9 +872,9 @@ def load(path: Path) -> Record | None:
 
 # --- checking ----------------------------------------------------------------------
 
-# Keep the last sealed value and verdict for each input in this load.
-# Sibling builds often hold the same value, but can disagree after an edit.
-_Load = dict[tuple[str, str, str], tuple[Any, str | None]]
+# Records and plugins can come from different snapshots. Keep each
+# product kind's last value so alternating checks can reuse both.
+_Load = dict[tuple[str, str, str, str], tuple[Any, str | None]]
 _LOAD: ContextVar[_Load | None] = ContextVar('_LOAD', default=None)
 # What the chain's programs resolve to now, once per check or per load.
 _PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PROGRAMS',
@@ -888,9 +888,8 @@ _VOUCHED: dict[tuple[str, str], Any] = {}
 
 @contextmanager
 def one_load() -> Iterator[None]:
-    """Check each path once inside the block, whichever layer's or
-    product's record names it: they share their parent's reads. Inside
-    another such block, it is that block's load."""
+    """Share checks across layers of each product kind while their
+    sealed inputs agree. Nested blocks share the outer load."""
     if _LOAD.get() is not None:
         yield
         return
@@ -1101,7 +1100,7 @@ def sealed(layout: Tree, name: str, kind: str) -> Record:
     programs = _PROGRAMS.set({}) if _PROGRAMS.get() is None else None
     try:
         for part, path, why, value in differences(rec):
-            key = (root, part, path)
+            key = (root, kind, part, path)
             previous = memo.get(key) if memo is not None else None
             if previous is not None and previous[0] == value:
                 found = previous[1]

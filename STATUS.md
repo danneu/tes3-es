@@ -50,8 +50,9 @@ key once on a hit. Cache tests reuse the latest pass between edits.
 Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. Mod fixtures keep the strings from the same build.
 Quick runs share file statuses across jobs. Build verification keys on
-content across slots (TOOL-0679). Topic checks reuse results while the
-shipped registries and other inputs match (TOOL-0874).
+content across slots (TOOL-0679) and shares checks across layers
+separately for records and plugins (TOOL-0578). Topic checks reuse
+results while the shipped registries and other inputs match (TOOL-0874).
 Core link edits leave the unit pass current (TOOL-0790). Parent runs
 skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
