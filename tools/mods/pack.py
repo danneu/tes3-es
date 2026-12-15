@@ -86,11 +86,6 @@ def fill(layout: Tree, layer: str, header: Record) -> dict[str, int]:
     return written
 
 
-def sha256(path: Path) -> str:
-    with path.open('rb') as handle:
-        return hashlib.file_digest(handle, 'sha256').hexdigest()
-
-
 def pack(layout: Tree, layer: str) -> Path:
     """Write the layer's plugin file from its built records and return it
     (module doc). A failure keeps the previous plugin file."""
@@ -105,7 +100,7 @@ def pack(layout: Tree, layer: str) -> Path:
     # newer ones leave the plugin stale, its record naming the older
     # records (tools/build/record.py#check).
     try:
-        data = built.read_bytes()
+        records_digest = mod_source.file_sha(built)
         form = shipped.read_bytes()
     except OSError as error:
         raise PackError(f'{Path(str(error.filename)).name} is missing; '
@@ -121,20 +116,12 @@ def pack(layout: Tree, layer: str) -> Path:
         raise PackError('\n'.join(refused.lines)) from None
     sizes = fill(layout, name, records[0])
     target = layout.out(name) / plugin
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=built.parent) as scratch, \
-            tempfile.TemporaryDirectory(dir=target.parent) as private:
-        # tes3conv reads the file type from the name, so the engine form
-        # keeps the records' file name, and the plugin the target's.
+    with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
+        # tes3conv takes the file type from the name. It hashes its
+        # private output before replacing the target.
         engine = Path(scratch) / built.name
-        engine.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
-                          encoding='utf-8')
-        converted = Path(private) / target.name
-        mod_source.tes3conv(engine, converted)
-        # Hashed before it is published, so the digest is of these bytes,
-        # whatever replaces the target after the rename.
-        plugin_digest = sha256(converted)
-        os.replace(converted, target)
+        engine.write_text(json.dumps(records, ensure_ascii=False) + '\n', encoding='utf-8')
+        plugin_digest = mod_source.tes3conv(engine, target)
     # A build before plan/261111-1152 wrote the plugin under the English
     # mod's name; left in the out folder, it would shadow the English mod
     # there (tools/build/playtest.py).
@@ -142,7 +129,7 @@ def pack(layout: Tree, layer: str) -> Path:
     cel_files.write(rows, name, layout.out(name), layout)
     markup.write(name, layout.out(name), layout)
     phrase_forms.write_own(name, layout.out(name), layout)
-    done ={'records': hashlib.sha256(data).hexdigest(),
+    done = {'records': records_digest,
             'shipped': hashlib.sha256(form).hexdigest(), 'sizes': sizes,
             'plugin': plugin_digest}
     packed = packed_path(layout, name)

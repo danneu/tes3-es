@@ -1285,7 +1285,7 @@ Rejected: one row per extra record (one clash, two pins); keys in the record col
 
 ## TOOL-0588. A mod's records no longer wait for its parent's plugin build (2026-11-05)
 
-Rule: a mod build makes two products, each with a record (`tools/build/record.py#KINDS`). The records' chain (parent alignment, source check, generation) reads no built plugin: their header lists each parent master at size 0, and the seal refuses a read in an out folder. The pack (`tools/mods/pack.py`) writes the sizes and converts. The plugin's record holds the parent's build, each size and the records' digest, and needs current records. The voice tools rebuild only records; `just build <mod>` and `just check` run each stale chain. `PACK_READERS` and the errata build wait for the pack.
+Rule: a mod build makes two products, each with a record (`tools/build/record.py#KINDS`). The records' chain (parent alignment, source check, generation) reads no built plugin: their header lists each parent master at size 0, and the seal refuses a read in an out folder. The pack (`tools/mods/pack.py#pack`) streams the records' digest and writes the sizes. It takes the plugin digest from `tools/mods/source.py#tes3conv`, which hashes the private file before publishing it. A draft counts refusals against the source it generated from, so it never needs a second load. The plugin's record holds the parent's build, each size and the records' digest, and needs current records. The voice tools rebuild only records; `just build <mod>` and `just check` run each stale chain. `PACK_READERS` and the errata build wait for the pack.
 
 Why: each voice-tool rebuild waited 18 to 28 s for core's plugin build, which the records never read (plan/261105-0615/E4).
 
@@ -2737,6 +2737,8 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 Rule: `tools/links/topic_collisions.py#Actors._passing_groups` keeps the NPC groups that pass one set of record filters. It keys them by the fields `passes` reads. `Actors.witness` asks whether the line and response share any group. `Actors.may_answer` tests the shared groups against the remaining restrictions. `Actors.can_say` uses the recorded rank and tests a group's cells together unless a NotId names one of its NPCs.
 
+Rule: `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A response naming an actor can only shadow lines naming that actor. A response without an actor id can still cover a named NPC by class or other filters.
+
 Why: many lines can pair with the same response. Testing the whole game for each pair repeated the same work. Different cells can share a record test, while NPCs with the same record filters can have different script locals.
 
 Rejected: keeping a separate answer for each pair still made both checks scan NPCs. Dropping placement would change which lines the game can show.
@@ -3261,6 +3263,8 @@ for core includes inherited actors, which would change the inputs.
 ## TOOL-0869. `linkmap` rule J also walks a mod layer's game with what it loads after (2026-12-14, extends TOOL-0847)
 
 Rule: a speaking mod layer that loads after others (`[mod] after`) also has its check walk the game a player of all of them loads (`tools/layout.py#Tree.loaded_with`), in install order, so each journal entry is the last layer's copy. Rule J runs there over that game's rows (`tools/links/linkmap.py#with_findings`); a finding its own game lacks names that game, and a row it uses is in use. Its `linkmap` and `linkmap-below` jobs wait for those layers' source checks and builds (`tools/checks/runner.py#after_of`).
+
+Both games use the same text moves and twins from each mod's string report (`tools/links/linkmap.py#GameRows`). Apply the moves separately in each load order because the preceding layers determine which rows move.
 
 Why: PfP's copies of core journal entries replace core's in a game with PfP and the TR set, and lost the TR markers G2 gave core. No check walked that game.
 

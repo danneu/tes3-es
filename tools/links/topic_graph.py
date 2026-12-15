@@ -104,6 +104,7 @@ Exit code is 0; the counts are the report.
 import argparse
 import os
 import sys
+from collections import defaultdict
 from collections.abc import Callable, Iterable
 from itertools import pairwise
 from typing import TYPE_CHECKING, Any
@@ -606,14 +607,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()
-    # topic -> INFO id, both engine_fold -> its latest line.
-    seen: dict[str, dict[str, Line]] = {}
-    # topic -> (INFO id, its actor fields) of each of its INFOs that every
-    # actor passing those fields gets in every state (`speaker`'s "plain").
-    openers: dict[str, set[tuple[str, Opener]]] = {}
-    # (topic, INFO id, actor fields) -> the file it came from.
-    opener_file: dict[tuple[str, str, Opener], int] = {}
-    line_file: dict[int, int] = {}  # id(Line) -> the file it came from
+    # Each topic keeps only the latest version of an INFO.
+    seen: dict[str, dict[str, tuple[Line, int]]] = {}
+    openers: dict[str, Openers] = defaultdict(Openers)
     for number, records in enumerate(es_files):
         current: str | None = None
         kind: str | None = None
@@ -635,7 +631,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     # renamed copy: no longer a topic in the built plugin.
                     dead.add(len(es_topics) - 1)
                     side.drop_topic(current)
-                    for line in seen.pop(engine_fold(current), {}).values():
+                    for line, _ in seen.pop(engine_fold(current), {}).values():
                         line.live = False
                     openers.pop(engine_fold(current), None)
                     current, kind = None, None
@@ -652,14 +648,14 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                                    str(rec.get("script_text") or "")))
                 if not spoken:
                     continue
-                slot = seen.setdefault(engine_fold(current), {})
-                opener = openers.setdefault(engine_fold(current), set())
+                topic = engine_fold(current)
+                slot = seen.setdefault(topic, {})
                 info = engine_fold(str(rec.get("id") or ""))
                 if info in slot:
                     # A later file's INFO of this id replaces the earlier.
-                    slot.pop(info).live = False
-                for held in [o for o in opener if o[0] == info]:
-                    opener.discard(held)
+                    slot.pop(info)[0].live = False
+                if filters:
+                    openers[topic].discard(info)
                 if deleted:
                     if kind == "Topic" and filters:
                         side.drop_response(current, str(rec.get("id") or ""))
@@ -668,7 +664,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     if kind in topic_collisions.LINE_TYPES:
                         lines.append(Line(rec, current,
                                           align.sex_copy_of(rec, before, before_prev) or ""))
-                        slot[info] = lines[-1]
+                        slot[info] = lines[-1], number
                     before_prev, before = before, rec
                     continue
                 who = topic_collisions.speaker(rec)
@@ -677,33 +673,17 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
                                       align.sex_copy_of(rec, before, before_prev) or "", who))
-                    # An INFO of the topic before it, in this file or an
-                    # earlier one, answers every NPC. A later file's INFO
-                    # the engine puts before that one reads as shadowed
-                    # too, which keeps its row unjudged.
-                    lines[-1].shadowed = any(not held for _i, held in opener)
-                    lines[-1].shadowed_named = any(held and covers(held, who, side.actors)
-                                                   for _i, held in opener)
-                    slot[info] = lines[-1]
-                    line_file[id(lines[-1])] = number
+                    slot[info] = lines[-1], number
+                    openers[topic].mark(lines[-1], side.actors)
                 if who.get("plain"):
-                    fields = tuple((f, who[f]) for f in topic_collisions.FILTER_FIELDS
-                                   if who[f])
-                    opener.add((info, fields))
-                    opener_file[(engine_fold(current), info, fields)] = number
+                    openers[topic].add(info, who, number)
                 before_prev, before = before, rec
     # A later file's opener may go before an earlier file's line
     # (infoorder.hpp#InfoOrder::insertInfo places it by its prev id), so
     # it shadows that line too: the row stays unjudged.
-    for topic, slot in seen.items():
-        for info, line in slot.items():
-            for held, fields in openers.get(topic, ()):
-                if held == info or opener_file[(topic, held, fields)] <= line_file[id(line)]:
-                    continue
-                if not fields:
-                    line.shadowed = True
-                elif covers(fields, line.who, side.actors):
-                    line.shadowed_named = True
+    for topic, opener in openers.items():
+        for line, number in seen[topic].values():
+            opener.mark(line, side.actors, number)
     if respell:
         # A translation's rows key each live topic by the one spelling the
         # store keeps for its fold, often a master's
@@ -726,6 +706,39 @@ def respelled(rows: dict[str, str], names: Iterable[str]) -> dict[str, str]:
 
 # An opener's actor fields (`FILTER_FIELDS`), the empty ones left out.
 Opener = tuple[tuple[str, str], ...]
+
+
+class Openers:
+    """Unconditional responses of one dialogue, grouped by speaker.
+    A response naming an actor can shadow only lines naming that actor.
+    A response with no speaker id may cover a named actor via its NPC filters.
+    """
+
+    def __init__(self) -> None:
+        self.speakers: dict[str, str] = {}
+        self.groups: dict[str, dict[str, tuple[Opener, int]]] = {}
+
+    def discard(self, info: str) -> None:
+        speaker = self.speakers.pop(info, None)
+        if speaker is not None:
+            del self.groups[speaker][info]
+
+    def add(self, info: str, who: Speaker, number: int) -> None:
+        fields = tuple((f, who[f]) for f in topic_collisions.FILTER_FIELDS if who[f])
+        speaker = who["speaker_id"]
+        self.speakers[info] = speaker
+        self.groups.setdefault(speaker, {})[info] = fields, number
+
+    def mark(self, line: Line, actors: topic_collisions.Actors, after: int = -1) -> None:
+        speaker = line.who["speaker_id"]
+        for key in ("", speaker) if speaker else ("",):
+            for fields, number in self.groups.get(key, {}).values():
+                if number <= after:
+                    continue
+                if not fields:
+                    line.shadowed = True
+                elif not line.shadowed_named and covers(fields, line.who, actors):
+                    line.shadowed_named = True
 
 
 def covers(fields: Opener, who: Speaker, actors: topic_collisions.Actors) -> bool:

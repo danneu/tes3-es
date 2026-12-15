@@ -472,7 +472,9 @@ class DraftTests(Fixture):
 
     def test_a_draft_build_emits_what_it_can_and_reports_the_rest(self) -> None:
         self.make(records=self.records(), draft=True)
-        self.assertEqual(self.build()[0], 0)
+        with patch.object(mod_source_lib, 'load', wraps=mod_source_lib.load) as load:
+            self.assertEqual(self.build()[0], 0)
+        load.assert_called_once()
         self.assertFalse((self.tree.out('ed') / fx.MOD).exists())  # the pack's to write
         built = generate.read_built(self.tree, 'ed')
         self.assertNotIn('Unknown', [r['type'] for r in built])
@@ -1908,7 +1910,10 @@ class LinkCheckTests(Fixture):
             'linkmap: not-carried j1 cursed -- in the game with pp: journal MS_Quest: 1 '
             'whole-word English links of it, 0 markers of Spanish maldito: mark them, or '
             'excuse it with a noted en-drop or en-accident row'])
-        self.assertEqual(self.journal_with('¡Se fue el @maldito#!'), [])
+        with patch.object(linkmap, 'text_moves', wraps=linkmap.text_moves) as moves:
+            self.assertEqual(self.journal_with('¡Se fue el @maldito#!'), [])
+        # The two games share the mod's moves. Only the second loads pp.
+        self.assertEqual(moves.call_count, 2)
 
     def test_a_row_of_one_copy_counts_that_copy_alone(self) -> None:
         """Core's j1 marks "maldito" twice and pp's once: the plain row

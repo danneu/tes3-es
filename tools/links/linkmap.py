@@ -2285,28 +2285,50 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
                    [row for row in placed if row.kind == LINK and row.key() in found])
 
 
-def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]],
-                   placed: Iterable[Record], strict: bool = True) -> tuple[Layered, str]:
-    """`layer_rows` of a mod layer, from its parent's and its own links.tsv,
-    and where its own file lives."""
-    own = str(layout_tree().place(layer, "links"))
-    return layer_rows(game_rows(parent, strict), read_map(own, layered=True),
-                      text_moves(strings, placed), own, strict), own
+@dataclass
+class LayerLinks:
+    """What one mod contributes to either load order."""
+    rows: list[Row]
+    moves: dict[str, str]
+    twins: dict[str, str]
 
 
-def game_rows(layer: str, strict: bool = True) -> list[Row]:
-    """The manifest rows a layer's game holds: a translation layer's own
-    file; a mod layer's parent rows as its build moves and drops them, and
-    its own (`layer_manifest`), so a layer on a mod layer reads its
-    parent's game as the parent's check does (plan/261126-1044/D2)."""
-    from tools.mods import generate  # noqa: E402
-    layout = layout_tree()
-    item = layout.layer(layer)
-    if item.mod is None or item.parent is None:
-        return read_map(default_map(layer))
-    rows, _own = layer_manifest(item.id, item.parent, generate.read_strings(layout, item.id),
-                                generate.read_placed(layout, item.id, world=False), strict)
-    return rows.parent + rows.own
+class GameRows:
+    """Read each mod's moves and twins once for both games. The rows a
+    move acts on depend on load order, so apply it anew in each game.
+    Keep only the indexes once an ancestor's string report is read."""
+
+    def __init__(self, layer: str, strings: list[dict[str, object]], placed: list[Record],
+                 strict: bool = True) -> None:
+        layout = layout_tree()
+        self.layers: dict[str, LayerLinks] = {}
+        self.path = default_map(layer)
+        self.add(layer, strings, placed)
+        chain = [item.id for item in layout.ancestry(layer) if item.mod is not None]
+        self.rows = self.apply(chain, strict)
+        self.twins = {k: v for name in chain for k, v in self.layers[name].twins.items()}
+
+    def add(self, layer: str, strings: list[dict[str, object]], placed: list[Record]) -> None:
+        self.layers[layer] = LayerLinks(read_map(default_map(layer), layered=True),
+                                        text_moves(strings, placed), twin_owners(strings))
+
+    def apply(self, chain: list[str], strict: bool) -> Layered:
+        from tools.mods import generate  # noqa: E402
+        layout = layout_tree()
+        rows = read_map(default_map(layout.translation(chain[0])))
+        for layer in chain:
+            if layer not in self.layers:
+                self.add(layer, generate.read_strings(layout, layer),
+                         generate.read_placed(layout, layer, world=False))
+            links = self.layers[layer]
+            result = layer_rows(rows, links.rows, links.moves, default_map(layer), strict)
+            rows = result.parent + result.own
+        return result
+
+    def loaded_with(self, chain: list[Any]) -> list[Row]:
+        # Only the mod's own game judges a drop with no parent row.
+        rows = self.apply([item.id for item in chain], strict=False)
+        return rows.parent + rows.own
 
 
 @dataclass
@@ -2456,8 +2478,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                     *(others[1] if others is not None else []))
     english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
-    rows, _own = layer_manifest(layer, parent, strings, placed, strict)
-    twins = ancestry_twins(layer, strings)
+    links = GameRows(layer, strings, placed, strict)
+    rows = links.rows
     erased = [maps.english_state.topics[t].record for t in sorted(maps.erased_topics)]
     es = game_records(spanish, erased)
     with_game = None
@@ -2469,8 +2491,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                  for n in (item.mod, item.overlay) if n is not None}
         with_game = WithGame([item.id for item in outside],
                              [game_records(states[-2])], [game_records(states[-1], erased)],
-                             chain_registry(maps, chain), Manifest(chain_rows(chain, strings,
-                                                                              placed)),
+                             chain_registry(maps, chain), Manifest(links.loaded_with(chain)),
                              chain_keywords(chain, layout),
                              {k: v for item in chain
                               for k, v in phrase_forms.forms(item.id).items()},
@@ -2481,7 +2502,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
                    ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
-                   twins, maps.info_back, rows.repeats,
+                   links.twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
                    markup.keywords(layer, layout), phrase_forms.forms(layer),
                    rows.orphans, own_texts(strings), with_game)
@@ -2577,27 +2598,6 @@ def chain_keywords(chain: list[Any], layout: Any) -> dict[str, str]:
     return out
 
 
-def chain_rows(chain: list[Any], strings: Iterable[dict[str, object]],
-               placed: Iterable[Record]) -> list[Row]:
-    """The manifest rows of a `loaded_with` game: the translation's file,
-    then each layer's rows over the ones before it as its build reads them
-    (`layer_rows`), the last layer's from its `strings` and `placed`. A
-    drop naming no row before it holds nothing (strict=False): the chain's
-    own check judges it."""
-    from tools.mods import generate  # noqa: E402
-    layout = layout_tree()
-    rows = read_map(default_map(layout.translation(chain[0].id)))
-    for item in chain:
-        own = str(layout.place(item.id, "links"))
-        last = item is chain[-1]
-        moves = text_moves(strings if last else generate.read_strings(layout, item.id),
-                           placed if last else generate.read_placed(layout, item.id,
-                                                                    world=False))
-        layered = layer_rows(rows, read_map(own, layered=True), moves, own, strict=False)
-        rows = layered.parent + layered.own
-    return rows
-
-
 @dataclass
 class ModSpoken:
     """A mod layer's spoken lines for a batch (tools/mods/batch.py): `spoken`
@@ -2634,7 +2634,8 @@ def ancestry_twins(layer: str, strings: Iterable[dict[str, object]]) -> dict[str
 
 
 def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, object]],
-             maps: "Maps", filters: bool = True) -> tuple[Spoken, "merge.State"]:
+             maps: "Maps", filters: bool = True, *,
+             twins: dict[str, str] | None = None) -> tuple[Spoken, "merge.State"]:
     """The spoken lines of a mod layer's Spanish game, its plugin `placed`
     over the masters and the parent's plugins, with their owners
     (`line_owners`, the twins from `strings`), and that game. Without
@@ -2653,7 +2654,8 @@ def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, objec
                     registry_pairs(ancestry_registry(maps)) if filters else None,
                     es_files=[es],
                     keywords=markup.keywords(layer, layout) if filters else None,
-                    forms=phrase_forms.forms(layer), twins=ancestry_twins(layer, strings),
+                    forms=phrase_forms.forms(layer),
+                    twins=ancestry_twins(layer, strings) if twins is None else twins,
                     filters=filters)
     return spoken, spanish
 
@@ -2667,9 +2669,10 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
     from tools.mods.renames import Maps  # noqa: E402
     maps = maps or Maps(layout_tree(), layer)
     strings = list(strings)
-    rows, own = layer_manifest(layer, maps.parent, strings, placed)
-    spoken, spanish = mod_side(layer, placed, strings, maps)
-    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops, spanish, rows.hidden)
+    links = GameRows(layer, strings, placed)
+    rows = links.rows
+    spoken, spanish = mod_side(layer, placed, strings, maps, twins=links.twins)
+    return ModSpoken(spoken, rows.parent, rows.own, links.path, rows.drops, spanish, rows.hidden)
 
 
 def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:

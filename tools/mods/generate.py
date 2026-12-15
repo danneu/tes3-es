@@ -2418,7 +2418,8 @@ def build(layout: Tree, layer: str) -> int:
                                          shipped, indent=2, ensure_ascii=False) + '\n',
                                      placed_json(layout, name): None, report: None}
     if draft:
-        total = sum(1 for rec in mod_source.load(layout, name).records
+        assert made.source is not None
+        total = sum(1 for rec in made.source.records
                     if rec.get('type') not in ('Header', 'TES3'))
         sides[placed_json(layout, name)] = json.dumps(made.placed, indent=2,
                                                       ensure_ascii=False) + '\n'

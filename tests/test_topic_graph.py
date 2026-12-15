@@ -839,6 +839,14 @@ class PossibleTest(unittest.TestCase):
             structural=False)[1]
         self.assertEqual([(ln.id, ln.shadowed, ln.shadowed_named) for ln in named],
                          [("g1", False, False), ("g2", False, True), ("g3", False, False)])
+        # A replacement can move an opener to another speaker. Only
+        # the new speaker's later line should be shadowed.
+        moved = topic_graph.scan_spanish_files(
+            [greeting("first"), greeting("second") + [dict(greeting("first")[1], id="g2"),
+                                                       dict(greeting("second")[1], id="g3")]],
+            {}, structural=False)[1]
+        self.assertEqual([(ln.live, ln.shadowed_named) for ln in moved],
+                         [(False, False), (True, False), (True, False), (True, True)])
         # A later file reopening the dialogue still follows the answer to all
         # (infoorder.hpp inserts its INFO after the earlier ones).
         later = topic_graph.scan_spanish_files(
