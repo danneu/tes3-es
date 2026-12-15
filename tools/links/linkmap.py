@@ -1407,18 +1407,21 @@ class Spoken:
                  es_files: Iterable[list[Record]] | None = None,
                  keywords: dict[str, str] | None = None,
                  forms: dict[str, str] | None = None,
-                 twins: Mapping[str, str] | None = None) -> None:
+                 twins: Mapping[str, str] | None = None, filters: bool = True) -> None:
         # `es_files` replaces the Dialogue files of `src_dirs` (a mod
         # layer's game, `mod_side`, whose `.mrk` rows are `keywords` and
         # whose phrase forms are `forms`, else those of the dirs); `twins`
         # are the female twins its mod layers split (`twin_owners`).
+        # Without `filters` the side reads no speaker
+        # (topic_graph.py#scan_spanish_files): it serves a gate that needs
+        # only the topic ids and the lines' owners (phrase_forms.py#Declared).
         if es_files is None:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish(
-                src_dirs, structural=False)
+                src_dirs, structural=False, filters=filters)
         else:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish_files(
                 es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-                structural=False, keywords=keywords, respell=True)
+                structural=False, keywords=keywords, respell=True, filters=filters)
         # Whether the side holds the whole game's actors and scripts, which
         # `Tree.reached` reads: a mod layer's merged game does; a
         # translation's plugins hold only the scripts they change.
@@ -2618,10 +2621,12 @@ def ancestry_twins(layer: str, strings: Iterable[dict[str, object]]) -> dict[str
 
 
 def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, object]],
-             maps: "Maps") -> tuple[Spoken, "merge.State"]:
+             maps: "Maps", filters: bool = True) -> tuple[Spoken, "merge.State"]:
     """The spoken lines of a mod layer's Spanish game, its plugin `placed`
     over the masters and the parent's plugins, with their owners
-    (`line_owners`, the twins from `strings`), and that game."""
+    (`line_owners`, the twins from `strings`), and that game. Without
+    `filters` the spoken lines carry no speaker analysis, `.mrk` rows or
+    topic pairs (`Spoken`)."""
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import merge  # noqa: E402
     layout = layout_tree()
@@ -2632,9 +2637,11 @@ def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, objec
                                 for t in sorted(maps.erased_topics)])
     src = [str(d) for item in layout.ancestry(maps.parent) for d in layout.plugin_dirs(item.id)]
     spoken = Spoken(src, str(layout.aligned(maps.translation)),
-                    registry_pairs(ancestry_registry(maps)), es_files=[es],
-                    keywords=markup.keywords(layer, layout), forms=phrase_forms.forms(layer),
-                    twins=ancestry_twins(layer, strings))
+                    registry_pairs(ancestry_registry(maps)) if filters else None,
+                    es_files=[es],
+                    keywords=markup.keywords(layer, layout) if filters else None,
+                    forms=phrase_forms.forms(layer), twins=ancestry_twins(layer, strings),
+                    filters=filters)
     return spoken, spanish
 
 

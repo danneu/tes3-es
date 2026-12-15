@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from typing import Any
 
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
@@ -772,6 +773,32 @@ class PossibleTest(unittest.TestCase):
             self.assertNotIn("casa roja", side.names)
             self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
                              ["casa"])
+
+    def test_a_scan_without_filters_keeps_the_lines_and_their_copies(self) -> None:
+        """`filters=False` reads no speaker, yet gives the same topics and
+        lines, each with its copy and liveness, as the full scan, so the
+        owners `linkmap.line_owners` builds from either agree; a line's
+        `who` is still read on demand."""
+        def dial(name: str, flags: str = "") -> dict[str, object]:
+            return {"type": "Dialogue", "id": name, "flags": flags, "dialogue_type": "Topic"}
+        def info(iid: str, sex: str, prev: str = "", flags: str = "") -> dict[str, object]:
+            return {"type": "DialogueInfo", "id": iid, "flags": flags, "text": "Sí.",
+                    "prev_id": prev, "speaker_id": "", "speaker_class": "Guard",
+                    "data": {"dialogue_type": "Topic", "speaker_sex": sex}}
+        files = [[npc("guard", cls="Guard"), dial("casa"), info("c1", "Male"),
+                  info("c1f", "Female", "c1"), info("c2", "Any", "c1f"), dial("muerta"),
+                  info("m1", "Any")],
+                 [dial("casa"), info("c2", "Any", "c1f", "DELETED"), dial("muerta", "DELETED")]]
+        full = topic_graph.scan_spanish_files(files, {}, structural=False)
+        bare = topic_graph.scan_spanish_files(files, {}, structural=False, filters=False)
+        def shape(scan: tuple[Any, ...]) -> tuple[object, ...]:
+            side, lines, topics, dead = scan
+            return (side.names, [(ln.id, ln.topic, ln.copy_of, ln.live) for ln in lines],
+                    topics, dead)
+        self.assertEqual(shape(bare), shape(full))
+        self.assertEqual([ln.copy_of for ln in bare[1]], ["", "c1", "", ""])
+        self.assertEqual([ln.who for ln in bare[1]], [ln.who for ln in full[1]])
+        self.assertEqual(bare[0].responses, {"casa": []})
 
     def test_a_line_a_later_file_replaces_is_not_live(self) -> None:
         """The engine keeps the later INFO of an id (infoorder.hpp): the

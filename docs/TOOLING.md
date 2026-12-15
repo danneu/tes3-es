@@ -3210,7 +3210,7 @@ Rejected: a read-write lock (macOS `flock` unlocks before it upgrades, a gap for
 
 ## TOOL-0864. Every reader of a line's declared rows asks linkmap (2026-12-14, extends TOOL-0829)
 
-Rule: `tools/links/phrase_forms.py#conditional_targets` returns `link` rows, and `phrase_forms.py#Declared` looks up a line's with `tools/links/linkmap.py#Manifest.for_line` on the owners `linkmap.py#line_owners` gives the game's lines. Core's `phrase-forms` check and batch apply read the plugins (`linkmap.py#Spoken`); a mod layer's read its merged game (`linkmap.py#mod_side`): the build for the check, the placed plugin for the batch. A topic of None takes every row of the id.
+Rule: `tools/links/phrase_forms.py#conditional_targets` returns `link` rows, and `phrase_forms.py#Declared` looks up a line's with `tools/links/linkmap.py#Manifest.for_line` on the owners `linkmap.py#line_owners` gives the game's lines. Core's `phrase-forms` check and batch apply read the plugins (`linkmap.py#Spoken`); a mod layer's read its merged game (`linkmap.py#mod_side`): the build for the check, the placed plugin for the batch. A topic of None takes every row of the id. The check scans without speaker filters (`tools/links/topic_graph.py#scan_spanish_files`, `filters=False`), since it reads only topic ids and owners: tamriel-rebuilt's run fell from about 35 s to 16 s.
 
 Why: `phrase_forms` restated linkmap's rule as string keys, and four callers found a line's owners four ways; seven fixes in two days chased the drift. A mod layer's check still gave a speaker-split half `<id>W` none of its line's rows, which linkmap gives it.
 

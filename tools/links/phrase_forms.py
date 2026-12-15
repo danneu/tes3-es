@@ -528,7 +528,8 @@ def spoken_game(layer: str | None,
                 parsed: Mapping[str, list[Record]] | None = None) -> linkmap.Spoken:
     """The spoken lines of the layer's ancestry's Spanish plugins and their
     owners, as `linkmap check` reads them (linkmap.py#Spoken, the copies of
-    the layer's aligned.tsv). A dialogue file `parsed` holds (path ->
+    the layer's aligned.tsv), without the speaker analysis no caller here
+    reads. A dialogue file `parsed` holds (path ->
     records, `layer_records`) is not read again."""
     from tools.links import linkmap, topic_graph  # both read this module's table
     layout = tree()
@@ -537,7 +538,7 @@ def spoken_game(layer: str | None,
     files = (held[path] if path in held else align.read_json(path)
              for path in topic_graph.spanish_dialogue_files(dirs))
     return linkmap.Spoken(dirs, str(layout.aligned(layer)), es_files=files,
-                          forms=forms_for_dirs(dirs))
+                          forms=forms_for_dirs(dirs), filters=False)
 
 
 def live_topics(layer: str | None,
@@ -579,7 +580,7 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
     def owners() -> linkmap.Owners:
         spoken, _game = linkmap.mod_side(layer, built, generate.read_strings(layout, layer),
-                                         Maps(layout, layer, world=False))
+                                         Maps(layout, layer, world=False), filters=False)
         return spoken.owners
     problems, stale = check(rows, built, live,
                             Declared(conditional_targets(layer, live, layout), owners))

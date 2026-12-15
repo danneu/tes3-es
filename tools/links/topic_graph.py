@@ -137,10 +137,11 @@ Finding = dict[str, str]
 class Line:
     """One spoken DialogueInfo of the Spanish tree, with its filters."""
 
-    __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text",
+    __slots__ = ("id", "topic", "dialogue_type", "_who", "_rec", "shown", "text",
                  "copy_of", "live", "shadowed", "shadowed_named")
 
-    def __init__(self, rec: Record, topic: str, copy_of: str = "") -> None:
+    def __init__(self, rec: Record, topic: str, copy_of: str = "",
+                 who: Speaker | None = None) -> None:
         self.id: str = str(rec.get("id") or "")
         # The id of the info this one is the speaker-sex copy of, if any
         # (align.sex_copy_of); used only when aligned.tsv agrees.
@@ -148,7 +149,11 @@ class Line:
         self.topic: str = topic
         self.dialogue_type: str = str((rec.get("data") or {}).get(
             "dialogue_type", ""))
-        self.who: Speaker = topic_collisions.speaker(rec)
+        # `who` is read on first use when not given: a scan that needs only
+        # the lines and their copies (`scan_spanish_files`, filters=False)
+        # never pays for it.
+        self._who: Speaker | None = who
+        self._rec: Record | None = rec if who is None else None
         self.shown: str = ";".join(str(rec.get(f) or "") for f in SHOWN_FIELDS
                                    if rec.get(f))
         self.text: str = str(rec.get("text") or "")
@@ -162,6 +167,14 @@ class Line:
         # True when an earlier INFO goes to every actor this one may, in
         # every state (`covers`): they say the earlier one.
         self.shadowed_named: bool = False
+
+    @property
+    def who(self) -> Speaker:
+        """The line's speaker filters (topic_collisions.py#speaker)."""
+        if self._who is None:
+            assert self._rec is not None
+            self._who, self._rec = topic_collisions.speaker(self._rec), None
+        return self._who
 
 
 class Side:
@@ -547,7 +560,7 @@ def actor_files(src_dirs: list[str]) -> list[str]:
             if name.endswith(ACTOR_FILES) and os.path.isfile(os.path.join(directory, name))]
 
 
-def scan_spanish(src_dirs: list[str], structural: bool = True
+def scan_spanish(src_dirs: list[str], structural: bool = True, filters: bool = True
                  ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """`scan_spanish_files` over the split NPC and Dialogue files of
     `src_dirs`, their layer's phrase forms and the `.mrk` rows its game
@@ -556,13 +569,13 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
     return scan_spanish_files(
         align.json_files(actor_files(src_dirs) + spanish_dialogue_files(src_dirs)),
         phrase_forms.forms_for_dirs(src_dirs), structural,
-        markup.keywords_for_dirs(src_dirs), respell=True)
+        markup.keywords_for_dirs(src_dirs), respell=True, filters=filters)
 
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                        structural: bool = True, keywords: dict[str, str] | None = None,
                        actors: topic_collisions.Actors | None = None, respell: bool = False,
-                       *, spoken: bool = True
+                       *, spoken: bool = True, filters: bool = True
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
     from the records of `actor_files` and `spanish_dialogue_files` (one list
@@ -580,7 +593,10 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     game's, or a mod game's above it), keyed by the store's spelling,
     which the files need not share (`respelled`). A journal check sets
     `spoken=False`: it needs the INFO ids to pair aliases, but no Spanish
-    responses or speaker filters.
+    responses or speaker filters. `filters=False` keeps the topics and the
+    lines with their copies but reads no speaker: the side holds no actors
+    or responses and no line is marked shadowed, for a caller that needs
+    only the topic ids and the lines' owners (linkmap.py#Spoken).
     """
     side = Side()
     side.forms = forms
@@ -606,7 +622,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
         before_prev: Record | None = None  # and the one before it
         for rec, signed in zip(records, align.unsplit(records) if structural else records):
             t = rec.get("type")
-            side.actors.add(rec)
+            if filters:
+                side.actors.add(rec)
             if t == "Dialogue":
                 before = before_prev = None
                 current = str(rec.get("id") or "")
@@ -644,15 +661,22 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 for held in [o for o in opener if o[0] == info]:
                     opener.discard(held)
                 if deleted:
-                    if kind == "Topic":
+                    if kind == "Topic" and filters:
                         side.drop_response(current, str(rec.get("id") or ""))
+                    continue
+                if not filters:
+                    if kind in topic_collisions.LINE_TYPES:
+                        lines.append(Line(rec, current,
+                                          align.sex_copy_of(rec, before, before_prev) or ""))
+                        slot[info] = lines[-1]
+                    before_prev, before = before, rec
                     continue
                 who = topic_collisions.speaker(rec)
                 if kind == "Topic":
                     side.add_response(current, who, str(rec.get("id") or ""))
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
-                                      align.sex_copy_of(rec, before, before_prev) or ""))
+                                      align.sex_copy_of(rec, before, before_prev) or "", who))
                     # An INFO of the topic before it, in this file or an
                     # earlier one, answers every NPC. A later file's INFO
                     # the engine puts before that one reads as shadowed
