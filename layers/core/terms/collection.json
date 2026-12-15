@@ -51497,6 +51497,62 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "fishmonger.trade",
+      "english": {
+        "canonical": "Fishmonger",
+        "aliases": [],
+        "inflections": [
+          "Fishmongers"
+        ],
+        "sense": "One who sells fish: Saint Felms's patronage, the Brewers and Fishmongers Hall and its banner, and fish sellers in prose. Not a fisherman or fisherfolk, who catch fish (\"pescador\")."
+      },
+      "spanish": {
+        "preferred": "pescadero",
+        "inflections": [
+          "pescaderos"
+        ],
+        "alternatives": [
+          {
+            "form": "pescadera",
+            "reason": "a woman who sells fish"
+          },
+          {
+            "form": "pescaderas",
+            "reason": "plural of pescadera"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fishmonger",
+          "Fishmongers"
+        ],
+        "forward_spanish_forms": [
+          "pescadero",
+          "pescaderos",
+          "pescadera",
+          "pescaderas"
+        ]
+      },
+      "rationale": "Owner, 2026-12-15: a fishmonger sells fish, a pescador catches it. Core's Saint Felms lines and Lives of the Saints already said \"pescaderos\"; the hall's cells, banner, topic and lines now match them.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "pescadores",
+          "reason": "fishermen, who catch fish, not those who sell it (owner, 2026-12-15)."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
