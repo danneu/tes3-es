@@ -201,7 +201,7 @@ class RecordedRebuildTests(Chain):
         before = self.built_times()
         self.assert_rebuilt_nothing(run(), before)
 
-    def test_a_cold_run_builds_from_fresh_mod_and_english_dumps(self) -> None:
+    def cold_run(self) -> None:
         # The mod dumps must precede the records chain (TOOL-0789).
         # The plugin chain must start after align writes the English
         # dump and its parse cache. A late write fails the seal.
@@ -211,9 +211,9 @@ class RecordedRebuildTests(Chain):
         shutil.rmtree(dump.parent)
         reader = ('import sys, tools; from tools.tree import english; '
                   'english.load(sys.argv[1])')
-        self.env['BEFORE_BUILD'] = f'python3 -c "{reader}" "{dump}"'
         self.edit_imported_module()
-        self.assert_rebuilt_once(self.run_checks())
+        with mock.patch.dict(self.env, BEFORE_BUILD=f'python3 -c "{reader}" "{dump}"'):
+            self.assert_rebuilt_once(self.run_checks())
         self.assertTrue((dump.parent / english.FOLDER).is_dir())
         # A late mod dump can still beat the pack and pass both seals.
         for layer in LAYERS:
@@ -304,7 +304,7 @@ class RecordedRebuildTests(Chain):
                              generate.refusal_report(self.tree, layer))}
 
     def test_a_failed_build_blocks_readers_until_the_edit_is_undone(self) -> None:
-        self.assert_passed(self.run_checks())
+        self.cold_run()
         before = self.built_times()
         sides = self.side_files()
         text = self.break_generation()

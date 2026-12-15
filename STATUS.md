@@ -49,7 +49,8 @@ unit suite across layers of one checkout and skip parsing trailing
 record fingerprints when finding its inputs (TOOL-0875). Cache tests
 reuse the latest pass between edits.
 Rebuild tests check the lock during existing runs and start cold with
-both dumps missing. Build record tests share the cold build, alignment
+both dumps missing. The cold run also starts the failure and recovery test.
+Build record tests share the cold build, alignment
 rebuilds and replacement failures within each scenario. Mod fixtures keep the strings from the same build.
 Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups (TOOL-0522). The runner resolves tools once per
