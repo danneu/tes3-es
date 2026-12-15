@@ -764,10 +764,12 @@ def _scan_topics(aligned: str, src_dirs: list[str], en_paths: list[str],
                  en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
                  registry: "Registry | None", keywords: dict[str, str] | None,
                  forms: dict[str, str] | None, under: bool, placed: Placed | None,
-                 respell: bool, *, spoken: bool = True) -> Tree:
+                 respell: bool, *, spoken: bool = True,
+                 learn_lines: list[topic_graph.Line] | None = None) -> Tree:
     """Pair topics and place actors before any per-line or journal comparison."""
     structural = registry is None
-    english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
+    english, en_topics, in_topic = topic_graph.scan_english_files(
+        en_files, structural, lines=learn_lines)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
         structural, keywords, english.actors.copy() if under else None, respell,
@@ -1991,24 +1993,6 @@ def script_records(files: Iterable[list[Record]]) -> dict[str, list[str]]:
     return out
 
 
-def english_lines(en_files: Iterable[list[Record]]) -> Iterator[topic_graph.Line]:
-    """Every spoken English line, as topic_graph.Line."""
-    for records in en_files:
-        current: str | None = None
-        kind = ""
-        for rec in records:
-            t = rec.get("type")
-            if t == "Dialogue":
-                current = str(rec.get("id") or "")
-                kind = str(rec.get("dialogue_type") or "")
-                if align.deleted(rec):
-                    current = None
-            elif (t == "DialogueInfo" and current is not None
-                  and kind in topic_collisions.LINE_TYPES
-                  and not align.deleted(rec) and rec.get("text")):
-                yield topic_graph.Line(rec, current)
-
-
 LEARN_STATUSES = ("ok", "unpaired", "lost", "dead-addtopic")
 LEARN_FAILS = ("unpaired", "lost", "dead-addtopic")
 LEARN_COLUMNS = ("status", "topic_en", "topic_es", "en_lines", "en_addtopic",
@@ -2065,6 +2049,15 @@ def en_accident(manifest: Manifest, line: topic_graph.Line, topic: str) -> bool:
     return row is not None and row.kind == EN_ACCIDENT
 
 
+def learn_matches(side: topic_graph.Side, line: topic_graph.Line) -> set[str]:
+    """Distinct engine matches, including prefixes. A response cannot
+    teach its own topic. The caller tests who can answer each match."""
+    topics = {topic for _begin, _end, topic in side.matches(line.text)}
+    if line.dialogue_type == "Topic":
+        topics.discard(engine_fold(line.topic))
+    return topics
+
+
 def learnable(aligned: str, src_dirs: list[str], en_paths: list[str],
               en_files: list[list[Record]], es_files: list[list[Record]],
               registry: "Registry | None", manifest: Manifest, *,
@@ -2087,28 +2080,26 @@ def learnable(aligned: str, src_dirs: list[str], en_paths: list[str],
     """
     # Each language teaches a topic independently. No paired lines,
     # possible links, journal views or matched words enter this verdict.
+    lines: list[topic_graph.Line] = []
     tree = _scan_topics(aligned, src_dirs, en_paths, en_files, es_files, registry,
-                        keywords, forms, under, placed, respell=True)
+                        keywords, forms, under, placed, respell=True, learn_lines=lines)
     owners = line_owners(tree.lines, topic_graph.read_english_text(aligned)[2])
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
-    for line in english_lines(en_files):
-        _w, linked = english.link_sets(line.text, line.who, cells=True)
-        if line.dialogue_type == "Topic":
-            linked.discard(engine_fold(line.topic))
-        for topic in linked:
+    for line in lines:
+        for topic in learn_matches(english, line):
             # The engine links the topic only for a speaker who has an
             # answer to it, so the line teaches it only where some actor
             # who may say the line may also give that answer (TOOL-0831).
             if english.reaches(topic, line.who, True) and not en_accident(manifest, line, topic):
                 en_lines[topic] = en_lines.get(topic, 0) + 1
 
+    del lines
     es_lines: dict[str, int] = {}
     es_declared: dict[str, int] = {}
     for line in tree.lines:
-        _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
-        if line.dialogue_type == "Topic":
-            linked.discard(engine_fold(line.topic))
+        linked = {topic for topic in learn_matches(spanish, line)
+                  if spanish.answers(topic, line.who, cells=True)}
         if not linked:
             continue
         declared = {engine_fold(r.topic) for r in manifest.for_line(

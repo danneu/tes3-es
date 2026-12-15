@@ -482,7 +482,8 @@ def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
     return scan_english_files(english_files(en_paths), structural)
 
 
-def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True) -> tuple[
+def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True,
+                       *, lines: list[Line] | None = None) -> tuple[
         Side, list[align.Topic], dict[tuple[int, str], dict[str, str]]]:
     """Link data plus the topic snapshot used by topic pairing, from the
     English masters' records (one list per dump).
@@ -490,6 +491,8 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
     Building both views in one pass avoids parsing the large English master
     dumps again inside `topic_collisions.english_ids`. `structural=False`
     omits signatures that direct registry pairing does not consume.
+    When supplied, `lines` collects the spoken lines for learnability,
+    sharing each topic response's speaker filters.
     """
     side = Side()
     topics: list[align.Topic] = []
@@ -528,8 +531,14 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                     if isinstance(text, str):
                         in_topic.setdefault((len(topics) - 1, iid),
                                             {"text": text})
-                if current is not None and kind == "Topic":
-                    side.add_response(current, topic_collisions.speaker(rec), iid)
+                if current is None:
+                    continue
+                who = None
+                if kind == "Topic":
+                    who = topic_collisions.speaker(rec)
+                    side.add_response(current, who, iid)
+                if lines is not None and kind in topic_collisions.LINE_TYPES and rec.get("text"):
+                    lines.append(Line(rec, current, who=who))
     return side, topics, in_topic
 
 

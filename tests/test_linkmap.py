@@ -752,6 +752,15 @@ class LearnableTest(Fixture):
         self.seed()
         self.assertEqual(self.learn()["smuggling"], "ok")
 
+    def test_a_topic_response_teaches_a_prefix_but_not_its_own_topic(self) -> None:
+        self.pair("roads", "caminos", "r1", "Roads cross vast plains.",
+                  "Los caminos cruzan vastas llanuras.")
+        found = self.learn()
+        self.assertNotIn("roads", found)
+        self.assertEqual(found["Vas"], "ok")
+        self.rewrite("r1", "Los caminos cruzan grandes llanuras.")
+        self.assertEqual(self.learn()["Vas"], "lost")
+
     def test_a_topic_no_spanish_line_links_is_lost(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
         self.assertEqual(self.learn()["smuggling"], "lost")

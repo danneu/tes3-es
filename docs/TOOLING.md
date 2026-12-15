@@ -1317,7 +1317,7 @@ Rejected: always merging every sibling's digests (loads more records on every se
 
 ## TOOL-0592. A chain's step checks the bytes of a product another step wrote (2026-11-05, extends TOOL-0578)
 
-Rule: in a build chain, align's tables, converted English dumps and a mod's source dumps note the sha256 of the bytes written, before replacing the shared path, in the chain's `products` folder beside its traces (`tools/build/products.py`). A reader hashes the bytes it parses and fails on any other (`products.bound`). The seal refuses an unchecked read of a noted product, and keeps that folder out of records.
+Rule: in a build chain, align's tables, converted English dumps and a mod's source dumps note the sha256 of the bytes written, before replacing the shared path, in the chain's `products` folder beside its traces (`tools/build/products.py`). A reader hashes the bytes it parses and fails on any other (`products.bound`). The seal refuses an unchecked read of a noted product, and keeps that folder out of records. When each child due for a rebuild has a parent rebuilt under the same lock, `tools/voice/rebuild.py#rebuild` shares the alignment and its digest notes across those depths. Each child still seals its own reads and depends on its parent's record.
 
 Why: a product is the chain's own write, so its record holds no digest. A hand-run `just align` begun earlier could replace `aligned.ids.tsv` before the generation read it, and the mod vouched for another alignment; a source dump's pin catches other records, not other bytes.
 
@@ -2753,7 +2753,7 @@ Rejected: sealing the pack with the records chain's traces (its record would hol
 
 ## TOOL-0791. A mod source's checked records are kept by pin, dump and code (2026-12-10, extends TOOL-0594)
 
-Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of the code (this module and its folder's writer); a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. No trace records the folder (`tools/mods/source_cache.py#is_cache`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
+Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of the code (this module and its folder's writer); a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. `tools/checks/mod_source.py#problems` uses that read to verify the source and read the header. On a mismatch, `tools/checks/mod_source.py#diagnose` compares the candidate against the pin to name every changed record. No trace records the folder (`tools/mods/source_cache.py#is_cache`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
 
 Why: owner, 2026-12-10. About 38 checks per Tamriel_Data run each parsed TR's 666 MB dump and fingerprinted every record.
 
@@ -2987,7 +2987,7 @@ Rejected: stripping by each layer's own view; only reporting them.
 
 ## TOOL-0831. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
 
-Rule: an English spoken line makes a topic learnable only where some actor may pass the line and one of the topic's responses at once, placement and Locals included (`tools/links/topic_graph.py#Side.reaches`), as an owed link does (TOOL-0821). `tools/links/linkmap.py#learnable` applies it, and its command now loads the game's placements as `check` does (`placements`): the masters' cells for core, the world's for a mod layer. AddTopic paths are unchanged.
+Rule: an English spoken line makes a topic learnable only where some actor may pass the line and one of the topic's responses at once, placement and Locals included (`tools/links/topic_graph.py#Side.reaches`), as an owed link does (TOOL-0821). `tools/links/linkmap.py#learnable` applies it, and its command now loads the game's placements as `check` does (`placements`): the masters' cells for core, the world's for a mod layer. The English scan collects the lines with their response filters. Learnability reads all engine matches including prefixes, so it skips the whole-word comparison. AddTopic paths are unchanged.
 
 Why: five of TR's lost topics ("herne", "leaving" and three more) have answerers only in other towns. The engine links a topic only for a speaker who has an answer, so those lines teach nothing in either language.
 

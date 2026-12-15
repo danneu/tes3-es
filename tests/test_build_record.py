@@ -1573,6 +1573,24 @@ class ChainEntryTests(KidChain):
     ed's translation reaches kid's records through `just build kid` and
     the voice tools' rebuild, each of which builds a stale ed first."""
 
+    def test_a_child_refuses_a_replaced_parent_alignment(self) -> None:
+        ids = Path(align.id_pairs_path(str(self.tree.aligned('core'))))
+
+        def replace_before_child(command: list[str], env: dict[str, str],
+                                 cwd: Path) -> tuple[int, str]:
+            if 'tools.mods.generate' in command and command[-1] == 'kid':
+                ids.write_bytes(ids.read_bytes() + b'\n')
+            return rebuild.run_step(command, env, cwd)
+
+        with mock.patch.dict(os.environ, {**self.env, 'REAL_ALIGN': '1'}, clear=True):
+            with self.assertRaisesRegex(rebuild.RebuildError, 'another process replaced it'):
+                rebuild.rebuild(self.tree, ['kid'], run=replace_before_child)
+            # A new request for the child alone needs a fresh alignment.
+            self.steps.write_text('')
+            self.assertEqual(rebuild.rebuild(self.tree, ['kid']), ['kid'])
+            self.assertEqual(self.steps.read_text().splitlines(), ['align core'])
+        self.check('kid')
+
     def test_an_ancestor_edit_reaches_the_leaf_through_both_entries(self) -> None:
         # A mod parent is built once, before kid's chains, never in them.
         self.assertEqual(self.by_hand(), ['build ed', 'align core', 'build core',
@@ -1593,7 +1611,9 @@ class ChainEntryTests(KidChain):
         with mock.patch.dict(os.environ, self.env, clear=True):
             # A dry run names what the run then rebuilds, the parent too.
             self.assertEqual(rebuild.stale(self.tree, ['kid']), ['ed', 'kid'])
+            self.steps.write_text('')
             self.assertEqual(rebuild.rebuild(self.tree, ['kid']), ['ed', 'kid'])
+            self.assertEqual(self.steps.read_text().splitlines(), ['align core'])
         self.assertEqual(self.n1(), 'Es: Otra cosa.')
         self.check('kid')
 

@@ -101,6 +101,18 @@ def master_sizes(layout: Tree, layer: str, pin: mod_source.Pin,
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     """(one line per problem, the pinned record count)."""
+    try:
+        source = mod_source.read_source(layout, layer, world=False)
+    except mod_source.SourceError:
+        return diagnose(layout, layer)
+    head = next((r for r in source.records if r.get('type') in ('Header', 'TES3')), None)
+    pin = source.pin
+    return stale(layout, pin) + master_sizes(layout, layer, pin, head), len(pin.records)
+
+
+def diagnose(layout: Tree, layer: str) -> tuple[list[str], int]:
+    """A load stops at the first mismatch. Show every change against the
+    pin, including the records of a different plugin."""
     pin = mod_source.pin_of(layout, layer)
     path = layout.source(layer) / pin.file
     out = stale(layout, pin)

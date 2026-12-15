@@ -5,8 +5,8 @@ A rebuild makes the records `just build <layer>` makes for each mod layer
 whose records are stale (tools/build/record.py), and not its plugin file:
 the voice tools never read it, so they never wait for the parent's plugin
 build. Each translation layer the layers' maps read (their parent, or a
-mod parent's own) is aligned once, not once per layer, and a stale mod
-parent is rebuilt first (`rebuild`).
+mod parent's own) is aligned once per chain. When every stale layer at
+a depth has a parent rebuilt here, they share that alignment (`rebuild`).
 Every step runs with `OPENMW_DATA` cleared, so nothing is installed. Every
 step carries one chain start in `BUILD_STARTED_NS`, taken before the
 first parent step, and records what it reads: the parent's steps into a
@@ -218,23 +218,28 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
     depth = {layer: sum(item.mod is not None for item in layout.ancestry(layer))
              for layer in wanted}
     rebuilt: list[str] = []
+    traces: Path | None = None
     with lock.held(layout, say):
         for level in sorted(set(depth.values())):
-            rebuilt += chain(layout, [layer for layer in wanted if depth[layer] == level],
-                             run, say, progress)
+            todo = list(why_stale(layout, [layer for layer in wanted if depth[layer] == level]))
+            if not todo:
+                continue
+            # A freshly built parent vouches for its alignment. Share its
+            # product notes so a child still rejects a replaced table.
+            if any(layout.layer(layer).parent not in rebuilt for layer in todo):
+                traces = None
+            traces = chain(layout, todo, run, say, progress, traces)
+            rebuilt.extend(todo)
     order = {layer: n for n, layer in enumerate(wanted)}
     return sorted(rebuilt, key=order.__getitem__)
 
 
-def chain(layout: Tree, wanted: list[str], run: Runner | None,
-          say: Callable[[str], None], progress: Progress | None) -> list[str]:
-    """Rebuild the stale ones of `wanted`, none of them another's ancestor,
-    as one chain (`rebuild`), the build lock held; return them."""
+def chain(layout: Tree, todo: list[str], run: Runner | None,
+          say: Callable[[str], None], progress: Progress | None, aligned: Path | None) -> Path:
+    """Rebuild one depth under the lock. Return the trace root whose
+    product notes cover the alignment for the next depth."""
     tell = progress or (lambda _layer, _done, _total, _step: None)
     step = run or run_step
-    todo = list(why_stale(layout, wanted))
-    if not todo:
-        return []
     for layer in todo:
         try:
             renames.Maps(layout, layer)
@@ -243,8 +248,8 @@ def chain(layout: Tree, wanted: list[str], run: Runner | None,
     say(f"rebuilding {', '.join(todo)}: {'its' if len(todo) == 1 else 'their'} "
         f"records are stale")
     started = outputs.clock_ns(layout.tmp(todo[0]))
-    traces = record.begin(layout, todo[0])
-    planned = steps(layout, todo, traces)
+    traces = aligned or record.begin(layout, todo[0])
+    planned = steps(layout, todo, traces, with_parents=aligned is None)
     total = {layer: sum(layer in waiting for _c, waiting, _t in planned) for layer in todo}
     done = dict.fromkeys(todo, 0)
     for command, waiting, traced in planned:
@@ -266,7 +271,7 @@ def chain(layout: Tree, wanted: list[str], run: Runner | None,
         raise StillStale(f"{', '.join(left)} went stale again: "
                          + '; '.join(left.values()) + '; run again', list(left))
     say(f"rebuilt {', '.join(todo)}")
-    return todo
+    return traces
 
 
 def main(argv: list[str]) -> int:

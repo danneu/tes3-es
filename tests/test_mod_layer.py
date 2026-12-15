@@ -2035,6 +2035,17 @@ class SourceTests(Fixture):
         self.make()
         self.assertEqual(self.run_check()[0], [])
         self.assertEqual(len(mod_source_lib.load(self.tree, 'ed').records), len(fx.source()))
+        with patch.object(mod_source_lib, 'fingerprints', side_effect=AssertionError('rescanned')):
+            self.assertEqual(self.run_check(), ([], len(fx.source())))
+
+    def test_a_changed_pin_still_names_the_record_after_a_pass(self) -> None:
+        self.make()
+        self.assertEqual(self.run_check()[0], [])
+        path = self.tree.place('ed', 'mod-source')
+        pin = mod_source_lib.read_pin(path)
+        pin.records['Script:scr'] = 'wrong'
+        mod_source_lib.write_pin(path, pin)
+        self.assertEqual(self.run_check()[0], ['changed Script:scr'])
 
     def test_a_missing_file_fails_with_the_fetch_text(self) -> None:
         self.make()
@@ -2180,11 +2191,13 @@ class SourceTests(Fixture):
     def test_a_changed_source_or_dump_record_is_refused(self) -> None:
         # Intent: the cheap read keeps the pin check for what it returns.
         self.make()
+        self.assertEqual(self.run_check()[0], [])
         records = fx.source()
         records[1]['text'] += '\r\n'
         pin = mod_source_lib.pin_of(self.tree, 'ed')
         dump = mod_source_lib.dump_path(self.tree, 'ed', pin.sha256)
         dump.write_text(json.dumps(records, indent=2), encoding='utf-8')
+        self.assertEqual(self.run_check()[0], ['changed Script:scr'])
         with self.assertRaisesRegex(mod_source_lib.SourceError, 'Script:scr of Mod.ESP'):
             mod_source_lib.load_records(self.tree, 'ed', {'Script:scr'})
         fx.write_source(self.tree, 'ed', records, pin=False)
