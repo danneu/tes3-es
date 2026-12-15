@@ -561,7 +561,8 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                        structural: bool = True, keywords: dict[str, str] | None = None,
-                       actors: topic_collisions.Actors | None = None, respell: bool = False
+                       actors: topic_collisions.Actors | None = None, respell: bool = False,
+                       *, spoken: bool = True
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
     from the records of `actor_files` and `spanish_dialogue_files` (one list
@@ -577,7 +578,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     English masters under a translation's plugins), which they add to.
     `respell` says `keywords` hold a translation layer's rows (its own
     game's, or a mod game's above it), keyed by the store's spelling,
-    which the files need not share (`respelled`).
+    which the files need not share (`respelled`). A journal check sets
+    `spoken=False`: it needs the INFO ids to pair aliases, but no Spanish
+    responses or speaker filters.
     """
     side = Side()
     side.forms = forms
@@ -601,7 +604,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
         sig: align.Topic | None = None
         before: Record | None = None  # the previous live info of the topic
         before_prev: Record | None = None  # and the one before it
-        for rec, signed in zip(records, align.unsplit(records)):
+        for rec, signed in zip(records, align.unsplit(records) if structural else records):
             t = rec.get("type")
             side.actors.add(rec)
             if t == "Dialogue":
@@ -624,6 +627,14 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 else:
                     side.add_other(current)
             elif t == "DialogueInfo" and current is not None:
+                deleted = align.deleted(rec)
+                if sig is not None and not deleted:
+                    sig[2].append((str(rec.get("id") or "").lower(),
+                                   align.info_sig(signed) if structural else "",
+                                   str(rec.get("speaker_id") or ""),
+                                   str(rec.get("script_text") or "")))
+                if not spoken:
+                    continue
                 slot = seen.setdefault(engine_fold(current), {})
                 opener = openers.setdefault(engine_fold(current), set())
                 info = engine_fold(str(rec.get("id") or ""))
@@ -632,15 +643,10 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     slot.pop(info).live = False
                 for held in [o for o in opener if o[0] == info]:
                     opener.discard(held)
-                if align.deleted(rec):
+                if deleted:
                     if kind == "Topic":
                         side.drop_response(current, str(rec.get("id") or ""))
                     continue
-                if sig is not None:
-                    sig[2].append((str(rec.get("id") or "").lower(),
-                                   align.info_sig(signed) if structural else "",
-                                   str(rec.get("speaker_id") or ""),
-                                   str(rec.get("script_text") or "")))
                 who = topic_collisions.speaker(rec)
                 if kind == "Topic":
                     side.add_response(current, who, str(rec.get("id") or ""))

@@ -1707,6 +1707,16 @@ class JournalTest(Fixture):
         self.english.extend(topic(quest, "Journal", info(iid, "Journal", en)))
         self.spanish[quest] = topic(quest, "Journal", info(iid, "Journal", es))
 
+    def test_journal_only_pairing_keeps_a_topic_alias_by_response_id(self) -> None:
+        from tools.links.topics import Registry, Row
+        self.english.extend(topic("smugling", "Topic", info("s1", "Topic", "Smuggling is bad.")))
+        self.entry("Smugling is bad.", "El @contrabando# es malo.")
+        registry = Registry([Row("Morrowind", "Topic", "smuggling", "contrabando", "")])
+        tree = L.load_files_tree(self.aligned, [], [self.en_path], [self.english],
+                                 self.spanish.values(), registry, forms={}, views=False)
+        self.assertIn("smugling", tree.paired("contrabando"))
+        self.assertEqual(L.check_journals(tree, L.Manifest([])), [])
+
     def test_an_entry_marking_what_the_english_links_passes(self) -> None:
         self.entry("Smuggling and more smuggling at Vas.",
                    "@Contrabando# y más @contrabando# en @Vas#. @contrabando#.")

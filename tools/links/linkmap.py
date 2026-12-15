@@ -721,13 +721,14 @@ def _scan_topics(aligned: str, src_dirs: list[str], en_paths: list[str],
                  en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
                  registry: "Registry | None", keywords: dict[str, str] | None,
                  forms: dict[str, str] | None, under: bool, placed: Placed | None,
-                 respell: bool) -> Tree:
+                 respell: bool, *, spoken: bool = True) -> Tree:
     """Pair topics and place actors before any per-line or journal comparison."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-        structural, keywords, english.actors.copy() if under else None, respell)
+        structural, keywords, english.actors.copy() if under else None, respell,
+        spoken=spoken)
     if placed is not None:
         spanish.actors.place(placed)
         english.actors.place(placed)
@@ -767,7 +768,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     es_journals: list[list[Record]] = []
     tree = _scan_topics(aligned, src_dirs, en_paths, kept_journals(en_files, en_journals),
                         kept_journals(es_files, es_journals), registry, keywords, forms,
-                        under, placed, respell)
+                        under, placed, respell, spoken=views)
     english, spanish, lines = tree.english, tree.spanish, tree.lines
     if answers is not None:
         tree.waiting = spanish.answered_by(topic_graph.responses_of(answers))

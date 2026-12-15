@@ -44,7 +44,8 @@ cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits alone leave mod builds current (TOOL-0873).
 Checkouts now share snapshot slots (TOOL-0752). Quick runs share
 the unit suite across layers of one checkout (TOOL-0875) and read its
-key once on a hit. Link checks skip redundant searches (TOOL-0877).
+key once on a hit. Link checks skip redundant searches and journal checks
+skip Spanish speaker filters (TOOL-0877).
 A core dialogue edit can still leave a game outside the bundle stale.
 Check why the build needs that file before narrowing its inputs.
 

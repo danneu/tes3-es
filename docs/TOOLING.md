@@ -3347,7 +3347,10 @@ Rejected: a binary header reader (the fingerprint pass already parses the header
 Rule: `tools/links/topic_graph.py#Side.possible` checks what the player
 learns only when one match could hide another. Use each resolved match
 directly in `tools/links/linkmap.py#spanish_links`. A journal-only check
-skips the spoken lines' English index and copy owners.
+skips the spoken lines' English index and copy owners. Keep the Spanish
+response ids for topic aliases, but skip speaker filters and dialogue
+order when checking journals alone
+(`tools/links/topic_graph.py#scan_spanish_files`).
 
 Why: The trie returns matches in start order. If no neighbours overlap,
 no match can hide another. The speaker test depends on the topic and
