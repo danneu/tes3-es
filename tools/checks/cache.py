@@ -90,20 +90,10 @@ JsonObject: TypeAlias = dict[str, Any]
 VERSION = 6
 TRACE = 'TES3ES_TRACE'
 
-# Checks never reused, and why: none at present. A check whose programs'
-# inputs cannot be declared goes here.
-NEVER: dict[str, str] = {}
-
-
 def base(name: str) -> str:
     """A check's name without its mod layer's prefix
     (tools/checks/runner.py#base_name; this module cannot import it)."""
     return name.rpartition(':')[2]
-
-
-def never(name: str) -> str | None:
-    """Why a check is never reused, or None."""
-    return NEVER.get(name)
 
 
 # The programs other than Python a check's Python code may start and still
@@ -819,8 +809,6 @@ def lookup(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
            env: dict[str, str], root: Path, hashes: Hashes) -> tuple[JsonObject | None, str]:
     """(the entry that still holds, or None; why it missed). A damaged
     entry, or a declared input that cannot be read, is a miss."""
-    if never(name) is not None:
-        return None, 'never reused'
     why = blocked(env)
     if why is not None:
         return None, why

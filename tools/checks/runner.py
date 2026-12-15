@@ -1762,7 +1762,7 @@ class Job:
     def traced(self) -> bool:
         """Whether the job's Python processes record what they read
         (tools/checks/trace.py): every check the cache may reuse."""
-        return self.name != UNIT and cache.never(self.name) is None
+        return self.name != UNIT
 
 
 # The job name of the unit tests; no check is named so.
@@ -1911,24 +1911,21 @@ class Pool:
             if stored is not None:
                 print(f'Reused {job.name}', flush=True)
                 return stored
-        if self.sample is None or not job.traced:
-            code = self.execute(job)
-            with self.lock:
-                self.ended[job.name] = time.time_ns()
-            return code
-        before = self.sampled(job)
+        before = self.sampled(job) if self.sample is not None else None
         code = self.execute(job)
         with self.lock:
             self.ended[job.name] = time.time_ns()
         # A draft's non-zero exit is its usual result (`drafts`), which a
         # later run may reuse too.
-        if self.complete is not None and (code == 0 or job.name in self.drafts):
+        if job.traced and self.complete is not None and (code == 0 or job.name in self.drafts):
             outputs = self.complete(job)
             with self.lock:
                 self.outputs[job.name] = outputs
+        if before is None:
+            return code
         after = self.sampled(job)
         with self.lock:
-            self.samples[job.name] = before if before is not None and before == after else None
+            self.samples[job.name] = before if before == after else None
         return code
 
     def sampled(self, job: Job) -> JsonObject | None:
@@ -2570,10 +2567,6 @@ def execute_held(layout: Tree, layer: str, out: Path,
         layer_store = cache_dir(layout, layer)
         unit_store = cache_dir(layout, layout.root_id)
         hashes = cache.Hashes(root, start.digests, kinds=start.kinds())
-        # The unit tests' declared key as the run begins; `remember_units`
-        # saves their entry only if it is the same at the end (TOOL-0790).
-        unit_key = unit_sample(root, envs, tests)
-
         # Each looked-up job's (source receipt or None, why), written by the
         # worker threads and copied into its row by `done` in this thread.
         looked: dict[str, tuple[str | None, str]] = {}
@@ -2583,7 +2576,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
         def reused(job: Job) -> int | None:
             """Put a saved result in the job's logs when its entry holds;
             the exit code it saved, or None."""
-            if not reuse or not (job.traced and job.name in rows or job.name == UNIT):
+            if not reuse or not (job.name in rows or job.name == UNIT):
                 return None
             store = unit_store if job.name == UNIT else layer_store
             key = unit_fingerprint(receipt) if job.name == UNIT else receipt['fingerprint']
@@ -2717,7 +2710,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
         if (receipt['tree'] is not None and not receipt['changed_inputs']
                 and fingerprint(layout, layer) == receipt['fingerprint']):
             remember(layout, layer, out, receipt, rows, pool, jobs, envs, after)
-            remember_units(layout, layer, out, receipt, pool, envs, after, unit_key)
+            remember_units(layout, layer, out, receipt, pool, envs, after)
         receipt['status'] = 'passed' if receipt['passed'] else 'failed'
     except BaseException:
         receipt['status'] = 'interrupted'
@@ -2742,9 +2735,6 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     chained = {job.name for job in jobs if job.chain}
     for name, row in rows.items():
         if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
-            continue
-        if cache.never(name) is not None:
-            row['stored'] = False
             continue
         if name in chained:
             row['stored'] = ('a step of the recorded rebuild: its key would hold the chain\'s '
@@ -2800,7 +2790,7 @@ def races(layout: Tree, out: Path, rows: dict[str, JsonObject], pool: Pool,
             entry = entries[name]
             reads[name] = set(entry['files']).union(entry['probes'], entry['stats'])
             written[name] = {p for p, sha in entry['outputs'].items() if sha not in GONE_OR_FOLDER}
-        elif name in pool.started and cache.never(name) is None:
+        elif name in pool.started:
             if name not in chained:
                 reads[name] = {cache.relative(root, p)
                                for p in cache.traced_reads(out / 'trace' / name)}
@@ -2839,23 +2829,10 @@ def unit_fingerprint(receipt: JsonObject) -> JsonObject:
     return {k: v for k, v in receipt['fingerprint'].items() if k != 'sources'}
 
 
-def unit_sample(root: Path, envs: dict[str, dict[str, str]],
-                tests: list[str] | None) -> JsonObject | None:
-    """The unit tests' declared key (tools/checks/cache.py#unit_inputs) and
-    programs now, or None for a run without them or one it cannot read."""
-    if tests is None or UNIT not in envs:
-        return None
-    try:
-        return cache.sampled(UNIT, root, envs[UNIT], tests)
-    except (OSError, ValueError, subprocess.CalledProcessError):
-        return None
-
-
 def remember_units(layout: Tree, layer: str, out: Path, receipt: JsonObject, pool: Pool,
-                   envs: dict[str, dict[str, str]], basis_now: Scan,
-                   before: JsonObject | None) -> None:
+                   envs: dict[str, dict[str, str]], basis_now: Scan) -> None:
     """Save the unit tests' entry when they executed and passed and their
-    key (`unit_sample`) did not move while they ran (TOOL-0790); the row
+    key (`Pool.run`) did not move while they ran (TOOL-0790); the row
     records why it saved none."""
     row = receipt.get('unit_tests')
     if row is None or row.get('reused_from') is not None or UNIT not in pool.started:
@@ -2865,7 +2842,8 @@ def remember_units(layout: Tree, layer: str, out: Path, receipt: JsonObject, poo
     root = layout.root
     store = cache_dir(layout, layout.root_id)
     why = cache.blocked(envs[UNIT])
-    if why is None and (before is None or unit_sample(root, envs, row['command']) != before):
+    before = pool.samples.get(UNIT)
+    if why is None and before is None:
         why = 'the declared inputs or programs moved while the tests ran, or could not be read'
     if why is not None:
         row['stored'] = why

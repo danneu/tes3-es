@@ -111,7 +111,7 @@ assert '/tmp/arg0-macos/codex-arg0abc' not in os.environ['PATH'].split(':')
         self.assert_misses(lambda: os.environ.update(OPENMW_DATA='/elsewhere'),
                            'environment changed')
 
-    def test_a_changed_command_or_fingerprint_misses(self) -> None:
+    def test_a_changed_fingerprint_misses(self) -> None:
         self.run_checks()
         with patch.object(runner, 'fingerprint', lambda *_a: {'python': 'other'}):
             self.assertEqual(self.row(self.run_checks())['cache'], 'outside inputs changed')
@@ -333,7 +333,6 @@ assert '/tmp/arg0-macos/codex-arg0abc' not in os.environ['PATH'].split(':')
     def test_the_build_and_a_mod_layers_checks_are_traced(self) -> None:
         for name in ('build', 'pfp:build', 'pfp:mod-source', 'pfp:twins'):
             self.assertTrue(runner.Job(name, ['true'], None, ()).traced, name)
-            self.assertIsNone(cache.never(name), name)
 
     def test_a_mod_layers_check_takes_the_programs_of_its_base_check(self) -> None:
         self.assertEqual(cache.SPAWNS[cache.base('pfp:spell')], cache.SPAWNS['spell'])
@@ -650,7 +649,7 @@ class RecipeProgramTests(unittest.TestCase):
         recipes = dump['recipes']
         variables = {name: value['value'] for name, value in dump['assignments'].items()}
         for name, command in runner.commands_for('core').items():
-            if command[0] != 'just' or name in cache.NEVER:
+            if command[0] != 'just':
                 continue
             pending, seen = [command[1]], set()
             while pending:
@@ -726,7 +725,12 @@ class UnitReuseTests(CacheFixture):
         self.assertIsNone(self.units()['unit_tests']['reused_from'])
         write(home / pin.file, 'b')
         self.assertIsNone(self.units(layer='ed')['unit_tests']['reused_from'])
-        self.units(layer='ed', exit_code=1)
+        failed = self.units(layer='ed', exit_code=1)
+        self.assertEqual(failed['unit_tests']['cache'], 'command changed')
+        self.assertFalse(failed['unit_tests']['passed'])
+        self.assertFalse(failed['passed'])
+        self.assertFalse(cache.entry_path(runner.cache_dir(self.tree, 'core'),
+                                          runner.UNIT).exists())
         self.assertEqual(self.units()['unit_tests']['cache'], 'no entry')
 
     def test_a_tool_file_of_any_suffix_misses(self) -> None:
@@ -750,15 +754,12 @@ class UnitReuseTests(CacheFixture):
         self.assertNotIn('cache', row)
         self.assertEqual(self.ran(), 2)
 
-    def test_a_failing_run_is_never_reused_and_drops_the_entry(self) -> None:
-        self.units()
-        failed = self.units(exit_code=1)
-        self.assertFalse(failed['unit_tests']['passed'])
-        self.assertFalse(failed['passed'])
-        self.assertFalse(cache.entry_path(runner.cache_dir(self.tree, 'core'),
-                                          runner.UNIT).exists())
+    def test_a_pass_cannot_be_saved_if_a_tool_changes_during_the_suite(self) -> None:
+        self.TESTS += '; pathlib.Path("tools/driver.cpp").write_text("changed")'
+        row = self.units()['unit_tests']
+        self.assertTrue(row['passed'])
+        self.assertIn('moved', row['stored'])
         self.assertEqual(self.units()['unit_tests']['cache'], 'no entry')
-        self.assertEqual(self.ran(), 3)
 
     def test_a_changed_fingerprint_misses(self) -> None:
         self.units()
