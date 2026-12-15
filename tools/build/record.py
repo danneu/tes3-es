@@ -725,6 +725,14 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
             out['report'] = [digest(report), signature(os.stat(report))]
         except OSError:
             out['report'] = [None, None]
+        for step in sealer.traces.records:
+            emitted = step.get('generated', {})
+            if str(built) in emitted and report in emitted:
+                if (not out.get('built') or emitted[str(built)] != out['built'][0]
+                        or emitted[report] != out['report'][0]):
+                    sealer.fail('records or strings changed between generation and seal')
+                else:
+                    out['generated'] = True
         sealer.no_plugin_read()
     elif kind == PLUGIN:
         out['records'], out['plugins'] = sealer.packed()

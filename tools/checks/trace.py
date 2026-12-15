@@ -130,6 +130,7 @@ PATH_STATS: frozenset[Any] = frozenset(
     for function in (pathlib.Path.stat, pathlib.Path.lstat)) - {None}
 # The audit event a build step raises for a product it bound (module doc),
 # and the table a build chain's record keeps those paths in.
+GENERATED = 'tes3es.generated'
 BOUND = 'tes3es.bound'
 BOUND_KIND = 'bound'
 # The import system's function that lists a folder to search it
@@ -302,6 +303,7 @@ class Recorder:
     def __init__(self, folder: str, snap: bool = False) -> None:
         self.folder = folder
         self.snap = snap
+        self.generated: dict[str, str] = {}
         self.saw: dict[str, list[list[str]] | None] = {}
         # The modules looked up while recording, found or not (`snap` only).
         self.looked: set[str] = set(module_target())
@@ -403,6 +405,8 @@ class Recorder:
         elif event == 'import':
             if self.snap:
                 self.looked.add(args[0])
+        elif event == GENERATED and self.snap:
+            self.generated[args[0]] = args[1]
         elif event == BOUND:
             if self.snap:
                 self.mark(BOUND_KIND, args[0])
@@ -516,6 +520,8 @@ class Recorder:
                  'spawned': self.spawned, 'env': sorted(self.env),
                  'modules': self.modules(), 'problems': self.problems}
         if self.snap:
+            if self.generated:
+                found['generated'] = self.generated
             found['saw'] = self.saw
             found['import_saw'] = self.import_saw
             names = self.looked | set(sys.modules)

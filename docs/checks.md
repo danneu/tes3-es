@@ -1111,7 +1111,9 @@ has:
   other record but dialogue the build holds as the mod does that no core
   plugin writes; they write none of those; and they are the overlay of
   the built records. Each store file holds its records in canonical
-  order and form (`tools/mods/store.py#unordered`).
+  order and form (`tools/mods/store.py#unordered`). Coverage reuses a
+  current non-draft build when the seal ties both records and strings
+  to the generator's bytes (TOOL-0592). It always checks the overlay.
 - Report: the refusal and strings reports beside the built JSON in
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and

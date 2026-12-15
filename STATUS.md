@@ -60,7 +60,8 @@ or response's record filters and group unconditional responses by
 speaker (TOOL-0788). The two load orders share each mod's text moves
 (TOOL-0869). Packs reuse the converter's digest (TOOL-0588).
 Learnability shares response filters with the English scan (TOOL-0831).
-The source check reuses checked mod records (TOOL-0791). Children
+The source check reuses checked mod records (TOOL-0791). Coverage
+reuses a verified generation for a non-draft layer (TOOL-0592). Children
 can share their parents' alignment in a records rebuild (TOOL-0592).
 The runner verifies each build record in the process that writes it
 (TOOL-0582). A run rebuilding bundled records warns about stale external sets.

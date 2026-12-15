@@ -25,8 +25,9 @@ from fixture_layers import REAL_VOUCH, Declared, checkout, write
 from record_fixture import outside, recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
+from tools import layout
 from tools.build import inputs, lock, outputs, products, record
-from tools.checks import cache, trace
+from tools.checks import cache, mod_coverage, trace
 from tools.mods import (generate, overrides as mod_overrides, pack, source as mod_source,
                         store as mod_store, strings as mod_strings)
 from tools.repo import ROOT
@@ -41,6 +42,31 @@ Change = tuple[str, Callable[[], None], Callable[[], None]]
 class RecordTests(ModLayer):
     """The record of a chain of one recorded step, the generation, in this
     process (tests/record_fixture.py)."""
+
+    def test_coverage_reuses_generation_but_checks_shipped_records(self) -> None:
+        self.assertFalse(mod_coverage.verified(self.tree, 'ed'))
+        self.tree = fx.make(self.root / 'complete')
+        with layout.override(self.tree):
+            self.record_build()
+        with mock.patch.object(record, 'vouch', REAL_VOUCH), \
+                mock.patch.object(generate.Generator, 'run', side_effect=AssertionError):
+            self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
+            generate.shipped_json(self.tree, 'ed').write_text('[]')
+            self.assertIn('shipped records differ', str(mod_coverage.problems(self.tree, 'ed')[0]))
+
+    def test_replaced_output_cannot_prove_generation(self) -> None:
+        replace = os.replace
+        for target in (generate.built_json(self.tree, 'ed'),
+                       generate.strings_report(self.tree, 'ed')):
+            def swap(src: Path, dst: Path) -> None:
+                replace(src, dst)
+                if dst == target:
+                    with outside():
+                        target.write_bytes(target.read_bytes() + b'\n')
+
+            with self.subTest(target.name), mock.patch.object(os, 'replace', side_effect=swap):
+                self.record_build(during=lambda: None)
+                self.assertIn('between generation and seal', self.last_seal['problem'])
 
     def assert_stale(self, why: str) -> None:
         with self.assertRaisesRegex(lines.StaleBuild, why):

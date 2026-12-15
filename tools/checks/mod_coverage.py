@@ -47,6 +47,7 @@ from collections import Counter
 import sys
 from typing import Any
 
+from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, store as mod_store
 from tools.mods.renames import MapError, Maps
@@ -102,6 +103,18 @@ def current_problems(made: list[Record], built: list[Record]) -> list[str]:
             for n, (rec, now) in enumerate(zip(built, made)) if rec != now]
 
 
+def verified(layout: Tree, layer: str) -> bool:
+    """Only a complete build can prove every string resolved. A draft
+    still needs the generator to explain refusals and check placement."""
+    if layout.layer(layer).draft:
+        return False
+    try:
+        return bool(record.sealed(layout, layer, record.RECORDS).get('generated'))
+    except record.StaleBuild:
+        return False
+
+
+@record.one_load()
 @mod_source.held()
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
@@ -109,23 +122,23 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     owned = sum(1 for _own in store.owned())
     out: list[str] = [f'store: {line}' for line in mod_store.unordered(store, layer)]
     maps = Maps(layout, layer)
-    try:
-        made: generate.Generated | None = generate.Generator(layout, layer, maps, source,
-                                                             store).run()
-    except generate.GenerateError as error:
-        out += str(error).splitlines()
-        made = None
-    except MapError as error:
-        out.append(str(error))
-        made = None
+    made: generate.Generated | None = None
+    if not verified(layout, layer):
+        try:
+            made = generate.Generator(layout, layer, maps, source, store).run()
+        except generate.GenerateError as error:
+            out += str(error).splitlines()
+        except MapError as error:
+            out.append(str(error))
     refused = frozenset(item.record for item in made.refused) if made is not None else frozenset()
     if made is not None:
         out += made.problems
         out += [f'refused {item.record}: {item.reason}' for item in made.refused]
     try:
         built = generate.read_built(layout, layer)
-        report = generate.read_refused(layout, layer)
-        listed = generate.read_strings(layout, layer)
+        if made is not None:
+            report = generate.read_refused(layout, layer)
+            listed = generate.read_strings(layout, layer)
     except generate.GenerateError as error:
         return out + [str(error)], owned
     out += record_problems(maps, source.records, built, refused)

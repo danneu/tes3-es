@@ -100,6 +100,7 @@ import argparse
 from collections import Counter
 from contextlib import contextmanager
 import gc
+import hashlib
 import marshal
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field, replace
@@ -2360,16 +2361,16 @@ def publish(records: list[Record], built: Path,
     build beside them."""
     built.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
-        new = Path(scratch) / built.name
-        new.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
-                       encoding='utf-8')
-        staged: dict[Path, Path | None] = {}
-        for path, text in (sides or {}).items():
-            if text is None:
-                staged[path] = None
-                continue
-            staged[path] = Path(scratch) / path.name
-            staged[path].write_text(text, encoding='utf-8')
+        def stage(path: Path, text: str) -> Path:
+            data = text.encode('utf-8')
+            sys.audit(trace.GENERATED, os.path.abspath(path), hashlib.sha256(data).hexdigest())
+            part = Path(scratch) / path.name
+            part.write_bytes(data)
+            return part
+
+        new = stage(built, json.dumps(records, indent=2, ensure_ascii=False) + '\n')
+        staged = {path: stage(path, text) if text is not None else None
+                  for path, text in (sides or {}).items()}
         for path, side in staged.items():
             if side is None:
                 path.unlink(missing_ok=True)
