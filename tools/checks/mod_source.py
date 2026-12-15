@@ -10,7 +10,7 @@ make stale (tools/mods/store.py). Each other English file the pin holds
 place with its pinned sha256. A text that names the English mod with
 a version (`TEXTS`) names the pinned one (TOOL-0616). Each master the
 plugin's header lists is at the size the file it names has (`master_sizes`,
-TOOL-XXXX). Prints one line per problem, then
+TOOL-0876). Prints one line per problem, then
 `mod-source: N problems, R records`.
 
 Usage: python3 -m tools.checks.mod_source --layer ID

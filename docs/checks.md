@@ -1064,7 +1064,7 @@ has:
   A master at another size: pin the layers of one release together, or
   re-pin the master's layer to the version the plugin was built against.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791, TOOL-XXXX.
+- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791, TOOL-0876.
 
 ### `pack`
 

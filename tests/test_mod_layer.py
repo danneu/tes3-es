@@ -2009,7 +2009,7 @@ class SourceTests(Fixture):
         return size
 
     def test_a_master_at_its_pins_size_passes(self) -> None:
-        # TOOL-XXXX: the size the header records is the master's pin's.
+        # TOOL-0876: the size the header records is the master's pin's.
         self.with_base(0)
         self.assertEqual(self.run_check()[0], [])
 
