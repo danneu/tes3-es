@@ -42,7 +42,7 @@ foreign entry is a miss, and so is one that is not whole (`lookup`). The
 tracer imports this module before its hook goes in, so the module imports
 only the light `tools.repo` and `tools.build.inputs` of this repository at
 its top. It reads each module through `inputs.read_source`, so a build
-record still holds the module by its code (TOOL-XXXX).
+record still holds the module by its code (TOOL-0882).
 """
 from __future__ import annotations
 

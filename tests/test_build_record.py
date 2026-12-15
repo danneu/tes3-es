@@ -982,7 +982,7 @@ class EntryTests(Chain):
                 path.write_bytes(before)
                 self.assert_current()
                 self.assert_plugin_current()
-        # TOOL-XXXX: a module the chain only imported is held by its code,
+        # TOOL-0882: a module the chain only imported is held by its code,
         # so a comment or docstring edit leaves both products current, and
         # a changed constant does not.
         module = self.root / 'tools/checks/mod_source.py'

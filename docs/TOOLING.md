@@ -3412,7 +3412,7 @@ Why: one row counted every copy of an id. Core's IC17_Witch entries mark "mina" 
 
 Rejected: a new column (a format change for every file); allowing several counts on one row, which would pass a copy that lost a marker.
 
-## TOOL-XXXX. A module only imported is keyed by its code (2026-12-15, extends TOOL-0873)
+## TOOL-0882. A module only imported is keyed by its code (2026-12-15, extends TOOL-0873)
 
 Rule: a build record and a check key hold a Python module that their processes only imported by `tools/build/inputs.py#code_digest`: the sha256 of its syntax tree with docstrings, comments and positions dropped, marked `code:`. The trace tells an import read, or align's key read through `inputs.read_source`, from any other (`tools/checks/trace.py#import_read`); a module also read as text, a source that does not parse, and every other file keep their bytes' sha256. The check runner keeps code digests by bytes across runs (`tools/checks/cache.py#Hashes.code`).
 

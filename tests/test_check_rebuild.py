@@ -110,7 +110,7 @@ class RecordedRebuildTests(Chain):
 
     def edit_imported_module(self) -> None:
         """An edit to the code of a module the mod build imports and core's
-        does not (a comment would leave both current, TOOL-XXXX)."""
+        does not (a comment would leave both current, TOOL-0882)."""
         path = self.root / 'tools/mods/renames.py'
         path.write_text(path.read_text() + '\n_EDITED = 1\n')
 

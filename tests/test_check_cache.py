@@ -78,7 +78,7 @@ class CacheTests(CacheFixture):
                 miss('environment changed')
 
     def test_a_module_only_imported_is_keyed_by_its_code(self) -> None:
-        # TOOL-XXXX: a comment or docstring edit to a module the check only
+        # TOOL-0882: a comment or docstring edit to a module the check only
         # imported hits; the same edit to a module it also read as text
         # misses, and so does any change to its code.
         script = CHECK + 'pathlib.Path("readmod.py").read_text()\nimport readmod\n'
