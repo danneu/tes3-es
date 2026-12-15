@@ -170,14 +170,27 @@ def english_topics(layer: str, layout: Tree) -> tuple[str, ...]:
     return _TOPICS[key]
 
 
-def keywords(layer: str | None, layout: Tree | None = None) -> dict[str, str]:
+def held_rows(layer: str, layout: Tree,
+              held: dict[str, list[tuple[str, str]]] | None) -> list[tuple[str, str]]:
+    """`rows`, read once per layer into `held` when given: the games of one
+    check share their layers' rows."""
+    if held is None:
+        return rows(layer, layout)
+    if layer not in held:
+        held[layer] = rows(layer, layout)
+    return held[layer]
+
+
+def keywords(layer: str | None, layout: Tree | None = None,
+             held: dict[str, list[tuple[str, str]]] | None = None) -> dict[str, str]:
     """Every `.mrk` row the game of `layer` loads: its ancestry's, root
     first, as the engine's one map holds them (the first row of a key wins).
-    A translation layer's rows wait behind `TRANSLATION` (`rows`)."""
+    A translation layer's rows wait behind `TRANSLATION` (`rows`). `held`
+    as `held_rows` takes it."""
     layout = layout or tree()
     out: dict[str, str] = {}
     for item in layout.ancestry(layer):
-        for key, value in rows(item.id, layout):
+        for key, value in held_rows(item.id, layout, held):
             out.setdefault(key, value)
     return out
 

@@ -624,26 +624,39 @@ def master_files(en_paths: list[str]) -> list["merge.File"]:
     return out
 
 
-def world_files(layer: str, items: list[Any] | None = None) -> list["merge.File"]:
+def world_files(layer: str, items: list[Any] | None = None,
+                held: dict[str, "merge.File"] | None = None) -> list["merge.File"]:
     """A mod layer's English game as content files of what places its
     actors: each ancestor's masters' dumps, and each pinned English mod's
     cells, regions and game settings (`sDefaultCellname`), references read (tools/mods/source.py#dumped). The
     translation renames no cell, so the English cells are the game's.
-    `items` replace the ancestry: the layers of a `loaded_with` game."""
+    `items` replace the ancestry: the layers of a `loaded_with` game.
+    `held` keeps each file read, by master path or layer, so the worlds
+    of one check's two games read each file once (`mod_game`)."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
     layout = layout_tree()
+    held = {} if held is None else held
     out: list[merge.File] = []
     loaded: set[str] = set()
     for item in layout.ancestry(layer) if items is None else items:
-        out += master_files([str(layout.english(m)) for m in item.masters if m not in loaded])
-        loaded.update(item.masters)
+        for master in item.masters:
+            if master in loaded:
+                continue
+            loaded.add(master)
+            path = str(layout.english(master))
+            if "master:" + path not in held:
+                held["master:" + path] = master_files([path])[0]
+            out.append(held["master:" + path])
         if item.mod is not None:
-            pin, path = mod_source.located(layout, item.id)
-            records = list(mod_source.dumped(layout, item.id, path, pin.sha256,
-                                             ("Header", "Cell", "Region", "GameSetting")))
-            out.append(merge.File(pin.file, header_masters(records),
-                                  [r for r in records if r.get("type") != "Header"]))
+            if "layer:" + item.id not in held:
+                pin, source = mod_source.located(layout, item.id)
+                records = list(mod_source.dumped(layout, item.id, source, pin.sha256,
+                                                 ("Header", "Cell", "Region", "GameSetting")))
+                held["layer:" + item.id] = merge.File(
+                    pin.file, header_masters(records),
+                    [r for r in records if r.get("type") != "Header"])
+            out.append(held["layer:" + item.id])
     return out
 
 
@@ -2376,6 +2389,9 @@ class ModGame:
     # The game with what the layer loads after (`with_orders`), when asked
     # and the layer loads after another.
     with_game: "WithGame | None" = None
+    # The layer's world (`world_files`), read with the `with_game`'s when
+    # `mod_game` builds that game; None leaves it to the reader.
+    world: list["merge.File"] | None = None
 
 
 def own_texts(strings: Iterable[dict[str, object]]) -> set[str]:
@@ -2491,7 +2507,13 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     erased = [maps.english_state.topics[t].record for t in sorted(maps.erased_topics)]
     es = game_records(spanish, erased)
     with_game = None
+    world = None
+    # The game's `.mrk` rows and world files, each layer's read once for
+    # both games.
+    mrk: dict[str, list[tuple[str, str]]] = {}
     if others is not None:
+        held: dict[str, merge.File] = {}
+        world = world_files(layer, held=held)
         chain = others[0]
         outside = [item for item in chain
                    if item.id not in {a.id for a in layout.ancestry(layer)}]
@@ -2500,7 +2522,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
         with_game = WithGame([item.id for item in outside],
                              [game_records(states[-2])], [game_records(states[-1], erased)],
                              chain_registry(maps, chain), Manifest(links.loaded_with(chain)),
-                             chain_keywords(chain, layout),
+                             chain_keywords(chain, layout, mrk),
                              {k: v for item in chain
                               for k, v in phrase_forms.forms(item.id).items()},
                              {k: v for item in chain
@@ -2508,7 +2530,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                                   strings if item.id == layer
                                   else generate.read_strings(layout, item.id)).items()},
                              placements(world_files(layer, layout.ancestry(maps.translation)
-                                                    + chain)),
+                                                    + chain, held)),
                              texts_of(states[-1], files))
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
@@ -2518,8 +2540,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                    ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
                    links.twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
-                   markup.keywords(layer, layout), phrase_forms.forms(layer),
-                   rows.orphans, own_texts(strings), with_game)
+                   markup.keywords(layer, layout, mrk), phrase_forms.forms(layer),
+                   rows.orphans, own_texts(strings), with_game, world)
 
 
 @dataclass
@@ -2605,12 +2627,14 @@ def chain_registry(maps: "Maps", chain: list[Any]) -> "Registry":
     return Registry(rows, maps.registry.path)
 
 
-def chain_keywords(chain: list[Any], layout: Any) -> dict[str, str]:
+def chain_keywords(chain: list[Any], layout: Any,
+                   held: dict[str, list[tuple[str, str]]] | None = None) -> dict[str, str]:
     """`markup.keywords` along a `loaded_with` chain: the translation's
-    rows, then each layer's, the first row of a key winning."""
-    out = markup.keywords(layout.translation(chain[0].id), layout)
+    rows, then each layer's, the first row of a key winning; `held` as
+    `markup.held_rows` takes it."""
+    out = markup.keywords(layout.translation(chain[0].id), layout, held)
     for item in chain:
-        for key, value in markup.rows(item.id, layout):
+        for key, value in markup.held_rows(item.id, layout, held):
             out.setdefault(key, value)
     return out
 
@@ -2713,8 +2737,9 @@ def mod_tree(layer: str, loaded_with: bool = False, *,
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
                            game.keywords, game.forms,
-                           placed=placements(world_files(layer)), respell=True,
-                           below_only=below_only)
+                           placed=placements(world_files(layer) if game.world is None
+                                             else game.world),
+                           respell=True, below_only=below_only)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -2770,7 +2795,7 @@ def mod_problems(layer: str, *, below_only: bool = False
                  or id(p.row) in own and id(p.row) not in repeats
                  or text_fault(p, manifest, Below())]
         if game.with_game is not None:
-            found = with_findings(layer, game, found, manifest)
+            found = with_findings(layer, game, found, manifest, below_only=below_only)
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, "", "repeats the parent's row", row)
               for row in game.repeats]
@@ -2778,8 +2803,8 @@ def mod_problems(layer: str, *, below_only: bool = False
     return found, manifest, game.own + game.orphans
 
 
-def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Manifest
-                  ) -> list[Problem]:
+def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Manifest,
+                  *, below_only: bool = False) -> list[Problem]:
     """`found` with `check_views` over the game with what the layer loads
     after (`WithGame`), where each spoken line and journal entry is the
     last layer's copy: a copy that drops a marker the chain's line carries
@@ -2794,14 +2819,15 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     as needed (`Below`). A row of a layer outside the chain is judged by
     that layer's own game alone, where a row only this game needs is
     stale: such a row belongs in this layer's file, as a child's row does
-    under DEC-0814."""
+    under DEC-0814. With `below_only`, that game only marks the rows it
+    uses, as `mod_problems` takes it, and adds no finding."""
     assert game.with_game is not None
     other = game.with_game
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, other.en_files,
                            other.es_files, other.registry,
                            GameEnglish(other.en_files, game.pairs), other.twins,
                            keywords=other.keywords, forms=other.forms, placed=other.placed,
-                           respell=True)
+                           respell=True, below_only=below_only)
 
     def key(p: Problem) -> tuple[str, ...]:
         line = p.view.line if p.view is not None else None
@@ -2813,9 +2839,10 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     where = f"in the game with {', '.join(other.others)}: "
     # As in the chain's own game (`mod_problems`), an unreachable row of
     # another layer is that layer's to judge, unless the line's text lost it.
+    problems = check_views(tree, other.manifest, other.text_of)
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
                      p.found, p.view is not None and p.view.line.dialogue_type != "Journal")
-             for p in check_views(tree, other.manifest, other.text_of)
+             for p in ([] if below_only else problems)
              if p.problem not in ("stale", DEAD) and key(p) not in shown
              and (p.problem != "unreachable" or p.row is not None and row_key(p.row) in own
                   or text_fault(p, other.manifest, Below()))]

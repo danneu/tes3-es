@@ -1954,7 +1954,7 @@ class LinkCheckTests(Fixture):
             'linkmap: stale links.tsv:4 en-drop pp:j1 cursed -- not needed'])
 
     def test_a_spoken_copy_of_a_layer_loaded_before_owes_the_mod_s_topic(self) -> None:
-        """TOOL-XXXX: as for a journal entry, pp's copy of a spoken line is
+        """TOOL-0884: as for a journal entry, pp's copy of a spoken line is
         the line the player hears in the game with pp, and its English
         still links "cursed"."""
         self.assertEqual(self.journal_with('Se fue el maldito.', journal=False), [
@@ -1962,6 +1962,18 @@ class LinkCheckTests(Fixture):
             "names links only by its marker (DEC-0720): write @maldito# or a form "
             "phrase-forms.tsv maps to it"])
         self.assertEqual(self.journal_with('¡Se fue el @maldito#!', journal=False), [])
+
+    def test_a_game_below_marks_the_rows_the_full_check_marks(self) -> None:
+        """With `below_only` (a parent's check reading this game), the walk
+        with pp marks the rows the full check marks and adds no finding
+        (tools/links/linkmap.py#with_findings)."""
+        for text, lost in (('Se fue el maldito.', True), ('¡Se fue el @maldito#!', False)):
+            self.journal_with(text, journal=False)
+            full, manifest, _own = linkmap.mod_problems('ed')
+            cheap, below, _own = linkmap.mod_problems('ed', below_only=True)
+            self.assertEqual(linkmap.below_of(below), linkmap.below_of(manifest))
+            self.assertEqual(any(p.spoken_with for p in full), lost)
+            self.assertFalse(any(p.spoken_with for p in cheap))
 
     def test_a_mod_that_changes_no_dialogue_or_speaker_has_only_stale_rows(self) -> None:
         """Its game's links are the parent's, which the parent's run judges

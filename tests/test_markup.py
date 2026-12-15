@@ -92,6 +92,13 @@ class MarkupRowsTest(unittest.TestCase):
         self.assertEqual(markup.keywords('td'), {'piel de guar': '~piel de guar~'})
         self.assertEqual(markup.keywords('core'), {})
         self.assertEqual(markup.topics(markup.keywords('tr')), {'piel de guar', 'bebida'})
+        # The games of one check read each layer's rows once (`held_rows`).
+        held: dict[str, list[tuple[str, str]]] = {}
+        self.assertEqual(markup.keywords('tr', held=held), markup.keywords('tr'))
+        self.assertEqual(sorted(held), ['core', 'td', 'tr'])
+        self.topics('tr', 'TR\tTopic\tdrink\tbebida\t\nTR\tTopic\tfish\tpez\t')
+        self.assertNotIn('pez', markup.keywords('tr', held=held))
+        self.assertIn('pez', markup.keywords('tr'))
 
     def test_write_puts_the_file_beside_the_overlay_and_removes_it_without_rows(self) -> None:
         self.topics('tr', 'TR\tTopic\tdrink\tbebida\t', 'TR\tTopic\tcrux\tNúcleo\t')

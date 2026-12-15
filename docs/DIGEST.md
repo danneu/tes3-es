@@ -218,7 +218,7 @@ cites.
 - A journal entry marks what its English entry links: per topic no more markers than the English links, prefixes included, and no fewer than its whole-word links; a noted `link` or `en-*` row of the entry is the exception, and no `*` row applies. (TOOL-0847)
 - A speaking mod layer's `linkmap` also holds rule J over its game with the layers it loads after (`[mod] after`), each journal entry the last layer's copy; a row used there is in use. Both games share each mod's text moves. (TOOL-0869)
 - In that game a `links.tsv` row with id `<layer>:<id>` covers that layer's copy of the entry alone, replacing the plain row of its side, dialogue and topic; it sits in the file of the layer whose topic it names. (TOOL-0881)
-- That game's spoken lines are walked too; a spoken finding only that game has answers to the layer's `links-baseline.tsv` as kind `with-spoken`, a ratchet from when the walk came in. (TOOL-XXXX)
+- That game's spoken lines are walked too; a spoken finding only that game has answers to the layer's `links-baseline.tsv` as kind `with-spoken`, a ratchet from when the walk came in. (TOOL-0884)
 - A Topic response never marks its own topic; `linkmap` reports such a marker `undeclared`, and no row declares it. (TOOL-0848)
 - A child's `link` row naming a reused id's dialogue declares its topic for that dialogue's line alone, in `phrase-forms` and batch apply as in `linkmap`. (TOOL-0849)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)

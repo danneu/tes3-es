@@ -447,7 +447,7 @@ layer's gate hold at 0. A new marker fails, and so does a repair until
 The baseline also holds, as kind `with-spoken`, each spoken line's
 finding in a mod layer's game with the layers it loads after
 (`tools/links/linkmap.py#with_identity`): those came in with the walk
-(TOOL-XXXX), and a new one fails as a new dead marker does.
+(TOOL-0884), and a new one fails as a new dead marker does.
 
 A draft once held its not-carried rows and lost topics here too. Its
 ratchet now holds those counts at 0, as a live layer's gate does, so a

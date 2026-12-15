@@ -16,6 +16,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 from collections.abc import Callable, Sequence
+from typing import Any
 
 from tools.links import linkmap as L  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
@@ -1457,7 +1458,7 @@ class PlacementsTest(unittest.TestCase):
         mod = [{"type": "Header", "masters": [["Morrowind.esm", 1]]},
                {"type": "GameSetting", "id": "sDefaultCellname", "flags": "",
                 "value": {"type": "String", "data": "Wastes"}}]
-        item = SimpleNamespace(id="ed", masters=[], mod="ed.esp")
+        item = SimpleNamespace(id="ed", masters=["Morrowind.esm"], mod="ed.esp")
         layout = SimpleNamespace(ancestry=lambda layer: [item], english=lambda m: m)
         def dumped(_layout: object, _id: str, _path: str, _sha: str,
                    kinds: tuple[str, ...]) -> list[dict[str, object]]:
@@ -1465,11 +1466,23 @@ class PlacementsTest(unittest.TestCase):
         from tools.mods import merge
         with patch.object(L, "layout_tree", lambda: layout), \
                 patch.object(L, "master_files",
-                             lambda paths: [merge.File("Morrowind.esm", [], records)]), \
+                             lambda paths: [merge.File("Morrowind.esm", [], records)
+                                            for _path in paths]), \
                 patch("tools.mods.source.located",
                       lambda _l, _i: (SimpleNamespace(file="ed.esp", sha256=""), "")), \
                 patch("tools.mods.source.dumped", dumped):
             found = L.placements(L.world_files("ed"))
+            # Two worlds of one check read each file once (`held`).
+            reads: list[str] = []
+            def counted(*args: Any) -> list[dict[str, object]]:
+                reads.append(args[1])
+                return dumped(*args)
+            held: dict[str, merge.File] = {}
+            with patch("tools.mods.source.dumped", counted):
+                first = L.world_files("ed", held=held)
+                again = L.world_files("ed", [item], held)
+            self.assertEqual(reads, ["ed"])
+            self.assertEqual([id(f) for f in first], [id(f) for f in again])
         assert found is not None
         self.assertIn(("Wastes", "c", False, (2, 0)), found.refs)
 
@@ -1884,7 +1897,7 @@ class DeadBaselineTest(unittest.TestCase):
             f.write("lost\t\t\tamber\t\tnote\n")
         with self.assertRaises(ValueError):
             L.read_baseline(L.Path(path))
-        # TOOL-XXXX: a spoken line's finding in the game with what the
+        # TOOL-0884: a spoken line's finding in the game with what the
         # layer loads after is held the same way, with its own note.
         w = (L.WITH, "4", "kept", 'maldito "malditos"', "undeclared")
         self.report(path, {a, w}, write=True)
