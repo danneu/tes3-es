@@ -335,6 +335,17 @@ class ConditionalTest(unittest.TestCase):
         self.assertEqual({(r.id, r.topic) for r in pf.conditional_targets("tr", set())},
                          {("+pfp:50", "Bal Ur")})
 
+    def test_a_row_of_the_game_with_a_layer_needs_an_order_that_loads_it(self) -> None:
+        """Codex's review of 8ff83249: a `+pfp:` row declares its line only
+        in an order that loads PfP. Here no supported order loads PfP with
+        TR, so TR's row excuses nothing, though core's game with TR defines
+        its topic."""
+        self.links("tr", "link\t+pfp:40\t\tguar de carga")
+        orders = [("core",), ("core", "pfp"), ("core", "td"), ("core", "td", "tr")]
+        with mock.patch.object(pf, "orders", lambda _layout: orders):
+            self.assertEqual(pf.conditional_targets("core", set()), [])
+        self.assertEqual([r.id for r in pf.conditional_targets("core", set())], ["+pfp:40"])
+
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
         declared = pf.Declared([linkmap.Row("link", "10", "", "Bal Ur", "", "")], {})
         live = {"bebida"}

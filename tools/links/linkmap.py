@@ -143,6 +143,12 @@ def with_id(layer: str, iid: str) -> str:
     return WITH_LAYER + layer + COPY + iid
 
 
+def with_layer(rid: str) -> str:
+    """The layer a row of a game with a layer (`with_id`) names; '' for any
+    other row."""
+    return rid[len(WITH_LAYER):].partition(COPY)[0] if rid.startswith(WITH_LAYER) else ""
+
+
 def scoped_line(rid: str) -> str:
     """The INFO id a row's id covers: its own, or the one a copy row
     (`copy_id`) or a row of the game with a layer (`with_id`) names."""

@@ -447,7 +447,8 @@ def conditional_targets(layer: str | None, live: set[str],
     """The `link` rows (tools/links/linkmap.py#read_map) that a layer outside
     the layer's game holds, or any layer holds for a game with another
     layer (`linkmap.with_id`), for a topic absent from that game (`live`), in a
-    supported order that defines the topic (`orders`, `defined_topics`). The
+    supported order that defines the topic (`orders`, `defined_topics`) and
+    loads the layer a row of a game with a layer names. The
     owner of a line's text marks such a mention, and it shows plain where
     the topic is absent (the plan's I3, B+). Anything else that names no
     topic stays an error. Which lines a row covers is linkmap's to say
@@ -474,7 +475,8 @@ def conditional_targets(layer: str | None, live: set[str],
     for order in orders(layout):
         if own not in order:
             continue
-        wanted = [row for lid in order for row in declared.get(lid, ())]
+        wanted = [row for lid in order for row in declared.get(lid, ())
+                  if linkmap.with_layer(row.id) in ("", *order)]
         if not wanted:
             continue
         topics: set[str] = set()

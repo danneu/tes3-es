@@ -3437,7 +3437,7 @@ Rejected: adding rows now; gating at once.
 
 ## TOOL-0885. A `links.tsv` row can hold only in the game with another layer (2026-12-15, extends TOOL-0881)
 
-Rule: a row whose id reads `+<layer>:<id>` covers line `<id>`, spoken or journal, in a game that loads `<layer>` with the row's chain alone, whatever copy it shows. There it replaces the plain row of its side, dialogue and topic (`tools/links/linkmap.py#Manifest.for_line`); a copy row (TOOL-0881) replaces both. It sits in the file of the layer whose check walks that game, stale when that game does not use it. A marker that a row another game applies declares, on the row's dialogue or any when it names none, is that game's to judge: no game showing it plain calls it dead (`#declared_elsewhere`), and the `phrase-forms` gate takes the row (`tools/links/phrase_forms.py#Declared`).
+Rule: a row whose id reads `+<layer>:<id>` covers line `<id>`, spoken or journal, in a game that loads `<layer>` with the row's chain alone, whatever copy it shows. There it replaces the plain row of its side, dialogue and topic (`tools/links/linkmap.py#Manifest.for_line`); a copy row (TOOL-0881) replaces both. It sits in the file of the layer whose check walks that game, stale when that game does not use it. A marker that a row another game applies declares, on the row's dialogue or any when it names none, is that game's to judge: no game showing it plain calls it dead (`#declared_elsewhere`), and the `phrase-forms` gate takes the row in an order that loads `<layer>` (`tools/links/phrase_forms.py#conditional_targets`, `#Declared`).
 
 Why: the owner, 2026-12-15: PfP's lines carry TR markers, live only with TR loaded, under rows that hold only in the game with PfP.
 
