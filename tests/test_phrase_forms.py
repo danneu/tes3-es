@@ -326,6 +326,10 @@ class ConditionalTest(unittest.TestCase):
         # TR's own game reads its plain row, so only the scoped one is
         # another game's there.
         self.assertEqual(linkmap.declared_elsewhere("tr"), {("40", "bebida")})
+        # TR's own line 50 marks PfP's "Bal Ur" under TR's own `+pfp:` row.
+        self.links("tr", "link\t+pfp:50\t\tBal Ur", "link\t51\t\tBal Ur")
+        self.assertEqual({(r.id, r.topic) for r in pf.conditional_targets("tr", set())},
+                         {("+pfp:50", "Bal Ur")})
 
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
         declared = pf.Declared([linkmap.Row("link", "10", "", "Bal Ur", "", "")], {})

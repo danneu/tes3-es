@@ -445,7 +445,8 @@ def defined_topics(layer: str, layout: Tree) -> set[str]:
 def conditional_targets(layer: str | None, live: set[str],
                         layout: Tree | None = None) -> list[linkmap.Row]:
     """The `link` rows (tools/links/linkmap.py#read_map) that a layer outside
-    the layer's game holds for a topic absent from that game (`live`), in a
+    the layer's game holds, or any layer holds for a game with another
+    layer (`linkmap.with_id`), for a topic absent from that game (`live`), in a
     supported order that defines the topic (`orders`, `defined_topics`). The
     owner of a line's text marks such a mention, and it shows plain where
     the topic is absent (the plan's I3, B+). Anything else that names no
@@ -457,12 +458,17 @@ def conditional_targets(layer: str | None, live: set[str],
     game = {item.id for item in layout.ancestry(own)}
     declared: dict[str, list[linkmap.Row]] = {}
     for item in layout.ordered():
-        if item.id in game or not layout.has(item.id, "links"):
+        if not layout.has(item.id, "links"):
             continue
         rows = linkmap.read_map(str(layout.place(item.id, "links")),
                                 layered=item.mod is not None)
+        # A row of the game's own chain that holds only in a game with
+        # another layer (`linkmap.with_id`, TOOL-0885) declares a topic
+        # only that game may define.
         declared[item.id] = [row for row in rows if row.kind == linkmap.LINK
-                             and protect.engine_fold(row.topic) not in live]
+                             and protect.engine_fold(row.topic) not in live
+                             and (item.id not in game
+                                  or row.id.startswith(linkmap.WITH_LAYER))]
     defined: dict[str, set[str]] = {}
     out: dict[int, linkmap.Row] = {}
     for order in orders(layout):
