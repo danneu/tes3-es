@@ -651,6 +651,8 @@ class DeclaredInputTests(unittest.TestCase):
             env = {'PATH': os.environ.get('PATH', ''), 'DICPATH': str(root / 'dicts'),
                    'HOME': str(root / 'home')}
             before = cache.declared('spell', root, env)
+            self.assertEqual(cache.declared('spell', root / 'slot-1', env),
+                             cache.declared('spell', root / 'slot-2', env))
             write(root / 'dicts' / 'es_ES.dic', '1\nhola\n')
             after = cache.declared('spell', root, env)
             self.assertNotEqual(after, before)

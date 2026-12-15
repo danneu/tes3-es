@@ -302,7 +302,8 @@ class DeclaredInputTest(unittest.TestCase):
             env = {'PATH': ''}
             command = ['python3', '-m', 'tools.checks.link_oracle', '--layer', 'kid']
             before = cache.declared('kid:link-oracle', root, env, command)
-            self.assertIn([str(own), cache.Hashes(root).file(str(own))], before['link-oracle'])
+            self.assertIn([str(own.relative_to(root)), cache.Hashes(root).file(str(own))],
+                          before['link-oracle'])
             self.assertEqual(cache.declared('kid:link-oracle', root, env, command), before)
             write(own, 'new')
             changed = cache.declared('kid:link-oracle', root, env, command)

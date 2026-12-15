@@ -60,6 +60,7 @@ from tools.build.companions import companion_bytes
 from tools.layout import LayoutError, Tree, tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, source as mod_source
+from tools.tree import shared
 from tools.tree.fold import engine_fold
 
 SUFFIX = '.mrk'
@@ -141,23 +142,16 @@ def unnamed(layer: str, layout: Tree) -> list[str]:
 _TOPICS: dict[tuple[object, ...], tuple[str, ...]] = {}
 
 
-def stamp(path: Path) -> tuple[str, int, int]:
-    """A file's path, size and change time; zeros when it is missing."""
-    try:
-        found = path.stat()
-    except FileNotFoundError:
-        return str(path), 0, 0
-    return str(path), found.st_size, found.st_mtime_ns
-
-
 def english_topics(layer: str, layout: Tree) -> tuple[str, ...]:
     """The ids of the live Topic records of the mod layer's pinned English
     mod, as it spells them, in file order, each once. The file is checked
     against its pin (tools/mods/source.py#located); a missing one is a
     SourceError, since without it the rows would miss its topics."""
     folder = layout.source(layer)
-    key = (stamp(layout.place(layer, 'mod-source')),
-           *sorted(stamp(path) for path in (folder.iterdir() if folder.is_dir() else ())))
+    paths = [layout.place(layer, 'mod-source')]
+    if folder.is_dir():
+        paths.extend(sorted(folder.iterdir()))
+    key = tuple((path, shared.signature(str(path))) for path in paths)
     if key not in _TOPICS:
         pin, path = mod_source.located(layout, layer)
         found: dict[str, str] = {}

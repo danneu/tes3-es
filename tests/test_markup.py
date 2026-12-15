@@ -3,6 +3,7 @@ markup (tools/links/markup.py, DEC-0720)."""
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from unittest import mock
@@ -57,6 +58,16 @@ class MarkupRowsTest(unittest.TestCase):
         self.assertEqual(markup.topics(markup.keywords('tr')),
                          {'vas', 'kagutí', 'shalk', 'bebida'})
         self.assertEqual(markup.rows('old'), [])
+
+    def test_replaced_source_with_the_same_size_and_mtime_must_match_its_pin(self) -> None:
+        markup.english_topics('td', self.tree)
+        path = self.tree.source('td') / 'TD.esm'
+        old = path.stat()
+        other = write(path.with_suffix('.new'), 'x' * old.st_size)
+        os.utime(other, ns=(old.st_atime_ns, old.st_mtime_ns))
+        other.replace(path)
+        with self.assertRaisesRegex(mod_source.SourceError, 'sha256'):
+            markup.english_topics('td', self.tree)
 
     def test_a_layer_without_its_english_mod_refuses_to_guess(self) -> None:
         (self.tree.source('tr') / 'TR.esm').unlink()

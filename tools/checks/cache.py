@@ -446,7 +446,7 @@ def declared(name: str, root: Path, env: dict[str, str],
             orders = load_orders(Tree(root), layer or '', env.get('MW_DATA', ''))
         except (InspectError, OSError, ValueError) as error:
             return {'danmw-inspect': f'unreadable: {error}'}
-        return {'danmw-inspect': [[[path, hashes.file(path)] for path in order]
+        return {'danmw-inspect': [[[relative(root, path), hashes.file(path)] for path in order]
                                   for order in orders]}
     if name == 'link-oracle':
         # The engine's driver reads the `.cel`, `.top` and `.mrk` beside
@@ -459,7 +459,8 @@ def declared(name: str, root: Path, env: dict[str, str],
             paths = companions(Tree(root), command[-1] if command else '')
         except (OSError, ValueError) as error:
             return {'link-oracle': f'unreadable: {error}'}
-        return {'link-oracle': [[str(path), hashes.file(str(path))] for path in paths]}
+        return {'link-oracle': [[relative(root, str(path)), hashes.file(str(path))]
+                                for path in paths]}
     if name == 'videos':
         return videos(root, env, command[-1] if command else None)
     if name == 'spell':
@@ -476,7 +477,7 @@ def declared(name: str, root: Path, env: dict[str, str],
             for dictionary in ('es_ES', 'en_US'):
                 for suffix in ('dic', 'aff'):
                     path = os.path.join(place, f'{dictionary}.{suffix}')
-                    found[path] = hashes.file(path)
+                    found[relative(root, path)] = hashes.file(path)
         home = env.get('HOME', '')
         for personal in ('.hunspell_default', '.hunspell_es_ES', '.hunspell_en_US'):
             path = os.path.join(home, personal)

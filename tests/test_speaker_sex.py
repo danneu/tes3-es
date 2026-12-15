@@ -295,8 +295,9 @@ class DeclaredInputTest(unittest.TestCase):
             self.assertIn(inspector.PROGRAM, cache.SPAWNS["speaker-sex"])
             before = cache.declared("ed:speaker-sex", root, env, command)
             self.assertEqual([[p for p, _digest in order] for order in before["danmw-inspect"]],
-                             [[str(data / "M.esm"), str(core)],
-                              [str(data / "M.esm"), str(english), str(core), str(mod)]])
+                             [["data/M.esm", str(core.relative_to(root))],
+                              ["data/M.esm", str(english.relative_to(root)),
+                               str(core.relative_to(root)), str(mod.relative_to(root))]])
             write(mod, "changed")
             changed = cache.declared("ed:speaker-sex", root, env, command)
             self.assertNotEqual(changed, before)

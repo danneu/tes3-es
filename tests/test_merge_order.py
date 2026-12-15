@@ -161,9 +161,9 @@ class MergeOrderTests(unittest.TestCase):
 class DeclaredInputTests(unittest.TestCase):
     def test_the_build_handed_to_the_tool_is_keyed(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp).resolve()
+            root = Path(temp).resolve() / 'slot'
             layout.write_layer(root, 'core', None, ['M'], [('M (es)', 'M')])
-            data = root / 'data'
+            data = root.parent / 'data'
             write(data / 'M.esm', 'm')
             built = write(root / 'out/core/M (es).esp', 'es')
             env = {'PATH': os.environ.get('PATH', ''), 'MW_DATA': str(data)}
@@ -171,7 +171,7 @@ class DeclaredInputTests(unittest.TestCase):
             self.assertIn(inspector.PROGRAM, cache.SPAWNS['merge-order'])
             before = cache.declared('merge-order', root, env, command)
             self.assertEqual([[p for p, _d in order] for order in before['danmw-inspect']],
-                             [[str(data / 'M.esm'), str(built)]])
+                             [[str(data / 'M.esm'), str(built.relative_to(root))]])
             write(built, 'changed')
             self.assertNotEqual(cache.declared('merge-order', root, env, command), before)
 

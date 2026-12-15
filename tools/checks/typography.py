@@ -425,7 +425,7 @@ def read_calques(path: Path) -> list[Calque]:
 
 
 @functools.lru_cache(maxsize=None)
-def _calques(files: tuple[tuple[Path, int], ...]) -> tuple[Calque, ...]:
+def _calques(files: tuple[tuple[Path, shared.Signature | None], ...]) -> tuple[Calque, ...]:
     rows = [row for path, _stamp in files for row in read_calques(path)]
     twice = sorted(name for name, n in Counter(row.id for row in rows).items() if n > 1)
     if twice:
@@ -439,7 +439,7 @@ def calque_rows(layer: str | None = None) -> tuple[Calque, ...]:
     layout = tree()
     paths = [layout.place(one.id, 'calque-lexicon') for one in layout.ancestry(layer)
              if layout.has(one.id, 'calque-lexicon')]
-    return _calques(tuple((path, path.stat().st_mtime_ns) for path in paths))
+    return _calques(tuple((path, shared.signature(str(path))) for path in paths))
 
 
 # A numeral standing alone (no letter, digit, point or comma touching it):
