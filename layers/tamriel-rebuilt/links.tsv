@@ -20,7 +20,7 @@
 # plain row of its side (link or en-*) and topic for that copy alone.
 # An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
 # with this one alone, whichever copy it shows: the row replaces the plain row
-# of its side and topic there, and no other game reads it.
+# of its side and topic there, a drop row hides it, and no other game reads it.
 # kind	id	dialogue	topic	count	note
 link	10599123512104830026		a escondidas		
 link	19875122082416232684		a escondidas		
@@ -60989,3 +60989,15 @@ en-drop	601012122584432733		work		Vasni answers no 'work' topic, so no Spanish w
 en-drop	255801820879209093		Writ		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
 en-drop	751920896167261879		yeth-grub		no speaker of the Verulas Pass tunnels answers the yeth-grub topic (TOOL-0733: only Bera Famori and Fanuse Belor offer it), so the plain words carry no marker
 en-drop	2271522101612621831		Zafirbel Bay Company		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
+drop	+pfp:135156062180030651		alquimia		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:2592683831613213244		alquimia		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:26427432374915671		alquimia		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:6083142973250513233		alquimia		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		alteración		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		conjuración		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:17950308222424211300		destrucción		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:23242135962479922358		destrucción		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		destrucción		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		ilusión		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		misticismo		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)
+drop	+pfp:62678480410643559		restauración		Patch for Purists changes the speaker, who answers no response on this topic in the game with TR, so the marker links nowhere there; TR's own game keeps the link (owner, 2026-12-15)

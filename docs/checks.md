@@ -435,7 +435,10 @@ and **Rule** (the log entry that holds the why).
   a spoken line's answers to the baseline (`with-spoken`), a
   `<layer>:<id>` row covers that layer's copy of an entry alone
   (TOOL-0881), and a `+<layer>:<id>` row covers the line only in a game
-  that loads that layer (TOOL-0885). A
+  that loads that layer (TOOL-0885); a `drop` row so written hides the
+  row of its topic there. That game skips a row no actor can reach with
+  its line, and every game calls a marker no actor reaches dead, not
+  undeclared (TOOL-0886). A
   draft's ratchet holds its counts at 0 as a live layer's gate does
   (TOOL-0835). On every layer it also fails a marker that links in no game showing its
   text (rule 6, `tools/links/linkmap.py#marker_verdicts`), outside the
@@ -470,7 +473,7 @@ and **Rule** (the log entry that holds the why).
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
   TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0830, TOOL-0832,
   TOOL-0833, TOOL-0835, TOOL-0847, TOOL-0848, TOOL-0869, TOOL-0884,
-  TOOL-0885.
+  TOOL-0885, TOOL-0886.
 
 ### `linkmap-learnable`
 

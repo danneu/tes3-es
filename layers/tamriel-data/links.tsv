@@ -20,7 +20,7 @@
 # plain row of its side (link or en-*) and topic for that copy alone.
 # An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
 # with this one alone, whichever copy it shows: the row replaces the plain row
-# of its side and topic there, and no other game reads it.
+# of its side and topic there, a drop row hides it, and no other game reads it.
 # kind	id	dialogue	topic	count	note
 link	1706015857917326536		aburrido		
 link	19067114371296528391		aburrido		

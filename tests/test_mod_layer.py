@@ -1981,6 +1981,25 @@ class LinkCheckTests(Fixture):
             rows='link\tj1\t\tmaldito\t\tcore marks it\nen-drop\t+pp:j1\t\tcursed\t\tnot needed\n'),
             ['linkmap: stale links.tsv:3 en-drop +pp:j1 cursed -- not needed'])
 
+    def test_a_drop_row_of_the_game_with_a_layer_hides_the_row_there_alone(self) -> None:
+        """TOOL-0886 (owner, 2026-12-15): `drop +pp:k1` hides the mod's link
+        row in the game with pp alone. Here pp's copy still marks the topic,
+        so that game calls the marker undeclared; the mod's own game keeps
+        the row. A drop that hides no row there is stale."""
+        core = 'link\tk1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
+        drop = 'drop\t+pp:k1\t\tmaldito\t\tpp\'s speaker answers none\n'
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', rows=core + drop,
+                                           journal=False), [
+            'linkmap: undeclared k1 maldito "maldito" -- in the game with pp: a marker is an '
+            'intentional link: declare it as a link row',
+            'linkmap: not-carried k1 cursed -- in the game with pp: English link; Spanish '
+            'maldito: the Spanish links it with no link row'])
+        # A journal entry reads such rows too.
+        self.assertEqual(self.journal_with(
+            '¡Se fue el @maldito#!', rows='link\tj1\t\tmaldito\t\tcore marks it\n'
+            'drop\t+pp:j1\t\tcontrabando\t\thides nothing\n'),
+            ["linkmap: stale links.tsv:3 drop +pp:j1 contrabando -- hides nothing"])
+
     def test_a_game_below_marks_the_rows_the_full_check_marks(self) -> None:
         """With `below_only` (a parent's check reading this game), the walk
         with pp marks the rows the full check marks and adds no finding

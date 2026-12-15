@@ -123,7 +123,7 @@ LAYER_HEADER = """\
 # plain row of its side (link or en-*) and topic for that copy alone.
 # An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
 # with this one alone, whichever copy it shows: the row replaces the plain row
-# of its side and topic there, and no other game reads it.
+# of its side and topic there, a drop row hides it, and no other game reads it.
 """
 
 # Joins a layer and an INFO id in a row that covers one copy (`copy_id`).
@@ -236,10 +236,9 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
                 raise ValueError(f"{path}:{number}: `*` only as the id of an "
                                  "en-accident or en-drop row")
             if row.id.startswith(WITH_LAYER) and (
-                    row.kind == DROP or not row.id.partition(COPY)[2]
-                    or len(row.id.partition(COPY)[0]) < 2):
+                    not row.id.partition(COPY)[2] or len(row.id.partition(COPY)[0]) < 2):
                 raise ValueError(f"{path}:{number}: an id `{WITH_LAYER}<layer>{COPY}<id>` "
-                                 "names a layer and an INFO id, on a link or en-* row")
+                                 "names a layer and an INFO id")
             key = row.key()
             if key in seen:
                 raise ValueError(f"{path}:{number}: duplicate row, already at "
@@ -316,7 +315,10 @@ class Manifest:
         (TOOL-0885); None takes every such row, for a caller that asks what
         any game may declare. `text_of` is the layer whose text the game
         shows there: a row of that copy (`copy_id`) replaces both, as two
-        copies of one id may differ (TOOL-0881)."""
+        copies of one id may differ (TOOL-0881). A `drop` row of a game
+        with a layer hides the row of its slot there and comes back only
+        where it hid one (`without_drops`); `loaded=None` leaves it out,
+        since it declares nothing (TOOL-0886)."""
         def mine(key: str) -> Iterator[Row]:
             for row in self.by_id.get(key, ()):
                 if (topic is None or not row.dialogue
@@ -329,14 +331,17 @@ class Manifest:
 
         def replace(out: list[Row], rows: list[Row]) -> list[Row]:
             held = {slot(row) for row in rows}
-            return [row for row in out if slot(row) not in held] + rows
+            gone = {slot(row) for row in out if slot(row) in held}
+            # A drop row (`scoped_drop`) stays only where it hid a row.
+            return [row for row in out if slot(row) not in held] + [
+                row for row in rows if row.kind != DROP or slot(row) in gone]
 
         lines = [key for key in (engine_fold(iid), engine_fold(sibling)) if key]
         out = [row for key in lines for row in mine(key)]
         if loaded is None:
             out += [row for key in lines for row in self.scoped.get(key, ())
-                    if topic is None or not row.dialogue
-                    or engine_fold(row.dialogue) == engine_fold(topic)]
+                    if row.kind != DROP and (topic is None or not row.dialogue
+                                             or engine_fold(row.dialogue) == engine_fold(topic))]
         elif self.scoped:
             out = replace(out, [row for layer in loaded for line in (iid, sibling) if line
                                 for row in mine(engine_fold(with_id(layer, line)))])
@@ -346,6 +351,14 @@ class Manifest:
 
     def use(self, row: Row) -> None:
         self.used.add(id(row))
+
+    def without_drops(self, rows: list[Row]) -> list[Row]:
+        """A line's rows (`for_line`) less the drop rows of a game with a
+        layer, each of which hid a row there and so is in use (TOOL-0886)."""
+        for row in rows:
+            if row.kind == DROP:
+                self.use(row)
+        return [row for row in rows if row.kind != DROP]
 
     def stale(self) -> list[Row]:
         return [row for row in self.rows if id(row) not in self.used]
@@ -1079,7 +1092,8 @@ def check_views(tree: Tree, manifest: Manifest,
     actors = tree.spanish.actors
     for view in tree.views:
         line = view.line
-        rows = manifest.for_line(line.id, line.topic, view.sibling, loaded=loaded)
+        rows = manifest.without_drops(
+            manifest.for_line(line.id, line.topic, view.sibling, loaded=loaded))
         # A line a later file replaced or deleted is never said
         # (`topic_graph.Line.live`).
         # An NPC never says a line an earlier INFO answering every NPC
@@ -1145,6 +1159,10 @@ def check_views(tree: Tree, manifest: Manifest,
         # 2. no undeclared link: a marker is written on purpose (DEC-0720)
         for topic, words in sorted(view.es_links.items()):
             if topic in intent:
+                continue
+            # A marker no actor who says the line can answer links nowhere:
+            # rule 6 calls it dead, and no row could declare it (TOOL-0886).
+            if not tree.reached(tree.spanish, view, topic):
                 continue
             for word in sorted(words):
                 problems.append(Problem(
@@ -1251,8 +1269,9 @@ def check_journals(tree: Tree, manifest: Manifest,
     english, names_es, names_en = tree.english, tree.spanish.names, tree.english.names
     for view in tree.journals:
         line = view.line
-        rows = manifest.for_line(line.id, line.topic, text_of=(text_of or {}).get(
-            engine_fold(line.id), ""), loaded=loaded)
+        rows = manifest.without_drops(manifest.for_line(
+            line.id, line.topic, text_of=(text_of or {}).get(engine_fold(line.id), ""),
+            loaded=loaded))
         for row in rows:
             manifest.seen.add(id(row))
             manifest.spoken.add(id(row))
@@ -2360,7 +2379,9 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
         if row.key() not in seen:
             seen.add(row.key())
             placed.append(row)
-    drops = [row for row in own if row.kind == DROP]
+    # A drop row of a game with a layer (`with_id`) is an own row that
+    # `Manifest.for_line` applies there; it names no parent row here.
+    drops = [row for row in own if row.kind == DROP and not row.id.startswith(WITH_LAYER)]
     named = {row.key(): row for row in drops}
     found = {row.key() for row in placed if row.kind == LINK and row.key() in named}
     orphans = [row for key, row in named.items() if key not in found]
@@ -2368,13 +2389,14 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
         row = orphans[0]
         raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
                          "of the parent's manifest on that id")
-    mine = {row.key(): row for row in own if row.kind != DROP}
+    kept = [row for row in own if row.kind != DROP or row.id.startswith(WITH_LAYER)]
+    mine = {row.key(): row for row in kept}
     repeats = [mine[row.key()] for row in placed if row.key() in mine
                and (row.kind, row.count, row.note) == (mine[row.key()].kind,
                                                         mine[row.key()].count,
                                                        mine[row.key()].note)]
     return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
-                   [row for row in own if row.kind != DROP], drops, repeats, orphans,
+                   kept, drops, repeats, orphans,
                    [row for row in placed if row.kind == LINK and row.key() in found])
 
 
@@ -2913,11 +2935,15 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     where = f"in the game with {', '.join(other.others)}: "
     # As in the chain's own game (`mod_problems`), an unreachable row of
     # another layer is that layer's to judge, unless the line's text lost it.
+    # A row whose line and topic no actor of this game can reach together
+    # (`NO_REACH`) owes no link here, as a marker no actor reaches is dead,
+    # which only the layers' own games judge (owner 2026-12-15, TOOL-0886).
     problems = check_views(tree, other.manifest, other.text_of, other.others)
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
                      p.found, p.view is not None and p.view.line.dialogue_type != "Journal")
              for p in ([] if below_only else problems)
              if p.problem not in ("stale", DEAD) and key(p) not in shown
+             and p.detail != NO_REACH
              and (p.problem != "unreachable" or p.row is not None and row_key(p.row) in own
                   or text_fault(p, other.manifest, Below()))]
     used = needed(other.manifest)

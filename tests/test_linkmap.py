@@ -743,11 +743,37 @@ class FormatTest(Fixture):
         self.assertEqual(L.scoped_line("+pfp:g1"), "g1")
         self.assertEqual(L.scoped_line("pfp:g1"), "g1")
         self.assertEqual(L.scoped_line("g1"), "g1")
-        for bad in ("drop\t+pfp:g1\t\tVas\t\tnote", "link\t+pfp\t\tVas\t\t",
-                    "link\t+:g1\t\tVas\t\t"):
+        for bad in ("link\t+pfp\t\tVas\t\t", "link\t+:g1\t\tVas\t\t",
+                    "drop\t+pfp:g1\t\tVas\t\t"):
             self.write(bad)
             with self.assertRaises(ValueError, msg=bad):
                 L.read_map(self.map, layered=True)
+
+    def test_a_drop_row_of_the_game_with_a_layer_hides_a_row_there_alone(self) -> None:
+        """TOOL-0886 (owner, 2026-12-15): a Tamriel Rebuilt link that
+        Patch for Purists' speakers turn off takes `drop +pfp:<id>`, which
+        hides the row of its slot in the game with PfP alone and counts as
+        used only where it hid one. A lookup of what any game may declare
+        (`loaded=None`) leaves it out."""
+        self.write("link\tg1\t\tVas\t\t", "link\tg1\t\tcontrabando\t\t",
+                   "drop\t+pfp:g1\t\tVas\t\tPfP's speaker answers no Vas",
+                   "drop\t+pfp:g1\t\tnada\t\thides nothing")
+        manifest = L.Manifest(L.read_map(self.map, layered=True))
+
+        def shown(**kw: object) -> list[str]:
+            return sorted(r.shown() for r in manifest.for_line("g1", "Greeting 1", **kw))
+        self.assertEqual(shown(), ["link g1 Vas", "link g1 contrabando"])
+        self.assertEqual(shown(loaded=["pfp"]), ["drop +pfp:g1 Vas", "link g1 contrabando"])
+        self.assertEqual(shown(loaded=None), ["link g1 Vas", "link g1 contrabando"])
+        rows = manifest.without_drops(manifest.for_line("g1", "Greeting 1", loaded=["pfp"]))
+        self.assertEqual([r.shown() for r in rows], ["link g1 contrabando"])
+        self.assertEqual(sorted(r.shown() for r in manifest.stale()),
+                         ["drop +pfp:g1 nada", "link g1 Vas", "link g1 contrabando"])
+        # Not a parent's row to hide: `layer_rows` keeps it with the own rows.
+        own = L.read_map(self.map, layered=True)
+        layered = L.layer_rows([], own[2:], {})
+        self.assertEqual(([r.shown() for r in layered.own], layered.drops, layered.orphans),
+                         (["drop +pfp:g1 Vas", "drop +pfp:g1 nada"], [], []))
 
     def test_a_duplicate_row_is_refused_case_folded(self) -> None:
         self.write("link\tg1\t\tcontrabando\t\t", "link\tG1\t\tContrabando\t\tnote")
@@ -1315,6 +1341,19 @@ class ReachTest(Fixture):
         self.english.append({"type": "Script", "id": "trScript", "flags": "",
                              "text": "Begin trScript\nshort TR_Map\nEnd"})
         self.assertEqual(self.check(), [])
+
+    def test_a_marker_no_actor_reaches_is_dead_not_undeclared(self) -> None:
+        """TOOL-0886 (owner, 2026-12-15): a marker the speaker fields allow
+        but no actor who says the line can answer links nowhere. Rule 6
+        calls it dead; rule 2 asks for no row, which would be unreachable."""
+        self.answered_by("s1", filters=[self.local("TR_Map")])
+        self.greeting("g1", "Go there.", "El @contrabando# está por todas partes.")
+        self.edit_map(lambda r: False)
+        self.assertEqual(self.check(), [(L.DEAD, "g1", "contrabando", "contrabando")])
+        self.english[0]["script"] = "trScript"
+        self.english.append({"type": "Script", "id": "trScript", "flags": "",
+                             "text": "Begin trScript\nshort TR_Map\nEnd"})
+        self.assertEqual(self.check(), [("undeclared", "g1", "contrabando", "contrabando")])
 
     def test_a_not_cell_over_the_line_s_cell_is_unreachable_unplaced(self) -> None:
         """Codex's review: with placement left out, a line said in Balmora

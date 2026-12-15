@@ -220,6 +220,7 @@ cites.
 - In that game a `links.tsv` row with id `<layer>:<id>` covers that layer's copy of the entry alone, replacing the plain row of its side, dialogue and topic; it sits in the file of the layer whose topic it names. (TOOL-0881)
 - That game's spoken lines are walked too; a spoken finding only that game has answers to the layer's `links-baseline.tsv` as kind `with-spoken`, a ratchet from when the walk came in. (TOOL-0884)
 - A row with id `+<layer>:<id>` holds for that line only in a game that loads `<layer>`, replacing the plain row of its slot, in the file of the layer whose check walks that game. A marker a row of another game declares is not dead where it shows plain. (TOOL-0885)
+- A `drop` row with id `+<layer>:<id>` hides the row of its topic in that game alone, stale where it hides none. That game's walk skips a row no actor can reach with its line, and a marker no actor reaches is dead, not undeclared, in every game. (TOOL-0886)
 - A Topic response never marks its own topic; `linkmap` reports such a marker `undeclared`, and no row declares it. (TOOL-0848)
 - A child's `link` row naming a reused id's dialogue declares its topic for that dialogue's line alone, in `phrase-forms` and batch apply as in `linkmap`. (TOOL-0849)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)

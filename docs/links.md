@@ -146,7 +146,10 @@ or text make live only with Tamriel Rebuilt loaded (owner, 2026-12-15),
 in the file of the layer whose check walks that game, and is stale when
 that game does not use it (TOOL-0885). A marker such a row declares
 shows plain in the other games; none of them calls it dead
-(#declared_elsewhere), and the `phrase-forms` gate takes the row.
+(#declared_elsewhere), and the `phrase-forms` gate takes the row. A
+`drop` row so written hides the row of its side and topic in that game
+alone, as when PfP's speakers turn off a TR link there (owner,
+2026-12-15); it is stale where it hides none (TOOL-0886).
 
 `check --layer <mod layer>` (TOOL-0652, tools/links/linkmap.py#mod_check)
 walks every spoken line of the game with the plugin, the parent's lines
@@ -458,7 +461,12 @@ layer's gate hold at 0. A new marker fails, and so does a repair until
 The baseline also holds, as kind `with-spoken`, each spoken line's
 finding in a mod layer's game with the layers it loads after
 (`tools/links/linkmap.py#with_identity`): those came in with the walk
-(TOOL-0884), and a new one fails as a new dead marker does.
+(TOOL-0884), and a new one fails as a new dead marker does. That walk
+skips a `link` row whose line and topic no actor of the game can reach
+together (`NO_REACH`): a line no actor can say there owes no link (owner,
+2026-12-15, TOOL-0886). The layers' own games still judge the row. A
+marker no actor reaches is dead in every game, never `undeclared`, since
+a row for it would be unreachable.
 
 A draft once held its not-carried rows and lost topics here too. Its
 ratchet now holds those counts at 0, as a live layer's gate does, so a

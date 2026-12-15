@@ -3431,3 +3431,12 @@ Rule: a row whose id reads `+<layer>:<id>` covers line `<id>`, spoken or journal
 Why: the owner, 2026-12-15: PfP's lines carry TR markers, live only with TR loaded, under rows that hold only in the game with PfP.
 
 Rejected: exception rows in TR's own game; copy rows for spoken lines (PfP's speakers change links on TR's own lines too).
+
+
+## TOOL-0886. Drop rows and reach in the game with another layer (2026-12-15, extends TOOL-0885)
+
+Rule: a `drop` row with id `+<layer>:<id>` is a layer's own row that hides the row of its side, dialogue and topic in a game loading `<layer>` alone; it is stale where it hides none (`tools/links/linkmap.py#Manifest.for_line`, `#Manifest.without_drops`). The walk of that game skips an unreachable row no actor can say with its answer (`NO_REACH`, `#with_findings`). In every game, rule 2 leaves a marker no actor reaches to rule 6, which calls it dead.
+
+Why: the owner, 2026-12-15: TR links that PfP's speakers turn off take game-scoped drops, with no text change; reachability wins, so a line no actor can say in that game owes no link.
+
+Rejected: plain drop rows (TR's own game keeps the link); en-drop rows (the English link is not at issue); skipping unreachable markers only in that game (a row for one is unreachable everywhere).
