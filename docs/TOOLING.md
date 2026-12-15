@@ -3368,7 +3368,7 @@ Why: `lint` folds case, so a mid-sentence "Daedra" passed; the first run found s
 
 Rejected: a `lint` term (it folds case); `breed`'s `quoted_start`, which would flag quoted titles; exempting the `proper-nouns.tsv` phrases ("Príncipe Daedra"), which DEC-0046 lowers in prose.
 
-## TOOL-XXXX. A mod store stays in canonical order (2026-12-14)
+## TOOL-0879. A mod store stays in canonical order (2026-12-14)
 
 Rule: `mod-coverage` reports a store file whose text is not its records' canonical text (`tools/mods/store.py#unordered`); `python3 -m tools.mods.store normalize --layer ID` fixes it. Every store writer goes through `tools/mods/store.py#write_file`: `rename_topic.py` too, so a renamed topic moves to its place and nothing else does, and `generate prune`.
 

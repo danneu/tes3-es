@@ -1132,7 +1132,7 @@ has:
   Spanish for a line with donors is an `own-text` row of
   `layers/<layer>/overrides.tsv`, which changes what the build emits.
 - Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661,
-  TOOL-0663, TOOL-0672, TOOL-XXXX.
+  TOOL-0663, TOOL-0672, TOOL-0879.
 
 ### `load-order`
 
