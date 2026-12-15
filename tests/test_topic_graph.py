@@ -872,9 +872,9 @@ class PossibleTest(unittest.TestCase):
 
     def test_a_rival_every_npc_answers_hides_the_shorter_topic(self) -> None:
         side = self.side(line())
-        text = "La casa roja está cerca."
+        text = "La casa y la casa roja están cerca."
         self.assertEqual([m[2] for m in side.possible(text, line(speaker_class="Guard"))],
-                         ["casa roja"])
+                         ["casa", "casa roja"])
 
 
     def test_a_later_file_replaces_or_deletes_an_info_of_the_same_id(self) -> None:

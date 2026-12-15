@@ -3341,3 +3341,18 @@ Rule: `mod-source` fails when a master the pinned plugin's header lists has anot
 Why: re-pinning Tamriel_Data while Tamriel Rebuilt stayed on the release built against the old one failed no check.
 
 Rejected: a binary header reader (the fingerprint pass already parses the header from the dump); the pin's `Header` fingerprint (a digest, it holds no sizes); failing without MW_DATA (`mod-source` reads no base game file otherwise).
+
+## TOOL-0877. Skip searches that cannot affect a link (2026-12-14)
+
+Rule: `tools/links/topic_graph.py#Side.possible` checks what the player
+learns only when one match could hide another. Use each resolved match
+directly in `tools/links/linkmap.py#spanish_links`. A journal-only check
+skips the spoken lines' English index and copy owners.
+
+Why: The trie returns matches in start order. If no neighbours overlap,
+no match can hide another. The speaker test depends on the topic and
+speaker, so the first walk already gives the words to report.
+
+Rejected: Dropping the discovery search for overlapping matches. A
+longer greeting can keep the player from learning the longer topic,
+leaving the shorter one visible.

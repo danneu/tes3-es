@@ -105,6 +105,7 @@ import argparse
 import os
 import sys
 from collections.abc import Callable, Iterable
+from itertools import pairwise
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -391,11 +392,15 @@ class Side:
         pieces = [(0, text)] if "@" not in text else list(markers.segments(text))
         for offset, plain in pieces:
             raw = protect.trie_matches(plain, self.trie())
-            taught = {phrase for _b, _e, phrase in
-                      protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
-                                                      plain)}
-            hidden = set() if creature or "%" in plain or "^" in plain else sure_hidden(
-                plain, raw, lambda phrase: phrase in taught and self.always(phrase))
+            hidden: set[int] = set()
+            # The trie lists matches in start order. Only overlapping
+            # neighbours can make a discovery search necessary.
+            if (not creature and "%" not in plain and "^" not in plain
+                    and any(left[1] > right[0] for left, right in pairwise(raw))):
+                taught = {phrase for _b, _e, phrase in
+                          protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
+                                                   plain)}
+                hidden = sure_hidden(plain, raw, lambda p: p in taught and self.always(p))
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
                     if i not in hidden and self.answers(phrase, who, cells)]

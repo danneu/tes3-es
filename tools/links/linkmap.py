@@ -418,17 +418,10 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side,
     """
     out: dict[str, set[str]] = {}
     own = engine_fold(line.topic) if line.dialogue_type == "Topic" else None
-    if possible:
-        for beg, end, phrase in spanish.possible(line.text, line.who, cells=True):
-            if phrase != own:
-                out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
-        return out
-    _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
-    linked.discard(own or "")
-    if not linked:
-        return out
-    for beg, end, phrase in spanish.matches(line.text):
-        if phrase in linked:
+    matches = (spanish.possible(line.text, line.who, cells=True) if possible
+               else spanish.matches(line.text))
+    for beg, end, phrase in matches:
+        if phrase != own and (possible or spanish.answers(phrase, line.who, cells=True)):
             out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
     return out
 
@@ -778,11 +771,14 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     english, spanish, lines = tree.english, tree.spanish, tree.lines
     if answers is not None:
         tree.waiting = spanish.answered_by(topic_graph.responses_of(answers))
+    tree.journals = journal_views(en_journals, es_journals)
+    if not views:
+        return tree
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
     owners = line_owners(lines, copies, twins)
     reused = reused_ids(lines)
 
-    for line in lines if views else ():
+    for line in lines:
         if not line.text:
             continue
         if game is not None:
@@ -799,7 +795,6 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
             view.en_ref, view.en_all = english_links(line, en_text, english, own)
             view.en_maybe = english_maybe(line, en_text, english, own)
         tree.views.append(view)
-    tree.journals = journal_views(en_journals, es_journals)
     return tree
 
 
