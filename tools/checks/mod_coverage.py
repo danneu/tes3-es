@@ -6,6 +6,8 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
 
   store    no own string and no format-reviewed row names a string the
            source lacks, and no own string's English fingerprint is stale;
+           each file holds its records in the store's canonical order and
+           form (tools/mods/store.py#unordered);
   texts    every visible string resolves: ours, the parent partner's while
            its English equals the source's, or the partner's for a
            format-only change the review cleared; every map lookup the
@@ -105,7 +107,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
     store = mod_store.read(layout, layer)
     owned = sum(1 for _own in store.owned())
-    out: list[str] = []
+    out: list[str] = [f'store: {line}' for line in mod_store.unordered(store, layer)]
     maps = Maps(layout, layer)
     try:
         made: generate.Generated | None = generate.Generator(layout, layer, maps, source,

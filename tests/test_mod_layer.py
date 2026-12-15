@@ -2572,6 +2572,24 @@ class CoverageTests(Fixture):
         self.assertIn('Npc.json record 1 (Npc ghost): name names no string of the source '
                       f"(english {mod_store.fingerprint('Ghost')})", problems)
 
+    def test_a_store_file_out_of_canonical_order_fails_until_normalized(self) -> None:
+        """Why it exists: a topic rename and a hand edit left TR's and PfP's
+        Dialogue.json out of the order every store writer gives, and no
+        check saw it, so the next canonical write moved hundreds of lines."""
+        self.make(store=[fx.own('Npc', 'b', {'name': 'B'}, name='Be'),
+                         fx.own('Npc', 'a', {'name': 'A'}, name='A')])
+        path = self.tree.place('ed', 'plugins') / 'Npc.json'
+        records = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual([r['id'] for r in records], ['a', 'b'])
+        problem = ('store: Npc.json is not in canonical order; run python3 -m '
+                   'tools.mods.store normalize --layer ed')
+        self.assertNotIn(problem, self.run_check())
+        write(path, json.dumps(records[::-1], indent=2, ensure_ascii=False) + '\n')
+        self.assertIn(problem, self.run_check())
+        with patch('sys.stdout', new=io.StringIO()):
+            mod_store.normalize(self.tree, 'ed')
+        self.assertNotIn(problem, self.run_check())
+
     def test_a_repin_that_changes_an_owned_english_makes_it_stale(self) -> None:
         self.make(draft=True, store=[fx.header_own(fx.source()), fx.own(
             'DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.', _topic='kept')])

@@ -17,6 +17,7 @@ from tools import layout
 from tools.checks import audience
 from tools.edit import rename_topic  # noqa: E402
 from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
+from tools.mods import store as mod_store  # noqa: E402
 
 Record = dict[str, Any]
 # The real registry update, before RenameTopicTest patches it out.
@@ -611,8 +612,11 @@ class ModLayerTests(RenameTopicTest):
     rename of a topic the mod layer owns. Regression (618ceff6): renaming
     "Mina Vassir Didanat" left PfP's copies under the old id, edited by
     hand. Regression (f59308f5): renaming Firemoth's "Protección de
-    Akavir" re-sorted its Dialogue.json and swapped its topics.tsv header
-    for core's, so the rename keeps a file's order and header."""
+    Akavir" swapped its topics.tsv header for core's, so the rename keeps
+    the registry's header and order. The store is written in canonical
+    order, which `mod-coverage` holds every store to, so only the renamed
+    topic moves (a rename that kept a file's order left TR's store out of
+    it, which the next canonical write churned)."""
 
     MOD = 'Patch for Purists.esm'
 
@@ -654,10 +658,11 @@ class ModLayerTests(RenameTopicTest):
         return [(r['type'], r['id']) for r in records]
 
     def assert_followed(self, out: str) -> None:
-        # The store keeps its record order: the topic is renamed in place.
-        self.assertEqual(self.stored(), [('Dialogue', 'otro'), ('DialogueInfo', '9'),
-                                         ('Dialogue', 'mi plan'), ('DialogueInfo', '7'),
-                                         ('DialogueInfo', '8')])
+        # The renamed topic moves to its place in the store's order.
+        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '7'),
+                                         ('DialogueInfo', '8'),
+                                         ('Dialogue', 'otro'), ('DialogueInfo', '9')])
+        self.assertEqual(mod_store.unordered(mod_store.read(self.layout, 'pfp'), 'pfp'), [])
         self.assertEqual([(r.kind, r.id, r.topic)
                           for r in linkmap.read_map(str(self.links), layered=True)],
                          [('link', '7', 'mi plan'), ('link', '9', 'otro'),
@@ -691,10 +696,10 @@ class ModLayerTests(RenameTopicTest):
         code, out = self.run_main('--english', 'scheme', 'plan', 'mi plan',
                                   str(self.tree.dialogue_dir.parent))
         self.assertIsNone(code, out)
-        # The moved line follows its old topic's, under a record of its own.
-        self.assertEqual(self.stored(), [('Dialogue', 'otro'), ('DialogueInfo', '9'),
-                                         ('Dialogue', 'plan'), ('DialogueInfo', '7'),
-                                         ('Dialogue', 'mi plan'), ('DialogueInfo', '8')])
+        # The moved line takes a topic record of its own, in the store's order.
+        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '8'),
+                                         ('Dialogue', 'otro'), ('DialogueInfo', '9'),
+                                         ('Dialogue', 'plan'), ('DialogueInfo', '7')])
         self.assertIn('DialogueInfo:mi plan:8', self.format.read_text(encoding='utf-8'))
         self.assertIn(f'{self.MOD}\t7\tplan\t', self.reviewed.read_text(encoding='utf-8'))
 

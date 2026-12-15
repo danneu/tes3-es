@@ -2498,16 +2498,11 @@ def prune(layout: Tree, layer: str) -> Pruned:
             out.records.append(f'{rec.get("type")}:{rec.get("id")}')
         elif rec.get(mod_store.NOTE):
             out.kept_notes.append(f'{rec.get("type")}:{rec.get("id")}: {rec[mod_store.NOTE]}')
+    # write_file drops a topic record left with no line, and a file left
+    # with no record.
     for path in {path for path, _topic, rec in store.records if id(rec) in changed}:
-        kept = [rec for p, _topic, rec in store.records if p == path and id(rec) not in gone]
-        # A topic record with no line after it goes too.
-        kept = [rec for n, rec in enumerate(kept) if rec.get('type') != 'Dialogue'
-                or (n + 1 < len(kept) and kept[n + 1].get('type') == 'DialogueInfo')]
-        if not any(rec.get('type') != 'Dialogue' for rec in kept):
-            path.unlink(missing_ok=True)
-        else:
-            path.write_text(json.dumps(kept, indent=2, ensure_ascii=False) + '\n',
-                            encoding='utf-8')
+        mod_store.write_file(path, [(topic, rec) for p, topic, rec in store.records
+                                    if p == path and id(rec) not in gone])
     plugin = str(layout.layer(name).mod)
     lines = {(fold(item.where.topic), fold(item.where.id)) for item in gen.texts.strings
              if item.status == INHERITED and item.where.type == 'DialogueInfo'}

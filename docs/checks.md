@@ -1104,7 +1104,8 @@ has:
   path grid, land or region the build holds as the mod does, and each
   other record but dialogue the build holds as the mod does that no core
   plugin writes; they write none of those; and they are the overlay of
-  the built records.
+  the built records. Each store file holds its records in canonical
+  order and form (`tools/mods/store.py#unordered`).
 - Report: the refusal and strings reports beside the built JSON in
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and
@@ -1116,6 +1117,9 @@ has:
   player sex, so an own entry or a `split` or `unsplit` row repeating that
   split is unused: `python3 -m tools.mods.generate prune --layer ID`
   deletes those entries, rows and the lines' verdict rows.
+  A store file out of canonical order: `python3 -m tools.mods.store
+  normalize --layer ID`; a writer that caused it goes through
+  `tools/mods/store.py#write_file`.
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
   fingerprint, note). A developer's name no player sees is a `names`
@@ -1128,7 +1132,7 @@ has:
   Spanish for a line with donors is an `own-text` row of
   `layers/<layer>/overrides.tsv`, which changes what the build emits.
 - Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661,
-  TOOL-0663, TOOL-0672.
+  TOOL-0663, TOOL-0672, TOOL-XXXX.
 
 ### `load-order`
 

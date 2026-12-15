@@ -431,6 +431,15 @@ def topic_record(topic: str, dialogue_type: str) -> Record:
     return {'type': 'Dialogue', 'id': topic, 'dialogue_type': dialogue_type}
 
 
+def unordered(found: Store, layer: str) -> list[str]:
+    """The store's files whose text is not the canonical text of their
+    records (`dumps`): a writer that bypassed `write_file`, or a hand edit."""
+    return [f'{path.name} is not in canonical order; run python3 -m tools.mods.store '
+            f'normalize --layer {layer}'
+            for path, records in by_file(found).items()
+            if path.read_text(encoding='utf-8') != dumps(records)]
+
+
 def normalize(layout: Tree, layer: str) -> int:
     found = read(layout, layer)
     files = by_file(found)

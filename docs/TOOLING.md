@@ -3367,3 +3367,11 @@ Rule: the `daedra` rule (`tools/checks/typography.py#class_words`) reports "Daed
 Why: `lint` folds case, so a mid-sentence "Daedra" passed; the first run found six in core and Tamriel Rebuilt.
 
 Rejected: a `lint` term (it folds case); `breed`'s `quoted_start`, which would flag quoted titles; exempting the `proper-nouns.tsv` phrases ("Príncipe Daedra"), which DEC-0046 lowers in prose.
+
+## TOOL-XXXX. A mod store stays in canonical order (2026-12-14)
+
+Rule: `mod-coverage` reports a store file whose text is not its records' canonical text (`tools/mods/store.py#unordered`); `python3 -m tools.mods.store normalize --layer ID` fixes it. Every store writer goes through `tools/mods/store.py#write_file`: `rename_topic.py` too, so a renamed topic moves to its place and nothing else does, and `generate prune`.
+
+Why: a rename kept the renamed topic where its old id sorted, and a links commit appended PfP's journal lines to their topics. Nothing checked the order, so TR's and PfP's Dialogue.json drifted 600 lines, which the next canonical write would have moved.
+
+Rejected: keeping a rename's file order (ec09f61b), right only while some stores were not canonical; failing the read, which would stop every tool on a hand edit.

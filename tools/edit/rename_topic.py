@@ -128,7 +128,6 @@ Usage:
 from dataclasses import dataclass
 import json
 import os
-from pathlib import Path
 import re
 import string
 import subprocess
@@ -722,67 +721,44 @@ def store_layer(dirs: list[str]) -> str | None:
 def renamed_store(layer: str, old: str, new: str, ids: set[str] | None,
                   dry_run: bool) -> int:
     """Move the store's lines of the topic `old` (with `ids`, only those
-    lines) under `new`; how many lines moved. Each touched file keeps its
-    record order, which need not be the store's canonical one: without
-    `ids` the Dialogue record is renamed in place. With `ids` the moved
-    lines join the new topic's lines, or follow the old topic's under a
-    Dialogue record of their own; an old topic left with no lines drops
-    out. Ids match lowercased, as the store keys them (tools/mods/store.py)."""
+    lines) under `new`; how many lines moved. Each touched file is written
+    in the store's canonical order (tools/mods/store.py#write_file), which
+    the `mod-coverage` check holds every file to, so only the renamed
+    topic's records move: an old topic left with no lines drops out, and
+    a new topic no file holds yet gets a Dialogue record. Ids match
+    lowercased, as the store keys them (tools/mods/store.py)."""
     layout = tree()
     files = mod_store.by_file(mod_store.read(layout, layer))
     low, new_low = old.lower(), new.lower()
     moved = 0
     for path, records in files.items():
-        out: list[mod_store.Record] = []
-        moving: list[mod_store.Record] = []
+        out: list[tuple[str, mod_store.Record]] = []
         head: mod_store.Record | None = None
+        has_new = False
+        count = 0
         for topic, rec in records:
-            if rec.get('type') == 'Dialogue' and topic.lower() == low:
-                head = rec
-                if ids is None:
-                    rec = dict(rec, id=new)
+            if rec.get('type') == 'Dialogue':
+                has_new = has_new or topic.lower() == new_low
+                if topic.lower() == low:
+                    head = rec
+                    if ids is None:
+                        out.append((new, dict(rec, id=new)))
+                        continue
             elif rec.get('type') == 'DialogueInfo' and topic.lower() == low:
-                if ids is None:
-                    moved += 1
-                elif str(rec.get('id')) in ids:
-                    moving.append(rec)
+                if ids is None or str(rec.get('id')) in ids:
+                    count += 1
+                    out.append((new, rec))
                     continue
-            out.append(rec)
-        if ids is None:
-            if head is not None and not dry_run:
-                write_store_file(path, out)
+            out.append((topic, rec))
+        if head is None or not count:
             continue
-        if not moving or head is None:
-            continue
-        moved += len(moving)
+        moved += count
         if dry_run:
             continue
-        # The last record of the new topic's lines, else of the old topic's.
-        last_new = last_old = -1
-        topic = ''
-        for n, rec in enumerate(out):
-            if rec.get('type') == 'Dialogue':
-                topic = str(rec['id']).lower()
-            if topic == new_low:
-                last_new = n
-            if topic == low:
-                last_old = n
-        if last_new >= 0:
-            out[last_new + 1:last_new + 1] = moving
-        else:
-            record = mod_store.topic_record(new, str(head['dialogue_type']))
-            out[last_old + 1:last_old + 1] = [record, *moving]
-        at = next(n for n, rec in enumerate(out) if rec is head)
-        if at + 1 == len(out) or out[at + 1].get('type') != 'DialogueInfo':
-            del out[at]
-        write_store_file(path, out)
+        if ids is not None and not has_new:
+            out.append((new, mod_store.topic_record(new, str(head['dialogue_type']))))
+        mod_store.write_file(path, out)
     return moved
-
-
-def write_store_file(path: Path, records: list[mod_store.Record]) -> None:
-    """Write a store file as mod_store.write_file does, but in the order
-    given: a rename must not re-sort a file (regression f59308f5)."""
-    path.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def renamed_reviews(path: str, old: str, new: str, ids: set[str] | None,
