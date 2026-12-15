@@ -126,7 +126,7 @@ cites.
 - Numbers: four digits or fewer take no separator; more group in threes with a plain space ("30 000"). Years, era dates, ids, colour codes and script code never change. (DEC-0076, DEC-0077, DEC-0217)
 - Where a line cannot split by player sex (journals, scripts, settings), words about the player are masculine; a rewrite prefers equally natural unmarked wording, keeping every topic id; earlier neutral wordings stand. (DEC-0075, DEC-0077, DEC-0135, DEC-0139, DEC-0143, DEC-0265, DEC-0388)
 - Greetings keep register: Hello "Hola", Greetings "Saludos", Hail "Salve". (DEC-0520)
-- A Khajiit's bare "Khajiit" for itself is "Khajiita", its "it" for the player neuter "eso"; the race stays "los khajiitas". (DEC-0571, DEC-0573)
+- A Khajiit's bare "Khajiit" for itself is "Khajiita", its "this one" for itself "este"/"esta" by the speaker's sex ("quien te habla" in a line any Khajiit says), its "it" for the player neuter "eso"; the race stays "los khajiitas". (DEC-0571, DEC-0573, DEC-0883)
 - No gender the English does not mark, and no English capital on a common noun. (DEC-0295, DEC-0306)
 - "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence, capitalized in a signature or at a sentence start. (DEC-0299, DEC-0378)
 

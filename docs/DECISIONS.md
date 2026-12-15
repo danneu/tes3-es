@@ -1837,3 +1837,11 @@ Rule: "aedra" is a class word in prose, lower case like "daedra" ("los aedra y l
 Why: The owner, 2026-12-14. Codex agreed on "aedra"; the book "Aedra y daedra" treats the two as parallel classes, and DEC-0030 already lowers "daedra". On the art Codex preferred the corpus majority, "necromancia" (252 uses against 41), but the practitioner is "nigromante" in 442 uses, the RAE pairs nigromante with nigromancia, and every Spanish game localization found (Blizzard, D&D 5e) uses the nigro- forms. On 2026-12-15 the owner renamed the topic id release 0.0.10 shipped too, accepting that old saves lose the topic until an NPC says it again.
 
 Rejected: keeping "Aedra" as a pantheon name, which leaves "los Aedra y los daedra" unequal; "necromancia", which splits the art and its practitioner across two roots.
+
+## DEC-0883. A Khajiit's "this one" for itself is "este" or "esta" (2026-12-15, extends DEC-0571)
+
+Rule: Where a Khajiit calls itself "this one", the Spanish is the demonstrative "este" or "esta" by the speaker's sex, as a third-person subject ("No hay que tenerle miedo a esta.", "Este te hará pagar por eso."). A line any Khajiit may say, man or woman, takes neutral "quien te habla" ("el pueblo de quien te habla"), or splits by speaker sex (DEC-0274). A Khajiit's "this one" for the player follows the player's sex like any word about the player, and "this one" for a thing stays a plain demonstrative.
+
+Why: The owner, 2026-12-15. The English speaker points at itself in the third person, as with bare "Khajiit" (DEC-0571); "este"/"esta" keeps that pattern, and most Khajiit lines already said it. A scan of every Khajiit speaker's "this one" line found the speaker's sex followed everywhere but four core lines any Khajiit says ("curar al adicto al skooma"), which said "Este" in a woman's mouth too.
+
+Rejected: "este khajiita" or "este que habla" (add words the English lacks, as DEC-0571 rejected); first person (loses the speech pattern).
