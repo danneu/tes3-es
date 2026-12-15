@@ -73,12 +73,13 @@ Exit code is always 0; the count is the report.
 """
 
 import argparse
+import contextlib
 import math
 import os
 import re
 import sys
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -192,7 +193,51 @@ def esc(s):
 
 # --- src ------------------------------------------------------------------
 
+class Reads:
+    """What `speaker` and `Actors.add` read off one record or script text,
+    kept while `shared_reads` holds: the models one check builds over one
+    game's records (linkmap.py#mod_problems) read each record once. A
+    record is kept by identity, held so its id stays its own."""
+
+    def __init__(self) -> None:
+        self.speakers: dict[int, tuple[dict[str, Any], dict[str, str]]] = {}
+        self.calls: dict[str, "Calls"] = {}
+        self.locals: dict[str, tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
+
+
+# The reads `shared_reads` keeps; None outside it.
+_reads: Reads | None = None
+
+
+@contextlib.contextmanager
+def shared_reads() -> Iterator[None]:
+    """Keep `Reads` for the block, the outermost block's for a nested one.
+    No record or script text may change inside it: each answer is the
+    first read's."""
+    global _reads
+    if _reads is not None:
+        yield
+        return
+    _reads = Reads()
+    try:
+        yield
+    finally:
+        _reads = None
+
+
 def speaker(rec):
+    """`read_speaker` of a DialogueInfo, once per record while
+    `shared_reads` holds; the caller only reads the answer."""
+    if _reads is None:
+        return read_speaker(rec)
+    held = _reads.speakers.get(id(rec))
+    if held is None or held[0] is not rec:
+        held = (rec, read_speaker(rec))
+        _reads.speakers[id(rec)] = held
+    return held[1]
+
+
+def read_speaker(rec):
     """The filters of one DialogueInfo, lowercased, empty string for "any".
 
     Besides the speaker fields (`FILTER_FIELDS`) it holds the select
@@ -527,6 +572,28 @@ def calls(code: str) -> Calls:
     return out
 
 
+def shared_calls(code: str) -> Calls:
+    """`calls`, once per text while `shared_reads` holds, for a reader that
+    does not change the answer (`Actors`)."""
+    if _reads is None:
+        return calls(code)
+    found = _reads.calls.get(code)
+    if found is None:
+        found = _reads.calls[code] = calls(code)
+    return found
+
+
+def script_locals(code: str) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    """(`declared_locals`, its short ones, its long ones) of a script's
+    text, once per text while `shared_reads` holds."""
+    found = None if _reads is None else _reads.locals.get(code)
+    if found is None:
+        found = (declared_locals(code), typed_locals(code, "short"), typed_locals(code, "long"))
+        if _reads is not None:
+            _reads.locals[code] = found
+    return found
+
+
 def raise_targets(code: str) -> tuple[list[str], bool]:
     """(the ids a script's explicit `id->RaiseRank` raises, lowercased,
     whether it also raises the actor it runs on), comments aside."""
@@ -696,12 +763,11 @@ class Actors:
             self.script_long.pop(key, None)
             if not gone:
                 text = str(rec.get("text") or "")
-                self.script_calls[key] = calls(text)
-                self.script_locals[key] = declared_locals(text)
-                self.script_short[key] = typed_locals(text, "short")
-                self.script_long[key] = typed_locals(text, "long")
+                self.script_calls[key] = shared_calls(text)
+                (self.script_locals[key], self.script_short[key],
+                 self.script_long[key]) = script_locals(text)
         elif kind == "DialogueInfo" and not gone:
-            found = calls(str(rec.get("script_text") or ""))
+            found = shared_calls(str(rec.get("script_text") or ""))
             if found.raised or found.raises_self or found.starts_self or found.starts_on:
                 who = str(rec.get("speaker_id") or "").strip().translate(ASCII_LOWER)
                 faction = str(rec.get("speaker_faction") or "").strip().translate(ASCII_LOWER)

@@ -1061,5 +1061,39 @@ class TopicPairingTest(unittest.TestCase):
         self.assertIsNone(names.get("tumbas"))
 
 
+class SharedReadsTest(unittest.TestCase):
+    """`topic_collisions.shared_reads`: inside it each record's filters and
+    each script text's facts are read once; outside it nothing is kept."""
+
+    def test_a_record_is_read_once_inside_and_afresh_outside(self) -> None:
+        rec = info("i1", "Topic", "Hello.", "bob")
+        with topic_collisions.shared_reads():
+            first = topic_collisions.speaker(rec)
+            with topic_collisions.shared_reads():
+                self.assertIs(topic_collisions.speaker(rec), first)
+            # Another record of the same fields is its own read.
+            self.assertIsNot(topic_collisions.speaker(dict(rec)), first)
+            self.assertIs(topic_collisions.speaker(rec), first)
+        again = topic_collisions.speaker(rec)
+        self.assertIsNot(again, first)
+        self.assertEqual(again, first)
+
+    def test_actors_read_alike_inside_and_outside(self) -> None:
+        script = {"type": "Script", "id": "s1", "flags": "",
+                  "text": "begin s1\nshort companion\nRaiseRank\nend"}
+        result = {**info("i1", "Topic", "Hi.", "bob"), "script_text": "bob->RaiseRank"}
+
+        def facts() -> tuple[Any, ...]:
+            actors = topic_collisions.Actors()
+            for rec in (script, result):
+                actors.add(rec)
+            return (actors.script_calls, actors.script_locals, actors.script_short,
+                    actors.script_long, actors.result_calls, actors.rising())
+        plain = facts()
+        with topic_collisions.shared_reads():
+            self.assertEqual(facts(), plain)
+            self.assertEqual(facts(), plain)
+
+
 if __name__ == "__main__":
     unittest.main()

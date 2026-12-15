@@ -2749,25 +2749,28 @@ def mod_problems(layer: str, *, below_only: bool = False
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return ([Problem("stale", None, r.topic, "", "", r) for r in rows],
                 Manifest(rows), rows)
-    tree, game = mod_tree(layer, loaded_with=True, below_only=below_only)
-    own = {id(row) for row in game.own}
-    repeats = {id(row) for row in game.repeats}
-    manifest = game.manifest
-    # A parent's row is the parent's to judge, but a line of this game that
-    # loses the link the row still makes elsewhere is this game's text
-    # fault (`text_fault`): the parent's check never sees a line only this
-    # game holds.
-    # A dead marker in a parent's text is the parent's finding, as the
-    # parent's rows are; this game's view of it reaches the parent through
-    # `Below.markers`.
-    found = [p for p in check_views(tree, manifest)
-             if p.problem == DEAD and p.view is not None
-             and engine_fold(p.view.line.id) in game.own_lines
-             or p.problem not in PRUNED and p.problem != DEAD
-             or id(p.row) in own and id(p.row) not in repeats
-             or text_fault(p, manifest, Below())]
-    if game.with_game is not None:
-        found = with_findings(layer, game, found, manifest)
+    # Both models read the same records: each INFO's filters and each
+    # script's facts are read once (topic_collisions.py#shared_reads).
+    with topic_collisions.shared_reads():
+        tree, game = mod_tree(layer, loaded_with=True, below_only=below_only)
+        own = {id(row) for row in game.own}
+        repeats = {id(row) for row in game.repeats}
+        manifest = game.manifest
+        # A parent's row is the parent's to judge, but a line of this game that
+        # loses the link the row still makes elsewhere is this game's text
+        # fault (`text_fault`): the parent's check never sees a line only this
+        # game holds.
+        # A dead marker in a parent's text is the parent's finding, as the
+        # parent's rows are; this game's view of it reaches the parent through
+        # `Below.markers`.
+        found = [p for p in check_views(tree, manifest)
+                 if p.problem == DEAD and p.view is not None
+                 and engine_fold(p.view.line.id) in game.own_lines
+                 or p.problem not in PRUNED and p.problem != DEAD
+                 or id(p.row) in own and id(p.row) not in repeats
+                 or text_fault(p, manifest, Below())]
+        if game.with_game is not None:
+            found = with_findings(layer, game, found, manifest)
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, "", "repeats the parent's row", row)
               for row in game.repeats]
