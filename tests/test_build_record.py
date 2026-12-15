@@ -967,7 +967,12 @@ class EntryTests(Chain):
         # folders are its work, so a rebuild with nothing changed reads as
         # current afterwards, by hand, by the voice tools, and in turn. A
         # hand build of current products runs nothing (plan/261105-0615/D4).
-        self.by_hand()
+        # TOOL-0789: a cold worktree holds no dump of the mod's source. Its
+        # `mod-source` once wrote it after the build's one start, and the
+        # pack, which reads it, failed its seal.
+        shutil.rmtree(self.tree.tmp('ed') / 'source', ignore_errors=True)
+        err = self.by_hand()
+        self.assertNotIn('changed during the chain', err)
         self.assertIsNone(self.sealed()['problem'])
         self.assertIsNone(self.sealed(record.PLUGIN)['problem'])
         self.assert_current()
@@ -1086,16 +1091,6 @@ class EntryTests(Chain):
         self.assert_stale(why)
         self.assert_plugin_stale('is stale')
 
-    def test_a_cold_hand_build_with_no_source_dump_vouches_for_both(self) -> None:
-        # TOOL-0789: a cold worktree holds no dump of the mod's source. Its
-        # `mod-source` once wrote it after the build's one start, and the
-        # pack, which reads it, failed its seal.
-        shutil.rmtree(self.tree.tmp('ed') / 'source', ignore_errors=True)
-        err = self.by_hand()
-        self.assertNotIn('changed during the chain', err)
-        self.assert_current()
-        self.assert_plugin_current()
-
     def test_a_change_during_the_hand_run_chain_leaves_the_layer_stale(self) -> None:
         # PO1: a core edit while the parent's steps run, in each chain.
         err = self.by_hand(PUBLISH=str(self.core_file()))
@@ -1130,12 +1125,11 @@ class EntryTests(Chain):
         self.assertIsNone(self.sealed(record.PLUGIN)['problem'])
         self.assert_plugin_current()
 
-    def overlap(self) -> Path:
+    def test_an_older_alignment_replacing_the_chains_fails_both_entries(self) -> None:
         """TOOL-0592: after a build with the real alignment, a core edit
         that changes its id pairs, and an older hand-run `just align` that
         puts the pairs of the old core back over the chain's own once its
-        alignment has written them, before the generation reads them.
-        Returns the pairs file."""
+        alignment has written them, before the generation reads them."""
         self.env['REAL_ALIGN'] = '1'
         self.by_hand(steps=None)
         self.assert_current()
@@ -1145,30 +1139,22 @@ class EntryTests(Chain):
         rumores = self.tree.plugin_dirs('core')[0] / '04_Dialogue' / '0001_rumores.json'
         rumores.write_text(rumores.read_text().replace('"A2"', '"A7"'))
         self.env['AFTER_ALIGN'] = f'cp "{older}" "{ids}.part" && mv "{ids}.part" "{ids}"'
-        return ids
 
-    def converged(self, ids: Path) -> None:
-        """With no other writer, the next build aligns the new core."""
-        self.env['AFTER_ALIGN'] = ''
-        self.by_hand(steps=None)
-        self.assert_current()
-        self.assertIn('rumores\ta7\t', ids.read_text())
-
-    def test_an_older_alignment_replacing_the_chains_fails_a_hand_build(self) -> None:
-        ids = self.overlap()
         done = subprocess.run([str(shutil.which('just')), '--no-deps', 'build', 'ed'],
                               cwd=self.root, capture_output=True, text=True, env=self.env)
         self.assertNotEqual(done.returncode, 0)
         self.assertIn('another process replaced it during the chain', done.stderr)
         self.assert_stale('0001_rumores.json changed')
-        self.converged(ids)
 
-    def test_an_older_alignment_replacing_the_chains_fails_a_rebuild(self) -> None:
-        ids = self.overlap()
         with self.assertRaisesRegex(rebuild.RebuildError, 'another process replaced it'):
             self.by_rebuild()
         self.assert_stale('0001_rumores.json changed')
-        self.converged(ids)
+
+        # With no other writer, the next build aligns the new core.
+        self.env['AFTER_ALIGN'] = ''
+        self.by_hand(steps=None)
+        self.assert_current()
+        self.assertIn('rumores\ta7\t', ids.read_text())
 
     def test_a_source_dump_replaced_after_the_source_check_fails_a_rebuild(self) -> None:
         # TOOL-0592: the source check dumps the mod's pinned file once
@@ -1177,7 +1163,7 @@ class EntryTests(Chain):
         # tes3conv, replaces it in between with other bytes. The pin's
         # record fingerprints catch other records, not other bytes for the
         # same ones, so only the chain's note can tell these apart.
-        self.by_hand()
+        self.assertEqual(self.by_rebuild(), ['ed'])
         dumps = sorted((self.tree.tmp('ed') / 'source').glob('*.json'))
         self.assertEqual(len(dumps), 1)
         dump = dumps[0]
@@ -1264,10 +1250,13 @@ class EntryTests(Chain):
         fills.mkdir()
         earlier: dict[str, dict[str, Any]] | None = None
         cold: cache.Manifest | None = None
+        rebuilt: dict[bool, Record] = {}
         for phase, reused in (('cold fill', False), ('warm hit', True), ('prune', False)):
             with self.subTest(phase):
                 if phase != 'cold fill':
                     self.stale_records()
+                    # Force conversion on both rebuilds so only alignment reuse differs.
+                    shutil.rmtree(self.root / 'tmp' / 'en' / outputs.CONVERTED, ignore_errors=True)
                 if phase == 'prune':
                     with mock.patch.object(align_cache, 'KEEP', 0):
                         align_cache.prune(self.root)
@@ -1277,7 +1266,10 @@ class EntryTests(Chain):
                 said = self.by_hand(steps=None, ALIGN_CHECK_TRACE=str(checked))
                 self.assertEqual('reused the computation' in said, reused, said)
                 self.assert_current()
-                self.assert_no_cache_path(self.sealed())
+                sealed = self.sealed()
+                self.assert_no_cache_path(sealed)
+                if phase != 'cold fill':
+                    rebuilt[reused] = sealed
                 found = self.check_manifest(checked)
                 every = found.files | found.dirs | found.probes | found.outputs
                 self.assertTrue(every)
@@ -1297,6 +1289,33 @@ class EntryTests(Chain):
                         align_cache.prune(self.root)
                     self.assert_holds(cold, earlier, 'after a prune')
                     self.untraced_align(fills / 'b.tsv')
+                    self.wait_for_steady_master()
+        self.assert_same_inputs(rebuilt[True], rebuilt[False])
+
+    def wait_for_steady_master(self) -> None:
+        # tools/build/outputs.py#note_path probes the real path only for a
+        # steady master. Both rebuilds must see the same probes.
+        deadline = time.monotonic() + 10
+        while outputs.steady(self.master, outputs.clock_ns(self.root / 'tmp' / 'en')) is None:
+            if time.monotonic() > deadline:
+                raise TimeoutError('the English master never left the racy window')
+            time.sleep(0.05)
+
+    def assert_same_inputs(self, hit: Record, missed: Record) -> None:
+        # PO18. Compare paths and input digests across rebuilds. The
+        # conversion notes depend on file times and can differ each run.
+        self.assertEqual(sorted(missed), sorted(hit))
+
+        def paths(held: Any) -> set[str]:
+            found = ({json.dumps(item) for item in held} if isinstance(held, (dict, list))
+                     else {json.dumps(held)})
+            return {item for item in found if f'/{outputs.CONVERTED}/' not in item}
+        self.assertEqual({part: sorted(paths(held) ^ paths(hit[part]))
+                          for part, held in missed.items()
+                          if part not in ('built', 'report', 'started_ns')
+                          and paths(held) != paths(hit[part])}, {})
+        self.assertEqual({p: v[0] for p, v in missed['files'].items()},
+                         {p: v[0] for p, v in hit['files'].items()})
 
     def assert_holds(self, found: cache.Manifest, earlier: dict[str, dict[str, Any]],
                      when: str) -> None:
@@ -1343,49 +1362,6 @@ class EntryTests(Chain):
                 added.unlink()
         self.by_hand(steps=None)
         self.assert_current()
-
-    def test_a_record_after_a_hit_holds_what_one_after_a_miss_holds(self) -> None:
-        # PO18 on the fixture: the cache changes no path a record holds,
-        # nor any file's digest. Both are rebuilds of a built tree, so the
-        # first build's own work is in neither. The convert step trusts its
-        # note only once the dump is older than its racy window, and each
-        # note is named by the dump's stat (tools/build/outputs.py#convert),
-        # so both runs convert, and its notes and the run's times are left out.
-        # The step looks up the master's real path only once the master
-        # itself is older than that window (tools/build/outputs.py#note_path),
-        # so both runs wait for it; else their probes differ by how fast the
-        # first build ran.
-        self.env['REAL_ALIGN'] = '1'
-        self.by_hand(steps=None)
-        deadline = time.monotonic() + 10
-        while outputs.steady(self.master, outputs.clock_ns(self.root / 'tmp' / 'en')) is None:
-            if time.monotonic() > deadline:
-                raise TimeoutError('the English master never left the racy window')
-            time.sleep(0.05)
-        sealed: dict[bool, Record] = {}
-        for reused in (True, False):
-            self.stale_records()
-            shutil.rmtree(self.root / 'tmp' / 'en' / outputs.CONVERTED, ignore_errors=True)
-            if not reused:
-                for entry in self.entries():
-                    entry.unlink()
-            said = self.by_hand(steps=None)
-            self.assertEqual('reused the computation' in said, reused, said)
-            self.assert_current()
-            sealed[reused] = self.sealed()
-        hit, missed = sealed[True], sealed[False]
-        self.assertEqual(sorted(missed), sorted(hit))
-
-        def paths(held: Any) -> set[str]:
-            found = ({json.dumps(item) for item in held} if isinstance(held, (dict, list))
-                     else {json.dumps(held)})
-            return {item for item in found if f'/{outputs.CONVERTED}/' not in item}
-        self.assertEqual({part: sorted(paths(held) ^ paths(hit[part]))
-                          for part, held in missed.items()
-                          if part not in ('built', 'report', 'started_ns')
-                          and paths(held) != paths(hit[part])}, {})
-        self.assertEqual({p: v[0] for p, v in missed['files'].items()},
-                         {p: v[0] for p, v in hit['files'].items()})
 
     def test_an_mp3_only_publish_reuses_the_alignment(self) -> None:
         # PO16 (finding 3): a new clip stales the mod through its clip
