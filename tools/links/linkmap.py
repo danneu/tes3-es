@@ -2957,7 +2957,9 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     where = f"in the game with {', '.join(other.others)}: "
     # As in the chain's own game (`mod_problems`), an unreachable row of
     # another layer is that layer's to judge, unless the line's text lost it:
-    # the row links on another line of this game or in the chain's own game.
+    # the row links on another line of this game, or in the chain's own game
+    # while the copy shown is of a layer whose own game lacks the row
+    # (`copy_judges`).
     # A row whose line and topic no actor of this game can reach together
     # (`NO_REACH`) owes no link here, as a marker no actor reaches is dead,
     # which only the layers' own games judge (owner 2026-12-15, TOOL-0886).
@@ -2969,7 +2971,9 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
              if p.problem not in ("stale", DEAD) and key(p) not in shown
              and p.detail != NO_REACH
              and (p.problem != "unreachable" or p.row is not None and row_key(p.row) in own
-                  or text_fault(p, other.manifest, alone))]
+                  or text_fault(p, other.manifest, Below())
+                  or text_fault(p, other.manifest, alone)
+                  and not copy_judges(p, other.text_of))]
     used = needed(other.manifest)
     for row in manifest.rows:
         if row_key(row) in used:
@@ -2981,6 +2985,17 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     return [p for p in found if not (p.problem in PRUNED and p.row is not None
                                      and row_key(p.row) in used)
             or text_fault(p, manifest, Below())] + extra
+
+
+def copy_judges(problem: Problem, text_of: Mapping[str, str]) -> bool:
+    """Whether the layer whose copy of the problem's line a game shows
+    (`WithGame.text_of`) has the problem's row in its own game: that
+    layer's check judges what its text makes of the row."""
+    if problem.view is None or problem.row is None:
+        return False
+    copy = text_of.get(engine_fold(problem.view.line.id))
+    return copy is not None and os.path.realpath(problem.row.path) in {
+        os.path.realpath(default_map(item.id)) for item in layout_tree().ancestry(copy)}
 
 
 # Why a drop row naming no parent link row is stale (`mod_problems`).

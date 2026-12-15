@@ -2012,18 +2012,23 @@ class LinkCheckTests(Fixture):
             "marker (DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it"])
 
     def test_an_inherited_link_pp_s_copy_loses_is_a_finding(self) -> None:
-        """Codex's review of e8d47716: core's row links k1 in the mod's own
-        game; pp's copy drops the marker. The link works without pp, so the
-        loss is the game with pp's text fault, though no other line there
-        makes the link."""
+        """Codex's review of e8d47716: a parent's row links k1 in the mod's
+        own game; pp's copy drops the marker. When pp's own game lacks the
+        row (a Tamriel Data row on a core line PfP rewrote, in TR's game),
+        only this game can see the loss, so it is a finding here, though
+        no other line makes the link. Here the row is core's, which pp's
+        own game holds and judges, so it is pp's alone."""
         core = 'link\tk1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
         self.assertEqual(self.journal_with('Se fue el maldito.', rows='', core_rows=core,
-                                           journal=False), [
-            "linkmap: unreachable k1 maldito -- in the game with pp: a topic its game's .mrk "
-            "names links only by its marker (DEC-0720): write @maldito# or a form "
-            "phrase-forms.tsv maps to it"])
-        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', rows='', core_rows=core,
                                            journal=False), [])
+        with patch.object(linkmap, 'copy_judges', return_value=False):
+            self.assertEqual(self.journal_with('Se fue el maldito.', rows='', core_rows=core,
+                                               journal=False), [
+                "linkmap: unreachable k1 maldito -- in the game with pp: a topic its game's "
+                ".mrk names links only by its marker (DEC-0720): write @maldito# or a form "
+                "phrase-forms.tsv maps to it"])
+            self.assertEqual(self.journal_with('¡Se fue el @maldito#!', rows='',
+                                               core_rows=core, journal=False), [])
 
     def test_a_row_of_one_spoken_copy_counts_that_copy_alone(self) -> None:
         """Codex's review of e8d47716: as for a journal entry (TOOL-0881), a
