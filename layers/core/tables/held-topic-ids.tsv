@@ -1,0 +1,18 @@
+# Topic ids a release shipped that the layer keeps while its lines show a new
+# word: OpenMW 0.51 cannot migrate a renamed id in a save, so the id stays and
+# a phrase-forms row shows the new word (plan 261210-2200 D5). A save
+# converter needs this map; once one exists, rename each id with
+# tools/edit/rename_topic.py. Read by `just topics`
+# (tools/links/topics.py#held_problems).
+#
+# Columns: shipped<TAB>wanted<TAB>release<TAB>note
+#   shipped  the Spanish topic id as the release shipped it; topics.tsv keeps it
+#   wanted   the id the topic would take
+#   release  a release of the layer whose topics.tsv held the shipped id
+#   note     why the new word, and how the lines show it
+#
+# shipped	wanted	release	note
+necromancia	nigromancia	0.0.10	The art's word (DEC-0862); the phrase-forms row "nigromancia" shows it.
+asistentes	limosneros	0.0.10	The word for "almoners" (term almoner.role); the phrase-forms rows "limosneros" and "limosneras" show it.
+Corky	Corchito	0.0.10	The guar's Spanish nickname (DEC-0673); the phrase-forms row "Corchito" shows it.
+Protección de Eleidon	Amparo de Eleidon	0.0.10	The shield's name (term eleidon-s-ward.legacy); no line marks the topic, which MuseumScript's AddTopic teaches, so no phrase-forms row.

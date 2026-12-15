@@ -65,6 +65,15 @@ What `check` reports (one line each, exit 1 if any):
     what shipped, and a layer with no release is exempt. The layer's
     `shipped-topics-keep` allows a drop with a reason; a row that allows
     nothing is `stale-keep` (`shipped_problems`).
+  * a row of the layer's `held-topic-ids` table that does not hold
+    (`held`, `held_problems`): a shipped id kept while its lines show a
+    new word. Its shipped id must be a Topic id of the registry and of
+    the registry at the release the row names; its wanted id must be no
+    Topic id of the registry; and the layer's phrase-forms rows must show
+    the wanted word as the shipped id: every row whose phrase folds to the
+    wanted id opens the shipped id, and one such row exists while a
+    marker of the layer's lines writes the wanted word. A held id no line
+    marks by its new word (one an AddTopic teaches) needs no row.
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
@@ -102,6 +111,8 @@ RELEASE_COLUMNS = ("layer", "version", "sha256", "note")
 BUILT_FROM = "built from "
 # A shipped topic id the registry may drop, and why (`shipped_problems`).
 SHIPPED_KEEP_COLUMNS = ("topic", "note")
+# A shipped topic id kept while its lines show a new word (`held_problems`).
+HELD_COLUMNS = ("shipped", "wanted", "release", "note")
 
 
 HEADER = """\
@@ -604,12 +615,12 @@ class Release:
     commit: str
 
 
-def last_release(table: str | os.PathLike[str], layer: str) -> Release | None:
-    """The layer's newest row of the `releases` table, or None for a layer
-    that never shipped. The columns and the note's `built from <commit>`
-    are the ones tools/build/release.py#COLUMNS and #BUILT_FROM write;
-    they are spelled here so this check does not import the release
-    tooling."""
+def releases(table: str | os.PathLike[str], layer: str) -> list[Release]:
+    """The layer's rows of the `releases` table, oldest version first;
+    none for a layer that never shipped. The columns and the note's
+    `built from <commit>` are the ones tools/build/release.py#COLUMNS and
+    #BUILT_FROM write; they are spelled here so this check does not
+    import the release tooling."""
     found: list[tuple[tuple[int, ...], Release]] = []
     for row in keeps.read(str(table), RELEASE_COLUMNS).rows.values():
         name, version, _sha = row.values
@@ -620,7 +631,14 @@ def last_release(table: str | os.PathLike[str], layer: str) -> Release | None:
         commit = row.note[len(BUILT_FROM):].split()[0]
         found.append((tuple(int(part) for part in version.split(".")),
                       Release(layer, version, commit)))
-    return max(found)[1] if found else None
+    return [release for _version, release in sorted(found)]
+
+
+def last_release(table: str | os.PathLike[str], layer: str) -> Release | None:
+    """The layer's newest release (`releases`), or None for a layer that
+    never shipped."""
+    found = releases(table, layer)
+    return found[-1] if found else None
 
 
 def shipped_text(root: str | os.PathLike[str], commit: str, path: str,
@@ -677,25 +695,108 @@ def shipped_problems(release: Release | None, shipped: Registry | None,
     return out
 
 
-def shipped_check(layout: Tree, layer: str | None, registry: Registry) -> list[Problem]:
-    """`shipped_problems` for the layer, read from its last release."""
+def held_problems(held: keeps.Keeps, registry: Registry,
+                  shipped: Callable[[str], Registry | None],
+                  forms: Iterable[tuple[str, str]],
+                  marked: Callable[[], set[str]] | None) -> list[Problem]:
+    """A problem per row of the `held-topic-ids` table that does not hold
+    (the module docstring).
+
+    `shipped` gives the registry a release of the layer shipped, by its
+    version, or None for a version the layer never released. `forms` is
+    the (phrase, topic) of each phrase-forms row of the layer's ancestry.
+    `marked` gives the forms the layer's markers write, folded; None when
+    the check does not read the layer's lines (a mod layer), and then
+    every held row needs its phrase-forms row. Ids compare as the engine
+    folds them."""
+    out: list[Problem] = []
+    current = {engine_fold(registry.spanish(row)) for row in registry.rows
+               if row.kind == TOPIC}
+    pairs = list(forms)
+    seen: dict[str, keeps.Row] = {}
+    marks: set[str] | None = None
+    for row in held.rows.values():
+        name, wanted, version = row.values
+        details: list[str] = []
+        if engine_fold(name) in seen:
+            details.append(f"the shipped id is held twice, also at "
+                           f"{seen[engine_fold(name)].where()}")
+        seen.setdefault(engine_fold(name), row)
+        if engine_fold(name) not in current:
+            details.append("the registry has no Topic id of the held shipped id")
+        then = shipped(version)
+        if then is None:
+            details.append(f"the layer has no release {version} whose registry "
+                           f"the check can read")
+        elif engine_fold(name) not in {engine_fold(r.topic_es) for r in then.rows
+                                       if r.kind == TOPIC}:
+            details.append(f"release {version} did not ship the id")
+        taken = engine_fold(wanted) in current
+        if taken:
+            details.append(f"the wanted id {wanted!r} is already a Topic id of the registry")
+        opens = [(phrase, topic) for phrase, topic in pairs
+                 if engine_fold(phrase) == engine_fold(wanted)]
+        details += [f"the phrase-forms row {phrase!r} opens {topic!r}, not the held id"
+                    for phrase, topic in opens if engine_fold(topic) != engine_fold(name)]
+        # With no row, the wanted word must show through no marker: a mod
+        # layer's lines are not read here, so there it needs its row.
+        if not opens and not taken:
+            if marked is None:
+                details.append(f"no phrase-forms row shows {wanted!r} as the held id")
+            else:
+                if marks is None:
+                    marks = marked()
+                if engine_fold(wanted) in marks:
+                    details.append(f"a marker writes {wanted!r}, but no phrase-forms "
+                                   f"row opens the held id")
+        out += [Problem("held", "", TOPIC, "", name, f"{row.where()}: {detail}")
+                for detail in details]
+    return out
+
+
+def shipped_check(layout: Tree, layer: str | None, registry: Registry,
+                  es_files: list[SourceFile] | None = None) -> list[Problem]:
+    """`shipped_problems` for the layer, read from its last release, and
+    `held_problems` for its `held-topic-ids` table. `es_files` are the
+    layer's Spanish files, for the forms its markers write; None for a
+    mod layer, whose lines this check does not read."""
     name = layout.layer(layer).id
-    release = last_release(layout.place(layout.root_id, "releases"), name)
+    released = releases(layout.place(layout.root_id, "releases"), name)
     keep = keeps.read(str(layout.place(name, "shipped-topics-keep")), SHIPPED_KEEP_COLUMNS)
-    shipped: Registry | None = None
-    if release is not None:
-        relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
-        text = shipped_text(layout.root, release.commit, relative)
-        if text is not None:
-            shipped = registry_text(text, f"{release.commit}:{relative}",
-                                    layout.masters_everywhere())
-    return shipped_problems(release, shipped, registry, keep)
+    relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
+    read: dict[str, Registry | None] = {}
+
+    def at(version: str) -> Registry | None:
+        if version not in read:
+            found = [r for r in released if r.version == version]
+            text = (shipped_text(layout.root, found[0].commit, relative)
+                    if found else None)
+            read[version] = None if text is None else registry_text(
+                text, f"{found[0].commit}:{relative}", layout.masters_everywhere())
+        return read[version]
+    release = released[-1] if released else None
+    out = shipped_problems(release, at(release.version) if release else None,
+                           registry, keep)
+    if layout.has(name, "held-topic-ids"):
+        from tools.links import phrase_forms
+        held = keeps.read(str(layout.place(name, "held-topic-ids")), HELD_COLUMNS)
+        forms = [(r.phrase, r.topic) for r in phrase_forms.layer_rows(layer)]
+
+        def marked() -> set[str]:
+            assert es_files is not None
+            used = phrase_forms.used_forms(rec for _path, records in es_files
+                                           for rec in records)
+            return {engine_fold(form) for form in used}
+        out += held_problems(held, registry, at, forms,
+                             marked if es_files is not None else None)
+    return out
 
 
 def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool) -> int:
     registry = read_registry(path)
     problems: list[Problem] = []
     warnings: list[str] = []
+    es_files: list[SourceFile] | None = None
     if layout.layer(layer).mod is None:
         en_files, es_files = sides(layout, layer)
         problems, warnings = check_files(registry, en_files, es_files, heuristics,
@@ -703,7 +804,7 @@ def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool
         problems += fold_problems(registry, deviations.live_ids(layout, layer))
     # A mod layer's own pairing is its build's (tools/mods/renames.py#Maps.own_problems);
     # here it is held only to the ids its last release shipped.
-    problems += shipped_check(layout, layer, registry)
+    problems += shipped_check(layout, layer, registry, es_files)
     for warning in warnings:
         print(warning, file=sys.stderr)
     for problem in sorted(problems, key=lambda p: (p.kind, master_key(p.master),
