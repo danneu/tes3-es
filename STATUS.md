@@ -104,10 +104,7 @@ and Master Index markers G2 gave core, or a TR row says why not; a
 that game are walked too (TOOL-0884), and a `+<layer>:<id>` row holds
 only in that game (TOOL-0885); a `drop` row so written hides a TR link
 PfP's speakers turn off, and a line no actor can say there owes no link
-(TOOL-0886). TR's 2 findings left there (Factions the same 2) wait in
-`keep/links-baseline.tsv` as `with-spoken` rows, for the owner: Bal Ur's
-"Daedric ruins" (PfP would lose its own "Daedric") and whether the
-mabrigash line owes "rules".
+(TOOL-0886). Neither TR nor Factions holds a `with-spoken` row.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
 Next: PO5 on the C11 build.
