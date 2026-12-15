@@ -2735,11 +2735,11 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#Actors.witness` keeps each answer by the fields `passes` reads (`PASSES_FIELDS`), either side first. `Actors.can_say` groups NPCs by record and script facts (`Sayer`), and tests a group's cells together unless a NotId names one of its NPCs (`Actors._group_stands`). The answers do not change.
+Rule: `tools/links/topic_collisions.py#Actors._passing_groups` keeps the NPC groups that pass one set of record filters. It keys them by the fields `passes` reads. `Actors.witness` asks whether the line and response share any group. `Actors.may_answer` tests the shared groups against the remaining restrictions. `Actors.can_say` uses the recorded rank and tests a group's cells together unless a NotId names one of its NPCs.
 
-Why: core's `linkmap` grew from seconds to many minutes after TOOL-0771. `witness` keyed on the line's cell, which it never reads: on a TR game 41,000 of its 101,000 calls missed, against 5,700 now. TR NPCs stand in nearly unique cells, so `can_say` tested each NPC alone: 5.6M cell tests a game, against 1.0M now. Core's run uses about 10% less CPU; building every game below core costs the rest.
+Why: many lines can pair with the same response. Testing the whole game for each pair repeated the same work. Different cells can share a record test, while NPCs with the same record filters can have different script locals.
 
-Rejected: caching on every input of the old per-NPC test (cells keep nearly every NPC apart); dropping placement (changes conclusions).
+Rejected: keeping a separate answer for each pair still made both checks scan NPCs. Dropping placement would change which lines the game can show.
 
 ## TOOL-0789. A build dumps each mod's source before its chains start (2026-12-10, extends TOOL-0582)
 

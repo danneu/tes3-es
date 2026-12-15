@@ -52,7 +52,8 @@ Quick runs reuse topic checks while the shipped registries and other
 inputs match (TOOL-0874).
 Link checks skip redundant searches and speaker
 filters when indexing English cells or pairing Spanish journal topics
-(TOOL-0877).
+(TOOL-0877). Link checks share the NPC groups that pass each line's
+or response's record filters (TOOL-0788).
 The runner verifies each build record in the process that writes it
 (TOOL-0582). A run rebuilding bundled records warns about stale external sets.
 Use `just build-records tamriel-data` to refresh the Tamriel set

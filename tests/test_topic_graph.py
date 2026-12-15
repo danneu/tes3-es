@@ -669,6 +669,20 @@ class MayAnswerTest(unittest.TestCase):
         self.inside = [("Vivec, Temple", "eno", True), ("Port Telvannis, Hall", "tr_npc", True)]
         self.outside = {(0, 0): "Sadrith Mora", (5, 5): "Port Telvannis"}
 
+    def test_matching_records_can_have_different_script_locals(self) -> None:
+        temple = line(speaker_faction="Temple")
+        lore = line(speaker_class="Agent", filters=[select("Local", "NoLore")])
+        # One actor has the faction and another has the local.
+        self.assertTrue(self.actors.witness(temple, lore))
+        self.assertFalse(self.actors.may_answer(temple, lore))
+        # The new member matches the first member's record filters.
+        member = npc("second", faction="Temple", script="nolore")
+        self.actors.add(member)
+        self.assertTrue(self.actors.may_answer(temple, lore))
+        self.actors.add(dict(member, flags="DELETED"))
+        self.assertFalse(self.actors.may_answer(temple, lore))
+        self.assertTrue(self.actors.witness(temple, lore))
+
     def test_both_sides_locals_and_not_ids_bind_one_actor(self) -> None:
         tr_map = [select("Local", "TR_Map")]
         self.assertFalse(self.actors.may_answer(line(speaker_id="eno"), line(filters=tr_map)))

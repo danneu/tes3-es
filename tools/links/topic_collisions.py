@@ -110,7 +110,7 @@ LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "sex", "speaker_cell")
 FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
-# The fields `passes` reads, which key `Actors.witness`.
+# The fields `passes` reads, which key `Actors._passing_groups`.
 PASSES_FIELDS = ("speaker_race", "speaker_class", "speaker_faction", "speaker_rank", "sex")
 
 # The select filters that pick the speaker, by tes3conv filter_type, and
@@ -612,11 +612,9 @@ class Actors:
         self.outdoors: frozenset[str] = frozenset()
         self._rising: tuple[set[str], set[str], bool] | None = None
         self._roaming: dict[str, int] | None = None
-        self._profiles: set[Actor] | None = None
         self._groups: dict[Actor, dict[Sayer, Sayers]] | None = None
         self._reach_groups: dict[tuple[Actor, Sayer], list[str]] | None = None
-        self._passing: dict[tuple[tuple[str, ...], ...], list[tuple[Actor, Sayer]]] = {}
-        self._witness: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
+        self._passing: dict[tuple[str, ...], set[tuple[Actor, Sayer]]] = {}
         self._say: dict[tuple[str, ...], bool] = {}
         self._answer: dict[tuple[tuple[str, ...], tuple[str, ...], bool], bool] = {}
         self._outdoor: dict[tuple[str, frozenset[str]], bool] = {}
@@ -752,11 +750,9 @@ class Actors:
     def _changed(self) -> None:
         self._rising = None
         self._roaming = None
-        self._profiles = None
         self._groups = None
         self._reach_groups = None
         self._passing.clear()
-        self._witness.clear()
         self._say.clear()
         self._answer.clear()
         self._outdoor.clear()
@@ -906,20 +902,8 @@ class Actors:
                    for name in cells)
 
     def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:
-        """Whether some NPC passes both filter sets (`passes`). The answer
-        is kept by the fields `passes` reads, either side first: a line's
-        cell, which `passes` does not read, once made nearly every call a
-        miss (TOOL-0788)."""
-        one, two = (tuple(a.get(f, "") for f in PASSES_FIELDS),
-                    tuple(b.get(f, "") for f in PASSES_FIELDS))
-        key = (one, two) if one <= two else (two, one)
-        found = self._witness.get(key)
-        if found is None:
-            if self._profiles is None:
-                self._profiles = {self.npc(k) or v for k, v in self.npcs.items()}
-            found = any(passes(p, a) and passes(p, b) for p in self._profiles)
-            self._witness[key] = found
-        return found
+        """Whether any group of NPCs passes both sets of record filters."""
+        return not self._passing_groups(a).isdisjoint(self._passing_groups(b))
 
     def may_answer(self, line: dict[str, str], resp: dict[str, str],
                    cells: bool = True, stand: bool = True) -> bool:
@@ -985,7 +969,7 @@ class Actors:
         if line.get("no_npc") or resp.get("no_npc"):
             return False
         groups = self.reach_groups()
-        for npc, sayer in self._passing_groups(line, resp):
+        for npc, sayer in self._passing_groups(line) & self._passing_groups(resp):
             if (not_excluded(npc, line) and not_excluded(npc, resp)
                     and self._declares(sayer, bars)
                     and any(k not in bars.not_id and (not stand or self._may_stand(k, bars))
@@ -1006,15 +990,13 @@ class Actors:
             self._reach_groups = groups
         return self._reach_groups
 
-    def _passing_groups(self, a: dict[str, str], b: dict[str, str]
-                        ) -> list[tuple[Actor, Sayer]]:
-        """The `reach_groups` whose record passes both filter sets
-        (`passes`), kept by the fields `passes` reads."""
-        key = (tuple(a.get(f, "") for f in PASSES_FIELDS),
-               tuple(b.get(f, "") for f in PASSES_FIELDS))
+    def _passing_groups(self, who: dict[str, str]) -> set[tuple[Actor, Sayer]]:
+        """Keep the groups that pass one side's record filters. Different
+        lines and responses can share them even when their cells differ."""
+        key = tuple(who.get(f, "") for f in PASSES_FIELDS)
         found = self._passing.get(key)
         if found is None:
-            found = [g for g in self.reach_groups() if passes(g[0], a) and passes(g[0], b)]
+            found = {g for g in self.reach_groups() if passes(g[0], who)}
             self._passing[key] = found
         return found
 
