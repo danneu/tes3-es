@@ -3345,8 +3345,11 @@ Rejected: reading the built plugins at the tag (the registry already pairs every
 
 Rule: Each checkout keeps the suite's last pass with its root layer.
 `tools/checks/cache.py#layer_files` includes all mod pins, sources and
-the readmes the release tests read. These replace the selected layer's
-subset of sources in the unit key. Failure drops the shared pass.
+the readmes the release tests read. The key hashes each complete pin.
+Finding filenames can skip the final fingerprint table because its
+rows name records. When another table could follow, read the whole pin.
+These inputs replace the selected layer's subset of sources in the
+unit key. Failure drops the shared pass.
 A full run still executes the suite.
 
 Why: The suite takes no layer argument. A tooling edit made a Tamriel

@@ -578,7 +578,12 @@ def layer_files(root: Path) -> list[str]:
             path = layout.place(layer.id, 'mod-source')
             found.append(path)
             if path.is_file():
-                pin = source.read_pin(path)
+                # The key hashes the whole pin. Only the names matter
+                # here, so skip the final fingerprint table. A bracket
+                # might start another table, including [files].
+                raw = path.read_bytes()
+                head, mark, rest = raw.partition(b'\n[records]\n')
+                pin = source.parse_pin(path, head + mark if mark and b'[' not in rest else raw)
                 home = layout.source(layer.id)
                 found.append(home / pin.file)
                 if pin.readme:

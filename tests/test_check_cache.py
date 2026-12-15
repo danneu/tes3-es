@@ -809,6 +809,21 @@ class UnitReuseTests(CacheFixture):
         # A ratchet refuses it, as it refuses a reused check.
         self.assertEqual(runner.reused(second), 2)
 
+    def test_unit_key_keeps_fingerprints_and_files_after_records(self) -> None:
+        from tools.mods import source
+        tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]),
+                     Declared('ed', parent='core', mod='Mod.esp'))
+        path = tree.place('ed', 'mod-source')
+        source.write_pin(path, source.Pin('Mod.esp', 'page', '1', 'hash', 1, 'notes.txt',
+                                         {'Header': 'first'}))
+        before = cache.unit_inputs(self.root, dict(os.environ))['layer files']
+        path.write_text(path.read_text().replace('first', 'other'))
+        after = cache.unit_inputs(self.root, dict(os.environ))['layer files']
+        self.assertNotEqual(before, after)
+        extra = write(tree.source('ed') / 'Data/title.txt', 'title')
+        path.write_text(path.read_text() + '\n[files]\n"Data/title.txt" = "sha"\n')
+        self.assertIn(str(extra.relative_to(self.root)), cache.layer_files(self.root))
+
     def test_layers_share_one_pass_and_a_failure_expires_it_for_both(self) -> None:
         from tools.mods import source
         self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]),
