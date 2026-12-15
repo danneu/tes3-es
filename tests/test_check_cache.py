@@ -142,23 +142,19 @@ class CacheTests(CacheFixture):
         write(module, 'VALUE = 2')
         self.assertEqual(check(), 'file changed: rules/source.py')
 
-    def test_a_file_the_check_only_stated_misses_when_its_size_changes(self) -> None:
-        # The sizes check read STATUS.md's size by stat alone and was
-        # reused after the file grew: a stat's fields are an input.
-        script = CHECK + 'pathlib.Path("rules/sized.txt").stat().st_size\n'
-        write(self.root / 'rules' / 'sized.txt', 'x\n')
+    def test_stat_and_existence_respond_differently_to_size_changes(self) -> None:
+        # The sizes check reads a file's size by stat alone. A file
+        # probed only for existence can grow without changing the result.
+        script = CHECK + ('pathlib.Path("rules/sized.txt").stat().st_size\n'
+                          'pathlib.Path("rules/flag.txt").exists()\n')
+        sized = write(self.root / 'rules' / 'sized.txt', 'x\n')
+        flag = write(self.root / 'rules' / 'flag.txt', 'x\n')
         self.run_checks(script=script)
+        write(flag, 'longer\n')
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        write(self.root / 'rules' / 'sized.txt', 'longer\n')
+        write(sized, 'longer\n')
         self.assertEqual(self.row(self.run_checks(script=script))['cache'],
                          'status changed: rules/sized.txt')
-
-    def test_a_file_the_check_only_asked_exists_keeps_on_a_new_size(self) -> None:
-        script = CHECK + 'pathlib.Path("rules/flag.txt").exists()\n'
-        write(self.root / 'rules' / 'flag.txt', 'x\n')
-        self.run_checks(script=script)
-        write(self.root / 'rules' / 'flag.txt', 'longer\n')
-        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
 
     def test_session_settings_do_not_hide_a_tool_path_change(self) -> None:
         path = os.environ['PATH']

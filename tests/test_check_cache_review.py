@@ -191,31 +191,32 @@ class ReviewFindingTests(CacheFixture):
         write(self.root / 'fixturemod.py', 'COUNT = 0\nMORE = 1\n')
         self.assertIn('fixturemod.py', self.row(self.run_checks(script=script))['cache'])
 
-    def test_a_directory_symlink_swapped_for_a_real_directory_misses(self) -> None:
-        # `rglob` does not descend into a directory symlink; a real
-        # directory in its place is scanned.
-        script = CHECK + ('for path in sorted(pathlib.Path("scan").rglob("*.txt")):\n'
+    def test_symlinks_swapped_for_real_directories_miss_on_scan_and_probe(self) -> None:
+        # rglob skips directory symlinks. An existence probe also needs
+        # to distinguish a link from a directory of the same name.
+        script = CHECK + ('pathlib.Path("rules/probe").exists()\n'
+                          'for path in sorted(pathlib.Path("scan").rglob("*.txt")):\n'
                           '    path.read_text()\n')
-        write(self.root / 'elsewhere' / 'bad.txt', 'x\n')
-        (self.root / 'scan').mkdir()
-        (self.root / 'scan' / 'sub').symlink_to(self.root / 'elsewhere',
-                                                 target_is_directory=True)
+        target = self.root / 'elsewhere'
+        write(target / 'bad.txt', 'x\n')
+        scanned = self.root / 'scan' / 'sub'
+        scanned.parent.mkdir()
+        # The import system lists the root. A link there would miss
+        # on the listing before the cache checked the probe.
+        probe = self.root / 'rules' / 'probe'
+        for path in (scanned, probe):
+            path.symlink_to(target, target_is_directory=True)
         self.run_checks(script=script)
-        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        (self.root / 'scan' / 'sub').unlink()
-        write(self.root / 'scan' / 'sub' / 'bad.txt', 'x\n')
-        third = self.row(self.run_checks(script=script))
-        self.assertIsNone(third['reused_from'])
-
-    def test_a_probed_symlink_swapped_for_its_target_kind_misses(self) -> None:
-        script = CHECK + 'pathlib.Path("probe").exists()\n'
-        (self.root / 'target').mkdir()
-        (self.root / 'probe').symlink_to(self.root / 'target', target_is_directory=True)
-        self.run_checks(script=script)
-        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        (self.root / 'probe').unlink()
-        (self.root / 'probe').mkdir()
-        self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+        for path, reason in ((scanned, 'dir changed: scan'), (probe, 'probe changed: rules/probe')):
+            with self.subTest(path=path):
+                self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+                path.unlink()
+                path.mkdir()
+                if path == scanned:
+                    write(path / 'bad.txt', 'x\n')
+                row = self.row(self.run_checks(script=script))
+                self.assertIsNone(row['reused_from'])
+                self.assertEqual(row['cache'], reason)
 
     def test_a_new_package_shadowing_an_imported_module_misses(self) -> None:
         self.run_checks()
