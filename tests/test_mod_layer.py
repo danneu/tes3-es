@@ -1854,7 +1854,8 @@ class LinkCheckTests(Fixture):
                          [('link', 'k2')])
 
     def journal_with(self, es_pp: str, es_core: str = 'Se fue el @maldito#.',
-                     rows: str | None = None, journal: bool = True) -> list[str]:
+                     rows: str | None = None, journal: bool = True,
+                     core_rows: str = '') -> list[str]:
         """Core's journal entry j1, `es_core`, marks the mod's topic
         "maldito" (DEC-0814), under the mod's link `rows` (by default one
         link row); not `journal`, core's spoken line k1 of "kept", which
@@ -1897,7 +1898,7 @@ class LinkCheckTests(Fixture):
         write(self.tree.aligned('core'), '\t'.join(
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
-        write(self.tree.place('core', 'links'), self.HEADER)
+        write(self.tree.place('core', 'links'), self.HEADER + core_rows)
         if rows is None:
             rows = f'link\t{iid}\t\tmaldito\t\tcore marks it (DEC-0814)\n'
         write(self.tree.place('ed', 'links'), self.HEADER + rows)
@@ -2009,6 +2010,20 @@ class LinkCheckTests(Fixture):
                                            journal=False), [
             "linkmap: unreachable k1 maldito -- a topic its game's .mrk names links only by its "
             "marker (DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it"])
+
+    def test_an_inherited_link_pp_s_copy_loses_is_a_finding(self) -> None:
+        """Codex's review of e8d47716: core's row links k1 in the mod's own
+        game; pp's copy drops the marker. The link works without pp, so the
+        loss is the game with pp's text fault, though no other line there
+        makes the link."""
+        core = 'link\tk1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
+        self.assertEqual(self.journal_with('Se fue el maldito.', rows='', core_rows=core,
+                                           journal=False), [
+            "linkmap: unreachable k1 maldito -- in the game with pp: a topic its game's .mrk "
+            "names links only by its marker (DEC-0720): write @maldito# or a form "
+            "phrase-forms.tsv maps to it"])
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', rows='', core_rows=core,
+                                           journal=False), [])
 
     def test_a_row_of_one_spoken_copy_counts_that_copy_alone(self) -> None:
         """Codex's review of e8d47716: as for a journal entry (TOOL-0881), a

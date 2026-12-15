@@ -2935,18 +2935,20 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     own = {row_key(row) for row in game.own}
     where = f"in the game with {', '.join(other.others)}: "
     # As in the chain's own game (`mod_problems`), an unreachable row of
-    # another layer is that layer's to judge, unless the line's text lost it.
+    # another layer is that layer's to judge, unless the line's text lost it:
+    # the row links on another line of this game or in the chain's own game.
     # A row whose line and topic no actor of this game can reach together
     # (`NO_REACH`) owes no link here, as a marker no actor reaches is dead,
     # which only the layers' own games judge (owner 2026-12-15, TOOL-0886).
     problems = check_views(tree, other.manifest, other.text_of, other.others)
+    alone = below_of(manifest)
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
                      p.found, p.view is not None and p.view.line.dialogue_type != "Journal")
              for p in ([] if below_only else problems)
              if p.problem not in ("stale", DEAD) and key(p) not in shown
              and p.detail != NO_REACH
              and (p.problem != "unreachable" or p.row is not None and row_key(p.row) in own
-                  or text_fault(p, other.manifest, Below()))]
+                  or text_fault(p, other.manifest, alone))]
     used = needed(other.manifest)
     for row in manifest.rows:
         if row_key(row) in used:
