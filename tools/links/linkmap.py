@@ -624,17 +624,20 @@ def master_files(en_paths: list[str]) -> list["merge.File"]:
     return out
 
 
-def world_files(layer: str) -> list["merge.File"]:
+def world_files(layer: str, items: list[Any] | None = None) -> list["merge.File"]:
     """A mod layer's English game as content files of what places its
     actors: each ancestor's masters' dumps, and each pinned English mod's
     cells, regions and game settings (`sDefaultCellname`), references read (tools/mods/source.py#dumped). The
-    translation renames no cell, so the English cells are the game's."""
+    translation renames no cell, so the English cells are the game's.
+    `items` replace the ancestry: the layers of a `loaded_with` game."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
     layout = layout_tree()
     out: list[merge.File] = []
-    for item in layout.ancestry(layer):
-        out += master_files([str(layout.english(m)) for m in item.masters])
+    loaded: set[str] = set()
+    for item in layout.ancestry(layer) if items is None else items:
+        out += master_files([str(layout.english(m)) for m in item.masters if m not in loaded])
+        loaded.update(item.masters)
         if item.mod is not None:
             pin, path = mod_source.located(layout, item.id)
             records = list(mod_source.dumped(layout, item.id, path, pin.sha256,
@@ -888,6 +891,9 @@ class Problem:
     row: Row | None = None
     marker: str = ""                # a dead marker's `marker_key`
     found: int = 0                  # a miscounted line's markers of the topic
+    # A spoken line's finding only the game with what the layer loads
+    # after has (`with_findings`): the baseline holds it (`WITH`).
+    spoken_with: bool = False
 
     def message(self) -> str:
         if self.problem == "stale" and self.row is not None:
@@ -990,8 +996,10 @@ def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: b
         yield beg, form, phrase, live
 
 
-def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
-    """Mark the rows and markers each game needs. A parent only uses
+def check_views(tree: Tree, manifest: Manifest,
+                text_of: Mapping[str, str] | None = None) -> list[Problem]:
+    """Every rule over a game's lines; `text_of` as `check_journals` reads it.
+    It marks the rows and markers each game needs. A parent only uses
     those marks. Only a full tree can report the line's own faults."""
     below_only = tree.below_only
     problems: list[Problem] = []
@@ -1138,7 +1146,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                 "not-carried", view, names_en.get(en_topic, en_topic), "",
                 f"English link; Spanish {shown_es}: {state}"))
 
-    problems += check_journals(tree, manifest)
+    problems += check_journals(tree, manifest, text_of)
     problems += [p for key, p in unreached.items() if key not in manifest.reached]
     # A marker is judged by its text: where another line of the game says
     # the same text and links it, neither is dead. A line no modelled actor
@@ -2495,6 +2503,12 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                              chain_keywords(chain, layout),
                              {k: v for item in chain
                               for k, v in phrase_forms.forms(item.id).items()},
+                             {k: v for item in chain
+                              for k, v in twin_owners(
+                                  strings if item.id == layer
+                                  else generate.read_strings(layout, item.id)).items()},
+                             placements(world_files(layer, layout.ancestry(maps.translation)
+                                                    + chain)),
                              texts_of(states[-1], files))
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
@@ -2512,7 +2526,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
 class WithGame:
     """The game a player of a mod layer loads with every layer it loads
     after (tools/layout.py#Tree.loaded_with): their records among the
-    chain's in load order, so each journal entry is the last layer's copy.
+    chain's in load order, so each line and journal entry is the last
+    layer's copy.
     `others` are the layers outside the chain; the rest as `ModGame` has
     them, each read along that game's layers."""
     others: list[str]
@@ -2522,6 +2537,8 @@ class WithGame:
     manifest: Manifest
     keywords: dict[str, str]
     forms: dict[str, str]
+    twins: dict[str, str]                                # `twin_owners` of the chain
+    placed: Placed | None                                # `placements` of its world
     # The layer outside the chain whose copy of each INFO (engine_fold) the
     # game shows (`texts_of`), for rows of one copy (`copy_id`).
     text_of: dict[str, str] = field(default_factory=dict)
@@ -2760,26 +2777,28 @@ def mod_problems(layer: str, *, below_only: bool = False
 
 def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Manifest
                   ) -> list[Problem]:
-    """`found` with rule J over the game with what the layer loads after
-    (`WithGame`), where each journal entry is the last layer's copy: a
-    copy that drops a marker the chain's entry carries for this layer's
-    topic fails here though it passes in its own layer's game. Its
+    """`found` with `check_views` over the game with what the layer loads
+    after (`WithGame`), where each spoken line and journal entry is the
+    last layer's copy: a copy that drops a marker the chain's line carries
+    for this layer's topic, or a line naming a topic only that game
+    offers, fails here though it passes in its own layer's game. Its
     problems the chain's own game does not report join `found`, named by
-    that game. A row of the chain that game uses is in use: no stale or
-    unreachable finding, and the games above read it as needed (`Below`).
-    A row of a layer outside the chain is judged by that layer's own game
-    alone, where a row only this game needs is stale: such a row belongs
-    in this layer's file, as a child's row does under DEC-0814."""
+    that game; a stale row or dead marker there is no finding, since the
+    layers' own games judge those. A spoken line's finding answers to the
+    layer's baseline (`WITH`), a journal entry's to the gate. A row of the
+    chain that game uses is
+    in use: no stale or unreachable finding, and the games above read it
+    as needed (`Below`). A row of a layer outside the chain is judged by
+    that layer's own game alone, where a row only this game needs is
+    stale: such a row belongs in this layer's file, as a child's row does
+    under DEC-0814."""
     assert game.with_game is not None
     other = game.with_game
-    # Rule J reads topics, responses and journal entries, never a speaker:
-    # the dialogue records alone make that model at a fraction of the cost.
-    dialogue = ("Dialogue", "DialogueInfo")
-    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths,
-                           [[r for r in f if r.get("type") in dialogue] for f in other.en_files],
-                           [[r for r in f if r.get("type") in dialogue] for f in other.es_files],
-                           other.registry, keywords=other.keywords, forms=other.forms,
-                           respell=True, views=False)
+    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, other.en_files,
+                           other.es_files, other.registry,
+                           GameEnglish(other.en_files, game.pairs), other.twins,
+                           keywords=other.keywords, forms=other.forms, placed=other.placed,
+                           respell=True)
 
     def key(p: Problem) -> tuple[str, ...]:
         line = p.view.line if p.view is not None else None
@@ -2787,11 +2806,16 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
                 *((engine_fold(line.id), engine_fold(line.topic), line.text) if line else ()))
 
     shown = {key(p) for p in found}
+    own = {row_key(row) for row in game.own}
     where = f"in the game with {', '.join(other.others)}: "
+    # As in the chain's own game (`mod_problems`), an unreachable row of
+    # another layer is that layer's to judge, unless the line's text lost it.
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
-                     p.found)
-             for p in check_journals(tree, other.manifest, other.text_of)
-             if key(p) not in shown]
+                     p.found, p.view is not None and p.view.line.dialogue_type != "Journal")
+             for p in check_views(tree, other.manifest, other.text_of)
+             if p.problem not in ("stale", DEAD) and key(p) not in shown
+             and (p.problem != "unreachable" or p.row is not None and row_key(p.row) in own
+                  or text_fault(p, other.manifest, Below()))]
     used = needed(other.manifest)
     for row in manifest.rows:
         if row_key(row) in used:
@@ -3213,11 +3237,14 @@ class MissingGame(Exception):
 
 # --- the dead-marker baseline -------------------------------------------------
 
+# A spoken line's finding in the game with what the layer loads after
+# (`Problem.spoken_with`), held by identity from when that walk came in.
+WITH = "with-spoken"
 # The findings a layer's baseline holds by identity: the dead markers
-# (rule 6) the rule found when it came in. A draft's not-carried rows and
-# lost topics are counts its ratchet holds at 0, as a live layer's gate
-# does (TOOL-0835).
-BASELINE_KINDS = (DEAD,)
+# (rule 6) the rule found when it came in, and the `WITH` findings. A
+# draft's not-carried rows and lost topics are counts its ratchet holds at
+# 0, as a live layer's gate does (TOOL-0835).
+BASELINE_KINDS = (DEAD, WITH)
 # The identity, then a free `note` the identity leaves out.
 BASELINE_COLUMNS = ("kind", "id", "dialogue", "topic", "speaker", "note")
 
@@ -3233,6 +3260,21 @@ def dead_identity(problem: Problem) -> tuple[str, ...]:
     nth = sum(1 for at, _end, form in markers.explicit(line.text)
               if form == problem.word and at <= beg)
     return (DEAD, line.id, line.topic, f"@{problem.word}#", str(nth))
+
+
+def with_identity(problem: Problem) -> tuple[str, ...]:
+    """A `WITH` finding as the baseline names it: its line, the line's
+    topic, the topic and word it names, and the problem in the speaker
+    column."""
+    assert problem.view is not None
+    line = problem.view.line
+    word = f' "{problem.word}"' if problem.word else ""
+    return (WITH, line.id, line.topic, problem.topic + word, problem.problem)
+
+
+def held_identity(problem: Problem) -> tuple[str, ...]:
+    """The baseline identity of a finding the baseline holds."""
+    return dead_identity(problem) if problem.problem == DEAD else with_identity(problem)
 
 
 def read_baseline(path: Path) -> set[tuple[str, ...]]:
@@ -3252,11 +3294,15 @@ def read_baseline(path: Path) -> set[tuple[str, ...]]:
 
 
 # Every row's reason (tools/tree/reasons.py): why the finding may stand.
-DEAD_NOTE = ("a marker dead in every game when the dead-marker rule came in "
-             "(owner, 2026-12-12): strip it, or let a game link it")
+BASELINE_NOTES = {
+    DEAD: ("a marker dead in every game when the dead-marker rule came in "
+           "(owner, 2026-12-12): strip it, or let a game link it"),
+    WITH: ("a spoken line's finding in the game with what the layer loads after "
+           "when that walk came in: mark the line, or give the layer a row"),
+}
 BASELINE_HEAD = [
     "# A layer's linkmap baseline (docs/links.md#the-dead-marker-baseline): the",
-    "# dead markers its linkmap may report, by identity.",
+    "# dead markers and with-spoken findings its linkmap may report, by identity.",
     "# `python3 -m tools.links.linkmap check --layer L --baseline` rewrites it",
     "# from the run.",
     "# " + "\t".join(BASELINE_COLUMNS)]
@@ -3268,14 +3314,16 @@ def write_baseline(path: Path, found: set[tuple[str, ...]]) -> None:
     if not found:
         path.unlink(missing_ok=True)
         return
-    lines = BASELINE_HEAD + ["\t".join(row + (DEAD_NOTE,)) for row in sorted(found)]
+    lines = BASELINE_HEAD + ["\t".join(row + (BASELINE_NOTES[row[0]],))
+                             for row in sorted(found)]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def baseline_report(layer: str, found: set[tuple[str, ...]], write: bool) -> int:
-    """Compare a layer's dead markers with its baseline by identity and
-    print `linkmap-dead: N new, M gone`: a new one is a loss, a gone one a
+    """Compare a layer's dead markers and `WITH` findings with its baseline
+    by identity and print `linkmap-dead: N new, M gone`: a new one is a
+    loss, a gone one a
     repair the baseline must record, so a repair cannot hide a loss in a
     count (owner, 2026-12-11). A draft's ratchet holds both at 0, and the
     gate does on any other layer. `write` records the run first. Returns
@@ -3286,12 +3334,14 @@ def baseline_report(layer: str, found: set[tuple[str, ...]], write: bool) -> int
     held = read_baseline(path)
     new, gone = sorted(found - held), sorted(held - found)
     for row in new:
-        print(f"linkmap: new {DEAD} outside the baseline: "
+        print(f"linkmap: new {row[0]} outside the baseline: "
               + " ".join(part for part in row[1:] if part))
     for row in gone:
-        print(f"linkmap: baseline {DEAD} the run no longer reports: "
+        print(f"linkmap: baseline {row[0]} the run no longer reports: "
               + " ".join(part for part in row[1:] if part))
-    print(f"linkmap-dead: {len(new)} new, {len(gone)} gone ({len(held)} {DEAD} rows) "
+    kinds = ", ".join(f"{sum(1 for row in held if row[0] == kind)} {kind}"
+                      for kind in BASELINE_KINDS)
+    print(f"linkmap-dead: {len(new)} new, {len(gone)} gone ({kinds} rows) "
           f"-> {path}", file=sys.stderr)
     return len(new) + len(gone)
 
@@ -3385,21 +3435,22 @@ def run_main(argv: list[str]) -> int:
                 print(f"linkmap: {args.map} differs from write_map format or row order",
                       file=sys.stderr)
                 return 1
-        # Dead markers answer to the baseline alone (`baseline_report`).
-        dead = [p for p in problems if p.problem == DEAD]
-        problems = [p for p in problems if p.problem != DEAD]
+        # Dead markers and `WITH` findings answer to the baseline alone
+        # (`baseline_report`).
+        dead = [p for p in problems if p.problem == DEAD or p.spoken_with]
+        problems = [p for p in problems if p.problem != DEAD and not p.spoken_with]
         for prob in problems:
             print(prob.message())
         counts = {k: sum(1 for x in problems if x.problem == k) for k in PROBLEMS}
         print("linkmap: " + ", ".join(f"{n} {k}" for k, n in counts.items())
               + f" ({rows} rows) -> {out}", file=sys.stderr)
-        # A dead marker outside the baseline prints its finding too, with
-        # its topic and place; `--baseline` takes every one in.
+        # A finding outside the baseline prints in full too, with its
+        # topic and place; `--baseline` takes every one in.
         held = set() if args.baseline else read_baseline(layout.place(layer, "links-baseline"))
         for prob in dead:
-            if not args.baseline and dead_identity(prob) not in held:
+            if not args.baseline and held_identity(prob) not in held:
                 print(prob.message())
-        changed = baseline_report(layer, {dead_identity(p) for p in dead}, args.baseline)
+        changed = baseline_report(layer, {held_identity(p) for p in dead}, args.baseline)
         return 1 if problems or changed else 0
 
     out = args.out or os.path.join(reports, "learnable.tsv")

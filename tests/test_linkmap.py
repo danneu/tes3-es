@@ -1876,7 +1876,7 @@ class DeadBaselineTest(unittest.TestCase):
         c = (L.DEAD, "3", "Greeting 1", "@Vas#", "")
         self.report(path, {a, b}, write=True)
         out, err = self.report(path, {a, c})
-        self.assertIn("linkmap-dead: 1 new, 1 gone (2 dead-marker rows)", err)
+        self.assertIn("linkmap-dead: 1 new, 1 gone (2 dead-marker, 0 with-spoken rows)", err)
         self.assertIn("baseline dead-marker the run no longer reports: 2 Greeting 1 @Vas#", out)
         self.assertIn("new dead-marker outside the baseline: 3 Greeting 1 @Vas#", out)
         # A row of a retired kind is refused, not silently held.
@@ -1884,6 +1884,14 @@ class DeadBaselineTest(unittest.TestCase):
             f.write("lost\t\t\tamber\t\tnote\n")
         with self.assertRaises(ValueError):
             L.read_baseline(L.Path(path))
+        # TOOL-XXXX: a spoken line's finding in the game with what the
+        # layer loads after is held the same way, with its own note.
+        w = (L.WITH, "4", "kept", 'maldito "malditos"', "undeclared")
+        self.report(path, {a, w}, write=True)
+        out, err = self.report(path, {a, w})
+        self.assertIn("linkmap-dead: 0 new, 0 gone (1 dead-marker, 1 with-spoken rows)", err)
+        with open(path, encoding="utf-8") as f:
+            self.assertIn("\t".join(w + (L.BASELINE_NOTES[L.WITH],)), f.read())
         # Recording a run with none left deletes the file.
         self.report(path, set(), write=True)
         self.assertFalse(os.path.exists(path))

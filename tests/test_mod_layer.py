@@ -1854,29 +1854,42 @@ class LinkCheckTests(Fixture):
                          [('link', 'k2')])
 
     def journal_with(self, es_pp: str, es_core: str = 'Se fue el @maldito#.',
-                     rows: str = 'link\tj1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
-                     ) -> list[str]:
+                     rows: str | None = None, journal: bool = True) -> list[str]:
         """Core's journal entry j1, `es_core`, marks the mod's topic
-        "maldito" (DEC-0814), under the mod's link `rows`. The layer `pp`,
-        which the mod loads after, rewrites j1's English and writes its own
-        Spanish: `es_pp`. The mod's check, over its game with pp
+        "maldito" (DEC-0814), under the mod's link `rows` (by default one
+        link row); not `journal`, core's spoken line k1 of "kept", which
+        every NPC says, does. The layer `pp`, which the mod loads after,
+        rewrites that record's English and writes its own Spanish: `es_pp`.
+        The mod's check, over its game with pp
         (tools/links/linkmap.py#with_findings)."""
+        iid, tid = ('j1', 'MS_Quest') if journal else ('k1', 'kept')
+
         def entry(text: str) -> list[Record]:
+            if not journal:
+                return [fx.topic('kept'), fx.info('k1', '', text, 'k2')]
             return [{**fx.topic('MS_Quest'), 'dialogue_type': 'Journal'},
                     fx.info('j1', '', text, data={'dialogue_type': 'Journal', 'disposition': 0,
                                                   'speaker_rank': -1, 'speaker_sex': 'Any',
                                                   'player_rank': -1})]
-        records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
+        records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed one.')]
         core_files = fx.core()
-        core_files['04_Dialogue/0003_MS_Quest.json'] = entry(es_core)
+        if journal:
+            core_files['04_Dialogue/0003_MS_Quest.json'] = entry(es_core)
+        else:
+            core_files['04_Dialogue/0002_kept.json'] = [
+                *entry(es_core), fx.info('k2', 'k1', 'Dos.')]
         store = [fx.header_own(records),
                  fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.',
                         _topic='kept'),
-                 fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'},
-                        text='Los malditos.', _topic='maldito')]
-        self.make(records=records, core_files=core_files, store=store, plain_links=True,
+                 fx.own('DialogueInfo', 'n1', {'text': 'The cursed one.'},
+                        text='El maldito.', _topic='maldito')]
+        self.make(records=records, core_files=core_files, store=store, plain_links=journal,
                   after=['pp'], extra=[Declared('pp', 'core', mod='P.esm')])
-        english = fx.english() + entry('The cursed one left.')
+        if journal:
+            english = fx.english() + entry('The cursed one left.')
+        else:
+            english = [rec if rec.get('id') != 'k1'
+                       else {**rec, 'text': 'The cursed one left.'} for rec in fx.english()]
         write(self.tree.english(fx.MASTER), json.dumps(
             english + [fx.SCOUT, fx.interior('Barracks', ['bob', 'scout'])]))
         write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
@@ -1885,14 +1898,16 @@ class LinkCheckTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         write(self.tree.place('core', 'links'), self.HEADER)
+        if rows is None:
+            rows = f'link\t{iid}\t\tmaldito\t\tcore marks it (DEC-0814)\n'
         write(self.tree.place('ed', 'links'), self.HEADER + rows)
         pp = [fx.header([[f'{fx.MASTER}.esm', 100]], author='Pat', description='A patch.'),
               *entry('The cursed one left!')]
         fx.write_source(self.tree, 'pp', pp)
         fx.write_store(self.tree, 'pp', [
             fx.header_own(pp),
-            fx.own('DialogueInfo', 'j1', {'text': 'The cursed one left!'}, text=es_pp,
-                   _topic='MS_Quest')], topics={'MS_Quest': 'Journal'})
+            fx.own('DialogueInfo', iid, {'text': 'The cursed one left!'}, text=es_pp,
+                   _topic=tid)], topics={tid: 'Journal' if journal else 'Topic'})
         write(self.tree.place('pp', 'leeme'), 'Parche @VERSION@\n')
         made = generate.Generator(self.tree, 'pp').run()
         write(generate.built_json(self.tree, 'pp'), json.dumps(made.records, ensure_ascii=False))
@@ -1900,6 +1915,10 @@ class LinkCheckTests(Fixture):
         write(generate.strings_report(self.tree, 'pp'), generate.strings_text(made.strings))
         self.write_built()
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
+        # A spoken line's finding there answers to the baseline, a journal
+        # entry's to the gate (`Problem.spoken_with`).
+        self.assertEqual({p.spoken_with for p in problems}, set() if not problems
+                         else {not journal})
         return [problem.message() for problem in problems]
 
     def test_a_journal_copy_of_a_layer_loaded_before_owes_the_mod_s_topic(self) -> None:
@@ -1933,6 +1952,16 @@ class LinkCheckTests(Fixture):
             core + 'link\tpp:j1\t\tmaldito\t\tpp marks it\n'
             'en-drop\tpp:j1\t\tcursed\t\tnot needed\n'), [
             'linkmap: stale links.tsv:4 en-drop pp:j1 cursed -- not needed'])
+
+    def test_a_spoken_copy_of_a_layer_loaded_before_owes_the_mod_s_topic(self) -> None:
+        """TOOL-XXXX: as for a journal entry, pp's copy of a spoken line is
+        the line the player hears in the game with pp, and its English
+        still links "cursed"."""
+        self.assertEqual(self.journal_with('Se fue el maldito.', journal=False), [
+            "linkmap: unreachable k1 maldito -- in the game with pp: a topic its game's .mrk "
+            "names links only by its marker (DEC-0720): write @maldito# or a form "
+            "phrase-forms.tsv maps to it"])
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', journal=False), [])
 
     def test_a_mod_that_changes_no_dialogue_or_speaker_has_only_stale_rows(self) -> None:
         """Its game's links are the parent's, which the parent's run judges

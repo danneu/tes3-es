@@ -3414,3 +3414,12 @@ Rule: a build record and a check key hold a Python module that their processes o
 Why: renumbering a TOOL placeholder in `tools/checks/mod_source.py` staled every mod build; core's linkmap then waited on three long rebuilds.
 
 Rejected: compiled code objects (their docstring and line layout vary by Python version); keying the unit suite or the align cache by code (tests read sources as text; align would parse its modules every run).
+
+## TOOL-XXXX. `linkmap` walks spoken lines in a mod layer's game with what it loads after (2026-12-14, extends TOOL-0869)
+
+Rule: `tools/links/linkmap.py#with_findings` runs the full check over that game, spoken lines included, with its speakers, twins and placements. An unreachable row of another layer stays that layer's, as in the own game. A spoken finding only that game has answers to the layer's `keep/links-baseline.tsv` as kind `with-spoken` (`#with_identity`); journal findings stay gated.
+
+Why: PfP lines heard with TR loaded were never checked. The walk found 59 findings on TR (Factions repeats 43), all real: PfP's speaker changes kill TR markers or revive core's, and PfP's rewritten lines owe TR topics. Fixes need PfP texts and rows a TR file cannot hold yet, so the baseline holds them.
+
+Rejected: adding rows now; gating at once.
+

@@ -348,10 +348,10 @@ id):
 Summary on stderr, so a JSON stdout stays possible later:
 
     linkmap: N unreachable, N undeclared, N miscounted, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
-    linkmap-dead: N new, M gone (R dead-marker rows) -> <path>
+    linkmap-dead: N new, M gone (R dead-marker, W with-spoken rows) -> <path>
 
-The summary leaves dead markers out: they answer to the baseline alone
-(see below), and the report lists every one.
+The summary leaves dead markers and `with-spoken` findings out: they
+answer to the baseline alone (see below), and the report lists every one.
 
 The report `tmp/core/linkmap/check.tsv` has the columns `problem, id, dialogue,
 topic, word, detail, speaker, en, es`, with `en` and `es` escaped like
@@ -443,6 +443,11 @@ as `dead_new` and `dead_gone`, which a draft's ratchet and any other
 layer's gate hold at 0. A new marker fails, and so does a repair until
 `--baseline` records the run, so a repair cannot hide a loss in a count
 (owner, 2026-12-11). A baseline left with no row is deleted.
+
+The baseline also holds, as kind `with-spoken`, each spoken line's
+finding in a mod layer's game with the layers it loads after
+(`tools/links/linkmap.py#with_identity`): those came in with the walk
+(TOOL-XXXX), and a new one fails as a new dead marker does.
 
 A draft once held its not-carried rows and lost topics here too. Its
 ratchet now holds those counts at 0, as a live layer's gate does, so a
