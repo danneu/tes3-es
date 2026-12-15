@@ -52,6 +52,15 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              capital anywhere: breeds are common nouns (DEC-0030; owner,
              2026-12-11). A quote starts a sentence only after a start,
              so 'como "Alfiq"' is caught.
+  daedra     "Daedra", "Aedra" or an adjective of theirs ("Daédrico",
+             "Aédrica") with a capital where no sentence starts: they
+             are class words, lower case in prose and names (DEC-0030,
+             DEC-0862, DEC-0046: "los príncipes daedra"). A quote starts a
+             sentence, so a quoted title or word keeps its capital ('el
+             libro "Aedra y daedra"'). A name that holds the word passes
+             when `KEPT_CLASS_NAMES` lists it ("Posada del Daedra
+             Muerto"); a capitalized epithet or a poem's named thing takes
+             a keep row.
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
              before a name (DEC-0299, DEC-0378: titles of address are
@@ -177,7 +186,7 @@ NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-
                                'series')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'signature',
-                          'magicka', 'member', 'breed', 'honorific', 'lake-river',
+                          'magicka', 'member', 'breed', 'daedra', 'honorific', 'lake-river',
                           'ah-question', 'signed', 'calque', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
@@ -315,6 +324,13 @@ MEMBER = re.compile(r'\bNigromantes?\b')
 BREEDS = r'(?:Cathay|Suthay|Ohmes|Dagi|Alfiq|Senche|Pahmar|Tojay)'
 BREED = re.compile(rf'\b{BREEDS}(?:-[Rr]aht)?\b')
 RAHT = re.compile(rf'(?i:\b{BREEDS}-)Raht\b')
+# The class words of DEC-0030 and DEC-0862 and their adjectives; a name
+# that holds one keeps its capital ("the Dead Daedra Inn").
+CLASS_WORD = re.compile(r'\b(?:Daedras?|Aedras?|Da[eé]dric[oa]s?|A[eé]dric[oa]s?)\b')
+KEPT_CLASS_NAMES: tuple[str, ...] = (
+    r'Posada del Daedra Muerto',
+)
+KEPT_CLASS = re.compile(r'\b(?:' + '|'.join(KEPT_CLASS_NAMES) + r')\b')
 # STARTS with no quote: a quote starts a sentence only where a start
 # stands before it, so 'como "Alfiq"' is mid-sentence (`quoted_start`).
 QUOTE_BEFORE = re.compile(r'["\']\s*$')
@@ -533,6 +549,12 @@ def lake_river(text: str) -> list[int]:
     return mid_sentence(LAKE_RIVER, KEPT_PLACES.sub(lambda m: ' ' * len(m.group(0)), text))
 
 
+def class_words(text: str) -> list[int]:
+    """Where a daedra or aedra class word takes a capital it should not
+    (`CLASS_WORD`), outside a kept name (`KEPT_CLASS`)."""
+    return mid_sentence(CLASS_WORD, KEPT_CLASS.sub(lambda m: ' ' * len(m.group(0)), text))
+
+
 def quoted_start(text: str, at: int) -> bool:
     """A sentence starts at `at`, reading a quote before it as part of
     whatever stands before the quote."""
@@ -622,6 +644,8 @@ def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Pro
         add('member', at)
     for at in breeds(prose):
         add('breed', at)
+    for at in class_words(prose):
+        add('daedra', at)
     for at in mid_sentence(HONORIFIC, prose):
         add('honorific', at)
     if text.field not in LABEL_FIELDS and not text.record.startswith('Cell:'):

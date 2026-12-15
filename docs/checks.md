@@ -382,7 +382,7 @@ and **Rule** (the log entry that holds the why).
 ### `typography`
 
 - Guards: the written form: inverted marks, spaces, invisible characters,
-  quotes, dashes, the capitals the logs lower, numbers, gold sums, months,
+  quotes, dashes, the capitals the logs lower ("daedra" and "aedra" among them), numbers, gold sums, months,
   "Lord", placeholders and book tags against the English, single-quoted
   speech, "Firmado," before a break, the fixed calques of the
   `calque-lexicon.tsv` table (inherited; a row may also require the
@@ -396,8 +396,10 @@ and **Rule** (the log entry that holds the why).
 - Keep: `typography-keep.tsv` (rule, record, note); one row excuses every
   finding of its rule in the record, in a mod layer's batch apply too. A
   place name whose generic keeps its capital everywhere ("Montaña Roja")
-  joins `tools/checks/typography.py#KEPT_PLACES` instead.
-- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-0851, TOOL-0865, DEC-0049, DEC-0840, DEC-0841.
+  joins `tools/checks/typography.py#KEPT_PLACES` instead, and a name
+  that holds "Daedra" ("Posada del Daedra Muerto") joins
+  `tools/checks/typography.py#KEPT_CLASS_NAMES`.
+- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-0851, TOOL-0865, TOOL-XXXX, DEC-0030, DEC-0049, DEC-0840, DEC-0841, DEC-0862.
 
 ### `l10n`
 

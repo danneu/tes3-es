@@ -122,6 +122,21 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('los "hombres jaguar" cathay-raht'), [])
         self.assertEqual(rules('los "hombres jaguar" Cathay-raht'), ['breed'])
 
+    def test_class_words(self) -> None:
+        self.assertEqual(rules('la torre estaría plagada de Daedra.'), ['daedra'])
+        self.assertEqual(rules('los Príncipes Daedra y los Aedra'), ['daedra', 'daedra'])
+        self.assertEqual(rules('una armadura Daédrica, un yelmo Aédrico'), ['daedra', 'daedra'])
+        # A link marker is no start; a sentence start keeps the capital.
+        self.assertEqual(rules('a manos de los @Daedra#.'), ['daedra'])
+        self.assertEqual(rules('[El Daedra habla.]'), ['daedra'])
+        self.assertEqual(rules('Daedra y aedra. ¿Aedra? —Daédrico, dijo.'), [])
+        self.assertEqual(rules('los aedra y los daedra, un arma daédrica'), [])
+        # A quoted title or word keeps its capital.
+        self.assertEqual(rules('el libro "Aedra y daedra" dice'), [])
+        # A kept name keeps it; a creature name is another word.
+        self.assertEqual(rules('en la Posada del Daedra Muerto.'), [])
+        self.assertEqual(rules('un Daedroth y un Anhaedra'), [])
+
     def test_honorifics(self) -> None:
         self.assertEqual(rules('¿Qué pasa, Muthsera?'), ['honorific'])
         self.assertEqual(rules('que el Muthsera Rovone Arvel ha vendido'), ['honorific'])
