@@ -201,11 +201,13 @@ def blocked(env: dict[str, str]) -> str | None:
     return None
 
 
-def sampled(name: str, root: Path, env: dict[str, str], command: list[str]) -> JsonObject:
+def sampled(name: str, root: Path, env: dict[str, str], command: list[str],
+            hashes: Hashes | None = None) -> JsonObject:
     """The parts of a key no trace records, sampled when the check starts
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
-    its programs and the programs themselves."""
-    return {'declared': declared(name, root, env, command),
+    its programs and the programs themselves. Lookups share the run's
+    hashes. Each sample around an executed job starts fresh."""
+    return {'declared': declared(name, root, env, command, hashes),
             'programs': programs(env.get('PATH'), root, PROGRAMS)}
 
 
@@ -403,17 +405,18 @@ def kind_of(mode: int) -> str:
     return 'dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode) else 'other'
 
 
-def declared(name: str, root: Path, env: dict[str, str],
-             command: list[str] | None = None) -> dict[str, Any]:
+def declared(name: str, root: Path, env: dict[str, str], command: list[str] | None = None,
+             hashes: Hashes | None = None) -> dict[str, Any]:
     """The inputs of the programs a check starts that no trace sees;
     `command` is the check's, which names the layer a build packs."""
+    hashes = hashes or Hashes(root)
     if name == UNIT:
-        return unit_inputs(root, env)
+        return unit_inputs(hashes, env)
     if name == 'build':
         # The `bsa` recipe's rsync copies the assets `git ls-files` lists
         # (justfile#bsa) into the archive; the rest of the build's programs
         # read only what its own job wrote.
-        return assets(root, env, command[-1] if command else None)
+        return assets(hashes, env, command[-1] if command else None)
     name = base(name)
     if name == 'topics':
         from tools.layout import Tree
@@ -441,7 +444,6 @@ def declared(name: str, root: Path, env: dict[str, str],
         from tools.checks.inspector import InspectError
         load_orders = importlib.import_module(INSPECTS[name]).load_orders
         layer = command[-1] if command else None
-        hashes = Hashes(root)
         try:
             orders = load_orders(Tree(root), layer or '', env.get('MW_DATA', ''))
         except (InspectError, OSError, ValueError) as error:
@@ -454,7 +456,6 @@ def declared(name: str, root: Path, env: dict[str, str],
         # each by content, a missing one as None.
         from tools.layout import Tree  # the layout imports much this module never needs
         from tools.checks.link_oracle import companions
-        hashes = Hashes(root)
         try:
             paths = companions(Tree(root), command[-1] if command else '')
         except (OSError, ValueError) as error:
@@ -462,13 +463,12 @@ def declared(name: str, root: Path, env: dict[str, str],
         return {'link-oracle': [[relative(root, str(path)), hashes.file(str(path))]
                                 for path in paths]}
     if name == 'videos':
-        return videos(root, env, command[-1] if command else None)
+        return videos(hashes, env, command[-1] if command else None)
     if name == 'spell':
         # hunspell finds es_ES in the working directory, DICPATH, then its
         # defaults, and reads a personal dictionary from HOME. A store path
         # is its content; anything else is hashed. A mod layer's run asks
         # en_US too (tools/checks/spell.py#kept_names), so its files count.
-        hashes = Hashes(root)
         found: dict[str, Any] = {'hunspell': shutil.which('hunspell', path=env.get('PATH'))}
         places = [str(root)] + [p for p in env.get('DICPATH', '').split(':') if p]
         for place in places:
@@ -486,12 +486,12 @@ def declared(name: str, root: Path, env: dict[str, str],
     return {}
 
 
-def videos(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]:
+def videos(hashes: Hashes, env: dict[str, str], layer: str | None) -> dict[str, Any]:
     """Each video the layer's table names under `$MW_DATA/Video`, by
     content: what ffprobe reads (tools/checks/videos.py#problems)."""
     from tools.layout import Tree  # the layout imports much this module never needs
     from tools.video import table
-    layout = Tree(root)
+    layout = Tree(hashes.root)
     try:
         lines = table.read_lines(layout.place(layout.layer(layer or None).id, 'video'))
     except ValueError as error:
@@ -499,7 +499,6 @@ def videos(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]
     data = env.get('MW_DATA', '')
     if not data:
         return {'videos': None}
-    hashes = Hashes(root)
     named = sorted({line.video for line in lines if line.video})
     return {'videos': {n: hashes.file(os.path.join(data, 'Video', n)) for n in named}}
 
@@ -619,11 +618,11 @@ def oracle_inputs(root: Path) -> str | None:
         return None
 
 
-def unit_inputs(root: Path, env: dict[str, str]) -> dict[str, Any]:
+def unit_inputs(hashes: Hashes, env: dict[str, str]) -> dict[str, Any]:
     """The unit tests' declared inputs: each file of `unit_files` and of
     `layer_files` by content, a missing one as None, and the link-oracle's
     inputs."""
-    hashes = Hashes(root)
+    root = hashes.root
     path = env.get('PATH')
     return {'files': {p: hashes.file(p) for p in unit_files(root, env)},
             'layer files': {p: hashes.file(p) for p in layer_files(root)},
@@ -640,16 +639,15 @@ def first_difference(old: Any, new: Any, at: str = '') -> str:
     return at.lstrip('/') or 'the whole'
 
 
-def assets(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]:
+def assets(hashes: Hashes, env: dict[str, str], layer: str | None) -> dict[str, Any]:
     """The tracked assets a layer's archive packs: git's list of them, as
     the recipe asks for it, and each listed file's content."""
     from tools.layout import Tree  # the layout imports much this module never needs
-    folder = Tree(root).path(layer, 'assets')
+    folder = Tree(hashes.root).path(layer, 'assets')
     if not folder.is_dir():
         return {'assets': None}
     out = subprocess.run(['git', 'ls-files', '-z', *PACKED], cwd=folder, env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True).stdout
-    hashes = Hashes(root)
     names = sorted(n for n in out.decode('utf-8', 'surrogateescape').split('\0') if n)
     return {'git ls-files': hashlib.sha256(out).hexdigest(),
             'assets': {n: hashes.file(str(folder / n)) for n in names}}
@@ -945,7 +943,7 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
     for path, value in entry['stats'].items():
         if hashes.status(path, value) != value:
             return None, f'status changed: {path}'
-    now = sampled(name, root, env, command)
+    now = sampled(name, root, env, command, hashes)
     if entry.get('declared') != now['declared']:
         return None, ('declared inputs changed: '
                       + first_difference(entry.get('declared'), now['declared']))

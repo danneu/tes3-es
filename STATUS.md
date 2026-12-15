@@ -50,7 +50,8 @@ record fingerprints when finding its inputs (TOOL-0875). Cache tests
 reuse the latest pass between edits.
 Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. Mod fixtures keep the strings from the same build.
-Quick runs share file statuses across jobs. Build verification keys on
+Quick runs share file statuses and hashes of external tools' inputs
+across cache lookups (TOOL-0522). Build verification keys on
 content across slots (TOOL-0679) and shares checks across layers
 separately for records and plugins (TOOL-0578). Topic checks reuse
 results while the shipped registries and other inputs match (TOOL-0874).

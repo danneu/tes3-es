@@ -317,6 +317,22 @@ class DeclaredInputTests(unittest.TestCase):
         return cache.declared('script-compile', self.root, self.env,
                               ['python3', '-m', 'tools.checks.script_compile', '--layer', 'core'])
 
+    def test_lookups_share_plugin_hashes_until_replacement(self) -> None:
+        hashes = cache.Hashes(self.root)
+        command = ['python3', '-m', 'tools.checks.script_compile', '--layer', 'core']
+
+        def lookup() -> cache.JsonObject:
+            return cache.declared('script-compile', self.root, self.env, command, hashes)
+
+        before = lookup()
+        with patch.object(hashlib, 'file_digest', side_effect=AssertionError):
+            self.assertEqual(lookup(), before)
+        old = self.built.stat()
+        other = write(self.built.with_suffix('.new'), 'ES')
+        os.utime(other, ns=(old.st_atime_ns, old.st_mtime_ns))
+        other.replace(self.built)
+        self.assertNotEqual(lookup(), before)
+
     def test_bytes_order_and_a_missing_plugin_each_change_the_key(self) -> None:
         before = self.declared()
         self.assertEqual(self.declared(), before)

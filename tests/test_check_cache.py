@@ -816,9 +816,9 @@ class UnitReuseTests(CacheFixture):
         path = tree.place('ed', 'mod-source')
         source.write_pin(path, source.Pin('Mod.esp', 'page', '1', 'hash', 1, 'notes.txt',
                                          {'Header': 'first'}))
-        before = cache.unit_inputs(self.root, dict(os.environ))['layer files']
+        before = cache.declared(cache.UNIT, self.root, dict(os.environ))['layer files']
         path.write_text(path.read_text().replace('first', 'other'))
-        after = cache.unit_inputs(self.root, dict(os.environ))['layer files']
+        after = cache.declared(cache.UNIT, self.root, dict(os.environ))['layer files']
         self.assertNotEqual(before, after)
         extra = write(tree.source('ed') / 'Data/title.txt', 'title')
         path.write_text(path.read_text() + '\n[files]\n"Data/title.txt" = "sha"\n')
@@ -902,7 +902,7 @@ class UnitKeyTests(unittest.TestCase):
         from tools.layout import tree
         from tools.mods import guard
         layout, core = tree(), tree().root_id
-        found = cache.unit_inputs(ROOT, dict(os.environ))['layer files']
+        found = cache.declared(cache.UNIT, ROOT, dict(os.environ))['layer files']
         self.assertIsInstance(found, dict)
         present = {path for path, digest in found.items() if digest is not None}
         for path in (layout.place(core, 'buttons'), layout.place(core, 'leeme'),
@@ -918,9 +918,9 @@ class UnitKeyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             layout = build(root, Declared('core'))
-            before = cache.unit_inputs(root, dict(os.environ))['layer files']
+            before = cache.declared(cache.UNIT, root, dict(os.environ))['layer files']
             write(layout.place('core', 'assets') / 'Textures' / 'menu_new.dds', 'x')
-            after = cache.unit_inputs(root, dict(os.environ))['layer files']
+            after = cache.declared(cache.UNIT, root, dict(os.environ))['layer files']
         self.assertEqual(set(after) - set(before),
                          {str(Path(layout.place('core', 'assets') / 'Textures' / 'menu_new.dds')
                               .relative_to(root))})
