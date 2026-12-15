@@ -314,10 +314,6 @@ class Hashes:
             self.new_codes = True
         return found
 
-    def measure(self, path: str, held: object) -> str | None:
-        """A file's digest measured as `held` was: its code, or its bytes."""
-        return self.code(path) if build_inputs.is_code(held) else self.file(path)
-
     def save_codes(self) -> None:
         """Merge the code digests this run took into `codes_path`."""
         with self.lock:
@@ -947,7 +943,12 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
     if entry.get('env') != environment(env, names):
         return None, 'environment changed'
     for path, value in entry['files'].items():
-        if hashes.measure(path, value) != value:
+        # Most inputs already match the scan by byte digest. A missing
+        # seed says nothing about whether the file exists.
+        if value is not None and hashes.seed.get(path) == value:
+            continue
+        current = hashes.code(path) if build_inputs.is_code(value) else hashes.file(path)
+        if current != value:
             return None, f'file changed: {path}'
     checks: list[tuple[str, Callable[[str], Any]]] = [
         ('outputs', hashes.file), ('dirs', hashes.listing), ('probes', hashes.kind)]

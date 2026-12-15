@@ -47,7 +47,7 @@ class CacheTests(CacheFixture):
         log.touch()
         folder = self.root / 'cache'
         command = ['python3', '-c', 'import os; os.listdir()']
-        found = cache.Manifest(dirs={str(first)})
+        found = cache.Manifest(dirs={str(first)}, files={str(first / 'late.txt')})
         cache.store(folder, 'typecheck', command, found, {}, {}, first, cache.Hashes(first),
                     'run1', log, log, cache.sampled('typecheck', first, {}, command), 0)
 
@@ -59,6 +59,10 @@ class CacheTests(CacheFixture):
         self.assertEqual(lookup(), 'dir changed: .')
         (second / 'shadow.py').rename(first / 'shadow.py')
         self.assertEqual(lookup(), 'hit')
+        # A missing file has a null digest. Its absence from the scan
+        # cannot prove it stayed missing in the active snapshot.
+        (second / 'late.txt').touch()
+        self.assertEqual(lookup(), 'file changed: late.txt')
 
     def test_a_missing_read_list_cannot_hide_a_race(self) -> None:
         self.run_checks()
