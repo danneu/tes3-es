@@ -1785,6 +1785,19 @@ class LinkCheckTests(Fixture):
         self.assertEqual([(p.problem, p.view.where if p.view else '', p.topic)
                           for p in problems], [('unreachable', 'k2F', 'rumores')])
 
+    def test_a_parent_row_the_mod_s_own_text_loses_is_a_finding(self) -> None:
+        """Core's row links k2 to "rumores"; the mod writes k2's text without
+        the word, and no other line links the topic. The parent's check
+        never sees the mod's text, so the loss is the mod's (`own_loss`).
+        The same row on k1, whose text is core's, stays core's to judge."""
+        core = 'link\tk2\t\trumores\t\tcore marks it\n'
+        with patch.object(linkmap, 'descendants', lambda layer: []):
+            self.assertEqual(self.messages(core_rows=core), [
+                "linkmap: unreachable k2 rumores -- a topic its game's .mrk names links only "
+                "by its marker (DEC-0720): write @rumores# or a form phrase-forms.tsv maps to "
+                "it"])
+            self.assertEqual(self.messages(core_rows='link\tk1\t\trumores\t\tcore\n'), [])
+
     def test_the_english_of_an_id_two_topics_reuse_follows_the_topic(self) -> None:
         game = linkmap.GameEnglish([[fx.topic('one'), fx.info('x', '', 'First.'),
                                      fx.topic('two'), fx.info('x', '', 'Second.')]])

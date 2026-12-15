@@ -456,7 +456,8 @@ and **Rule** (the log entry that holds the why).
   --layer <layer>` deletes them. A row a game below the layer needs is no
   finding (`tools/links/linkmap.py#needless`), and a row no modelled
   actor can say is unjudged; a line that lost a link another line still
-  makes stays a finding for the text (`#text_fault`). A miscounted line:
+  makes stays a finding for the text (`#text_fault`), as does a parent's
+  link lost on a line whose text the mod layer writes (`#own_loss`). A miscounted line:
   mark the topic as often as the row says, or give the row the line's
   count (a batch item's `links_new` `count`). A journal entry's row is
   written by hand: a noted `link` row with the entry's count for an extra

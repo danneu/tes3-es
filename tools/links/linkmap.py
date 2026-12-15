@@ -2902,7 +2902,8 @@ def mod_problems(layer: str, *, below_only: bool = False
         # A parent's row is the parent's to judge, but a line of this game that
         # loses the link the row still makes elsewhere is this game's text
         # fault (`text_fault`): the parent's check never sees a line only this
-        # game holds.
+        # game holds. So is a parent's row the layer's own text loses
+        # (`own_loss`), though no other line makes the link.
         # A dead marker in a parent's text is the parent's finding, as the
         # parent's rows are; this game's view of it reaches the parent through
         # `Below.markers`.
@@ -2911,7 +2912,8 @@ def mod_problems(layer: str, *, below_only: bool = False
                  and engine_fold(p.view.line.id) in game.own_lines
                  or p.problem not in PRUNED and p.problem != DEAD
                  or id(p.row) in own and id(p.row) not in repeats
-                 or text_fault(p, manifest, Below())]
+                 or text_fault(p, manifest, Below())
+                 or own_loss(p, game.own_lines)]
         if game.with_game is not None:
             found = with_findings(layer, game, found, manifest, below_only=below_only)
     # An own row that only repeats the parent's row it replaces adds nothing.
@@ -2984,7 +2986,7 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     # finding: a player without the other layers sees it.
     return [p for p in found if not (p.problem in PRUNED and p.row is not None
                                      and row_key(p.row) in used)
-            or text_fault(p, manifest, Below())] + extra
+            or text_fault(p, manifest, Below()) or own_loss(p, game.own_lines)] + extra
 
 
 def copy_judges(problem: Problem, text_of: Mapping[str, str]) -> bool:
@@ -3209,6 +3211,16 @@ def text_fault(problem: Problem, manifest: Manifest, below: Below) -> bool:
     return (problem.problem == "unreachable" and problem.detail not in SPEAKER_FAULTS
             and row is not None
             and (id(row) in manifest.reached or row_key(row) in below.needed))
+
+
+def own_loss(problem: Problem, own_lines: set[str]) -> bool:
+    """Whether an unreachable problem is a line's text, not its speaker
+    (`SPEAKER_FAULTS`), on a line whose text the layer writes itself
+    (`ModGame.own_lines`): the layer's text lost a parent's row that the
+    parent's check judges only on the parent's own text."""
+    return (problem.problem == "unreachable" and problem.detail not in SPEAKER_FAULTS
+            and problem.row is not None and problem.view is not None
+            and engine_fold(problem.view.line.id) in own_lines)
 
 
 def descendants(layer: str) -> list[str]:

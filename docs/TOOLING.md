@@ -1728,9 +1728,9 @@ Rejected: linting the built plugin, judging core's text twice; copying core's ex
 
 ## TOOL-0652. A mod layer's spoken links are checked on its whole game (2026-11-26, plan/261126-1044/PO14)
 
-Rule: a mod layer's run has `linkmap` (`python3 -m tools.links.linkmap check --layer <mod>`): `check`'s rules over every spoken line of the Spanish game with the plugin, the parent's included, each line's English the English game's with the mod, by its aligned partner or INFO id; a sex copy, and a twin a mod splits (`twin_of`), shares its male line's English and rows (tools/links/linkmap.py#mod_check). Its rows are the parent's as the layer reads them and its own, which also declare what a new id, responder or English edit makes of a parent's line. Only its own rows go stale. A mod whose pin holds no Dialogue record leaves the parent's game, so the check walks none.
+Rule: a mod layer's run has `linkmap` (`python3 -m tools.links.linkmap check --layer <mod>`): `check`'s rules over every spoken line of the Spanish game with the plugin, the parent's included, each line's English the English game's with the mod, by its aligned partner or INFO id; a sex copy, and a twin a mod splits (`twin_of`), shares its male line's English and rows (tools/links/linkmap.py#mod_check). Its rows are the parent's as the layer reads them and its own, which also declare what a new id, responder or English edit makes of a parent's line. Only its own rows go stale. A parent's row stays the parent's to judge, but a line that loses it by its text, not its speaker, is the layer's finding when another line of the game still makes the link (`#text_fault`) or when the layer writes that line's text (`#own_loss`). A mod whose pin holds no Dialogue record leaves the parent's game, so the check walks none.
 
-Why: batch apply judged only the rewritten lines, without the English (TOOL-0325); nothing judged a mod's whole game (plan/261126-1044/E10).
+Why: batch apply judged only the rewritten lines, without the English (TOOL-0325); nothing judged a mod's whole game (plan/261126-1044/E10). The parent's check reads only its own text, so a parent's row that PfP's rewrite lost on its one line went unseen (2026-12-15: four PfP lines).
 
 Rejected: judging only the layer's own lines; a parent's unused row stale in its child.
 
