@@ -3313,7 +3313,9 @@ runs beside a reused reader, or the other way around.
 
 Rule: Builds and checks share file and program identities in
 `tools/build/inputs.py`. A check can add programs to its own key
-without changing the set the build records.
+without changing the set the build records. Keep the link oracle and its
+compilers in the check key alone. The same holds for ffprobe because
+`justfile#build` runs the video step outside the mod build trace.
 
 Why: A build tracks every Python module it imports. Changing how checks
 handle a damaged cache entry made every mod build stale because the

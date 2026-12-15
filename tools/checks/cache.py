@@ -147,8 +147,10 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # recipes' shell and the programs the recipes and SPAWNS name
 # (tests/test_check_cache.py pins the recipes' against this). A program in
 # the nix store is its path; any other is keyed on its content.
-PROGRAMS: tuple[str, ...] = (*CHAIN_PROGRAMS, 'hunspell', 'git', 'rsync', 'dream_archivetool',
-                             'rm', 'chmod', 'danmw-inspect')
+PROGRAMS: tuple[str, ...] = (
+    *CHAIN_PROGRAMS, 'clang++', 'c++', 'link-oracle', 'ffprobe',
+    'hunspell', 'git', 'rsync', 'dream_archivetool', 'rm', 'chmod', 'danmw-inspect',
+)
 # The run's own byte code folder is new each run (`private_byte_code`).
 ENV_SKIP: frozenset[str] = frozenset({TRACE, trace.PYCACHE})
 # The repository files `just` reads out of every trace's sight.

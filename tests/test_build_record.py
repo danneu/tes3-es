@@ -409,6 +409,12 @@ class RecordTests(ModLayer):
             self.record_build()
             self.assertEqual(self.sealed()['programs']['tes3conv'], str(old))
             self.assert_current()
+            # Video and link checks use these programs outside the mod build.
+            for name in ('ffprobe', 'link-oracle', 'clang++', 'c++'):
+                (new.parent / name).symlink_to(new)
+            path = str(new.parent) + os.pathsep + os.environ['PATH']
+            with mock.patch.dict(os.environ, {'PATH': path}):
+                self.assert_current()
             with mock.patch.dict(os.environ, {'TES3CONV': str(new)}):
                 self.assert_stale('the program tes3conv changed')
             with mock.patch.dict(os.environ, {'MW_DATA': str(other)}):

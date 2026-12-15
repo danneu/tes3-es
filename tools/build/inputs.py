@@ -14,7 +14,7 @@ STORE = '/nix/store/'
 # in tools/checks/cache.py#PROGRAMS.
 CHAIN_PROGRAMS: tuple[str, ...] = (
     'bash', 'sh', 'python3', 'just', 'tes3conv', 'mkdir', 'dirname', 'paste',
-    'cp', 'mv', 'basename', 'tail', 'head', 'clang++', 'c++', 'link-oracle', 'ffprobe',
+    'cp', 'mv', 'basename', 'tail', 'head',
 )
 # The asset folders the `bsa` recipe lists (justfile#bsa).
 PACKED: tuple[str, ...] = ('Bookart', 'Sound', 'Textures')
