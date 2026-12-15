@@ -118,6 +118,30 @@ class CacheTests(CacheFixture):
         self.assertEqual(self.row(self.run_checks(script=script))['cache'],
                          'file changed: fixturemod.py')
 
+    def test_build_verification_depends_on_content_across_snapshots(self) -> None:
+        from tools.build import inputs, record
+        data = self.root / 'rules/input.txt'
+        module = self.root / 'rules/source.py'
+        write(data, 'first')
+        write(module, 'VALUE = 1')
+        script = CHECK + 'from tools.build import record\n'
+        for path, digest in ((data, record.digest(str(data))),
+                             (module, inputs.code_digest(str(module)))):
+            sealed = [digest, record.signature(path.stat())]
+            script += f"record.file_differs('{path.relative_to(self.root)}', {sealed!r})\n"
+
+        def check() -> str:
+            return self.row(self.run_checks(script=script))['cache']
+
+        check()
+        write(data, 'first')
+        write(module, 'VALUE = 1  # same code')
+        self.assertEqual(check(), 'hit')
+        write(data, 'other')
+        self.assertEqual(check(), 'file changed: rules/input.txt')
+        write(module, 'VALUE = 2')
+        self.assertEqual(check(), 'file changed: rules/source.py')
+
     def test_a_file_the_check_only_stated_misses_when_its_size_changes(self) -> None:
         # The sizes check read STATUS.md's size by stat alone and was
         # reused after the file grew: a stat's fields are an input.

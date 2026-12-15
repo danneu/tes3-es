@@ -443,7 +443,7 @@ cites.
 - A run checks plugin staleness only for layers it packs, and rebuilds the stale records of every layer it builds. (TOOL-0677)
 - A mod check that reads a pack's plugin or companion files waits for every pack of its ancestry; `link-oracle`'s key holds each companion file the engine reads. (TOOL-0728)
 - What lies in a folder the job's own process made with `tempfile.mkdtemp` is no input; `dream_archivetool` is a declared program of `build`, and the errata build's outputs are not `build`'s. (TOOL-0678)
-- A reused result keys on the inode, size and times of each regular file a check stats for more than its kind; a memo whose hit is recorded as a read stats through `trace.STAT`. Regular files share the initial scan's status across lookups. The final scan checks the statuses reused jobs read. (TOOL-0679)
+- A check that uses a regular file's metadata keys on its inode, size and times. A digest lookup keys on bytes or code even on a hit. A memo that records its own hits uses `trace.STAT`. Regular files share the initial scan's status across lookups. The final scan checks the statuses reused jobs read. (TOOL-0679)
 - Code a check runs reads named environment variables, never a copy of `os.environ`. (TOOL-0680)
 - `videos` may start ffprobe; its key holds the content of each video `videos.tsv` names. (TOOL-0681)
 - The build replaces a plugin in the out folder only when its bytes changed, so a check that stats it reuses. (TOOL-0682)

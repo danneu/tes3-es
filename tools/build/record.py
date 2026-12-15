@@ -168,11 +168,7 @@ def signature(st: os.stat_result) -> list[int]:
 
 def digest(path: str) -> str | None:
     """A file's sha256, 'dir' for a directory, None when there is neither."""
-    try:
-        st = os.stat(path)
-    except OSError:
-        return None
-    if stat.S_ISDIR(st.st_mode):
+    if os.path.isdir(path):
         return 'dir'
     try:
         with open(path, 'rb') as handle:
@@ -962,15 +958,16 @@ def program_now(root: str, name: str) -> str | None:
 
 def file_differs(full: str, sealed: list[Any]) -> bool:
     found, sig = sealed
+    code = inputs.is_code(found)
     try:
-        st = os.stat(full)
+        st = inputs.code_stat(full) if code else inputs.data_stat(full)
     except OSError:
         return found is not None
     if found is None:
         return True
     if sig is not None and signature(st) == sig:
         return False
-    if inputs.is_code(found):
+    if code:
         return inputs.code_digest(full) != found
     return digest(full) != found
 

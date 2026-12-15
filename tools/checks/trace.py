@@ -14,13 +14,14 @@ and `glob.glob`), every rename and removal, and every program started.
 There is no audit event for `stat`, so `install` wraps `os.stat` and
 `os.lstat`, which pathlib and `os.path` call: a path a check only probed
 ("is there a keep file?") is recorded with whether it existed. A stat of
-a regular file by anything but a kind query (`KIND_QUERIES`: `exists`,
+a regular file outside a digest or kind query (`KIND_QUERIES`: `exists`,
 `isfile`, `realpath` and the like, which see only the kind) is recorded
 as 'stated' too, with the inode, size and times it saw (`fields`): a
 check that reads a file's size or time from its status depends on them,
-though it never opens it. A memo that only checks its own copy of a file
-is still current stats with `STAT`, which records nothing
-(tools/tree/shared.py). A directory's status counts as its kind. Python's
+though it never opens it. A digest query counts as a read of the data
+or code even when the saved digest still holds (tools/build/inputs.py).
+A memo that records its own hits uses `STAT` to check its copy of a file
+without recording the status (tools/tree/shared.py). A directory's status counts as its kind. Python's
 own imports count like any other read: the source each import opens and
 each directory the import system lists, so a module a check imported is
 in its key even when it left `sys.modules` (as `runpy` restores
@@ -475,9 +476,17 @@ class Recorder:
                 except OSError:
                     recorder.events.append(('probed', path, seen(None, _follows)))
                     raise
+                if stat.S_ISREG(found.st_mode):
+                    caller = sys._getframe(1)
+                    if caller.f_code is inputs.data_stat.__code__:
+                        recorder.mark('reads', path)
+                        return found
+                    if caller.f_code is inputs.code_stat.__code__:
+                        recorder.mark('code', path)
+                        return found
+                    if not kind_query(caller):
+                        recorder.events.append(('stated', path, fields(found, _follows)))
                 recorder.events.append(('probed', path, seen(found.st_mode, _follows)))
-                if stat.S_ISREG(found.st_mode) and not kind_query(sys._getframe(1)):
-                    recorder.events.append(('stated', path, fields(found, _follows)))
                 return found
             setattr(os, name, probe)
 

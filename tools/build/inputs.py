@@ -67,18 +67,27 @@ def code_text_digest(data: bytes) -> str:
     return CODE + hashlib.sha256(shape.encode('utf-8', 'surrogatepass')).hexdigest()
 
 
+def data_stat(path: str) -> os.stat_result:
+    """Check a cached byte digest. The trace counts a read even on a hit."""
+    return os.stat(path)
+
+
+def code_stat(path: str) -> os.stat_result:
+    """Check a cached code digest. The trace counts an import on a hit."""
+    return os.stat(path)
+
+
 def code_digest(path: str) -> str | None:
     """`code_text_digest` of a file, kept per stat in this process; None
     when it cannot be read."""
     try:
-        st = os.stat(path)
+        st = code_stat(path)
         key = (path, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
         found = _CODE_MEMO.get(key)
         if found is not None:
             return found
-        with open(path, 'rb') as handle:
-            data = handle.read()
-        after = os.stat(path)
+        data = read_source(path)
+        after = code_stat(path)
     except OSError:
         return None
     found = code_text_digest(data)
