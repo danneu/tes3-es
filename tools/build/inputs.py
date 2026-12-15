@@ -116,12 +116,16 @@ CHAIN_PROGRAMS: tuple[str, ...] = (
 PACKED: tuple[str, ...] = ('Bookart', 'Sound', 'Textures')
 
 
-def relative(root: Path, path: str) -> str:
-    """A path as an entry keeps it: relative to the root when inside it.
+def relative(root: Path | str, path: str) -> str:
+    """Keep the root itself as '.' so a listing follows the active snapshot.
+    Keep its children relative and outside paths absolute.
     Both are normalized absolute paths (the traces' and the runner's), so a
     prefix test answers; `Path.relative_to` cost seconds per run."""
-    prefix = str(root).rstrip(os.sep) + os.sep
-    return path[len(prefix):] if path.startswith(prefix) else path
+    base = str(root).rstrip(os.sep)
+    prefix = base + os.sep
+    if path.startswith(prefix):
+        return path[len(prefix):] or '.'
+    return '.' if path == base else path
 
 
 def program(where: str | None) -> str | None:

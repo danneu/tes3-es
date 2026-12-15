@@ -43,7 +43,8 @@ selection. The runner now avoids per-job receipt writes and expanding
 cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits and changes to ffprobe or the link oracle leave mod builds
 current (TOOL-0873).
-Checkouts now share snapshot slots (TOOL-0752). Quick runs share
+Checkouts share snapshot slots. Cached root listings follow the
+active slot (TOOL-0752). Quick runs share
 the unit suite across layers of one checkout (TOOL-0875) and read its
 key once on a hit. Cache tests reuse the latest pass between edits.
 Rebuild tests check the lock during existing runs and start cold with

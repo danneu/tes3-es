@@ -89,7 +89,7 @@ from tools.checks import trace
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 6
+VERSION = 7
 TRACE = 'TES3ES_TRACE'
 
 def base(name: str) -> str:

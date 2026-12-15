@@ -193,12 +193,6 @@ def listed(found: list[list[str]] | None) -> str | None:
     return hashlib.sha256(json.dumps(found).encode('utf-8', 'surrogateescape')).hexdigest()
 
 
-def shown(root: str, path: str) -> str:
-    """A path as the record and its messages show it: relative to the
-    root, '.' for the root itself."""
-    return '.' if path.rstrip(os.sep) == root.rstrip(os.sep) else inputs.relative(Path(root), path)
-
-
 def steady(st: os.stat_result, now: int) -> list[int] | None:
     """The stat a check may trust for `st`, or None for one too recent."""
     if max(st.st_mtime_ns, st.st_ctime_ns) >= now - RACY_NS:
@@ -389,7 +383,7 @@ class Sealer:
         self.loaded: dict[str, tuple[tuple[int, int, int, int], str]] = {}
 
     def shown(self, path: str) -> str:
-        return shown(self.root, path)
+        return inputs.relative(self.root, path)
 
     @property
     def in_place(self) -> set[str]:
@@ -1029,7 +1023,7 @@ def differs(root: str, part: str, path: str, sealed: Any) -> bool:
         if where is None:
             return True
         shown_then, found, sig = sealed
-        if shown(root, where) == shown_then:
+        if inputs.relative(root, where) == shown_then:
             return file_differs(where, [found, sig])
         return digest(where) != found  # another install: the same bytes are the same master
     if part == 'import':
