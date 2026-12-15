@@ -51592,6 +51592,57 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "worn-chest-door.object",
+      "english": {
+        "canonical": "Worn Chest",
+        "aliases": [
+          "Worn looking chest",
+          "Worn Cavern Door",
+          "Worn Dwemer Door",
+          "Worn Dwemer Vault Door"
+        ],
+        "inflections": [],
+        "sense": "A chest or door worn by use or age: wood, stone or metal. Not cloth or clothing worn thin, which is \"raído\"."
+      },
+      "spanish": {
+        "preferred": "desgastado",
+        "inflections": [
+          "desgastada"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Worn Chest",
+          "Worn looking chest",
+          "Worn Cavern Door",
+          "Worn Dwemer Door",
+          "Worn Dwemer Vault Door"
+        ],
+        "forward_spanish_forms": [
+          "desgastado",
+          "desgastada"
+        ]
+      },
+      "rationale": "Owner, 2026-12-15: \"raído\" is said of cloth worn thin; a wooden chest or a stone door is \"desgastado\", as core's \"Llave desgastada\" already says for \"Worn Key\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "raído",
+          "reason": "cloth or clothing worn thin, not a chest or a door (owner, 2026-12-15)."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
