@@ -399,7 +399,7 @@ and **Rule** (the log entry that holds the why).
   joins `tools/checks/typography.py#KEPT_PLACES` instead, and a name
   that holds "Daedra" ("Posada del Daedra Muerto") joins
   `tools/checks/typography.py#KEPT_CLASS_NAMES`.
-- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-0851, TOOL-0865, TOOL-XXXX, DEC-0030, DEC-0049, DEC-0840, DEC-0841, DEC-0862.
+- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, TOOL-0823, TOOL-0824, TOOL-0825, TOOL-0851, TOOL-0865, TOOL-0878, DEC-0030, DEC-0049, DEC-0840, DEC-0841, DEC-0862.
 
 ### `l10n`
 

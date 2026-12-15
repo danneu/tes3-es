@@ -3357,7 +3357,7 @@ Rejected: Dropping the discovery search for overlapping matches. A
 longer greeting can keep the player from learning the longer topic,
 leaving the shorter one visible.
 
-## TOOL-XXXX. `typography` holds "daedra" and "aedra" to lower case (2026-12-14, extends TOOL-0823)
+## TOOL-0878. `typography` holds "daedra" and "aedra" to lower case (2026-12-14, extends TOOL-0823)
 
 Rule: the `daedra` rule (`tools/checks/typography.py#class_words`) reports "Daedra", "Aedra" or their adjectives ("Daédrico", "Aédrica") with a capital where no sentence starts, in prose and names (DEC-0030, DEC-0862, DEC-0046). Every quote counts as a start, so a quoted title or word ('el libro "Aedra y daedra"') keeps its capital. A name holding the word joins `KEPT_CLASS_NAMES` ("Posada del Daedra Muerto"); a title-cased epithet or a poem's named thing takes a `typography-keep` row.
 
