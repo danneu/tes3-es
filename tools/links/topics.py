@@ -754,6 +754,26 @@ def held_problems(held: keeps.Keeps, registry: Registry,
     return out
 
 
+def shipped_inputs(layout: Tree, name: str, env: dict[str, str] | None = None
+                   ) -> tuple[Release | None, keeps.Keeps | None, dict[str, tuple[str, str | None]]]:
+    """The latest release, held ids and each registry the check reads from Git,
+    by version. The cache keys the same texts, including an absent file."""
+    released = releases(layout.place(layout.root_id, "releases"), name)
+    latest = released[-1] if released else None
+    wanted = {latest.version} if latest else set()
+    held = None
+    if layout.has(name, "held-topic-ids"):
+        held = keeps.read(str(layout.place(name, "held-topic-ids")), HELD_COLUMNS)
+        wanted.update(row.values[2] for row in held.rows.values())
+    relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
+    texts: dict[str, tuple[str, str | None]] = {}
+    for release in released:
+        if release.version in wanted and release.version not in texts:
+            text = shipped_text(layout.root, release.commit, relative, env)
+            texts[release.version] = (f"{release.commit}:{relative}", text)
+    return latest, held, texts
+
+
 def shipped_check(layout: Tree, layer: str | None, registry: Registry,
                   es_files: list[SourceFile] | None = None) -> list[Problem]:
     """`shipped_problems` for the layer, read from its last release, and
@@ -761,25 +781,14 @@ def shipped_check(layout: Tree, layer: str | None, registry: Registry,
     layer's Spanish files, for the forms its markers write; None for a
     mod layer, whose lines this check does not read."""
     name = layout.layer(layer).id
-    released = releases(layout.place(layout.root_id, "releases"), name)
+    release, held, texts = shipped_inputs(layout, name)
     keep = keeps.read(str(layout.place(name, "shipped-topics-keep")), SHIPPED_KEEP_COLUMNS)
-    relative = layout.place(name, "topics").relative_to(layout.root).as_posix()
-    read: dict[str, Registry | None] = {}
-
-    def at(version: str) -> Registry | None:
-        if version not in read:
-            found = [r for r in released if r.version == version]
-            text = (shipped_text(layout.root, found[0].commit, relative)
-                    if found else None)
-            read[version] = None if text is None else registry_text(
-                text, f"{found[0].commit}:{relative}", layout.masters_everywhere())
-        return read[version]
-    release = released[-1] if released else None
-    out = shipped_problems(release, at(release.version) if release else None,
+    read = {version: registry_text(text, source, layout.masters_everywhere())
+            for version, (source, text) in texts.items() if text is not None}
+    out = shipped_problems(release, read.get(release.version) if release else None,
                            registry, keep)
-    if layout.has(name, "held-topic-ids"):
+    if held is not None:
         from tools.links import phrase_forms
-        held = keeps.read(str(layout.place(name, "held-topic-ids")), HELD_COLUMNS)
         forms = [(r.phrase, r.topic) for r in phrase_forms.layer_rows(layer)]
 
         def marked() -> set[str]:
@@ -787,7 +796,7 @@ def shipped_check(layout: Tree, layer: str | None, registry: Registry,
             used = phrase_forms.used_forms(rec for _path, records in es_files
                                            for rec in records)
             return {engine_fold(form) for form in used}
-        out += held_problems(held, registry, at, forms,
+        out += held_problems(held, registry, read.get, forms,
                              marked if es_files is not None else None)
     return out
 

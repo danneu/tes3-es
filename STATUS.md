@@ -46,6 +46,8 @@ current (TOOL-0873).
 Checkouts now share snapshot slots (TOOL-0752). Quick runs share
 the unit suite across layers of one checkout (TOOL-0875) and read its
 key once on a hit. Cache tests reuse the latest pass between edits.
+Quick runs reuse topic checks while the shipped registries and other
+inputs match (TOOL-0874).
 Link checks skip redundant searches and speaker
 filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877).

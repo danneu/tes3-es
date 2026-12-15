@@ -468,6 +468,39 @@ class DeclaredInputTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'b.md'], cwd=root, env=env, check=True)
             self.assertNotEqual(cache.declared('doc-paths', root, env), before)
 
+    def test_topics_keys_the_latest_and_held_registries_as_git_reads_them(self) -> None:
+        from fixture_layers import isolated_git_env
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            env = isolated_git_env()
+            layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            path = layout.place('core', 'topics')
+            command = ['just', '_topics', 'core']
+
+            def git(*args: str) -> str:
+                return subprocess.check_output(['git', *args], cwd=root, env=env,
+                                               text=True).strip()
+
+            git('init', '-q')
+            write(path, 'first\n')
+            git('add', '.')
+            git('commit', '-qm', 'release')
+            commit = git('rev-parse', 'HEAD')
+            # A moving name lets Git return another file without a table edit.
+            write(layout.place('core', 'releases'), '# layer\tversion\tsha256\tnote\n'
+                  'core\t1\taa\tbuilt from HEAD\n'
+                  f'core\t2\tbb\tbuilt from {commit}\n')
+            latest = cache.declared('topics', root, env, command)
+            write(layout.place('core', 'held-topic-ids'), '# shipped\twanted\trelease\tnote\n'
+                  'nieve\tnevada\t1\told saves\n')
+            both = cache.declared('topics', root, env, command)
+            self.assertEqual(len(latest['shipped topics']), 1)
+            self.assertEqual(len(both['shipped topics']), 2)
+            write(path, 'second\n')
+            self.assertEqual(cache.declared('topics', root, env, command), both)
+            git('commit', '-qam', 'another registry')
+            self.assertNotEqual(cache.declared('topics', root, env, command), both)
+
     def test_build_keys_on_the_assets_git_lists_and_their_content(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

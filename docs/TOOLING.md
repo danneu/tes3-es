@@ -3328,6 +3328,12 @@ the build runs. Copying the definitions would let the two disagree.
 
 Rule: `topics` fails a Spanish Topic id the layer's last release shipped that its `topics.tsv` no longer carries (`tools/links/topics.py#shipped_problems`). The `releases` table names each layer's last release and the commit it was built from; the registry at that commit is what shipped. Ids compare as the engine folds them. A layer that never shipped is exempt. The layer's `shipped-topics-keep.tsv` allows a drop with a reason; a row that allows nothing is stale. A mod layer runs `topics` for this rule alone.
 
+The check and its cache share `tools/links/topics.py#shipped_inputs`.
+The cache hashes the text Git returns for each registry, including
+older releases named by held ids (TOOL-0880). A missing file differs
+from an empty file. If Git cannot read the commit, the runner cannot
+reuse a pass.
+
 Why: OpenMW 0.51 cannot migrate a renamed id in a save (plan 261210-2200 D5). The "nigromancia" run renamed core's shipped "necromancia", and no check saw it.
 
 Rejected: reading the built plugins at the tag (the registry already pairs every record); every release, not the last (an id earlier dropped already broke those saves).

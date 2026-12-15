@@ -114,6 +114,7 @@ SPAWNS: dict[str, frozenset[str]] = {
     'doc-paths': frozenset({'git'}),
     'cites': frozenset({'git'}),
     'orphans': frozenset({'git'}),
+    'topics': frozenset({'git'}),
     'mod-source': frozenset({'tes3conv'}),
     'build': frozenset({'tes3conv', 'dream_archivetool'}),
     'pack': frozenset({'tes3conv'}),
@@ -352,6 +353,15 @@ def declared(name: str, root: Path, env: dict[str, str],
         # read only what its own job wrote.
         return assets(root, env, command[-1] if command else None)
     name = base(name)
+    if name == 'topics':
+        from tools.layout import Tree
+        from tools.links import topics
+        layout = Tree(root)
+        layer = layout.layer(command[-1] if command else None).id
+        _, _, texts = topics.shipped_inputs(layout, layer, env)
+        return {'shipped topics': {source: hashlib.sha256(text.encode()).hexdigest()
+                                   if text is not None else None
+                                   for source, text in texts.values()}}
     if name in ('doc-paths', 'cites', 'orphans'):
         # tools/checks/doc_paths.py#tracked, tools/checks/cites.py#check and
         # tools/checks/orphans.py#main list the tracked files through
