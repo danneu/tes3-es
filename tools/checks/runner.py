@@ -2121,12 +2121,6 @@ def past_times(layout: Tree, layer: str) -> dict[str, float]:
     return found
 
 
-def record_check(layer: str, kind: str) -> list[str]:
-    """The step after a mod layer's seal in a check run: it fails unless the
-    record just sealed vouches for its product (tools/build/record.py#check)."""
-    return ['python3', '-m', 'tools.build.record', 'check', '--layer', layer, '--kind', kind]
-
-
 # The shown tail of a failed rebuild step's log.
 SHOWN_LINES = 30
 
@@ -2150,7 +2144,7 @@ class Rebuild:
     file (`after_of`). For the stale ones, the chain's jobs
     are the rebuild's steps (`Job.chain`): they record what they read
     from their chain's start, and each layer's `build` and `pack` then seal
-    their records and check them (`record_check`). The records' chain
+    and check their records in one process. The records' chain
     starts at launch with the parent's alignment; the plugin chain, the
     parent's plugin build and the packs, takes its start as its first job
     starts (`prepare`), once the parent is aligned, since that build reads
@@ -2184,7 +2178,7 @@ class Rebuild:
         self.began: int | None = None
         self.seconds: float | None = None
         # Each chain job's chain, the folder it records into and the
-        # commands its `then` runs (a seal and its check); each chain's
+        # commands its `then` runs (a seal with --check); each chain's
         # start once taken; the chain jobs whose start is taken at launch.
         self.planned: dict[str, tuple[str, Path | None, list[list[str]]]] = {}
         self.starts: dict[str, int] = {}
@@ -2225,15 +2219,14 @@ class Rebuild:
                           f'`just build-records {head}` before retrying.', flush=True)
 
     def plan(self, steps: list[tuple[list[str], list[str], Path | None]],
-             by_command: dict[str, str], chain: Callable[[str], str]) -> None:
+             by_command: dict[tuple[str, ...], str], chain: Callable[[str], str]) -> None:
         """Note each step's job, its chain (`chain` of the job's name) and
         its trace folder, and each seal as the `then` of the job before it."""
-        from tools.build import record
         last: str | None = None
         for command, _waiting, traced in steps:
             if traced is not None:
                 traced.mkdir(parents=True, exist_ok=True)
-            name = by_command.get(json.dumps(command))
+            name = by_command.get(tuple(command))
             if name is not None:
                 self.planned[name] = (chain(name), traced, [])
                 last = name
@@ -2244,8 +2237,7 @@ class Rebuild:
             if last is None or traced is not None:
                 raise ValueError(f'the rebuild step `{" ".join(command)}` is no job of '
                                  'the run, nor a seal after one')
-            kind = record.PLUGIN if base_name(last) == PACK else record.RECORDS
-            self.planned[last][2].extend([command, record_check(last.rpartition(SEP)[0], kind)])
+            self.planned[last][2].append([*command, '--check'])
 
     def filled(self, job: Job, started: int) -> Job:
         """A chain job with its chain's start in its environment and its
@@ -2270,7 +2262,7 @@ class Rebuild:
         from tools.voice import rebuild
         current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
         packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
-        by_command = {json.dumps(job.command): job.name for job in jobs
+        by_command = {tuple(job.command): job.name for job in jobs
                       if job.name in self.pending}
         for layer in self.rebuilt():
             print(f'rebuilding {layer}: {self.unpacked.get(layer) or self.stale[layer]}',

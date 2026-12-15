@@ -856,10 +856,10 @@ def load(path: Path) -> Record | None:
 
 # --- checking ----------------------------------------------------------------------
 
-# The paths already checked in this load (`one_load`): (part, path, sealed
-# value) -> the reason it no longer holds, or None.
-_LOAD: ContextVar[dict[tuple[str, str, str], str | None] | None] = ContextVar('_LOAD',
-                                                                            default=None)
+# Keep the last sealed value and verdict for each input in this load.
+# Sibling builds often hold the same value, but can disagree after an edit.
+_Load = dict[tuple[str, str, str], tuple[Any, str | None]]
+_LOAD: ContextVar[_Load | None] = ContextVar('_LOAD', default=None)
 # What the chain's programs resolve to now, once per check or per load.
 _PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PROGRAMS',
                                                                           default=None)
@@ -1080,17 +1080,16 @@ def sealed(layout: Tree, name: str, kind: str) -> Record:
     memo = _LOAD.get()
     root = str(layout.root)
     programs = _PROGRAMS.set({}) if _PROGRAMS.get() is None else None
-    names_key = json.dumps(rec.get('import_names', []))
     try:
         for part, path, why, value in differences(rec):
-            keyed = [names_key, value['entries']] if part == 'import' else value
-            key = (part, path, json.dumps(keyed))
-            if memo is not None and key in memo:
-                found = memo[key]
+            key = (root, part, path)
+            previous = memo.get(key) if memo is not None else None
+            if previous is not None and previous[0] == value:
+                found = previous[1]
             else:
                 found = why if differs(root, part, path, value) else None
                 if memo is not None:
-                    memo[key] = found
+                    memo[key] = (value, found)
             if found is not None:
                 raise StaleBuild(f'{shown} is stale: {found} since its build; {rebuild}')
     finally:
@@ -1107,6 +1106,8 @@ def main(argv: list[str] | None = None) -> int:
     sealing = commands.add_parser('seal', help='the record of a finished chain')
     sealing.add_argument('--layer', required=True)
     sealing.add_argument('--kind', choices=KINDS, default=RECORDS)
+    sealing.add_argument('--check', action='store_true',
+                         help='verify the saved record before exiting')
     sealing.add_argument('--trace', type=Path, action='append', required=True)
     checked = commands.add_parser('check', help="fail unless the layer's record vouches for "
                                   'its product and still holds')
@@ -1117,25 +1118,26 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == 'begin':
         print(begin(layout, args.layer))
         return 0
-    if args.command == 'check':
+    if args.command == 'seal':
         try:
-            check(layout, args.layer, args.kind)
-        except StaleBuild as error:
+            started = outputs.started_ns(layout, args.layer)
+        except outputs.StepFailed as error:
             print(f'record: {error}', file=sys.stderr)
             return 1
-        what = '' if args.kind == RECORDS else f"'s {args.kind}"
-        print(f'record: {layout.layer(args.layer).id}{what} is current')
-        return 0
+        done = seal(layout, args.layer, list(args.trace), started, args.kind)
+        if done['problem']:
+            what = 'records' if args.kind == RECORDS else 'plugin file'
+            print(f"record: {args.layer}'s {what} cannot be vouched for, so it reads as stale: "
+                  f"{done['problem']}", file=sys.stderr)
+        if not args.check:
+            return 0
     try:
-        started = outputs.started_ns(layout, args.layer)
-    except outputs.StepFailed as error:
+        check(layout, args.layer, args.kind)
+    except StaleBuild as error:
         print(f'record: {error}', file=sys.stderr)
         return 1
-    done = seal(layout, args.layer, list(args.trace), started, args.kind)
-    if done['problem']:
-        what = 'records' if args.kind == RECORDS else 'plugin file'
-        print(f"record: {args.layer}'s {what} cannot be vouched for, so it reads as stale: "
-              f"{done['problem']}", file=sys.stderr)
+    what = '' if args.kind == RECORDS else f"'s {args.kind}"
+    print(f'record: {layout.layer(args.layer).id}{what} is current')
     return 0
 
 

@@ -1237,7 +1237,7 @@ Rejected: judging every live line again, which repeats core's verdicts and keep 
 
 ## TOOL-0582. `just check` keeps every mod layer current through the recorded rebuild (2026-11-04)
 
-Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` ask, under the run's build lock (TOOL-0863), which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` then seals the record and checks it. A job that waits for a failed one is `not run`.
+Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` ask, under the run's build lock (TOOL-0863), which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` and `pack` each seal their record and check it from disk in the same process (`tools/build/record.py#main`). A job that waits for a failed one is `not run`.
 
 Why: after an edit to code a mod build imports, `voice-text` failed until both mods were rebuilt by hand, and the runner's own generation sealed no record (plan/261104-2045/D6, I3).
 

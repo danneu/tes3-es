@@ -46,7 +46,8 @@ Checkouts now share snapshot slots (TOOL-0752). Quick runs share
 the unit suite across layers of one checkout (TOOL-0875) and read its
 key once on a hit. Link checks skip redundant searches and journal checks
 skip Spanish speaker filters (TOOL-0877).
-A run rebuilding bundled records warns about stale external sets.
+The runner verifies each build record in the process that writes it
+(TOOL-0582). A run rebuilding bundled records warns about stale external sets.
 Use `just build-records tamriel-data` to refresh the Tamriel set
 before retrying (TOOL-0798).
 

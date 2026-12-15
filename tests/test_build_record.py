@@ -535,6 +535,16 @@ class RecordTests(ModLayer):
             path.write_text(text.replace('old', 'new'))
         return pack
 
+    def test_one_load_distinguishes_two_records_for_the_same_path(self) -> None:
+        path = self.core_file().relative_to(self.root).as_posix()
+        stale = self.sealed()
+        stale['files'][path] = ['other digest', None]
+        with record.one_load():
+            self.assert_current()
+            with mock.patch.object(record, 'load', return_value=stale):
+                self.assert_stale(re.escape(f'{path} changed'))
+            self.assert_current()
+
     def test_a_layer_checked_twice_in_one_load_checks_each_path_once(self) -> None:
         # PO3: the parent's reads are checked once per catalog load, whichever
         # layer's record names them.
