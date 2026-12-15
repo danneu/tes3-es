@@ -118,7 +118,18 @@ LAYER_HEADER = """\
 #                here: the mod's English no longer makes the link. Note required
 # A parent's rows follow a text the mod moves to another INFO id
 # (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# An id written `<layer>:<id>` names that layer's copy of the journal entry, in
+# a game that loads it with this one (Manifest.for_line): the row replaces the
+# plain row of its side (link or en-*) and topic for that copy alone.
 """
+
+# Joins a layer and an INFO id in a row that covers one copy (`copy_id`).
+COPY = ":"
+
+
+def copy_id(layer: str, iid: str) -> str:
+    """The id a row writes to cover `layer`'s copy of the INFO `iid`."""
+    return layer + COPY + iid
 
 
 @dataclass
@@ -260,20 +271,33 @@ class Manifest:
         # shown here (`marker_verdicts`).
         self.unjudged_markers: set[str] = set()
 
-    def for_line(self, iid: str, topic: str | None, sibling: str = "") -> list[Row]:
+    def for_line(self, iid: str, topic: str | None, sibling: str = "",
+                 text_of: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
         is a speaker-sex copy (TOOL-0276). A row with a `dialogue` applies
         only to the line of that topic (a reused INFO id). A `topic` of None
         is a caller that does not know the line's topic: every row of the id
-        applies."""
-        out: list[Row] = []
-        for key in (engine_fold(iid), engine_fold(sibling)):
-            if not key:
-                continue
+        applies. `text_of` is the layer whose text the game shows, where it
+        loads a layer outside the rows' chain (`with_findings`): a row of
+        that copy (`copy_id`) replaces the plain row of its side, dialogue
+        and topic, as two copies of one id may differ (TOOL-XXXX)."""
+        def mine(key: str) -> Iterator[Row]:
             for row in self.by_id.get(key, ()):
                 if (topic is None or not row.dialogue
                         or engine_fold(row.dialogue) == engine_fold(topic)):
-                    out.append(row)
+                    yield row
+
+        out = [row for key in (engine_fold(iid), engine_fold(sibling)) if key
+               for row in mine(key)]
+        if text_of:
+            copied = list(mine(engine_fold(copy_id(text_of, iid))))
+
+            def slot(row: Row) -> tuple[str, ...]:
+                side, _id, dialogue, name, _ = row.key()
+                return side, dialogue, name
+
+            held = {slot(row) for row in copied}
+            out = [row for row in out if slot(row) not in held] + copied
         return out
 
     def use(self, row: Row) -> None:
@@ -1115,7 +1139,8 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     return problems
 
 
-def check_journals(tree: Tree, manifest: Manifest) -> list[Problem]:
+def check_journals(tree: Tree, manifest: Manifest,
+                   text_of: Mapping[str, str] | None = None) -> list[Problem]:
     """Rule J: each journal entry marks what its English entry links (plan
     D6), judged by count on the entry alone. The journal links any topic
     the player knows (apps/openmw/mwgui/journalviewmodel.cpp), so no
@@ -1130,12 +1155,15 @@ def check_journals(tree: Tree, manifest: Manifest) -> list[Problem]:
     entry holds at least that many markers of its Spanish ids; fewer is
     `not-carried` unless an `en-accident` or `en-drop` row of the entry,
     with a note, excuses it. `*` rows never apply: each journal exception
-    is the entry's own. A row the entry does not need is stale."""
+    is the entry's own. A row the entry does not need is stale. `text_of`
+    names the layer whose copy of an entry (INFO id, engine_fold) the game
+    shows, for `Manifest.for_line`."""
     problems: list[Problem] = []
     english, names_es, names_en = tree.english, tree.spanish.names, tree.english.names
     for view in tree.journals:
         line = view.line
-        rows = manifest.for_line(line.id, line.topic)
+        rows = manifest.for_line(line.id, line.topic, text_of=(text_of or {}).get(
+            engine_fold(line.id), ""))
         for row in rows:
             manifest.seen.add(id(row))
             manifest.spoken.add(id(row))
@@ -2395,7 +2423,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     (`layer_rows`). With `loaded_with`, also the game with what the layer
     loads after (`WithGame`), its merge sharing the masters'."""
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.mods import generate, source as mod_source  # noqa: E402
+    from tools.mods import generate, merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
     maps = Maps(layout, layer, world=False)
@@ -2419,14 +2447,18 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     with_game = None
     if others is not None:
         chain = others[0]
-        with_game = WithGame([item.id for item in chain if item.id not in
-                              {a.id for a in layout.ancestry(layer)}],
+        outside = [item for item in chain
+                   if item.id not in {a.id for a in layout.ancestry(layer)}]
+        files = {merge.fold(str(n)): item.id for item in outside
+                 for n in (item.mod, item.overlay) if n is not None}
+        with_game = WithGame([item.id for item in outside],
                              [game_records(states[-2])], [game_records(states[-1], erased)],
                              chain_registry(maps, chain), Manifest(chain_rows(chain, strings,
                                                                               placed)),
                              chain_keywords(chain, layout),
                              {k: v for item in chain
-                              for k, v in phrase_forms.forms(item.id).items()})
+                              for k, v in phrase_forms.forms(item.id).items()},
+                             texts_of(states[-1], files))
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
                    str(layout.aligned(maps.translation)),
@@ -2453,6 +2485,19 @@ class WithGame:
     manifest: Manifest
     keywords: dict[str, str]
     forms: dict[str, str]
+    # The layer outside the chain whose copy of each INFO (engine_fold) the
+    # game shows (`texts_of`), for rows of one copy (`copy_id`).
+    text_of: dict[str, str] = field(default_factory=dict)
+
+
+def texts_of(state: "merge.State", files: Mapping[str, str]) -> dict[str, str]:
+    """The layer whose file (`files`: merge.fold name -> layer) last wrote
+    each live INFO of a merged game, by engine_fold id, for the INFOs those
+    files write."""
+    from tools.mods import merge  # noqa: E402
+    return {engine_fold(str(line.record.get("id") or "")): files[merge.fold(line.file)]
+            for topic in state.topics.values() for line in topic.order.final()
+            if merge.fold(line.file) in files}
 
 
 def with_orders(layer: str, maps: "Maps", mod: "merge.File", built: "merge.File"
@@ -2717,7 +2762,8 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     where = f"in the game with {', '.join(other.others)}: "
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
                      p.found)
-             for p in check_journals(tree, other.manifest) if key(p) not in shown]
+             for p in check_journals(tree, other.manifest, other.text_of)
+             if key(p) not in shown]
     used = needed(other.manifest)
     for row in manifest.rows:
         if row_key(row) in used:

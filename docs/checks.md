@@ -429,7 +429,8 @@ and **Rule** (the log entry that holds the why).
   undeclared, a missing whole-word one not-carried. A mod layer that
   loads after others also holds rule J over its game with them
   (`tools/links/linkmap.py#with_findings`), where each entry is the last
-  layer's copy; such a finding says "in the game with <layers>". A
+  layer's copy; such a finding says "in the game with <layers>", and a
+  `<layer>:<id>` row covers that layer's copy alone (TOOL-XXXX). A
   draft's ratchet holds its counts at 0 as a live layer's gate does
   (TOOL-0835). On every layer it also fails a marker that links in no game showing its
   text (rule 6, `tools/links/linkmap.py#marker_verdicts`), outside the

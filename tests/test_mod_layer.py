@@ -1846,11 +1846,13 @@ class LinkCheckTests(Fixture):
         self.assertEqual([(r.kind, r.id) for r in linkmap.read_map(path, layered=True)],
                          [('link', 'k2')])
 
-    def journal_with(self, es_pp: str) -> list[str]:
-        """Core's journal entry j1 marks the mod's topic "maldito"
-        (DEC-0814), under the mod's link row. The layer `pp`, which the mod
-        loads after, rewrites j1's English and writes its own Spanish:
-        `es_pp`. The mod's check, over its game with pp
+    def journal_with(self, es_pp: str, es_core: str = 'Se fue el @maldito#.',
+                     rows: str = 'link\tj1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
+                     ) -> list[str]:
+        """Core's journal entry j1, `es_core`, marks the mod's topic
+        "maldito" (DEC-0814), under the mod's link `rows`. The layer `pp`,
+        which the mod loads after, rewrites j1's English and writes its own
+        Spanish: `es_pp`. The mod's check, over its game with pp
         (tools/links/linkmap.py#with_findings)."""
         def entry(text: str) -> list[Record]:
             return [{**fx.topic('MS_Quest'), 'dialogue_type': 'Journal'},
@@ -1859,7 +1861,7 @@ class LinkCheckTests(Fixture):
                                                   'player_rank': -1})]
         records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
         core_files = fx.core()
-        core_files['04_Dialogue/0003_MS_Quest.json'] = entry('Se fue el @maldito#.')
+        core_files['04_Dialogue/0003_MS_Quest.json'] = entry(es_core)
         store = [fx.header_own(records),
                  fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.',
                         _topic='kept'),
@@ -1876,8 +1878,7 @@ class LinkCheckTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         write(self.tree.place('core', 'links'), self.HEADER)
-        write(self.tree.place('ed', 'links'),
-              self.HEADER + 'link\tj1\t\tmaldito\t\tcore marks it (DEC-0814)\n')
+        write(self.tree.place('ed', 'links'), self.HEADER + rows)
         pp = [fx.header([[f'{fx.MASTER}.esm', 100]], author='Pat', description='A patch.'),
               *entry('The cursed one left!')]
         fx.write_source(self.tree, 'pp', pp)
@@ -1903,6 +1904,25 @@ class LinkCheckTests(Fixture):
             'whole-word English links of it, 0 markers of Spanish maldito: mark them, or '
             'excuse it with a noted en-drop or en-accident row'])
         self.assertEqual(self.journal_with('¡Se fue el @maldito#!'), [])
+
+    def test_a_row_of_one_copy_counts_that_copy_alone(self) -> None:
+        """Core's j1 marks "maldito" twice and pp's once: the plain row
+        counts core's copy, and a `pp:j1` row pp's, in the game with pp
+        (TOOL-XXXX; tools/links/linkmap.py#Manifest.for_line)."""
+        es_core = 'Se fue el @maldito#, el @maldito#.'
+        core = 'link\tj1\t\tmaldito\t2\tcore marks it twice (DEC-0814)\n'
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', es_core, core), [
+            'linkmap: miscounted j1 maldito -- in the game with pp: journal MS_Quest: 1 '
+            'markers of it; the row link j1 maldito x2 declares 2'])
+        self.assertEqual(self.journal_with(
+            '¡Se fue el @maldito#!', es_core,
+            core + 'link\tpp:j1\t\tmaldito\t\tpp\'s copy marks it once\n'), [])
+        # A copy's row the game does not use is stale, as any row is.
+        self.assertEqual(self.journal_with(
+            '¡Se fue el @maldito#!', es_core,
+            core + 'link\tpp:j1\t\tmaldito\t\tpp marks it\n'
+            'en-drop\tpp:j1\t\tcursed\t\tnot needed\n'), [
+            'linkmap: stale links.tsv:4 en-drop pp:j1 cursed -- not needed'])
 
     def test_a_mod_that_changes_no_dialogue_or_speaker_has_only_stale_rows(self) -> None:
         """Its game's links are the parent's, which the parent's run judges

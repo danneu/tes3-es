@@ -3393,3 +3393,11 @@ Rule: a shipped topic id kept while its lines show a new word has a `held-topic-
 Why: a save converter needs the map shipped id to wanted id, which lived only in prose.
 
 Rejected: a held row for each phrase-forms row citing D5, which also covers plain forms of qualified ids ("favor" for "un favor"); a note flag for Eleidon's no-marker case, which the lines settle.
+
+## TOOL-XXXX. A `links.tsv` row can cover one layer's copy of an entry (2026-12-14, extends TOOL-0869)
+
+Rule: in the game with what a mod layer loads after, a journal entry shows the copy of the last layer that writes it. A row whose id reads `<layer>:<id>` covers that layer's copy alone: it replaces the plain row of its side, dialogue and topic there (`tools/links/linkmap.py#Manifest.for_line`), and no other game reads it. It lives in the file of the layer whose topic it names (DEC-0814) and is stale when unused.
+
+Why: one row counted every copy of an id. Core's IC17_Witch entries mark "mina" twice and PfP's once, so TR en-dropped "mine" for PfP's copy.
+
+Rejected: a new column (a format change for every file); allowing several counts on one row, which would pass a copy that lost a marker.

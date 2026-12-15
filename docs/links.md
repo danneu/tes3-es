@@ -128,6 +128,15 @@ same key as a parent's row replaces it, which is how the layer gives a
 parent's link its own note or restates an en-* row; an own row that only
 repeats the parent's is stale (TOOL-0653).
 
+A journal entry that a layer outside the chain also writes, as PfP writes
+core's entries, shows that layer's copy in the game with it
+(tools/links/linkmap.py#with_findings). Where the copies need different
+rows, a row whose id reads `<layer>:<id>` (`pfp:1543270892559916734`)
+covers that layer's copy alone: it replaces the plain row of its side,
+dialogue and topic there (#Manifest.for_line), and no other game reads it.
+It sits in the file of the layer whose topic it names, as DEC-0814 puts a
+child's rows, and is stale when that game does not use it (TOOL-XXXX).
+
 `check --layer <mod layer>` (TOOL-0652, tools/links/linkmap.py#mod_check)
 walks every spoken line of the game with the plugin, the parent's lines
 included, each with the English the English game with the mod gives its

@@ -15,6 +15,9 @@
 #                here: the mod's English no longer makes the link. Note required
 # A parent's rows follow a text the mod moves to another INFO id
 # (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# An id written `<layer>:<id>` names that layer's copy of the journal entry, in
+# a game that loads it with this one (Manifest.for_line): the row replaces the
+# plain row of its side (link or en-*) and topic for that copy alone.
 # kind	id	dialogue	topic	count	note
 link	10599123512104830026		a escondidas		
 link	19875122082416232684		a escondidas		
@@ -33041,6 +33044,8 @@ link	803212974341629948		mina
 link	90271320760601096		mina		
 link	9556163232328917397		mina		core marks it (DEC-0814): the English journal entry links "mine" as the noun for the Raven Rock colony mine, a mine in the topic's sense
 link	968393501294618530		mina		
+link	pfp:1543270892559916734		mina		pfp's copy marks it once (DEC-0814): Patch for Purists' English fixes 'Asha-Ahhe Egg Mine', which the copy marks whole, and links the later 'the mine' alone; core's copy holds the plain count-2 row
+link	pfp:165387492342620527		mina		pfp's copy marks it once (DEC-0814): Patch for Purists' English fixes 'Asha-Ahhe Egg Mine', which the copy marks whole, and links the later 'the mine' alone; core's copy holds the plain count-2 row
 link	1054318989124556068		Mina de huevos		
 link	10780257612804113701		Mina de huevos		the line names the Hlaalu Egg Mine, a kwama egg mine, the topic's own sense; the English 'Egg Mine' misses core's one-word id Eggmine
 link	12016265671800223427		Mina de huevos		the line names a kwama egg mine, the topic's own sense; the English 'egg mine' misses core's one-word id Eggmine
@@ -60781,9 +60786,7 @@ en-drop	743262333246913129		mercantile		"mercantil" stays in the text, but no Sa
 en-drop	23794277432894218333		message		the Spanish says 'Quien lo lleva' for 'the courier of the message'; the other 'message' is inside the fixed 'mensaje sospechoso'
 en-drop	10242105581390425038		mine		the Spanish says "Cuando llegue" where the English repeats "once I get to the mine": it does not repeat the name, and its other two mentions are marked
 en-drop	151711272027357390		mine		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
-en-drop	1543270892559916734		mine		Patch for Purists' English fixes 'Asha-Ahhe Egg Mine', which pfp's copy marks whole; its later 'the mine' would need a count-1 'mina' row, while core's copy holds this id's count-2 row (one row cannot count both copies)
 en-drop	158509114141603817		mine		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name
-en-drop	165387492342620527		mine		Patch for Purists' English fixes 'Asha-Ahhe Egg Mine', which pfp's copy marks whole; its later 'the mine' would need a count-1 'mina' row, while core's copy holds this id's count-2 row (one row cannot count both copies)
 en-drop	19649119812703622006		mine		the Spanish names it 3 times, each marked, where the English says it 4 times: it does not repeat the name
 en-drop	2011115310295513405		mine		the Spanish does not say "mine" here: "su oficina" renders "mine office"
 en-drop	2596613791171481929		mine		the Spanish names it once, each marked, where the English says it twice: it does not repeat the name

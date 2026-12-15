@@ -69,9 +69,8 @@ Daedric, precedent and Tamriel Data bounty rows are judged by sense, and
 a row that keeps en-accident only because no speaker can answer says so
 (linkmap reach). Rule J also walks each mod layer's game with the
 layers it loads after (TOOL-0869), so PfP's journal copies carry the TR
-and Master Index markers G2 gave core, or a TR row says why not. Open: one `link` row
-counts every copy of an id, so PfP's IC17_Witch copies, which name the
-Asha-Ahhe Egg Mine whole, take an en-drop for "mine"; and spoken lines
+and Master Index markers G2 gave core, or a TR row says why not; a
+`<layer>:<id>` row covers one copy (TOOL-XXXX). Open: spoken lines
 are not walked in that game.
 The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms.
