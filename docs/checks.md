@@ -1096,7 +1096,8 @@ has:
 - Report: `tmp/<layer>/linkmap/below.json`.
 - Fix: it fails only on a crash; a game with no build, or a stale one,
   ends it with a note, and the reading `linkmap` stops on that game: run
-  `just check-quick <layer>` for it.
+  `just build-records <layer>` before retrying. For several stale games
+  in one set, name its head to refresh them together (TOOL-0798).
 - Keep: none.
 - Rule: TOOL-0794, TOOL-0836, TOOL-0854.
 

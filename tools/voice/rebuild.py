@@ -28,14 +28,16 @@ the holder's (`step_env`), so its `just build` takes no lock of its own.
 """
 from __future__ import annotations
 
+import argparse
 from collections.abc import Callable, Iterable, Mapping
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 from tools.build import lock, outputs, record
 from tools.checks import trace
-from tools.layout import Tree
+from tools.layout import Tree, tree
 from tools.mods import renames
 from tools.mods import source as mod_source
 from tools.voice import lines
@@ -265,3 +267,23 @@ def chain(layout: Tree, wanted: list[str], run: Runner | None,
                          + '; '.join(left.values()) + '; run again', list(left))
     say(f"rebuilt {', '.join(todo)}")
     return todo
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Refresh the records a layer's checks read.")
+    parser.add_argument('layer')
+    args = parser.parse_args(argv)
+    try:
+        layout = tree()
+        layer = layout.layer(args.layer)
+        wanted = [item.id for item in [layer, *layout.below(layer.id)] if item.mod is not None]
+        if not rebuild(layout, wanted, note=print):
+            print(f'{layer.id}: records are current')
+    except (RebuildError, ValueError, OSError) as error:
+        print(f'build-records: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

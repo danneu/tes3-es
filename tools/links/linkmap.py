@@ -2866,7 +2866,7 @@ def game_below(layer: str, child: str) -> Below:
         # needs (`prune`), so the check stops in one line (TOOL-0798).
         raise MissingGame(
             f"{layer}'s check reads {child}'s game, whose build is missing or stale "
-            f"({missing}); run `just check-quick {child}` first") from error
+            f"({missing}); run `just build-records {child}` first") from error
     return below_of(manifest)
 
 

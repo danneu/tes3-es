@@ -3247,6 +3247,12 @@ class RunnerTests(Fixture):
         self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
                          Declared('tr', parent='td', mod='R.esm')])
         active = runner.commands_for('core')
+        # One early hint for the whole missing set. Its records are
+        # still outside core's rebuild.
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            plan = runner.Rebuild(self.tree, active)
+        self.assertEqual(output.getvalue().count('just build-records td'), 1)
+        self.assertEqual(plan.rebuilt(), ['ed'])
         jobs = ['td:linkmap-below', 'tr:linkmap-below']
         self.assertEqual([name for name in active
                           if runner.base_name(name) == runner.LINKMAP_BELOW], jobs)

@@ -203,6 +203,11 @@ _linkmap layer="":
     python3 -m tools.links.linkmap check --layer "{{layer}}"
     python3 -m tools.links.linkmap learnable --layer "{{layer}}"
 
+# Refresh stale records for a layer and its set below it, without packing plugins.
+[positional-arguments]
+build-records layer:
+    python3 -m tools.voice.rebuild "$1"
+
 # The committed English<->Spanish topic pairing (the layer's topics.tsv);
 # must report 0 problems
 topics layer="": (align layer)

@@ -2214,6 +2214,15 @@ class Rebuild:
         with record.one_load():
             self.stale = rebuild.why_stale(layout, self.layers)
             self.unpacked = rebuild.why_stale(layout, packs, record.PLUGIN)
+            # A shared input can also invalidate a game outside this run.
+            # Only linkmap knows whether any row needs that game.
+            if self.stale:
+                outside = [name.rpartition(SEP)[0] for name in active
+                           if base_name(name) == LINKMAP_BELOW]
+                stale = rebuild.why_stale(layout, outside)
+                for head in sorted({layout.head(layer) for layer in stale}):
+                    print(f'The {head} set has stale records. If linkmap needs them, run '
+                          f'`just build-records {head}` before retrying.', flush=True)
 
     def plan(self, steps: list[tuple[list[str], list[str], Path | None]],
              by_command: dict[str, str], chain: Callable[[str], str]) -> None:

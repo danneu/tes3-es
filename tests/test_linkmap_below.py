@@ -213,7 +213,7 @@ class BelowFileTests(unittest.TestCase):
                         self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, "
                                                r"whose build is missing or stale "
                                                r"\(tmp/mod/.* is missing; run the build "
-                                               r"first\).*`just check-quick mod`"):
+                                               r"first\).*`just build-records mod`"):
                     L.needed_below('core')
             with mock.patch.object(L, 'mod_problems', unrelated), \
                     self.assertRaisesRegex(MapError, 'has no parent'):
@@ -232,7 +232,7 @@ class BelowFileTests(unittest.TestCase):
         self.assertEqual(err.getvalue().count('\n'), 1, err.getvalue())
         self.assertRegex(err.getvalue(), r"^linkmap: core's check reads mod's game, whose build "
                          r"is missing or stale \(tmp/mod/.* is missing; run the build "
-                         r"first\); run `just check-quick mod` first\n$")
+                         r"first\); run `just build-records mod` first\n$")
 
     def test_a_parent_computes_a_game_whose_file_cannot_vouch(self) -> None:
         computed = L.Below(needed={("/p/links.tsv", 9)})

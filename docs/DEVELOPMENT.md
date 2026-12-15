@@ -130,6 +130,12 @@ voice tools rebuild only the records, and `just build <mod>` or a check
 run packs the plugin file (TOOL-0588). A reviewed finding is accepted by a row in the
 layer's `keep/`; a row that excuses nothing fails its check.
 
+If a core edit leaves a game outside the bundle stale, run
+`just build-records tamriel-data` for the Tamriel set before
+`just precommit`. This refreshes stale records in parent order without
+packing plugins or running the set's checks. Use `just check-quick <layer>`
+when you also need to check that layer.
+
 ## A batch run
 
 A pass that edits many records against a written spec runs on

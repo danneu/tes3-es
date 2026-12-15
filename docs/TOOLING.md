@@ -2791,7 +2791,17 @@ Rejected: word-list rows for identifier parts (they would pass English words any
 
 ## TOOL-0798. A layer's `linkmap` stops in one line when a game below it has no build (2026-12-10, extends TOOL-0794)
 
-Rule: when `needed_below` must build a game below the checked layer and a built product of that layer or a mod ancestor is absent (`tools/mods/generate.py#MissingBuild`; a broken one keeps its own error), the check stops with one line naming the layer and `just check-quick <layer>`, and exits 2 (`tools/links/linkmap.py#MissingGame`, `#main`). It never judges the rows without that game.
+Rule: When a game below the checked layer needs a missing or stale
+build, `tools/links/linkmap.py#game_below` stops the check with exit 2
+and names `just build-records <layer>`. A broken product keeps its own
+error. When a run must regenerate bundled records,
+`tools/checks/runner.py#Rebuild` warns at startup about stale sets
+outside the run. Only the link check knows whether it needs those games.
+
+`tools/voice/rebuild.py#main` refreshes the named layer and the layers
+below it in its set, with their mod ancestors. A link check reads the
+generated records, so recovery can skip packing plugins and running
+another set's checks.
 
 Why: owner, 2026-12-10. Core's run builds no Tamriel layer, so in a worktree that never built tamriel-rebuilt-factions, core's `linkmap` died in a traceback from `generate.read_placed`; it has done so since TOOL-0765.
 

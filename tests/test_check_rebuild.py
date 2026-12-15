@@ -395,6 +395,14 @@ class ChainRunTests(KidChain):
             self.assertIn('not built again', rows[f'{layer}:build']['current'])
             self.assertIn('not packed again', rows[f'{layer}:pack']['current'])
 
+    def test_build_records_refreshes_the_set_below_without_packing(self) -> None:
+        with mock.patch.dict(os.environ, self.env, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rebuild.main(['ed']), 0)
+            self.assertEqual(rebuild.stale(self.tree, ['kid']), [])
+            self.assertEqual(set(rebuild.why_stale(self.tree, ['ed', 'kid'], record.PLUGIN)),
+                             {'ed', 'kid'})
+
     def test_a_layer_on_a_mod_parent_waits_for_its_parents_products(self) -> None:
         active = self.commands()
         self.assertEqual(runner.after_of('kid:mod-source', active), ('ed:build',))
