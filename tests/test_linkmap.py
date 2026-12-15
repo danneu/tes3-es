@@ -721,6 +721,34 @@ class FormatTest(Fixture):
             with self.assertRaises(ValueError, msg=bad):
                 L.read_map(self.map)
 
+    def test_a_row_of_the_game_with_a_layer_holds_there_alone(self) -> None:
+        """TOOL-0885: `+<layer>:<id>` replaces the plain row of its slot in a
+        game that loads the layer, holds in no other game, and a lookup of
+        what any game may declare (`loaded=None`) takes it too."""
+        self.write("link\tg1\t\tVas\t\t", "link\t+pfp:g1\t\tVas\t2\tpfp's game marks it twice",
+                   "en-drop\t+pfp:g1\t\tgo\t\tnote", "link\tg2\t\tcontrabando\t\t")
+        manifest = L.Manifest(L.read_map(self.map))
+
+        def shown(**kw: object) -> list[str]:
+            return sorted(r.shown() for r in manifest.for_line("g1", "Greeting 1", **kw))
+        self.assertEqual(shown(), ["link g1 Vas"])
+        self.assertEqual(shown(loaded=["mi"]), ["link g1 Vas"])
+        self.assertEqual(shown(loaded=["pfp"]), ["en-drop +pfp:g1 go", "link +pfp:g1 Vas x2"])
+        self.assertEqual(shown(loaded=None), ["en-drop +pfp:g1 go", "link +pfp:g1 Vas x2",
+                                              "link g1 Vas"])
+        # A sex copy reads its sibling's.
+        self.assertEqual([r.shown() for r in manifest.for_line("g1F", None, "g1",
+                                                               loaded=["pfp"])
+                          if r.kind == "link"], ["link +pfp:g1 Vas x2"])
+        self.assertEqual(L.scoped_line("+pfp:g1"), "g1")
+        self.assertEqual(L.scoped_line("pfp:g1"), "g1")
+        self.assertEqual(L.scoped_line("g1"), "g1")
+        for bad in ("drop\t+pfp:g1\t\tVas\t\tnote", "link\t+pfp\t\tVas\t\t",
+                    "link\t+:g1\t\tVas\t\t"):
+            self.write(bad)
+            with self.assertRaises(ValueError, msg=bad):
+                L.read_map(self.map, layered=True)
+
     def test_a_duplicate_row_is_refused_case_folded(self) -> None:
         self.write("link\tg1\t\tcontrabando\t\t", "link\tG1\t\tContrabando\t\tnote")
         with self.assertRaises(ValueError):
@@ -1587,6 +1615,23 @@ class DeadMarkerTest(Fixture):
         # nothing.
         with patch.object(L, "needed_below", lambda layer: {"pfp": L.Below()}):
             self.assertEqual(L.layer_findings("core", problems, manifest), [dead])
+
+    def test_a_marker_a_row_of_another_game_declares_is_that_game_s(self) -> None:
+        """Intent: a marker that links only in a game with another layer
+        shows plain here, and that game's row judges it.
+        Why it exists: owner, 2026-12-15: PfP's lines carry Tamriel
+        Rebuilt markers, live only with TR loaded, under rows that hold
+        only in the game with PfP (TOOL-0885).
+        Scenario: the dead marker of g1 under a row `+pfp:g1` elsewhere."""
+        self.dead_tree()
+        self.write_tree()
+        tree = L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
+        manifest = L.Manifest(L.read_map(self.map))
+        manifest.elsewhere = {("g1", "vas")}
+        self.assertEqual([p.problem for p in L.check_views(tree, manifest)], [])
+        manifest = L.Manifest(L.read_map(self.map))
+        manifest.elsewhere = {("g2", "vas")}
+        self.assertEqual([p.problem for p in L.check_views(tree, manifest)], [L.DEAD])
 
     def test_a_game_records_its_live_markers_for_the_game_above(self) -> None:
         self.greeting("g1", "Go there.", "Ve a @Vas#.")

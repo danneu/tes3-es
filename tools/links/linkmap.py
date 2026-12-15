@@ -121,15 +121,32 @@ LAYER_HEADER = """\
 # An id written `<layer>:<id>` names that layer's copy of the journal entry, in
 # a game that loads it with this one (Manifest.for_line): the row replaces the
 # plain row of its side (link or en-*) and topic for that copy alone.
+# An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
+# with this one alone, whichever copy it shows: the row replaces the plain row
+# of its side and topic there, and no other game reads it.
 """
 
 # Joins a layer and an INFO id in a row that covers one copy (`copy_id`).
 COPY = ":"
+# Opens the id of a row that holds only in a game with a layer (`with_id`).
+WITH_LAYER = "+"
 
 
 def copy_id(layer: str, iid: str) -> str:
     """The id a row writes to cover `layer`'s copy of the INFO `iid`."""
     return layer + COPY + iid
+
+
+def with_id(layer: str, iid: str) -> str:
+    """The id a row writes to cover the INFO `iid` in a game that loads
+    `layer` with the row's layer (TOOL-0885)."""
+    return WITH_LAYER + layer + COPY + iid
+
+
+def scoped_line(rid: str) -> str:
+    """The INFO id a row's id covers: its own, or the one a copy row
+    (`copy_id`) or a row of the game with a layer (`with_id`) names."""
+    return rid.removeprefix(WITH_LAYER).partition(COPY)[2] if COPY in rid else rid
 
 
 @dataclass
@@ -218,6 +235,11 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
                     row.id == ANY and row.kind not in EN_KINDS):
                 raise ValueError(f"{path}:{number}: `*` only as the id of an "
                                  "en-accident or en-drop row")
+            if row.id.startswith(WITH_LAYER) and (
+                    row.kind == DROP or not row.id.partition(COPY)[2]
+                    or len(row.id.partition(COPY)[0]) < 2):
+                raise ValueError(f"{path}:{number}: an id `{WITH_LAYER}<layer>{COPY}<id>` "
+                                 "names a layer and an INFO id, on a link or en-* row")
             key = row.key()
             if key in seen:
                 raise ValueError(f"{path}:{number}: duplicate row, already at "
@@ -272,34 +294,54 @@ class Manifest:
         # a game above keeps them, since its line's text may be the one
         # shown here (`marker_verdicts`).
         self.unjudged_markers: set[str] = set()
+        # (INFO id, Spanish topic), both engine_fold, of each marker a row
+        # this game does not apply declares (`declared_elsewhere`): the game
+        # that applies the row judges the marker (`marker_verdicts`).
+        self.elsewhere: set[tuple[str, str]] = set()
+        # INFO id (engine_fold) -> its rows of a game with a layer (`with_id`).
+        self.scoped: dict[str, list[Row]] = {}
+        for row in rows:
+            if row.id.startswith(WITH_LAYER):
+                self.scoped.setdefault(engine_fold(scoped_line(row.id)), []).append(row)
 
     def for_line(self, iid: str, topic: str | None, sibling: str = "",
-                 text_of: str = "") -> list[Row]:
+                 text_of: str = "", loaded: Iterable[str] | None = ()) -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
         is a speaker-sex copy (TOOL-0276). A row with a `dialogue` applies
         only to the line of that topic (a reused INFO id). A `topic` of None
         is a caller that does not know the line's topic: every row of the id
-        applies. `text_of` is the layer whose text the game shows, where it
-        loads a layer outside the rows' chain (`with_findings`): a row of
-        that copy (`copy_id`) replaces the plain row of its side, dialogue
-        and topic, as two copies of one id may differ (TOOL-0881)."""
+        applies. `loaded` are the layers the game loads outside the rows'
+        chain (`with_findings`): a row of the line in a game with one of them
+        (`with_id`) replaces the plain row of its side, dialogue and topic
+        (TOOL-0885); None takes every such row, for a caller that asks what
+        any game may declare. `text_of` is the layer whose text the game
+        shows there: a row of that copy (`copy_id`) replaces both, as two
+        copies of one id may differ (TOOL-0881)."""
         def mine(key: str) -> Iterator[Row]:
             for row in self.by_id.get(key, ()):
                 if (topic is None or not row.dialogue
                         or engine_fold(row.dialogue) == engine_fold(topic)):
                     yield row
 
-        out = [row for key in (engine_fold(iid), engine_fold(sibling)) if key
-               for row in mine(key)]
+        def slot(row: Row) -> tuple[str, ...]:
+            side, _id, dialogue, name, _ = row.key()
+            return side, dialogue, name
+
+        def replace(out: list[Row], rows: list[Row]) -> list[Row]:
+            held = {slot(row) for row in rows}
+            return [row for row in out if slot(row) not in held] + rows
+
+        lines = [key for key in (engine_fold(iid), engine_fold(sibling)) if key]
+        out = [row for key in lines for row in mine(key)]
+        if loaded is None:
+            out += [row for key in lines for row in self.scoped.get(key, ())
+                    if topic is None or not row.dialogue
+                    or engine_fold(row.dialogue) == engine_fold(topic)]
+        elif self.scoped:
+            out = replace(out, [row for layer in loaded for line in (iid, sibling) if line
+                                for row in mine(engine_fold(with_id(layer, line)))])
         if text_of:
-            copied = list(mine(engine_fold(copy_id(text_of, iid))))
-
-            def slot(row: Row) -> tuple[str, ...]:
-                side, _id, dialogue, name, _ = row.key()
-                return side, dialogue, name
-
-            held = {slot(row) for row in copied}
-            out = [row for row in out if slot(row) not in held] + copied
+            out = replace(out, list(mine(engine_fold(copy_id(text_of, iid)))))
         return out
 
     def use(self, row: Row) -> None:
@@ -991,7 +1033,8 @@ def marker_key(text: str, beg: int) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16] + f":{beg}"
 
 
-def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: bool
+def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: bool,
+                    elsewhere: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset()
                     ) -> Iterator[tuple[int, str, str | None, bool]]:
     """Each marker of the view's line: (start, form, the topic it names,
     whether it is live). A marker is live when some speaker of the line may
@@ -1003,17 +1046,24 @@ def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: b
     - when it names the line's own topic (self-echo), which `check_views`
       rule 2 reports in every game;
     - when a `link` row declares it: rule 1 judges that row;
+    - when a row this game does not apply declares it for the line
+      (`elsewhere`, `declared_elsewhere`): the game that applies the row
+      judges it (TOOL-0885);
     - when the line is not `judged`: no modelled actor says it (DEC-0743)."""
     own = engine_fold(view.line.topic) if view.line.dialogue_type == "Topic" else None
+    lines = {engine_fold(view.line.id), engine_fold(view.sibling)}
     for beg, _end, form, phrase in tree.spanish.marker_topics(view.line.text):
         live = (not judged or phrase is None or phrase == own or phrase in intent
+                or any((line, phrase) in elsewhere for line in lines)
                 or tree.links(view, phrase, free=False))
         yield beg, form, phrase, live
 
 
 def check_views(tree: Tree, manifest: Manifest,
-                text_of: Mapping[str, str] | None = None) -> list[Problem]:
-    """Every rule over a game's lines; `text_of` as `check_journals` reads it.
+                text_of: Mapping[str, str] | None = None,
+                loaded: Iterable[str] = ()) -> list[Problem]:
+    """Every rule over a game's lines; `text_of` and `loaded` as
+    `check_journals` reads them.
     It marks the rows and markers each game needs. A parent only uses
     those marks. Only a full tree can report the line's own faults."""
     below_only = tree.below_only
@@ -1029,7 +1079,7 @@ def check_views(tree: Tree, manifest: Manifest,
     actors = tree.spanish.actors
     for view in tree.views:
         line = view.line
-        rows = manifest.for_line(line.id, line.topic, view.sibling)
+        rows = manifest.for_line(line.id, line.topic, view.sibling, loaded=loaded)
         # A line a later file replaced or deleted is never said
         # (`topic_graph.Line.live`).
         # An NPC never says a line an earlier INFO answering every NPC
@@ -1116,7 +1166,8 @@ def check_views(tree: Tree, manifest: Manifest,
         # speaker (`marker_verdicts`); a game below may still link it
         # (`layer_findings`).
         if line.live:
-            for beg, form, phrase, live in marker_verdicts(tree, view, intent, spoken):
+            for beg, form, phrase, live in marker_verdicts(tree, view, intent, spoken,
+                                                         manifest.elsewhere):
                 key = marker_key(line.text, beg)
                 if live:
                     (manifest.live_markers if spoken
@@ -1161,7 +1212,7 @@ def check_views(tree: Tree, manifest: Manifest,
                 "not-carried", view, names_en.get(en_topic, en_topic), "",
                 f"English link; Spanish {shown_es}: {state}"))
 
-    problems += check_journals(tree, manifest, text_of)
+    problems += check_journals(tree, manifest, text_of, loaded)
     problems += [p for key, p in unreached.items() if key not in manifest.reached]
     # A marker is judged by its text: where another line of the game says
     # the same text and links it, neither is dead. A line no modelled actor
@@ -1176,7 +1227,8 @@ def check_views(tree: Tree, manifest: Manifest,
 
 
 def check_journals(tree: Tree, manifest: Manifest,
-                   text_of: Mapping[str, str] | None = None) -> list[Problem]:
+                   text_of: Mapping[str, str] | None = None,
+                   loaded: Iterable[str] = ()) -> list[Problem]:
     """Rule J: each journal entry marks what its English entry links (plan
     D6), judged by count on the entry alone. The journal links any topic
     the player knows (apps/openmw/mwgui/journalviewmodel.cpp), so no
@@ -1193,13 +1245,14 @@ def check_journals(tree: Tree, manifest: Manifest,
     with a note, excuses it. `*` rows never apply: each journal exception
     is the entry's own. A row the entry does not need is stale. `text_of`
     names the layer whose copy of an entry (INFO id, engine_fold) the game
-    shows, for `Manifest.for_line`."""
+    shows, and `loaded` the layers it loads outside the rows' chain, for
+    `Manifest.for_line`."""
     problems: list[Problem] = []
     english, names_es, names_en = tree.english, tree.spanish.names, tree.english.names
     for view in tree.journals:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, text_of=(text_of or {}).get(
-            engine_fold(line.id), ""))
+            engine_fold(line.id), ""), loaded=loaded)
         for row in rows:
             manifest.seen.add(id(row))
             manifest.spoken.add(id(row))
@@ -1259,6 +1312,32 @@ def check_journals(tree: Tree, manifest: Manifest,
     return problems
 
 
+def declared_elsewhere(layer: str | None) -> set[tuple[str, str]]:
+    """(INFO id, Spanish topic), both engine_fold, of each `link` row that
+    the layer's game reads but does not apply, or never reads: every row of
+    a layer outside its ancestry, and the ancestry's rows of a copy
+    (`copy_id`) or of a game with a layer (`with_id`). Such a row's own
+    game judges the marker it declares, which may show plain here
+    (`marker_verdicts`, TOOL-0885). Read raw, since only these columns
+    count."""
+    layout = layout_tree()
+    game = {item.id for item in layout.ancestry(layer)}
+    out: set[tuple[str, str]] = set()
+    for item in layout.ordered():
+        if not layout.has(item.id, "links"):
+            continue
+        mine = item.id in game
+        with open(layout.place(item.id, "links"), encoding="utf-8") as stream:
+            for line in stream:
+                if not line.startswith(LINK + "\t"):
+                    continue
+                _kind, rid, _dialogue, topic, *_rest = line.split("\t")
+                if mine and COPY not in rid:
+                    continue
+                out.add((engine_fold(scoped_line(rid.strip())), engine_fold(topic.strip())))
+    return out
+
+
 def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
               map_path: str, out: str, registry: "Registry | None",
               layer: str | None = None) -> tuple[list[Problem], Tree, Manifest]:
@@ -1266,6 +1345,8 @@ def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
     With `layer`, a row a game below the layer needs is no finding
     (`layer_findings`)."""
     manifest = Manifest(read_map(map_path))
+    if layer is not None:
+        manifest.elsewhere = declared_elsewhere(layer)
     tree = load_tree(aligned, src_dirs, en_paths, registry)
     found = check_views(tree, manifest)
     if layer is not None:
@@ -2523,12 +2604,14 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                              placements(world_files(layer, layout.ancestry(maps.translation)
                                                     + chain, held)),
                              texts_of(states[-1], files))
+    manifest = Manifest(rows.parent + rows.own)
+    manifest.elsewhere = declared_elsewhere(layer)
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
                    str(layout.aligned(maps.translation)),
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
-                   ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
+                   ancestry_registry(maps), manifest, rows.own,
                    links.twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
                    markup.keywords(layer, layout, mrk), phrase_forms.forms(layer),
@@ -2830,7 +2913,7 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
     where = f"in the game with {', '.join(other.others)}: "
     # As in the chain's own game (`mod_problems`), an unreachable row of
     # another layer is that layer's to judge, unless the line's text lost it.
-    problems = check_views(tree, other.manifest, other.text_of)
+    problems = check_views(tree, other.manifest, other.text_of, other.others)
     extra = [Problem(p.problem, p.view, p.topic, p.word, where + p.detail, p.row, p.marker,
                      p.found, p.view is not None and p.view.line.dialogue_type != "Journal")
              for p in ([] if below_only else problems)

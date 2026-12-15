@@ -309,6 +309,24 @@ class ConditionalTest(unittest.TestCase):
         # A caller that does not know the dialogue gets every row of the id.
         self.assertEqual(declared.topics("70", None), {"guar de carga"})
 
+    def test_a_row_of_the_game_with_a_layer_declares_its_line(self) -> None:
+        """TOOL-0885: PfP's line 40 marks TR's "bebida", which links only
+        with TR loaded (owner, 2026-12-15). TR's `+pfp:40` row declares it
+        for the gate, which judges every supported order; and linkmap's own
+        games hand the marker to the game that applies the row
+        (`linkmap.declared_elsewhere`)."""
+        self.links("tr", "link\t+pfp:40\t\tbebida", "link\t41\t\tbebida")
+        self.topics["tr"] = {"bebida"}
+        declared = pf.Declared(pf.conditional_targets("pfp", set()), {})
+        found, _stale = pf.check([], [{"type": "Dialogue", "id": "t"},
+                                      line("40", "Un @bebida#.", "Topic")], set(), declared)
+        self.assertEqual(found, [])
+        self.assertEqual(declared.topics("40", "t"), {"bebida"})
+        self.assertEqual(linkmap.declared_elsewhere("pfp"), {("40", "bebida"), ("41", "bebida")})
+        # TR's own game reads its plain row, so only the scoped one is
+        # another game's there.
+        self.assertEqual(linkmap.declared_elsewhere("tr"), {("40", "bebida")})
+
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
         declared = pf.Declared([linkmap.Row("link", "10", "", "Bal Ur", "", "")], {})
         live = {"bebida"}

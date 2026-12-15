@@ -1963,6 +1963,24 @@ class LinkCheckTests(Fixture):
             "phrase-forms.tsv maps to it"])
         self.assertEqual(self.journal_with('¡Se fue el @maldito#!', journal=False), [])
 
+    def test_a_row_of_the_game_with_a_layer_holds_there_alone(self) -> None:
+        """TOOL-0885: core's k1 marks "maldito" once and pp's copy twice. A
+        `+pp:k1` row in the mod's file counts it in the game with pp alone,
+        where it replaces the plain row (owner, 2026-12-15), and is stale
+        when that game does not use it."""
+        core = 'link\tk1\t\tmaldito\t\tcore marks it (DEC-0814)\n'
+        twice = '¡El @maldito#, el @maldito#!'
+        self.assertEqual(self.journal_with(twice, rows=core, journal=False), [
+            'linkmap: miscounted k1 maldito -- in the game with pp: 2 markers of it; the row '
+            'link k1 maldito declares 1: mark it that often, or give the row the line\'s count'])
+        with_pp = 'link\t+pp:k1\t\tmaldito\t2\tpp\'s copy marks it twice\n'
+        self.assertEqual(self.journal_with(twice, rows=core + with_pp, journal=False), [])
+        # A journal entry reads such rows too.
+        self.assertEqual(self.journal_with(
+            '¡Se fue el @maldito#!',
+            rows='link\tj1\t\tmaldito\t\tcore marks it\nen-drop\t+pp:j1\t\tcursed\t\tnot needed\n'),
+            ['linkmap: stale links.tsv:3 en-drop +pp:j1 cursed -- not needed'])
+
     def test_a_game_below_marks_the_rows_the_full_check_marks(self) -> None:
         """With `below_only` (a parent's check reading this game), the walk
         with pp marks the rows the full check marks and adds no finding

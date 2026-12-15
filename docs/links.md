@@ -137,6 +137,17 @@ dialogue and topic there (#Manifest.for_line), and no other game reads it.
 It sits in the file of the layer whose topic it names, as DEC-0814 puts a
 child's rows, and is stale when that game does not use it (TOOL-0881).
 
+A row whose id reads `+<layer>:<id>` (`+pfp:7419199061459523762`) holds
+for that line, spoken or journal, only in a game that loads `<layer>`
+with the row's chain, whichever copy the game shows: there it replaces
+the plain row of its side, dialogue and topic, and a copy row replaces
+both. It holds what only that game needs, such as a link PfP's speakers
+or text make live only with Tamriel Rebuilt loaded (owner, 2026-12-15),
+in the file of the layer whose check walks that game, and is stale when
+that game does not use it (TOOL-0885). A marker such a row declares
+shows plain in the other games; none of them calls it dead
+(#declared_elsewhere), and the `phrase-forms` gate takes the row.
+
 `check --layer <mod layer>` (TOOL-0652, tools/links/linkmap.py#mod_check)
 walks every spoken line of the game with the plugin, the parent's lines
 included, each with the English the English game with the mod gives its

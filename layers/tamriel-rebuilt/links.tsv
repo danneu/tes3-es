@@ -18,6 +18,9 @@
 # An id written `<layer>:<id>` names that layer's copy of the journal entry, in
 # a game that loads it with this one (Manifest.for_line): the row replaces the
 # plain row of its side (link or en-*) and topic for that copy alone.
+# An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
+# with this one alone, whichever copy it shows: the row replaces the plain row
+# of its side and topic there, and no other game reads it.
 # kind	id	dialogue	topic	count	note
 link	10599123512104830026		a escondidas		
 link	19875122082416232684		a escondidas		

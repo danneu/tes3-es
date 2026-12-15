@@ -487,8 +487,9 @@ class Declared:
     """The topics `conditional_targets`' rows declare each line of a game
     links, the rows looked up as `linkmap check` looks up a line's
     (`linkmap.Manifest.for_line`): its own, those of the line a sex copy
-    copies by the game's `owners` (`linkmap.line_owners`), and a row naming
-    a dialogue only on that dialogue's line. `owners` may be a function
+    copies by the game's `owners` (`linkmap.line_owners`), a row of a game
+    with a layer (`linkmap.with_id`, TOOL-0885), and a row naming a
+    dialogue only on that dialogue's line. `owners` may be a function
     that reads them, called on the first lookup, since a mod layer's must
     load its whole game."""
 
@@ -505,7 +506,10 @@ class Declared:
         """The rows of the line `iid` of `topic`; a topic of None, a caller
         that does not know it, takes every row of the id."""
         from tools.links import linkmap  # linkmap reads this module's table
-        return self.manifest.for_line(iid, topic, linkmap.owner_of(self.owners(), iid, topic))
+        # A row of a game with a layer (`linkmap.with_id`) declares the
+        # line in some supported order: the one that loads that layer.
+        return self.manifest.for_line(iid, topic, linkmap.owner_of(self.owners(), iid, topic),
+                                      loaded=None)
 
     def owners(self) -> linkmap.Owners:
         if callable(self._owners):
