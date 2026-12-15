@@ -3428,7 +3428,7 @@ Rejected: compiled code objects (their docstring and line layout vary by Python 
 
 ## TOOL-0884. `linkmap` walks spoken lines in a mod layer's game with what it loads after (2026-12-14, extends TOOL-0869)
 
-Rule: `tools/links/linkmap.py#with_findings` runs the full check over that game, spoken lines included, with its speakers, twins and placements. An unreachable row of another layer stays that layer's, as in the own game. A spoken finding only that game has answers to the layer's `keep/links-baseline.tsv` as kind `with-spoken` (`#with_identity`); journal findings stay gated. A parent's check that computes this game marks only the rows it uses there (`below_only`).
+Rule: `tools/links/linkmap.py#with_findings` runs the full check over that game, spoken lines included, with its speakers, twins and placements. An unreachable row of another layer stays that layer's, as in the own game. That game using a row excuses no text fault of the layer's own game (`#text_fault`), whose players lack the other layers. A spoken finding only that game has answers to the layer's `keep/links-baseline.tsv` as kind `with-spoken` (`#with_identity`); journal findings stay gated. A parent's check that computes this game marks only the rows it uses there (`below_only`).
 
 Why: PfP lines heard with TR loaded were never checked. The walk found 59 findings on TR (Factions repeats 43), all real: PfP's speaker changes kill TR markers or revive core's, and PfP's rewritten lines owe TR topics. Fixes need PfP texts and rows a TR file cannot hold yet, so the baseline holds them.
 

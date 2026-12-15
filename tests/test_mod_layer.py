@@ -1917,8 +1917,8 @@ class LinkCheckTests(Fixture):
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
         # A spoken line's finding there answers to the baseline, a journal
         # entry's to the gate (`Problem.spoken_with`).
-        self.assertEqual({p.spoken_with for p in problems}, set() if not problems
-                         else {not journal})
+        there = [p for p in problems if p.detail.startswith('in the game with')]
+        self.assertEqual({p.spoken_with for p in there}, set() if not there else {not journal})
         return [problem.message() for problem in problems]
 
     def test_a_journal_copy_of_a_layer_loaded_before_owes_the_mod_s_topic(self) -> None:
@@ -1999,6 +1999,16 @@ class LinkCheckTests(Fixture):
             '¡Se fue el @maldito#!', rows='link\tj1\t\tmaldito\t\tcore marks it\n'
             'drop\t+pp:j1\t\tcontrabando\t\thides nothing\n'),
             ["linkmap: stale links.tsv:3 drop +pp:j1 contrabando -- hides nothing"])
+
+    def test_a_standalone_text_fault_stands_though_the_game_with_pp_links(self) -> None:
+        """Codex's review of e8d47716: core's k1 lost the marker the mod's
+        row declares, and pp's copy keeps it. Players without pp still see
+        the broken line, so the game with pp linking the row does not
+        excuse it, as `layer_findings` keeps a text fault."""
+        self.assertEqual(self.journal_with('¡Se fue el @maldito#!', es_core='Se fue el maldito.',
+                                           journal=False), [
+            "linkmap: unreachable k1 maldito -- a topic its game's .mrk names links only by its "
+            "marker (DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it"])
 
     def test_a_row_of_one_spoken_copy_counts_that_copy_alone(self) -> None:
         """Codex's review of e8d47716: as for a journal entry (TOOL-0881), a

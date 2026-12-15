@@ -2953,8 +2953,11 @@ def with_findings(layer: str, game: ModGame, found: list[Problem], manifest: Man
             manifest.use(row)
             if row.kind == LINK:
                 manifest.reached.add(id(row))
+    # A line of the chain's own game whose text lost the row's link stays a
+    # finding: a player without the other layers sees it.
     return [p for p in found if not (p.problem in PRUNED and p.row is not None
-                                     and row_key(p.row) in used)] + extra
+                                     and row_key(p.row) in used)
+            or text_fault(p, manifest, Below())] + extra
 
 
 # Why a drop row naming no parent link row is stale (`mod_problems`).
