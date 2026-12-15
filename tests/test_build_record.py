@@ -5,6 +5,7 @@ rebuild (tools/voice/rebuild.py). plan/261105-0615/D1 to D5: its plugin
 file has a record of its own, and the records never wait for it."""
 from __future__ import annotations
 
+import ast
 import contextlib
 import io
 import json
@@ -972,7 +973,7 @@ class EntryTests(Chain):
                 (self.converter, 'the program tes3conv changed', True)):
             with self.subTest(path.name):
                 before = path.read_bytes()
-                path.write_bytes(before + b'\n# changed\n')
+                path.write_bytes(before + b'\n_CHANGED = 1\n')
                 self.assert_plugin_stale(f'is stale: {why}')
                 if records:
                     self.assert_stale(f'is stale: {why}')
@@ -981,6 +982,25 @@ class EntryTests(Chain):
                 path.write_bytes(before)
                 self.assert_current()
                 self.assert_plugin_current()
+        # TOOL-XXXX: a module the chain only imported is held by its code,
+        # so a comment or docstring edit leaves both products current, and
+        # a changed constant does not.
+        module = self.root / 'tools/checks/mod_source.py'
+        held = self.sealed()['files']['tools/checks/mod_source.py'][0]
+        self.assertTrue(held.startswith('code:'))
+        before = module.read_text()
+        tree = ast.parse(before)
+        doc = ast.get_docstring(tree, clean=False)
+        assert doc is not None
+        for edited in (before.replace(doc, doc + ' TOOL-0001 renumbered', 1),
+                       before + '\n# a comment\n\n'):
+            module.write_text(edited)
+            self.assert_current()
+            self.assert_plugin_current()
+        module.write_text(before + '\n_CHANGED = 1\n')
+        self.assert_stale('is stale: tools/checks/mod_source.py changed')
+        module.write_text(before)
+        self.assert_current()
         shown = 'tools/build/master_sizes.py'
         self.assertNotIn(shown, self.sealed()['files'])
         self.assertIn(shown, self.sealed(record.PLUGIN)['files'])

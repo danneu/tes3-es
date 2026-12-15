@@ -2360,6 +2360,12 @@ def cache_dir(layout: Tree, layer: str) -> Path:
     return layout.tmp(layer) / 'checks-cache'
 
 
+def code_digests(layout: Tree) -> Path:
+    """Where every layer's runs keep the code digests they took, by the
+    bytes they took them of (tools/checks/cache.py#Hashes.code)."""
+    return cache_dir(layout, layout.root_id) / 'code-digests.memo'
+
+
 def below_unsealed(layout: Tree, name: str, entry: JsonObject) -> str | None:
     """Why a saved result of a mod layer's check that wrote the layer's
     below record (tools/build/record.py#seal_check) must run again: the
@@ -2567,7 +2573,8 @@ def execute_held(layout: Tree, layer: str, out: Path,
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
         layer_store = cache_dir(layout, layer)
         unit_store = cache_dir(layout, layout.root_id)
-        hashes = cache.Hashes(root, start.digests, kinds=start.kinds())
+        hashes = cache.Hashes(root, start.digests, kinds=start.kinds(),
+                              codes=code_digests(layout))
         # Each looked-up job's (source receipt or None, why), written by the
         # worker threads and copied into its row by `done` in this thread.
         looked: dict[str, tuple[str | None, str]] = {}
@@ -2680,6 +2687,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
         finally:
             if forks is not None:
                 forks.loader.stop()
+            hashes.save_codes()
         # A check that raced another job fails, cached run or not: its
         # result hung on timing.
         for name, lines in races(layout, out, rows, pool, jobs, entries).items():
@@ -2732,7 +2740,8 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     job (`races`) has failed, so it saves none."""
     root = layout.root
     store = cache_dir(layout, layer)
-    hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
+    hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds(),
+                          codes=code_digests(layout))
     chained = {job.name for job in jobs if job.chain}
     for name, row in rows.items():
         if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
@@ -2761,6 +2770,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
         except (OSError, subprocess.CalledProcessError) as error:
             cache.drop(store, name)
             row['stored'] = f'not saved: {error}'
+    hashes.save_codes()
 
 
 # What `cache.Hashes.file` gives for an output that is no file now: gone,

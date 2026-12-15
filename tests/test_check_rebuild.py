@@ -109,9 +109,10 @@ class RecordedRebuildTests(Chain):
                 for layer in LAYERS}
 
     def edit_imported_module(self) -> None:
-        """An edit to a module the mod build imports and core's does not."""
+        """An edit to the code of a module the mod build imports and core's
+        does not (a comment would leave both current, TOOL-XXXX)."""
         path = self.root / 'tools/mods/renames.py'
-        path.write_text(path.read_text() + '\n# edited\n')
+        path.write_text(path.read_text() + '\n_EDITED = 1\n')
 
     def assert_passed(self, receipt: JsonObject) -> None:
         out = self.root / 'receipts' / f'run-{self.runs}'

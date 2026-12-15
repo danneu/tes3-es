@@ -3178,7 +3178,7 @@ Rejected: a hand list in `changed.py` with a test against PARTS (two lists for o
 
 ## TOOL-0859. Each cache's module tells the tracer which paths are its cache (2026-12-14, extends TOOL-0855)
 
-Rule: `tools/checks/trace.py#ignored` asks each cache's own module: `tools/tree/english.py#is_cache`, `tools/tree/align_cache.py#is_cache` and `tools/mods/source_cache.py#is_cache`. Each names its folder in this checkout's tmp (align's, in any tree's) and, in any tree's, the files only it writes there. Each imports only `tools.repo` of this repository, since the tracer imports it before its hook. The tracer still names byte code, `/dev` and the nix store, which no module here writes.
+Rule: `tools/checks/trace.py#ignored` asks each cache's own module: `tools/tree/english.py#is_cache`, `tools/tree/align_cache.py#is_cache` and `tools/mods/source_cache.py#is_cache`. Each names its folder in this checkout's tmp (align's, in any tree's) and, in any tree's, the files only it writes there. Each imports only `tools.repo` and `tools.build.inputs` (no shutil) of this repository, since the tracer imports it before its hook. The tracer still names byte code, `/dev` and the nix store, which no module here writes.
 
 Why: the tracer hard-coded two folders, apart from their writers. A test's tree fills its caches too, trying an entry and then writing it. No entry adds an input: it is named by the sha256 of its key, the process reads and records every input of that key, and it is written whole by rename.
 
@@ -3411,3 +3411,11 @@ Rule: in the game with what a mod layer loads after, a journal entry shows the c
 Why: one row counted every copy of an id. Core's IC17_Witch entries mark "mina" twice and PfP's once, so TR en-dropped "mine" for PfP's copy.
 
 Rejected: a new column (a format change for every file); allowing several counts on one row, which would pass a copy that lost a marker.
+
+## TOOL-XXXX. A module only imported is keyed by its code (2026-12-15, extends TOOL-0873)
+
+Rule: a build record and a check key hold a Python module that their processes only imported by `tools/build/inputs.py#code_digest`: the sha256 of its syntax tree with docstrings, comments and positions dropped, marked `code:`. The trace tells an import read, or align's key read through `inputs.read_source`, from any other (`tools/checks/trace.py#import_read`); a module also read as text, a source that does not parse, and every other file keep their bytes' sha256. The check runner keeps code digests by bytes across runs (`tools/checks/cache.py#Hashes.code`).
+
+Why: renumbering a TOOL placeholder in `tools/checks/mod_source.py` staled every mod build; core's linkmap then waited on three long rebuilds.
+
+Rejected: compiled code objects (their docstring and line layout vary by Python version); keying the unit suite or the align cache by code (tests read sources as text; align would parse its modules every run).

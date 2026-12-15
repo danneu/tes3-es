@@ -7,7 +7,8 @@ path it probed, the status of every regular file it stat'ed for more
 than its kind (trace.py#fields), every environment variable it or the
 runner names, the inputs declared below for the programs a trace cannot see (sampled while
 the check ran), the programs its commands may start (`programs`), and the
-runner's outside fingerprint are byte-identical to an earlier run in which
+runner's outside fingerprint are byte-identical (a module the check only
+imported, code-identical: tools/build/inputs.py#code_digest) to an earlier run in which
 the check executed and passed, or ended as a draft layer's check whose
 summary parsed (tools/checks/runner.py#is_draft): a draft's findings make
 it exit non-zero and gate nothing. A listing or probe tells a symbolic link
@@ -81,6 +82,7 @@ import time
 from typing import Any, Callable, Iterator, TypeAlias
 
 from tools.build.in_place import RACY_NS
+from tools.build import inputs as build_inputs
 from tools.build.inputs import CHAIN_PROGRAMS, PACKED, program, programs, relative
 from tools.checks import trace
 
@@ -225,8 +227,14 @@ class Hashes:
     only by its directory's stat."""
 
     def __init__(self, root: Path, seed: dict[str, str] | None = None,
-                 still: bool = False, kinds: dict[str, str] | None = None) -> None:
+                 still: bool = False, kinds: dict[str, str] | None = None,
+                 codes: Path | None = None) -> None:
         self.root = root
+        # Each code digest by the sha256 of the bytes it was taken of,
+        # kept in `codes` across runs: by content, so never stale.
+        self.codes_path = codes
+        self.codes: dict[str, str] | None = None
+        self.new_codes = False
         self.base = str(root)
         self.seed = dict(seed or {})
         self.kinds = dict(kinds or {})
@@ -261,6 +269,52 @@ class Hashes:
             with self.lock:
                 self.memo[key] = found
         return found
+
+    def code(self, path: str) -> str | None:
+        """A module's code digest (tools/build/inputs.py#code_digest), found
+        by the digest of its bytes (`file`); None when it is not a readable
+        file or changed since `file` hashed it."""
+        sha = self.file(path)
+        if sha is None or sha == 'dir':
+            return None
+        with self.lock:
+            if self.codes is None:
+                self.codes = load_codes(self.codes_path)
+            codes = self.codes
+            found = codes.get(sha)
+        if found is not None:
+            return found
+        try:
+            with open(self.full(path), 'rb') as handle:
+                data = handle.read()
+        except OSError:
+            return None
+        if hashlib.sha256(data).hexdigest() != sha:
+            return None
+        found = build_inputs.code_text_digest(data)
+        with self.lock:
+            codes[sha] = found
+            self.new_codes = True
+        return found
+
+    def measure(self, path: str, held: object) -> str | None:
+        """A file's digest measured as `held` was: its code, or its bytes."""
+        return self.code(path) if build_inputs.is_code(held) else self.file(path)
+
+    def save_codes(self) -> None:
+        """Merge the code digests this run took into `codes_path`."""
+        with self.lock:
+            if self.codes_path is None or not self.new_codes or self.codes is None:
+                return
+            merged = {**load_codes(self.codes_path), **self.codes}
+            self.new_codes = False
+        temporary = self.codes_path.with_name(f'.{self.codes_path.name}.{os.getpid()}.tmp')
+        try:
+            self.codes_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary.write_text(json.dumps(merged, sort_keys=True))
+            temporary.replace(self.codes_path)
+        except OSError:
+            temporary.unlink(missing_ok=True)
 
     def remembered(self, what: str, path: str, measure: Callable[[str], str | None]) -> str | None:
         if self.still is None:
@@ -588,6 +642,20 @@ def assets(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]
             'assets': {n: hashes.file(str(folder / n)) for n in names}}
 
 
+def load_codes(path: Path | None) -> dict[str, str]:
+    """The code digests kept at `path` (`Hashes.code`); none for a missing
+    or damaged file, which costs only their recomputation."""
+    if path is None:
+        return {}
+    try:
+        found = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(found, dict):
+        return {}
+    return {k: v for k, v in found.items() if isinstance(k, str) and isinstance(v, str)}
+
+
 @dataclass
 class Manifest:
     """What one executed check job read and wrote, from its traces."""
@@ -599,6 +667,9 @@ class Manifest:
     stats: dict[str, str] = field(default_factory=dict)
     outputs: set[str] = field(default_factory=set)
     env: set[str] = field(default_factory=set)
+    # The files of `files` the job only imported, keyed by their code
+    # (tools/build/inputs.py#code_paths).
+    code: set[str] = field(default_factory=set)
 
 
 def digest(path: str) -> str | None:
@@ -769,6 +840,7 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
     for path, how in sorted(result.stats.items()):
         if trace.probe_now(path, how) != how:
             return f'{relative(root, path)} changed after the check read its status'
+    result.code = build_inputs.code_paths(records) & result.files
     return result
 
 
@@ -796,7 +868,8 @@ def store(cache: Path, name: str, command: list[str], found: Manifest, fingerpri
     entry = key_parts(name, command, fingerprint, env, found.env, inputs)
     entry['exit_code'] = exit_code
     rel = sorted({relative(root, p) for p in found.files} | set(untraced(name, command)))
-    entry['files'] = {p: hashes.file(p) for p in rel}
+    code = {relative(root, p) for p in found.code}
+    entry['files'] = {p: hashes.code(p) if p in code else hashes.file(p) for p in rel}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}
     entry['probes'] = {p: hashes.kind(p) for p in sorted(relative(root, d) for d in found.probes)}
     entry['stats'] = {relative(root, p): trace.probe_now(hashes.full(relative(root, p)), how)
@@ -847,9 +920,11 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
     names = {k for k in entry.get('env', {})}
     if entry.get('env') != environment(env, names):
         return None, 'environment changed'
+    for path, value in entry['files'].items():
+        if hashes.measure(path, value) != value:
+            return None, f'file changed: {path}'
     checks: list[tuple[str, Callable[[str], Any]]] = [
-        ('files', hashes.file), ('outputs', hashes.file), ('dirs', hashes.listing),
-        ('probes', hashes.kind)]
+        ('outputs', hashes.file), ('dirs', hashes.listing), ('probes', hashes.kind)]
     for part, measure in checks:
         for path, value in entry[part].items():
             if measure(path) != value:

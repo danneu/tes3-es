@@ -27,6 +27,9 @@ in its key even when it left `sys.modules` (as `runpy` restores
 `__main__`), and a new module or package that would shadow one changes a
 listing. A module loaded from its byte code is read as its source, and
 as the byte code too unless the run compiled it (`own_byte_code`). The modules in `sys.modules` at exit are recorded too.
+A file only the import system's loader read is also kept as 'code'
+(`import_read`): a key holds such a module by its code, not its bytes
+(tools/build/inputs.py#code_digest).
 The directories the import system searched before the hook went in, and
 the search paths it found missing, are taken from
 `sys.path_importer_cache` at exit (`Recorder.searched`).
@@ -57,6 +60,7 @@ chain against the chain's note of them raises `BOUND` with the path
 from __future__ import annotations
 
 import atexit
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -66,7 +70,7 @@ import sys
 import time
 from typing import Any
 
-from tools.build import in_place
+from tools.build import in_place, inputs
 from tools.mods import source_cache
 from tools.tree import align_cache, english
 
@@ -99,8 +103,11 @@ STORE_PART = '/nix/store/'
 # holds the files an open for reading found missing, each with when, as
 # 'probed' holds them with what they saw: a job that found no file and then
 # wrote it hung on whether it was there.
+# 'code' holds the files of 'reads' that only the import system read, a
+# module's source for its byte code included: each is held by its code
+# (tools/build/inputs.py#code_paths).
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
-                          'imported', 'scratch', 'stated', 'tried')
+                          'imported', 'scratch', 'stated', 'tried', 'code')
 # `os.stat` and `os.lstat` before any recorder wraps them: a stat no
 # record holds, for a memo that only checks whether its copy of a file is
 # current, and for the recorder's own checks.
@@ -128,6 +135,10 @@ BOUND_KIND = 'bound'
 # The import system's function that lists a folder to search it
 # (importlib's FileFinder).
 IMPORT_LISTER = '_fill_cache'
+# The functions that read a module's source or byte code for its code
+# alone: the import system's, and tools/build/inputs.py#read_source.
+CODE_READERS: frozenset[Any] = frozenset({
+    importlib.machinery.SourceFileLoader.get_data.__code__, inputs.read_source.__code__})
 # Open modes that only read, tested before the slower character scan.
 READ_MODES = frozenset({'r', 'rb', 'rt', 'br', 'tr'})
 # Events that stop a trace from vouching for a run.
@@ -229,6 +240,24 @@ def importing() -> bool:
     return False
 
 
+def import_read() -> bool:
+    """Whether the open being handled is the import system reading a
+    module's source or byte code: its caller, past the hook (and a test's
+    dispatcher), is one of `CODE_READERS`. An open with no Python
+    caller (the interpreter reading a script it runs) is none."""
+    try:
+        frame: Any = sys._getframe(2)
+    except ValueError:
+        return False
+    for _ in range(2):
+        if frame is None:
+            return False
+        if frame.f_code in CODE_READERS:
+            return True
+        frame = frame.f_back
+    return False
+
+
 def import_caches() -> dict[str, list[str]]:
     """The names each import search path held when the import system last
     listed it (a FileFinder's `_path_cache`), for the folders it listed
@@ -300,6 +329,9 @@ class Recorder:
         found: dict[str, dict[str, Any]] = {
             k: {} for k in KINDS + ((BOUND_KIND,) if self.snap else ())}
         cwd = self.cwd
+        # The files read other than by the import system, and those it read.
+        data: set[str] = set()
+        code: set[str] = set()
         for kind, path, stamp in self.events:
             try:
                 name = os.fsdecode(os.fspath(path))
@@ -307,6 +339,9 @@ class Recorder:
                 self.problems.append(f'unplaceable path {path!r}')
                 continue
             full = os.path.normpath(os.path.join(cwd, name))
+            imported = kind == 'code'
+            if imported:
+                kind = 'reads'
             if kind == 'cd':
                 cwd = full
             elif kind == 'reads' and full.endswith('.pyc') and STORE_PART not in full:
@@ -316,9 +351,14 @@ class Recorder:
                 if not own_byte_code(full):
                     found[kind].setdefault(full, stamp)
                 try:
-                    found[kind].setdefault(importlib.util.source_from_cache(full), stamp)
+                    source = importlib.util.source_from_cache(full)
                 except ValueError:
-                    pass
+                    continue
+                found[kind].setdefault(source, stamp)
+                (code if imported else data).add(source)
+            elif kind == 'reads' and not ignored(full):
+                found[kind].setdefault(full, stamp)
+                (code if imported else data).add(full)
             elif kind == 'probed' and own_byte_code(full):
                 pass
             elif kind == 'probed' and full.endswith('.pyc') and STORE_PART not in full:
@@ -328,6 +368,7 @@ class Recorder:
                 found[kind].setdefault(full, stamp)
             elif not ignored(full):
                 found[kind].setdefault(full, stamp)
+        found['code'] = {p: found['reads'][p] for p in sorted(code - data)}
         return found
 
     def hook(self, event: str, args: tuple[Any, ...]) -> None:
@@ -348,7 +389,8 @@ class Recorder:
                 self.events.append(('probed', path, seen(None, True)))
                 self.mark('tried', path)
                 return
-            self.events.append(('writes' if writing else 'reads', path, time.monotonic_ns()))
+            kind = 'writes' if writing else 'code' if import_read() else 'reads'
+            self.events.append((kind, path, time.monotonic_ns()))
         elif event in ('os.scandir', 'os.listdir'):
             path = args[0] if args else '.'
             if isinstance(path, int):
@@ -498,6 +540,7 @@ class Recorder:
         finally:
             self.busy = busy
         found['reads'] = {p: t for p, t in found['reads'].items() if p not in leave}
+        found['code'] = {p: t for p, t in found['code'].items() if p not in leave}
         found['writes'], found['removed'] = {}, {}
         return found
 

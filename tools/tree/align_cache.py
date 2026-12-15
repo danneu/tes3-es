@@ -40,7 +40,9 @@ is as good as an older one. An entry is written whole, by rename, and
 never changed; pruning keeps the newest `KEEP`. A missing, broken or
 foreign entry is a miss, and so is one that is not whole (`lookup`). The
 tracer imports this module before its hook goes in, so the module imports
-only the light `tools.repo` of this repository at its top.
+only the light `tools.repo` and `tools.build.inputs` of this repository at
+its top. It reads each module through `inputs.read_source`, so a build
+record still holds the module by its code (TOOL-XXXX).
 """
 from __future__ import annotations
 
@@ -56,6 +58,7 @@ import sys
 from typing import Any, NamedTuple
 
 import tools
+from tools.build import inputs
 from tools.repo import ROOT
 
 FOLDER = 'align-cache'
@@ -150,8 +153,7 @@ def module_digest(path: str) -> str:
         raise Off(f'{shown} was loaded twice, changed in between')
     try:
         before = tools._stat(path)
-        with open(path, 'rb') as handle:
-            data = handle.read()
+        data = inputs.read_source(path)
         after = tools._stat(path)
     except OSError as error:
         raise Off(f'{shown} cannot be read: {error}') from error

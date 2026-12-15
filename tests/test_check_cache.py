@@ -65,7 +65,7 @@ class CacheTests(CacheFixture):
         for path, text, reason in (
                 (plugin / 'dialogue.json', '[{}]', f'file changed: {plugin}/dialogue.json'),
                 (plugin / 'new.json', '[]', f'dir changed: {plugin}'),
-                ('fixturemod.py', 'COUNT = 0  # x\n', 'file changed: fixturemod.py'),
+                ('fixturemod.py', 'COUNT = 0\nMORE = 1\n', 'file changed: fixturemod.py'),
                 ('rules/check-keep.tsv', 'x\ty\n', 'file changed: rules/check-keep.tsv'),
                 ('rules/optional-keep.tsv', 'x\n', 'probe changed: rules/optional-keep.tsv')):
             with self.subTest(path=path):
@@ -76,6 +76,26 @@ class CacheTests(CacheFixture):
             with self.subTest(variable=name):
                 os.environ[name] = value
                 miss('environment changed')
+
+    def test_a_module_only_imported_is_keyed_by_its_code(self) -> None:
+        # TOOL-XXXX: a comment or docstring edit to a module the check only
+        # imported hits; the same edit to a module it also read as text
+        # misses, and so does any change to its code.
+        script = CHECK + 'pathlib.Path("readmod.py").read_text()\nimport readmod\n'
+        write(self.root / 'readmod.py', 'X = 1\n')
+        self.assertIs(self.row(self.run_checks(script=script))['stored'], True)
+        entry = json.loads(cache.entry_path(runner.cache_dir(self.tree, 'core'),
+                                            'typecheck').read_text())
+        self.assertTrue(entry['files']['fixturemod.py'].startswith('code:'))
+        self.assertFalse(entry['files']['readmod.py'].startswith('code:'))
+        write(self.root / 'fixturemod.py', "'''The count.'''\n# a note\nCOUNT = 0\n")
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        write(self.root / 'readmod.py', 'X = 1  # a note\n')
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'],
+                         'file changed: readmod.py')
+        write(self.root / 'fixturemod.py', "'''The count.'''\nCOUNT = 0\nMORE = 1\n")
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'],
+                         'file changed: fixturemod.py')
 
     def test_a_file_the_check_only_stated_misses_when_its_size_changes(self) -> None:
         # The sizes check read STATUS.md's size by stat alone and was

@@ -37,6 +37,8 @@ resolves to; and the justfile. A check resolves the masters and programs
 again from its own environment. A folder only the import system listed
 is held to the entries that could import as a module name the chain
 looked up (tools/checks/trace.py#importable), not to its whole listing.
+A module the chain only imported is held by its code, not its bytes
+(tools/build/inputs.py#code_digest): a comment or docstring is no input.
 
 The chain's own work is no input. A file the chain wrote and then read is
 its product. Where its writer noted the bytes it wrote, a reading step
@@ -339,6 +341,8 @@ class Traces:
             while parent not in self.touched and parent != os.path.dirname(parent):
                 self.touched.add(parent)
                 parent = os.path.dirname(parent)
+        # The modules the chain only imported, held by their code.
+        self.code = inputs.code_paths(self.records)
 
 
 def born(path: str, started: int) -> bool:
@@ -408,9 +412,10 @@ class Sealer:
         if self.problem is None:
             self.problem = why
 
-    def file(self, path: str) -> tuple[str | None, list[int] | None]:
-        """A source file's digest and trusted stat, failing when it changed
-        during the chain (the module doc's rule)."""
+    def file(self, path: str, code: bool = False) -> tuple[str | None, list[int] | None]:
+        """A source file's digest (its code's for a module only imported,
+        tools/build/inputs.py#code_digest) and trusted stat, failing when it
+        changed during the chain (the module doc's rule)."""
         try:
             st = os.stat(path)
         except OSError:
@@ -425,11 +430,23 @@ class Sealer:
             self.fail(f'{self.shown(path)} changed during the chain')
         sig = steady(st, self.now)
         key = self.shown(path)
+        verified: str | None = None
         if (held is None and sig is not None and key in self.known
-                and self.known[key][1] == sig):
+                and self.known[key][1] == sig and inputs.is_code(self.known[key][0]) == code):
             found = self.known[key][0]
         else:
-            found = digest(path)
+            if held is not None:
+                # One read gives both the bytes `held` names and the code.
+                try:
+                    with open(path, 'rb') as handle:
+                        data = handle.read()
+                except OSError:
+                    data = None
+                verified = None if data is None else hashlib.sha256(data).hexdigest()
+                found = (inputs.code_text_digest(data) if code and data is not None
+                         else verified)
+            else:
+                found = inputs.code_digest(path) if code else digest(path)
             # The bytes hashed must be the bytes the stat describes.
             try:
                 after = os.stat(path)
@@ -439,7 +456,7 @@ class Sealer:
                 self.fail(f'{self.shown(path)} changed during the chain')
         # A same-tick edit can keep the whole stat: the bytes must be the
         # ones that compiled to the code that ran (TOOL-0799).
-        if held is not None and found != held[1]:
+        if held is not None and verified != held[1]:
             self.fail(f'{self.shown(path)} changed during the chain')
         return found, sig
 
@@ -489,7 +506,8 @@ class Sealer:
             from tools.mods import generate
             sources.discard(str(product(self.layout, self.layer, RECORDS)))
             sources.discard(os.path.abspath(generate.shipped_json(self.layout, self.layer)))
-        return {self.shown(p): list(self.file(p)) for p in sorted(sources)}
+        code = traces.code
+        return {self.shown(p): list(self.file(p, p in code)) for p in sorted(sources)}
 
     def no_plugin_read(self) -> None:
         """Fail if the records' chain read, listed or probed anything in a
@@ -950,6 +968,8 @@ def file_differs(full: str, sealed: list[Any]) -> bool:
         return True
     if sig is not None and signature(st) == sig:
         return False
+    if inputs.is_code(found):
+        return inputs.code_digest(full) != found
     return digest(full) != found
 
 

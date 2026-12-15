@@ -188,7 +188,7 @@ class ReviewFindingTests(CacheFixture):
             'import fixturemod\ncount = fixturemod.COUNT\ndel sys.modules["fixturemod"]\n')
         self.run_checks(script=script)
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        write(self.root / 'fixturemod.py', 'COUNT = 0  # changed\n')
+        write(self.root / 'fixturemod.py', 'COUNT = 0\nMORE = 1\n')
         self.assertIn('fixturemod.py', self.row(self.run_checks(script=script))['cache'])
 
     def test_a_directory_symlink_swapped_for_a_real_directory_misses(self) -> None:
@@ -323,7 +323,7 @@ class SecondReviewTests(CacheFixture):
             'import fixturemod\ncount = fixturemod.COUNT\ndel sys.modules["fixturemod"]\n')
         self.run_checks(script=script)
         self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
-        write(source, 'COUNT = 0  # changed\n')
+        write(source, 'COUNT = 0\nMORE = 1\n')
         self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
 
     def test_a_missing_search_directory_that_appears_misses(self) -> None:
