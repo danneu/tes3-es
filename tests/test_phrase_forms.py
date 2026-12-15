@@ -322,10 +322,14 @@ class ConditionalTest(unittest.TestCase):
                                       line("40", "Un @bebida#.", "Topic")], set(), declared)
         self.assertEqual(found, [])
         self.assertEqual(declared.topics("40", "t"), {"bebida"})
-        self.assertEqual(linkmap.declared_elsewhere("pfp"), {("40", "bebida"), ("41", "bebida")})
+        self.assertEqual(linkmap.declared_elsewhere("pfp"),
+                         {("40", "", "bebida"), ("41", "", "bebida")})
         # TR's own game reads its plain row, so only the scoped one is
         # another game's there.
-        self.assertEqual(linkmap.declared_elsewhere("tr"), {("40", "bebida")})
+        self.assertEqual(linkmap.declared_elsewhere("tr"), {("40", "", "bebida")})
+        # A row's dialogue goes with it (Codex's review of 8ff83249).
+        self.links("tr", "link\t+pfp:40\tUnirte\tbebida")
+        self.assertEqual(linkmap.declared_elsewhere("tr"), {("40", "unirte", "bebida")})
         # TR's own line 50 marks PfP's "Bal Ur" under TR's own `+pfp:` row.
         self.links("tr", "link\t+pfp:50\t\tBal Ur", "link\t51\t\tBal Ur")
         self.assertEqual({(r.id, r.topic) for r in pf.conditional_targets("tr", set())},

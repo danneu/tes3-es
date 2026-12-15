@@ -293,10 +293,11 @@ class Manifest:
         # a game above keeps them, since its line's text may be the one
         # shown here (`marker_verdicts`).
         self.unjudged_markers: set[str] = set()
-        # (INFO id, Spanish topic), both engine_fold, of each marker a row
-        # this game does not apply declares (`declared_elsewhere`): the game
-        # that applies the row judges the marker (`marker_verdicts`).
-        self.elsewhere: set[tuple[str, str]] = set()
+        # (INFO id, dialogue, Spanish topic), each engine_fold, of each
+        # marker a row this game does not apply declares
+        # (`declared_elsewhere`): the game that applies the row judges the
+        # marker (`marker_verdicts`).
+        self.elsewhere: set[tuple[str, str, str]] = set()
         # INFO id (engine_fold) -> its rows of a game with a layer (`with_id`).
         self.scoped: dict[str, list[Row]] = {}
         for row in rows:
@@ -1047,7 +1048,8 @@ def marker_key(text: str, beg: int) -> str:
 
 
 def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: bool,
-                    elsewhere: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset()
+                    elsewhere: set[tuple[str, str, str]] | frozenset[tuple[str, str, str]]
+                    = frozenset()
                     ) -> Iterator[tuple[int, str, str | None, bool]]:
     """Each marker of the view's line: (start, form, the topic it names,
     whether it is live). A marker is live when some speaker of the line may
@@ -1060,14 +1062,17 @@ def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: b
       rule 2 reports in every game;
     - when a `link` row declares it: rule 1 judges that row;
     - when a row this game does not apply declares it for the line
-      (`elsewhere`, `declared_elsewhere`): the game that applies the row
-      judges it (TOOL-0885);
+      (`elsewhere`, `declared_elsewhere`), naming the line's dialogue or
+      none, as `Manifest.for_line` scopes it: the game that applies the
+      row judges it (TOOL-0885);
     - when the line is not `judged`: no modelled actor says it (DEC-0743)."""
     own = engine_fold(view.line.topic) if view.line.dialogue_type == "Topic" else None
     lines = {engine_fold(view.line.id), engine_fold(view.sibling)}
+    dialogues = ("", engine_fold(view.line.topic))
     for beg, _end, form, phrase in tree.spanish.marker_topics(view.line.text):
         live = (not judged or phrase is None or phrase == own or phrase in intent
-                or any((line, phrase) in elsewhere for line in lines)
+                or any((line, dialogue, phrase) in elsewhere
+                       for line in lines for dialogue in dialogues)
                 or tree.links(view, phrase, free=False))
         yield beg, form, phrase, live
 
@@ -1332,8 +1337,8 @@ def check_journals(tree: Tree, manifest: Manifest,
     return problems
 
 
-def declared_elsewhere(layer: str | None) -> set[tuple[str, str]]:
-    """(INFO id, Spanish topic), both engine_fold, of each `link` row that
+def declared_elsewhere(layer: str | None) -> set[tuple[str, str, str]]:
+    """(INFO id, dialogue, Spanish topic), each engine_fold, of each `link` row that
     the layer's game reads but does not apply, or never reads: every row of
     a layer outside its ancestry, and the ancestry's rows of a copy
     (`copy_id`) or of a game with a layer (`with_id`). Such a row's own
@@ -1342,7 +1347,7 @@ def declared_elsewhere(layer: str | None) -> set[tuple[str, str]]:
     count."""
     layout = layout_tree()
     game = {item.id for item in layout.ancestry(layer)}
-    out: set[tuple[str, str]] = set()
+    out: set[tuple[str, str, str]] = set()
     for item in layout.ordered():
         if not layout.has(item.id, "links"):
             continue
@@ -1351,10 +1356,11 @@ def declared_elsewhere(layer: str | None) -> set[tuple[str, str]]:
             for line in stream:
                 if not line.startswith(LINK + "\t"):
                     continue
-                _kind, rid, _dialogue, topic, *_rest = line.split("\t")
+                _kind, rid, dialogue, topic, *_rest = line.split("\t")
                 if mine and COPY not in rid:
                     continue
-                out.add((engine_fold(scoped_line(rid.strip())), engine_fold(topic.strip())))
+                out.add((engine_fold(scoped_line(rid.strip())), engine_fold(dialogue.strip()),
+                         engine_fold(topic.strip())))
     return out
 
 

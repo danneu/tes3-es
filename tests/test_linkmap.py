@@ -1665,12 +1665,16 @@ class DeadMarkerTest(Fixture):
         self.dead_tree()
         self.write_tree()
         tree = L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
-        manifest = L.Manifest(L.read_map(self.map))
-        manifest.elsewhere = {("g1", "vas")}
-        self.assertEqual([p.problem for p in L.check_views(tree, manifest)], [])
-        manifest = L.Manifest(L.read_map(self.map))
-        manifest.elsewhere = {("g2", "vas")}
-        self.assertEqual([p.problem for p in L.check_views(tree, manifest)], [L.DEAD])
+        # A row's dialogue scopes it, as `Manifest.for_line` scopes it
+        # (Codex's review of 8ff83249): an empty one holds on every line.
+        for elsewhere, found in (({("g1", "", "vas")}, []),
+                                 ({("g1", "greeting 1", "vas")}, []),
+                                 ({("g1", "otro", "vas")}, [L.DEAD]),
+                                 ({("g2", "", "vas")}, [L.DEAD])):
+            with self.subTest(elsewhere=elsewhere):
+                manifest = L.Manifest(L.read_map(self.map))
+                manifest.elsewhere = elsewhere
+                self.assertEqual([p.problem for p in L.check_views(tree, manifest)], found)
 
     def test_a_game_records_its_live_markers_for_the_game_above(self) -> None:
         self.greeting("g1", "Go there.", "Ve a @Vas#.")
