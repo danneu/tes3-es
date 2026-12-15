@@ -13,7 +13,10 @@ import ast
 import hashlib
 import os
 from pathlib import Path
+import time
 from typing import Any
+
+from tools.build.in_place import RACY_NS
 
 STORE = '/nix/store/'
 # What begins a `code_digest` that hashes code, not bytes.
@@ -79,7 +82,8 @@ def code_stat(path: str) -> os.stat_result:
 
 def code_digest(path: str) -> str | None:
     """`code_text_digest` of a file, kept per stat in this process; None
-    when it cannot be read."""
+    when it cannot be read. A stat within `RACY_NS` of now is not kept: an
+    edit in the same clock tick may leave it whole (record.py#steady)."""
     try:
         st = code_stat(path)
         key = (path, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
@@ -91,7 +95,8 @@ def code_digest(path: str) -> str | None:
     except OSError:
         return None
     found = code_text_digest(data)
-    if (after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) == key[1:]:
+    if ((after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) == key[1:]
+            and max(after.st_mtime_ns, after.st_ctime_ns) < time.time_ns() - RACY_NS):
         _CODE_MEMO[key] = found
     return found
 

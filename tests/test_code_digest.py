@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from record_fixture import recording
 from tools.build import inputs
@@ -71,6 +72,19 @@ class CodeDigestTests(unittest.TestCase):
             Path(path).write_bytes(BASE + b'Y = 2\n')
             self.assertNotEqual(inputs.code_digest(path), first)
             self.assertIsNone(inputs.code_digest(os.path.join(folder, 'missing.py')))
+
+    def test_a_recent_stat_is_not_trusted(self) -> None:
+        """An edit within the clock's tick may keep the whole stat, so a
+        file changed within `RACY_NS` is read again (record.py#steady)."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'mod.py')
+            Path(path).write_bytes(BASE)
+            same = os.stat(path)
+            with mock.patch.object(inputs, 'code_stat', return_value=same):
+                first = inputs.code_digest(path)
+                edited = BASE.replace(b'return 1', b'return 3')
+                Path(path).write_bytes(edited)
+                self.assertNotEqual(inputs.code_digest(path), first)
 
 
 class ImportReadTests(unittest.TestCase):
