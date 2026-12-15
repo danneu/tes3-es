@@ -3376,7 +3376,7 @@ Why: a rename kept the renamed topic where its old id sorted, and a links commit
 
 Rejected: keeping a rename's file order (ec09f61b), right only while some stores were not canonical; failing the read, which would stop every tool on a hand edit.
 
-## TOOL-XXXX. `topics` checks the held topic ids (2026-12-14, extends TOOL-0874)
+## TOOL-0880. `topics` checks the held topic ids (2026-12-14, extends TOOL-0874)
 
 Rule: a shipped topic id kept while its lines show a new word has a `held-topic-ids.tsv` row (shipped, wanted, release, note). `topics` fails it (`tools/links/topics.py#held_problems`) unless the shipped id is a Topic id of the registry and of the registry at that release, the wanted id is none, and every phrase-forms row whose phrase folds to the wanted id opens the shipped id. With no such row, no marker may write the wanted word; a mod layer, whose lines `topics` does not read, needs the row.
 

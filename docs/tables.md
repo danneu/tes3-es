@@ -38,7 +38,7 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   `layers/<layer>/keep/unseen-keep.tsv` (TOOL-0663).
 - `held-topic-ids.tsv` -- topic ids a release shipped that stay while their
   lines show a new word: shipped id, wanted id, release, note; read by
-  `just topics` (`tools/links/topics.py#held_problems`, TOOL-XXXX).
+  `just topics` (`tools/links/topics.py#held_problems`, TOOL-0880).
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

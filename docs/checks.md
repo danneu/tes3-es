@@ -503,7 +503,7 @@ and **Rule** (the log entry that holds the why).
   the id of the row citing the same DEV id (`fold-target` fails none or
   two). A shipped id may go by a `shipped-topics-keep.tsv` row (topic,
   note); a row that allows nothing is `stale-keep`.
-- Rule: TOOL-0488, DEC-0176, TOOL-0730, TOOL-0874, TOOL-XXXX.
+- Rule: TOOL-0488, DEC-0176, TOOL-0730, TOOL-0874, TOOL-0880.
 
 ### `coverage`
 
