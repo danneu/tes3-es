@@ -3274,7 +3274,12 @@ Rejected: a hard-coded PfP + TR game (the `after` lists already declare each ove
 
 Rule: `tools/checks/runner.py#check_environment` gives checks and tests
 the same locale and terminal across sessions. It keeps the search order
-of distinct tool directories and drops Codex helper directories. Keep
+of distinct tool directories and drops Codex helper directories.
+Cache lookups share program identities by search path within a run.
+Resolving the same tools for every job repeated the same filesystem
+search. Before accepting hits, `tools/checks/cache.py#Hashes.changed_programs`
+checks those paths again so replacing a tool after its last lookup
+invalidates the run. Each executed job still samples its own tools. Keep
 shared settings and every recipe the build calls in `justfile`. Only
 add independent recipes in `tools/commands.just`.
 

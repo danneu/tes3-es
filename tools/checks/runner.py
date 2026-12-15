@@ -2712,6 +2712,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
             print(problem, flush=True)
         after = scan(layout, layer, start)
         receipt['changed_inputs'] = start.changed(after, entries.values())
+        receipt['changed_inputs'] += hashes.changed_programs({envs[n].get('PATH') for n in entries})
         receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
                              and receipt.get('unit_tests', {'passed': True})['passed']
                              and receipt['ratchet']['passed']

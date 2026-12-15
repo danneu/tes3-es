@@ -207,8 +207,12 @@ def sampled(name: str, root: Path, env: dict[str, str], command: list[str],
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
     its programs and the programs themselves. Lookups share the run's
     hashes. Each sample around an executed job starts fresh."""
-    return {'declared': declared(name, root, env, command, hashes),
-            'programs': programs(env.get('PATH'), root, PROGRAMS)}
+    hashes = hashes or Hashes(root)
+    inputs = declared(name, root, env, command, hashes)
+    path = env.get('PATH')
+    if path not in hashes.tools:
+        hashes.tools[path] = programs(path, root, PROGRAMS)
+    return {'declared': inputs, 'programs': hashes.tools[path]}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
@@ -237,6 +241,7 @@ class Hashes:
         self.codes_path = codes
         self.codes: dict[str, str] | None = None
         self.new_codes = False
+        self.tools: dict[str | None, dict[str, str | None]] = {}
         self.base = str(root)
         self.seed = dict(seed or {})
         self.regular = regular or {}
@@ -244,6 +249,16 @@ class Hashes:
         self.listings: dict[tuple[str, int, int, int, int], str | None] = {}
         self.still: dict[tuple[str, str], str | None] | None = {} if still else None
         self.lock = threading.Lock()
+
+    def changed_programs(self, paths: set[str | None]) -> list[str]:
+        """Recheck the tool searches that supplied hits before accepting the run."""
+        changed: set[str] = set()
+        for path in paths:
+            before = self.tools[path]
+            after = programs(path, self.root, PROGRAMS)
+            changed.update(name for name in before.keys() | after.keys()
+                           if before.get(name) != after.get(name))
+        return [f'program {name}' for name in sorted(changed)]
 
     def full(self, path: str) -> str:
         return os.path.join(self.base, path)

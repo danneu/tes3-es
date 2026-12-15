@@ -247,6 +247,24 @@ class ReviewFindingTests(CacheFixture):
             self.assertIsNone(third['reused_from'])
             self.assertIn('tes3conv', third['cache'])
 
+    def test_replacing_a_program_after_reuse_fails_the_run(self) -> None:
+        tool = write(self.root / 'bin' / 'tes3conv', '#!/bin/sh\nexit 0\n')
+        tool.chmod(0o755)
+        lookup = cache.lookup
+
+        def replace(*args: Any, **kwargs: Any) -> tuple[JsonObject | None, str]:
+            result = lookup(*args, **kwargs)
+            write(tool, '#!/bin/sh\nexit 1\n')
+            return result
+
+        with patch.dict(os.environ, PATH=f"{tool.parent}{os.pathsep}{os.environ['PATH']}"):
+            self.run_checks()
+            with patch.object(cache, 'lookup', replace):
+                receipt = self.run_checks()
+            self.assertEqual(self.row(receipt)['cache'], 'hit')
+            self.assertFalse(receipt['passed'])
+            self.assertIn('program tes3conv', receipt['changed_inputs'])
+
     def test_a_path_outside_the_inputs_that_appears_after_its_probe_saves_nothing(self) -> None:
         # The kind of a probed path is measured at the end of the run; one
         # that appeared after the check looked would bind its old result.
