@@ -414,7 +414,9 @@ and **Rule** (the log entry that holds the why).
 ### `linkmap`
 
 - Guards: every link of every spoken line is declared in `links.tsv`, and
-  every declared row is still made. On a mod layer it walks the whole game
+  every declared row is still made. Core also checks that a topic rename
+  would preserve the manifest's format and row order
+  (`tools/links/linkmap.py#map_text`). On a mod layer it walks the whole game
   with the plugin, the parent's lines included, against the English game
   with the mod; the layer's own file declares what the mod makes of a
   parent's line, and only its own rows go stale

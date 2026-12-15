@@ -234,15 +234,17 @@ def sort_key(row: Row) -> tuple[int, str, str, str, str]:
             row.dialogue.lower(), row.count)
 
 
+def map_text(rows: Iterable[Row], layered: bool = False) -> str:
+    """The exact text a topic rename writes, including the header."""
+    return (HEADER + (LAYER_HEADER if layered else "") + "# " + "\t".join(COLUMNS) + "\n"
+            + "".join("\t".join(row.fields()) + "\n" for row in sorted(rows, key=sort_key)))
+
+
 def write_map(path: str, rows: Iterable[Row], layered: bool = False) -> None:
-    ordered = sorted(rows, key=sort_key)
+    text = map_text(rows, layered)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write(HEADER + (LAYER_HEADER if layered else ""))
-        f.write("# " + "\t".join(COLUMNS) + "\n")
-        for row in ordered:
-            f.write("\t".join(row.fields()) + "\n")
+    Path(tmp).write_text(text, encoding="utf-8")
     os.replace(tmp, path)
 
 
@@ -368,6 +370,7 @@ class Tree:
     reach: bool = True
     # The game's journal entries, each with its English entry (`journal_views`).
     journals: list[View] = field(default_factory=list)
+    below_only: bool = False
     _marked: dict[int, set[str]] = field(default_factory=dict, repr=False, compare=False)
 
     def paired(self, topic_es: str) -> set[str]:
@@ -582,10 +585,10 @@ def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
 
 def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
                  reused: set[str], owners: Owners,
-                 en_text: str | None = None) -> View:
+                 en_text: str | None = None, *, below_only: bool = False) -> View:
     """The Spanish half of a View: the line's key and what links in it."""
     return View(line, line.topic if engine_fold(line.id) in reused else "",
-                sibling_of(line, owners), en_text, spanish_links(line, spanish),
+                sibling_of(line, owners), en_text, {} if below_only else spanish_links(line, spanish),
                 maybe=spanish_links(line, spanish, possible=True))
 
 
@@ -769,7 +772,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     keywords: dict[str, str] | None = None,
                     forms: dict[str, str] | None = None, under: bool = False,
                     placed: Placed | None = None,
-                    respell: bool = False, views: bool = True) -> Tree:
+                    respell: bool = False, views: bool = True,
+                    below_only: bool = False) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
@@ -787,12 +791,15 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     side and `Actors.may_answer` on the English (`english_links`).
     `respell` says `keywords` may hold a translation layer's rows
     (tools/links/topic_graph.py#scan_spanish_files). Without `views`, the
-    tree holds the journal entries alone (`Tree.journals`), for rule J."""
+    tree holds the journal entries alone (`Tree.journals`), for rule J.
+    A parent reads only row and marker use (`Below`). For that, the
+    possible links suffice. Only findings need the exact links."""
     en_journals: list[list[Record]] = []
     es_journals: list[list[Record]] = []
     tree = _scan_topics(aligned, src_dirs, en_paths, kept_journals(en_files, en_journals),
                         kept_journals(es_files, es_journals), registry, keywords, forms,
                         under, placed, respell, spoken=views)
+    tree.below_only = below_only
     english, spanish, lines = tree.english, tree.spanish, tree.lines
     if answers is not None:
         tree.waiting = spanish.answered_by(topic_graph.responses_of(answers))
@@ -814,10 +821,11 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
             if raw is None:
                 raw = by_id.get(engine_fold(line.id))
             en_text = topic_graph.unescape(raw) if raw else None
-        view = spanish_view(line, spanish, reused, owners, en_text)
+        view = spanish_view(line, spanish, reused, owners, en_text, below_only=below_only)
         if en_text:
             own = tree.paired(engine_fold(line.topic))
-            view.en_ref, view.en_all = english_links(line, en_text, english, own)
+            if not below_only:
+                view.en_ref, view.en_all = english_links(line, en_text, english, own)
             view.en_maybe = english_maybe(line, en_text, english, own)
         tree.views.append(view)
     return tree
@@ -983,6 +991,9 @@ def marker_verdicts(tree: Tree, view: View, intent: Mapping[str, Row], judged: b
 
 
 def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
+    """Mark the rows and markers each game needs. A parent only uses
+    those marks. Only a full tree can report the line's own faults."""
+    below_only = tree.below_only
     problems: list[Problem] = []
     names_es = tree.spanish.names
     names_en = tree.english.names
@@ -1022,6 +1033,8 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             if not line.live:
                 continue
             if not tree.links(view, topic):
+                if below_only:
+                    continue
                 why = why_unreachable(tree, view, topic)
                 problem = Problem("unreachable", view, row.topic, "", why, row)
                 if why in SPEAKER_FAULTS:
@@ -1032,7 +1045,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             manifest.reached.add(id(row))
             # A link only a substitution may make owes no note: the text
             # does not make it.
-            if (view.en_text is not None and not row.note
+            if (not below_only and view.en_text is not None and not row.note
                   and tree.links(view, topic, free=False)
                   and not (tree.paired(topic) & view.en_all)):
                 problems.append(Problem(
@@ -1043,7 +1056,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # every line the game shows that some speaker of it sees link the
         # topic, as post-flip-links counted the displayed links: a line of
         # no marker of it, or one no speaker sees link it, is rule 1's.
-        if line.live and intent:
+        if not below_only and line.live and intent:
             counts = marker_counts(tree.spanish, line.text)
             own = engine_fold(line.topic) if line.dialogue_type == "Topic" else ""
             for topic, row in intent.items():
@@ -1069,7 +1082,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # topic its actor offers (dialogue.cpp#Response::write), though the
         # player just clicked it. No row can declare it (rule 1 calls such a
         # row unreachable), so it is a finding whatever the rows say.
-        if line.live and line.dialogue_type == "Topic":
+        if not below_only and line.live and line.dialogue_type == "Topic":
             own_topic = engine_fold(line.topic)
             for _beg, _end, form, phrase in tree.spanish.marker_topics(line.text):
                 if phrase == own_topic:
@@ -2670,7 +2683,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
-def mod_tree(layer: str, loaded_with: bool = False) -> tuple[Tree, ModGame]:
+def mod_tree(layer: str, loaded_with: bool = False, *,
+             below_only: bool = False) -> tuple[Tree, ModGame]:
     """A speaking mod layer's game (`mod_game`) and its spoken lines, each
     with the English the English game with the mod gives it; `loaded_with`
     as `mod_game` takes it."""
@@ -2679,7 +2693,8 @@ def mod_tree(layer: str, loaded_with: bool = False) -> tuple[Tree, ModGame]:
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
                            game.keywords, game.forms,
-                           placed=placements(world_files(layer)), respell=True)
+                           placed=placements(world_files(layer)), respell=True,
+                           below_only=below_only)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -2689,7 +2704,8 @@ def mod_tree(layer: str, loaded_with: bool = False) -> tuple[Tree, ModGame]:
     return tree, game
 
 
-def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
+def mod_problems(layer: str, *, below_only: bool = False
+                 ) -> tuple[list[Problem], Manifest, list[Row]]:
     """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
     and the rows of the layer's own file: every spoken line of the Spanish
     game, the parent's included, so a new Spanish id that links in a
@@ -2705,13 +2721,15 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     prune deleted it) is stale (`ORPHAN`), the game loading without it. A mod whose pin changes
     neither dialogue nor speakers (`speaks`) leaves the parent's game, which
     the parent's run judges, so every own row is stale and no game is
-    loaded."""
+    loaded. With `below_only`, only the manifest is meaningful. Every
+    owed English link is among the possible links (`View.en_maybe`),
+    so rule 5 marks the same exceptions without computing obligations."""
     layout = layout_tree()
     if not speaks(layer):
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return ([Problem("stale", None, r.topic, "", "", r) for r in rows],
                 Manifest(rows), rows)
-    tree, game = mod_tree(layer, loaded_with=True)
+    tree, game = mod_tree(layer, loaded_with=True, below_only=below_only)
     own = {id(row) for row in game.own}
     repeats = {id(row) for row in game.repeats}
     manifest = game.manifest
@@ -2909,7 +2927,7 @@ def game_below(layer: str, child: str) -> Below:
     from tools.mods import generate  # noqa: E402
     from tools.mods.renames import MapError  # noqa: E402
     try:
-        _found, manifest, _own = mod_problems(child)
+        _found, manifest, _own = mod_problems(child, below_only=True)
     except (generate.MissingBuild, MapError) as error:
         # A mod ancestor's missing build comes wrapped (`Maps.spanish`).
         missing = error if isinstance(error, generate.MissingBuild) else error.__cause__
@@ -3359,6 +3377,11 @@ def run_main(argv: list[str]) -> int:
             problems, _tree, manifest = run_check(args.aligned, src, args.en,
                                                   args.map, out, registry, layer)
             rows = len(manifest.rows)
+            if (layer == layout.root_id and args.map == default_map(layer)
+                    and Path(args.map).read_bytes() != map_text(manifest.rows).encode("utf-8")):
+                print(f"linkmap: {args.map} differs from write_map format or row order",
+                      file=sys.stderr)
+                return 1
         # Dead markers answer to the baseline alone (`baseline_report`).
         dead = [p for p in problems if p.problem == DEAD]
         problems = [p for p in problems if p.problem != DEAD]

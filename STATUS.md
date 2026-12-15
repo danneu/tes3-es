@@ -48,8 +48,11 @@ the unit suite across layers of one checkout (TOOL-0875) and read its
 key once on a hit. Cache tests reuse the latest pass between edits.
 Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. Mod fixtures keep the strings from the same build.
-Quick runs reuse topic checks while the shipped registries and other
-inputs match (TOOL-0874).
+Quick runs share file statuses across jobs (TOOL-0679) and reuse topic
+checks while the shipped registries and other inputs match (TOOL-0874).
+Core link edits leave the unit pass current (TOOL-0790). Parent runs
+skip spoken link details used only for findings (TOOL-0836). Script
+scans skip target searches on lines without commands (TOOL-0764).
 Link checks skip redundant searches and speaker
 filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks share the NPC groups that pass each line's

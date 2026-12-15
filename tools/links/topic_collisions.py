@@ -428,17 +428,25 @@ class Bars:
                     bool(who.get("weather")))
 
 
+# Look for a command before matching optional targets. Most lines
+# contain no such command, so no word on them can be its target.
+TARGET = r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?'
+RAISE = r'\braiserank\b'
+START = r'\bstartscript\b'
+MOVES = (r'\b(positioncell|aifollowcell|aifollow|aiescortcell|aiescort'
+         r'|position|setpos|moveworld|move|aitravel)\b')
+PLACES = r'\b(?:placeatpc|placeatme|placeitemcell|placeitem)\b'
+COMMAND = re.compile('|'.join((RAISE, START, MOVES, PLACES)), re.I)
+
 # A RaiseRank call (not PCRaiseRank), with its explicit target if any:
 # `"id"->RaiseRank` or `id->RaiseRank`.
-RAISE_RANK = re.compile(r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\braiserank\b', re.I)
+RAISE_RANK = re.compile(TARGET + RAISE, re.I)
 
 # A StartScript call, with its explicit target if any, and the script it
 # starts. Without a target the script runs on the caller's own actor: the
 # implicit reference of a local script or a dialogue result
 # (references/openmw/apps/openmw/mwscript/miscextensions.cpp#OpStartScript).
-START_SCRIPT = re.compile(
-    r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\bstartscript\b[\s,]*(?:"([^"]+)"|([\w.\'-]+))',
-    re.I)
+START_SCRIPT = re.compile(TARGET + START + r'[\s,]*(?:"([^"]+)"|([\w.\'-]+))', re.I)
 
 # A call that can move an actor out of the cells a reference places it in,
 # with its explicit target if any (references/openmw/apps/openmw/mwscript/
@@ -446,16 +454,13 @@ START_SCRIPT = re.compile(
 # follow and escort packages take it anywhere; Position, SetPos, Move,
 # MoveWorld and AiTravel move it within its cell, which for an exterior
 # actor means across the exteriors (`Actors.roaming`).
-MOVE = re.compile(
-    r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\b(positioncell|aifollowcell|aifollow'
-    r'|aiescortcell|aiescort|position|setpos|moveworld|move|aitravel)\b', re.I)
+MOVE = re.compile(TARGET + MOVES, re.I)
 OUTDOOR_MOVES = frozenset({"position", "setpos", "moveworld", "move", "aitravel"})
 # A quoted string that names no `->` target: text, not code, to `MOVE`.
 LITERAL = re.compile(r'"[^"]*"(\s*->)?')
 # A call that places a new reference of the id it names wherever the
 # script says: that actor stands anywhere.
-SPAWN = re.compile(r'\b(?:placeatpc|placeatme|placeitemcell|placeitem)\b[\s,]*'
-                   r'(?:"([^"]+)"|([\w.\'-]+))', re.I)
+SPAWN = re.compile(PLACES + r'[\s,]*(?:"([^"]+)"|([\w.\'-]+))', re.I)
 # A `companion` local: the player takes the actor along
 # (tools/mods/split_topics.py#COMPANION).
 COMPANION = "companion"
@@ -494,6 +499,8 @@ def calls(code: str) -> Calls:
     out = Calls()
     for raw in code.splitlines():
         line = raw.split(";", 1)[0]
+        if not COMMAND.search(line):
+            continue
         for m in RAISE_RANK.finditer(line):
             target = m.group(1) or m.group(2)
             if target:

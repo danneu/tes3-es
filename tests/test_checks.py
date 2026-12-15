@@ -848,20 +848,33 @@ class ChecksTests(unittest.TestCase):
         self.assertNotEqual(again.digests[rel], 'planted')
         self.assertEqual(first.changed(checks.scan(self.tree, 'core')), [rel])
 
+    def test_a_reused_status_catches_a_replacement_with_identical_bytes(self) -> None:
+        path = self.tree.place('core', 'links')
+        write(path, '# kind\n')
+        before = checks.scan(self.tree, 'core')
+        new = path.with_suffix('.new')
+        shutil.copyfile(path, new)
+        new.replace(path)
+        after = checks.scan(self.tree, 'core', before)
+        rel = self.rel(path)
+        self.assertEqual(before.changed(after), [])
+        entry = {'stats': {rel: before.regular[rel]}}
+        self.assertEqual(before.changed(after, [entry]), [rel])
+
     def test_a_basis_file_swapped_for_a_link_to_the_same_bytes_is_a_change(self) -> None:
         # A probe trusts a basis path's kind for the whole run
         # (cache.py#Hashes), so the end of the run must see a kind change.
         manifest = self.tree.place('core', 'links')
         write(manifest, '# kind\n')
         first = checks.scan(self.tree, 'core')
-        self.assertEqual(first.kinds()[self.rel(manifest)], 'file')
+        self.assertIn(self.rel(manifest), first.regular)
         copy = manifest.with_name('links-copy.txt')
         shutil.copyfile(manifest, copy)
         manifest.unlink()
         manifest.symlink_to(copy)
         later = checks.scan(self.tree, 'core')
         self.assertEqual(later.digests[self.rel(manifest)], first.digests[self.rel(manifest)])
-        self.assertNotIn(self.rel(manifest), later.kinds())
+        self.assertNotIn(self.rel(manifest), later.regular)
         self.assertEqual(first.changed(later), [self.rel(manifest)])
 
     def test_the_unit_tests_gate_the_receipt_and_never_see_git_variables(self) -> None:

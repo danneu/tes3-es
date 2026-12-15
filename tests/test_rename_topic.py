@@ -316,14 +316,6 @@ class LinkmapTests(RenameTopicTest):
         self.assertEqual(self.manifest.read_text(encoding='utf-8'), text)
         self.assertEqual(self.tree.stub_files(), ['0002_plan.json'])
 
-    def test_the_committed_manifest_is_in_write_map_order(self) -> None:
-        # rename_topic rewrites the whole file through write_map, so a file
-        # out of that order would make every rename reorder unrelated rows.
-        real = layout.checkout().path(None, 'links')
-        out = self.tree.root / 'roundtrip.tsv'
-        linkmap.write_map(str(out), linkmap.read_map(str(real)))
-        self.assertEqual(out.read_bytes(), real.read_bytes())
-
 
 class EnglishSelectorTests(RenameTopicTest):
     """`--english` renames one of two Spanish topics that share an id

@@ -785,6 +785,12 @@ class UnitReuseTests(CacheFixture):
                                           runner.UNIT).exists())
         self.assertEqual(self.units()['unit_tests']['cache'], 'no entry')
 
+    def test_core_link_edits_leave_the_unit_pass_current(self) -> None:
+        self.units()
+        write(self.tree.place('core', 'links'), '# changed manifest\n')
+        self.assertEqual(self.units()['unit_tests']['cache'], 'hit')
+        self.assertEqual(self.ran(), 1)
+
     def test_a_tool_file_of_any_suffix_misses(self) -> None:
         self.units()
         write(self.root / 'tools' / 'driver.cpp', 'int main() { return 0; }\n')

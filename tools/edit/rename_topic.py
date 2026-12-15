@@ -767,7 +767,8 @@ def renamed_reviews(path: str, old: str, new: str, ids: set[str] | None,
     layer's format-reviewed rows (store.review_key); how many rows."""
     if not os.path.exists(path):
         return 0
-    lines = open(path, encoding='utf-8').read().split('\n')
+    with open(path, encoding='utf-8') as stream:
+        lines = stream.read().split('\n')
     changed = 0
     for n, body in enumerate(lines):
         if not body.strip() or body.lstrip().startswith('#'):

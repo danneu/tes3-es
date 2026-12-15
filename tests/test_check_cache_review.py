@@ -464,7 +464,11 @@ class HashesTests(unittest.TestCase):
 
     def test_a_seeded_kind_stands_and_others_are_measured(self) -> None:
         (self.root / 'link').symlink_to('scan/a.json')
-        hashes = cache.Hashes(self.root, kinds={'seeded': 'file'})
+        status = 'stat:file:1:2:3:4'
+        hashes = cache.Hashes(self.root, regular={'seeded': status})
+        self.assertEqual(hashes.status('seeded', status), status)
+        self.assertEqual(hashes.status('seeded', 'l' + status), 'l' + status)
+        self.assertEqual(hashes.status('link', 'l' + status), 'lstat:link')
         self.assertEqual(hashes.kind('seeded'), 'file')
         self.assertEqual(hashes.kind('scan'), 'dir')
         self.assertEqual(hashes.kind('scan/a.json'), 'file')

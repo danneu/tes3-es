@@ -217,7 +217,7 @@ def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
 
 class Hashes:
     """File digests for one run: seeded from the runner's basis (repository
-    files, by relative path, with `kinds` for those that are regular
+    files, by relative path, with `regular` holding stat fields for regular
     files) and otherwise remembered by path and stat. A basis path that
     changes during the run fails it (tools/checks/runner.py#Scan.changed),
     so the seed stands for the whole run. `still` is for one moment in
@@ -227,7 +227,7 @@ class Hashes:
     only by its directory's stat."""
 
     def __init__(self, root: Path, seed: dict[str, str] | None = None,
-                 still: bool = False, kinds: dict[str, str] | None = None,
+                 still: bool = False, regular: dict[str, str] | None = None,
                  codes: Path | None = None) -> None:
         self.root = root
         # Each code digest by the sha256 of the bytes it was taken of,
@@ -237,7 +237,7 @@ class Hashes:
         self.new_codes = False
         self.base = str(root)
         self.seed = dict(seed or {})
-        self.kinds = dict(kinds or {})
+        self.regular = regular or {}
         self.memo: dict[tuple[str, int, int, int, int], str] = {}
         self.listings: dict[tuple[str, int, int, int, int], str | None] = {}
         self.still: dict[tuple[str, str], str | None] | None = {} if still else None
@@ -365,11 +365,19 @@ class Hashes:
             return None
         return hashlib.sha256(json.dumps(names).encode('utf-8', 'surrogateescape')).hexdigest()
 
+    def status(self, path: str, how: str) -> str:
+        """A regular basis file has the same stat and lstat. The final
+        scan checks any status a reused job relied on."""
+        found = self.regular.get(path)
+        if found is None:
+            return trace.probe_now(self.full(path), how)
+        return 'l' + found if how.startswith('lstat:') else found
+
     def kind(self, path: str) -> str | None:
         """'dir', 'file', 'other' or None for a path that is not there; a
         symbolic link is 'link:<target>:' and the kind it leads to."""
-        if path in self.kinds:
-            return self.kinds[path]
+        if path in self.regular:
+            return 'file'
         return self.remembered('kind', path, self._kind)
 
     def _kind(self, path: str) -> str | None:
@@ -577,9 +585,8 @@ def layer_files(root: Path) -> list[str]:
                 for name in pin.files:
                     if extra := source.file_place(layout, layer.id, name):
                         found.append(extra)
-    # tests/test_checks.py: the twins rows of the ratchet;
-    # tests/test_rename_topic.py: the links manifest's order.
-    found += [layout.place(core, part) for part in ('ratchet', 'links')]
+    # tests/test_checks.py reads the twins rows of the ratchet.
+    found.append(layout.place(core, 'ratchet'))
     # tests/test_font.py, tests/test_glyphs.py, tests/test_name_width.py and
     # tests/test_bookart.py: the shipped fonts against their tables.
     fonts = layout.place(core, 'font').parent
@@ -930,7 +937,7 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
             if measure(path) != value:
                 return None, f'{part[:-1]} changed: {path}'
     for path, value in entry['stats'].items():
-        if trace.probe_now(hashes.full(path), value) != value:
+        if hashes.status(path, value) != value:
             return None, f'status changed: {path}'
     now = sampled(name, root, env, command)
     if entry.get('declared') != now['declared']:

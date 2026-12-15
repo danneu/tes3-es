@@ -1901,7 +1901,7 @@ Rejected: treating folders made by `os.mkdir` the same way, because such a folde
 
 ## TOOL-0679. A stat'ed file's status is an input (2026-12-01, extends TOOL-0440)
 
-Rule: The trace records each regular file a process stats for more than its kind with the inode, size and times it saw, and a reused result keys on them (`tools/checks/trace.py#fields`, `tools/checks/cache.py#holds`). `exists`, `isfile`, `isdir`, `islink`, `lexists` and `realpath` see only the kind. A memo whose hit is recorded as a read stats through `trace.STAT`, which records nothing.
+Rule: The trace records each regular file a process stats for more than its kind with the inode, size and times it saw, and a reused result keys on them (`tools/checks/trace.py#fields`, `tools/checks/cache.py#holds`). `exists`, `isfile`, `isdir`, `islink`, `lexists` and `realpath` see only the kind. A memo whose hit is recorded as a read stats through `trace.STAT`, which records nothing. For regular files in the initial scan, `tools/checks/cache.py#Hashes.status` shares the observed fields across lookups. The final scan rejects a changed status that a reused job read, even if the bytes match. Links and files outside the scan still need a fresh probe.
 
 Why: `sizes` read STATUS.md's size by stat alone and was reused at 20408 bytes while the file held 20475; errata reads plugin sizes the same way.
 
@@ -2527,7 +2527,7 @@ Rejected: printing hand steps for a mod run (each run would redo them by hand); 
 
 ## TOOL-0764. The speaker test reads the game's NPCs, creatures and cells (2026-12-09)
 
-Rule: `tools/links/topic_collisions.py#compatible` applies `Filter::testActor` to the game's records (`#Actors`): a creature's id matches only itself, whatever the NPC filters say; a named NPC must pass the other side's race, class, faction, rank and sex filters; with no speaker on either side, some NPC must pass both. A script or result that can RaiseRank an NPC, itself or through a script StartScript runs on it, lifts its rank past every filter. Core's game is the masters under its plugins (`tools/links/linkmap.py#load_tree`). Each side compares cells in its own language, the English side by the English line's own cell (`tools/links/topic_graph.py#english_who`).
+Rule: `tools/links/topic_collisions.py#compatible` applies `Filter::testActor` to the game's records (`#Actors`): a creature's id matches only itself, whatever the NPC filters say; a named NPC must pass the other side's race, class, faction, rank and sex filters; with no speaker on either side, some NPC must pass both. A script or result that can RaiseRank an NPC, itself or through a script StartScript runs on it, lifts its rank past every filter. Core's game is the masters under its plugins (`tools/links/linkmap.py#load_tree`). Each side compares cells in its own language, the English side by the English line's own cell (`tools/links/topic_graph.py#english_who`). `tools/links/topic_collisions.py#calls` checks for a command before looking for targets. Both searches use the same command patterns so a new command cannot slip past the first search.
 
 Why: empty filters read as "any", so TD's Ja-Natta "work" responses linked "trabajo" in about 1600 Mainland lines, and a creature or cell-gated response linked lines no speaker of it says.
 
@@ -2727,7 +2727,7 @@ Rejected: a `git ls-files -s` key (misses unstaged edits); file times (a replace
 
 ## TOOL-0790. A quick run reuses the unit tests' passing result under a declared key (2026-12-10, reverses part of TOOL-0688)
 
-Rule: `just check-quick` (so `just precommit`) reuses the unit tests' last passing result while their key holds (`tools/checks/cache.py#unit_inputs`): every tracked file of tools/, tests/ and .claude/workflows, the justfile and flake, the real files a test reads on purpose, the link-oracle inputs, and the fingerprint, environment and programs every key holds. The receipt row names its source run. A failing run drops the entry; `just check` always runs the suite. Real tables the tests checked moved into `lint` and `characters`.
+Rule: `just check-quick` (so `just precommit`) reuses the unit tests' last passing result while their key holds (`tools/checks/cache.py#unit_inputs`): every tracked file of tools/, tests/ and .claude/workflows, the justfile and flake, the real files a test reads on purpose, the link-oracle inputs, and the fingerprint, environment and programs every key holds. The receipt row names its source run. A failing run drops the entry; `just check` always runs the suite. Real tables the tests checked moved into `lint` and `characters`. Core's `linkmap` compares its manifest with `tools/links/linkmap.py#map_text`, the text a rename would write. Keeping that comparison in a unit test made a link edit run the whole suite.
 
 Why: the owner's decision of 2026-12-10. The tests took about 49 s and ended last in most core runs; such a key matched in about 55% of warm runs.
 
@@ -3025,7 +3025,7 @@ Rejected: a learnable keep file (the `en-accident` row already says it); keeping
 
 ## TOOL-0836. A translation layer's run writes each game outside its set for its `linkmap`, all at once (2026-12-12, extends TOOL-0794)
 
-Rule: core's run has a `<layer>:linkmap-below` job for each mod layer on it whose own `linkmap` is outside the run: the TR set (`tools/checks/runner.py#below_jobs`). Each keeps the game's `below.json` while its record holds, else computes the game and writes it (`tools/links/linkmap.py#below_main`); it judges nothing. Core's `linkmap` waits for them and runs though one failed. A seal holds neither the file nor its record as an input (`tools/build/record.py#seal_check`).
+Rule: core's run has a `<layer>:linkmap-below` job for each mod layer on it whose own `linkmap` is outside the run: the TR set (`tools/checks/runner.py#below_jobs`). Each keeps the game's `below.json` while its record holds, else computes the game and writes it (`tools/links/linkmap.py#below_main`); it judges nothing. Core's `linkmap` waits for them and runs though one failed. A seal holds neither the file nor its record as an input (`tools/build/record.py#seal_check`). A parent needs row use and live markers. `tools/links/linkmap.py#game_below` skips the exact spoken links used only for findings. The possible English links already include every owed link, so they cover the same exceptions. The game still judges journal rows and checks whether a speaker can reach a declared Spanish topic.
 
 Why: PO9. After any change to what TD's run read, core's `linkmap` computed the three TR games one after another, 229 to 251 s.
 

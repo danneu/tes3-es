@@ -189,11 +189,11 @@ class BelowFileTests(unittest.TestCase):
         from tools.mods import generate
         from tools.mods.renames import MapError
 
-        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def problems(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
             generate.read_placed(self.tree, layer, world=False)  # never built here
             raise AssertionError('unreachable')
 
-        def ancestor(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def ancestor(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
             # A mod ancestor's build, read as `Maps.spanish` reads it.
             try:
                 generate.read_built(self.tree, layer, world=False)
@@ -201,10 +201,10 @@ class BelowFileTests(unittest.TestCase):
                 raise MapError(f'layer {layer}: {error}') from error
             raise AssertionError('unreachable')
 
-        def unrelated(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def unrelated(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
             raise MapError('layer mod has no parent')
 
-        def broken(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def broken(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
             raise generate.GenerateError('tmp/mod/M2.strings.json: not a list')
         with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
                 contextlib.redirect_stderr(io.StringIO()):
@@ -238,7 +238,8 @@ class BelowFileTests(unittest.TestCase):
         computed = L.Below(needed={("/p/links.tsv", 9)})
         calls: list[str] = []
 
-        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def problems(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
+            self.assertTrue(below_only)
             calls.append(layer)
             return [], object(), []
         err = io.StringIO()
@@ -286,7 +287,7 @@ class BelowFileTests(unittest.TestCase):
         # It judges nothing: the reading check stops on the game (TOOL-0798).
         from tools.mods import generate
 
-        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+        def problems(layer: str, *, below_only: bool) -> tuple[list[L.Problem], object, list[L.Row]]:
             generate.read_placed(self.tree, layer, world=False)  # never built here
             raise AssertionError('unreachable')
         out = io.StringIO()

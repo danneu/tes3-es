@@ -688,6 +688,23 @@ class FormatTest(Fixture):
             for line in lines:
                 f.write(line + "\n")
 
+    def test_core_check_refuses_a_map_a_rename_would_reformat(self) -> None:
+        rows = [L.Row("link", "g1", "", "Vas", "", ""),
+                L.Row("link", "g2", "", "contrabando", "", "")]
+        L.write_map(self.map, rows)
+        with open(self.map, encoding="utf-8") as f:
+            lines = f.readlines()
+        with open(self.map, "w", encoding="utf-8") as f:
+            f.writelines(lines[:-2] + lines[-2:][::-1])
+        err = io.StringIO()
+        manifest = L.Manifest(L.read_map(self.map))
+        with patch.object(L, "default_map", return_value=self.map), \
+                patch.object(L, "run_check", return_value=([], None, manifest)), \
+                patch.object(L.align, "read_topics", return_value=None), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(L.main(["check", "--layer", "core"]), 1)
+        self.assertIn("row order", err.getvalue())
+
     def test_a_valid_file_reads_back(self) -> None:
         self.write("link\tg1\t\tcontrabando\t\t", "link\tg1\t\tVas\t\tthe verb",
                    "en-accident\t*\t\tsmuggling\t\tEnglish accident")
@@ -1170,6 +1187,25 @@ class PruneTest(Fixture):
             manifest.use(row)
         manifest.reached.add(id(link))
         self.assertEqual(L.needed(manifest), {("/p/links.tsv", 4), ("/p/links.tsv", 6)})
+
+    def test_a_parent_gets_the_same_row_and_marker_use_as_the_full_check(self) -> None:
+        self.greeting("g1", "Vas and smuggling.", "@Vas# y nada más.")
+        self.write_tree()
+        rows = [L.Row("link", "g1", "", "Vas", "", "", 1, self.map),
+                L.Row("en-drop", "*", "", "smuggling", "", "note", 2, self.map)]
+
+        def usage(below_only: bool) -> L.Below:
+            tree = L.load_files_tree(self.aligned, [self.plugin], [self.en_path],
+                                     [self.english], self.spanish.values(), None,
+                                     under=True, below_only=below_only)
+            manifest = L.Manifest(rows)
+            L.check_views(tree, manifest)
+            return L.below_of(manifest)
+
+        full = usage(False)
+        self.assertEqual(full.needed, {(self.map, 1), (self.map, 2)})
+        self.assertTrue(full.markers)
+        self.assertEqual(usage(True), full)
 
     def test_the_log_names_each_deleted_row(self) -> None:
         log = os.path.join(self.root, "deleted.tsv")

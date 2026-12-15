@@ -45,10 +45,10 @@ Every count printed shows its change since HEAD's receipt, and under it
 the findings that are new or fixed since then (tools/checks/since.py).
 """
 import argparse
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 import contextlib
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 import fcntl
 from functools import partial
@@ -69,7 +69,7 @@ import time
 from typing import Any, TypeAlias
 
 from tools.build import companions, lock
-from tools.checks import cache, since, zygote
+from tools.checks import cache, since, trace, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
 from tools.layout import (KEEP_DIR, LAYERS_DIR, MOD_SOURCES, OUT, PARTS, SNAPSHOTS, TMP,
@@ -1091,18 +1091,16 @@ class Scan:
     digests: dict[str, str]
     statuses: dict[str, Status]
     started_ns: int
+    regular: dict[str, str] = field(default_factory=dict)
 
-    def kinds(self) -> dict[str, str]:
-        """The kind (tools/checks/cache.py#Hashes.kind) of each basis path
-        that is a regular file; a symbolic link is left for a lookup to
-        measure, since its target may change unseen."""
-        return {p: 'file' for p, s in self.statuses.items() if stat.S_ISREG(s[0])}
-
-    def changed(self, later: 'Scan') -> list[str]:
-        """The paths whose content or kind differs in a later scan."""
+    def changed(self, later: 'Scan', reused: Collection[JsonObject] = ()) -> list[str]:
+        """A reused job can depend on a file's status even if its bytes
+        stayed the same. Only compare those jobs when the status moved."""
         return sorted(p for p in self.digests.keys() | later.digests.keys()
                       if self.digests.get(p) != later.digests.get(p)
-                      or stat.S_IFMT(self.statuses[p][0]) != stat.S_IFMT(later.statuses[p][0]))
+                      or stat.S_IFMT(self.statuses[p][0]) != stat.S_IFMT(later.statuses[p][0])
+                      or (p in self.regular and self.statuses[p] != later.statuses[p]
+                          and any(p in entry['stats'] for entry in reused)))
 
 
 def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
@@ -1145,9 +1143,11 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     trusted = before.started_ns - cache.RACY_NS if before is not None else 0
     digests: dict[str, str] = {}
     statuses: dict[str, Status] = {}
+    regular: dict[str, str] = {}
     for name in sorted({str(p) for p in paths}):
         try:
-            status = status_of(os.lstat(name))
+            st = os.lstat(name)
+            status = status_of(st)
         except (FileNotFoundError, NotADirectoryError):
             continue  # not a file
         if stat.S_ISDIR(status[0]):
@@ -1163,7 +1163,9 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
             except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
                 continue  # gone, or a link to no file
         statuses[rel] = status
-    return Scan(digests, statuses, started_ns)
+        if stat.S_ISREG(st.st_mode):
+            regular[rel] = trace.fields(st, True)
+    return Scan(digests, statuses, started_ns, regular)
 
 
 def save(path: Path, value: JsonObject) -> None:
@@ -2573,7 +2575,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
         layer_store = cache_dir(layout, layer)
         unit_store = cache_dir(layout, layout.root_id)
-        hashes = cache.Hashes(root, start.digests, kinds=start.kinds(),
+        hashes = cache.Hashes(root, start.digests, regular=start.regular,
                               codes=code_digests(layout))
         # Each looked-up job's (source receipt or None, why), written by the
         # worker threads and copied into its row by `done` in this thread.
@@ -2709,7 +2711,7 @@ def execute_held(layout: Tree, layer: str, out: Path,
         for problem in receipt['ratchet']['problems']:
             print(problem, flush=True)
         after = scan(layout, layer, start)
-        receipt['changed_inputs'] = start.changed(after)
+        receipt['changed_inputs'] = start.changed(after, entries.values())
         receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
                              and receipt.get('unit_tests', {'passed': True})['passed']
                              and receipt['ratchet']['passed']
@@ -2740,7 +2742,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     job (`races`) has failed, so it saves none."""
     root = layout.root
     store = cache_dir(layout, layer)
-    hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds(),
+    hashes = cache.Hashes(root, basis_now.digests, still=True, regular=basis_now.regular,
                           codes=code_digests(layout))
     chained = {job.name for job in jobs if job.chain}
     for name, row in rows.items():
@@ -2860,7 +2862,7 @@ def remember_units(layout: Tree, layer: str, out: Path, receipt: JsonObject, poo
         row['stored'] = why
         return
     assert before is not None
-    hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
+    hashes = cache.Hashes(root, basis_now.digests, still=True, regular=basis_now.regular)
     try:
         cache.store(store, UNIT, row['command'], cache.Manifest(), unit_fingerprint(receipt),
                     envs[UNIT], root, hashes, f'{layer}/{out.name}', *logs(out, UNIT), inputs=before,
