@@ -51643,6 +51643,58 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "plot-and-plaster.place",
+      "english": {
+        "canonical": "Plot and Plaster",
+        "aliases": [
+          "Pot and Plaster"
+        ],
+        "inflections": [],
+        "sense": "The tradehouse of Tel Aruhn, where thieves and a priest meet in secret (bookskill_short blade1, bookskill_hand to hand3). Vanilla's banner misspells it \"Pot and Plaster\"; Patch for Purists fixes the banner."
+      },
+      "spanish": {
+        "preferred": "Intriga y Argamasa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Plot and Plaster",
+          "Pot and Plaster"
+        ],
+        "forward_spanish_forms": [
+          "Intriga y Argamasa"
+        ],
+        "narrows": [
+          {
+            "term_id": "pot.legacy",
+            "reason": "the Pot of vanilla's banner typo \"Pot and Plaster\" is the Plot and Plaster tradehouse, not a Vasija or Puchero."
+          }
+        ]
+      },
+      "rationale": "Owner, 2026-12-15: follow the corrected English \"Plot and Plaster\". \"Plot\" is a scheme, as the books' secret meetings there show, so \"Intriga\"; \"Argamasa\" keeps the earlier rendering of \"Plaster\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Puchero y Argamasa",
+          "reason": "\"Puchero\" translated vanilla's banner typo \"Pot\" (owner, 2026-12-15)."
+        },
+        {
+          "form": "Complot y Argamasa",
+          "reason": "\"complot\" names one conspiracy, an odd word for a tavern sign; \"intriga\" is the scheming itself."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
