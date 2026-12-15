@@ -135,7 +135,7 @@ rows, a row whose id reads `<layer>:<id>` (`pfp:1543270892559916734`)
 covers that layer's copy alone: it replaces the plain row of its side,
 dialogue and topic there (#Manifest.for_line), and no other game reads it.
 It sits in the file of the layer whose topic it names, as DEC-0814 puts a
-child's rows, and is stale when that game does not use it (TOOL-XXXX).
+child's rows, and is stale when that game does not use it (TOOL-0881).
 
 `check --layer <mod layer>` (TOOL-0652, tools/links/linkmap.py#mod_check)
 walks every spoken line of the game with the plugin, the parent's lines

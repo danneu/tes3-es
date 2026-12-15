@@ -280,7 +280,7 @@ class Manifest:
         applies. `text_of` is the layer whose text the game shows, where it
         loads a layer outside the rows' chain (`with_findings`): a row of
         that copy (`copy_id`) replaces the plain row of its side, dialogue
-        and topic, as two copies of one id may differ (TOOL-XXXX)."""
+        and topic, as two copies of one id may differ (TOOL-0881)."""
         def mine(key: str) -> Iterator[Row]:
             for row in self.by_id.get(key, ()):
                 if (topic is None or not row.dialogue

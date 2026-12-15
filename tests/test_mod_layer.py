@@ -1908,7 +1908,7 @@ class LinkCheckTests(Fixture):
     def test_a_row_of_one_copy_counts_that_copy_alone(self) -> None:
         """Core's j1 marks "maldito" twice and pp's once: the plain row
         counts core's copy, and a `pp:j1` row pp's, in the game with pp
-        (TOOL-XXXX; tools/links/linkmap.py#Manifest.for_line)."""
+        (TOOL-0881; tools/links/linkmap.py#Manifest.for_line)."""
         es_core = 'Se fue el @maldito#, el @maldito#.'
         core = 'link\tj1\t\tmaldito\t2\tcore marks it twice (DEC-0814)\n'
         self.assertEqual(self.journal_with('¡Se fue el @maldito#!', es_core, core), [
