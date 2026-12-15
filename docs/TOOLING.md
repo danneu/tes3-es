@@ -3446,7 +3446,7 @@ Rejected: exception rows in TR's own game; copy rows for spoken lines (PfP's spe
 
 ## TOOL-0886. Drop rows and reach in the game with another layer (2026-12-15, extends TOOL-0885)
 
-Rule: a `drop` row with id `+<layer>:<id>` is a layer's own row that hides the row of its side, dialogue and topic in a game loading `<layer>` alone; it is stale where it hides none (`tools/links/linkmap.py#Manifest.for_line`, `#Manifest.without_drops`). The walk of that game skips an unreachable row no actor can say with its answer (`NO_REACH`, `#with_findings`). In every game, rule 2 leaves a marker no actor reaches to rule 6, which calls it dead.
+Rule: a `drop` row with id `+<layer>:<id>` is a layer's own row that hides the row of its side, dialogue and topic in a game loading `<layer>` alone, an inherited `link` row of its own id included (`#layer_rows` keeps that row for it); it is stale where it hides none (`tools/links/linkmap.py#Manifest.for_line`, `#Manifest.without_drops`). The walk of that game skips an unreachable row no actor can say with its answer (`NO_REACH`, `#with_findings`). In every game, rule 2 leaves a marker no actor reaches to rule 6, which calls it dead.
 
 Why: the owner, 2026-12-15: TR links that PfP's speakers turn off take game-scoped drops, with no text change; reachability wins, so a line no actor can say in that game owes no link.
 

@@ -338,10 +338,15 @@ class Manifest:
 
         def replace(out: list[Row], rows: list[Row]) -> list[Row]:
             held = {slot(row) for row in rows}
-            gone = {slot(row) for row in out if slot(row) in held}
+            # A drop row also hides an inherited row of its own key, which
+            # `layer_rows` keeps for it.
+            dropped = {slot(row) for row in rows if row.kind == DROP}
+            gone = ({slot(row) for row in out if slot(row) in held}
+                    | {slot(row) for row in rows if row.kind != DROP and slot(row) in dropped})
             # A drop row (`scoped_drop`) stays only where it hid a row.
             return [row for row in out if slot(row) not in held] + [
-                row for row in rows if row.kind != DROP or slot(row) in gone]
+                row for row in rows
+                if (slot(row) in gone if row.kind == DROP else slot(row) not in dropped)]
 
         lines = [key for key in (engine_fold(iid), engine_fold(sibling)) if key]
         out = [row for key in lines for row in mine(key)]
@@ -2376,7 +2381,9 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     with `read_map(..., layered=True)`). An own row replaces the parent's
     row of its key (`Row.key`): the layer gives a parent's link its own
     note, or restates an en-* row, without a drop row, which would share
-    the key. A drop row that names no parent `link` row raises ValueError,
+    the key. A drop row of a game with a layer keeps the parent's `link`
+    row of its key, which it hides in that game alone (`Manifest.for_line`).
+    A drop row that names no parent `link` row raises ValueError,
     as a format error does, unless not `strict`: then it is listed in
     `Layered.orphans` and holds nothing."""
     targets = {engine_fold(new) for new in moves.values()}
@@ -2408,7 +2415,9 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
                and (row.kind, row.count, row.note) == (mine[row.key()].kind,
                                                         mine[row.key()].count,
                                                        mine[row.key()].note)]
-    return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
+    return Layered([row for row in placed if row.key() not in found
+                    and (row.key() not in mine
+                         or row.kind == LINK and mine[row.key()].kind == DROP)],
                    kept, drops, repeats, orphans,
                    [row for row in placed if row.kind == LINK and row.key() in found])
 

@@ -775,6 +775,19 @@ class FormatTest(Fixture):
         self.assertEqual(([r.shown() for r in layered.own], layered.drops, layered.orphans),
                          (["drop +pfp:g1 Vas", "drop +pfp:g1 nada"], [], []))
 
+    def test_a_drop_row_hides_an_inherited_row_of_its_game_with_a_layer(self) -> None:
+        """Codex's review of 6c69354a: a parent's `link +pfp:g1` and a
+        child's `drop +pfp:g1` share a key. The drop hides the link in the
+        game with PfP, so it is in use there and not stale; a game without
+        PfP applies neither."""
+        layered = L.layer_rows([L.Row("link", "+pfp:g1", "", "Vas", "", "the parent's")],
+                               [L.Row("drop", "+pfp:g1", "", "Vas", "", "not here")], {})
+        manifest = L.Manifest(layered.parent + layered.own)
+        self.assertEqual(manifest.for_line("g1", "Greeting 1", loaded=[]), [])
+        rows = manifest.without_drops(manifest.for_line("g1", "Greeting 1", loaded=["pfp"]))
+        self.assertEqual(rows, [])
+        self.assertEqual([r.shown() for r in manifest.stale()], ["link +pfp:g1 Vas"])
+
     def test_a_duplicate_row_is_refused_case_folded(self) -> None:
         self.write("link\tg1\t\tcontrabando\t\t", "link\tG1\t\tContrabando\t\tnote")
         with self.assertRaises(ValueError):
