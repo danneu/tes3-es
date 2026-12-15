@@ -734,7 +734,7 @@ class BatchTests(NameFixture):
         self.assertIn("own 'Weapon:mod_sword_2': 'Espada rota' is 275 px", err)
         code, _out, err = self.apply([self.answer(sword, 'Espada mala', own=[short])])
         self.assertEqual((code, err), (0, ''))
-        self.write_built(self.generate())
+        self.write_built()
         found = mod_widths.lint_widths(self.tree, 'ed')
         assert found is not None
         row = ('Weapon', 'names:Weapon:Sword')

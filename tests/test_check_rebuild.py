@@ -23,7 +23,7 @@ from tools import layout
 from tools.build import lock, record
 from tools.checks import runner
 from tools.layout import TMP
-from tools.mods import generate
+from tools.mods import generate, source
 from tools.tree import english
 from tools.voice import rebuild
 
@@ -174,37 +174,39 @@ class RecordedRebuildTests(Chain):
             fcntl.flock(handle, fcntl.LOCK_UN)
 
     def test_a_run_rebuilds_stale_layers_once_and_then_nothing(self) -> None:
-        # `ed2` was never built; `ed`'s record is the fixture's own.
+        # TOOL-0863. Parent steps need the lock both inside a rebuild
+        # and when no chain plans them. Check each run on its own.
+        held = self.root / 'held.log'
+        self.env['HELD_LOG'] = str(held)
+
+        def run() -> JsonObject:
+            held.write_text('')
+            receipt = self.run_checks()
+            self.assert_unlocked()
+            self.assertEqual(sorted(line for line in held.read_text().splitlines()
+                                    if not line.startswith('--')),
+                             ['align core 1', 'build core 1'])
+            return receipt
+
+        # `ed2` was never built. `ed`'s record is the fixture's own.
         self.assertIn('ed2', self.stale())
-        first = self.run_checks()
+        first = run()
         self.assert_passed(first)
         self.assertIn('ed2', first['rebuild']['stale'])
         self.assertEqual(self.stale(), {})
         self.edit_imported_module()
         self.assertEqual(sorted(self.stale()), sorted(LAYERS))
         self.assertIn('tools/mods/renames.py changed', self.stale()['ed'])
-        self.assert_rebuilt_once(self.run_checks())
-        self.assert_unlocked()
+        self.assert_rebuilt_once(run())
         before = self.built_times()
-        self.assert_rebuilt_nothing(self.run_checks(), before)
-        self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+        self.assert_rebuilt_nothing(run(), before)
 
-    def test_a_cold_run_with_no_source_dump_passes(self) -> None:
-        # TOOL-0789: a cold worktree holds no dump of a mod's source. The
-        # records' `mod-source` once wrote it after the shared chain's
-        # start was taken, and the pack, which reads it through the
-        # markup, failed its seal: "<dump> changed during the chain".
+    def test_a_cold_run_builds_from_fresh_mod_and_english_dumps(self) -> None:
+        # The mod dumps must precede the records chain (TOOL-0789).
+        # The plugin chain must start after align writes the English
+        # dump and its parse cache. A late write fails the seal.
         for layer in LAYERS:
             shutil.rmtree(self.tree.tmp(layer) / 'source', ignore_errors=True)
-        self.edit_imported_module()
-        self.assert_rebuilt_once(self.run_checks())
-
-    def test_a_cold_run_whose_plugin_build_reads_the_english_dump_passes(self) -> None:
-        # A cold worktree has no English dump and no parse of it. The
-        # records' `align` wrote both after the start the plugin chain
-        # shared, and the parent's build, whose markup reads them, made
-        # every pack's seal fail: "<parse cache entry> changed
-        # during the chain".
         dump = self.tree.english(fx.MASTER)
         shutil.rmtree(dump.parent)
         reader = ('import sys, tools; from tools.tree import english; '
@@ -213,24 +215,13 @@ class RecordedRebuildTests(Chain):
         self.edit_imported_module()
         self.assert_rebuilt_once(self.run_checks())
         self.assertTrue((dump.parent / english.FOLDER).is_dir())
-
-    def test_every_parent_step_runs_as_the_build_locks_holder(self) -> None:
-        # TOOL-0863: the run holds the build lock while its parent steps
-        # run, so each runs as a step of the build, or its own `just build`
-        # would take the lock again and its readers would ask records its
-        # chain is still making: in a run that rebuilds, and in one that
-        # rebuilds nothing, whose parent steps no chain plans.
-        held = self.root / 'held.log'
-        self.env['HELD_LOG'] = str(held)
-        for run in ('rebuilds', 'rebuilds nothing'):
-            with self.subTest(run):
-                held.write_text('')
-                self.assert_passed(self.run_checks())
-                # The loader also asks the stand-in `just` for the recipes.
-                self.assertEqual(sorted(line for line in held.read_text().splitlines()
-                                        if not line.startswith('--')),
-                                 ['align core 1', 'build core 1'])
-                self.assert_unlocked()
+        # A late mod dump can still beat the pack and pass both seals.
+        for layer in LAYERS:
+            with self.subTest(layer=layer):
+                _, path = source.pinned_dump(self.tree, layer)
+                sealed = record.load(record.record_path(self.tree, layer))
+                assert sealed is not None
+                self.assertLessEqual(path.stat().st_mtime_ns, sealed['started_ns'])
 
     def test_after_the_voice_tools_rebuild_a_run_only_packs(self) -> None:
         # plan/261105-0615/PO2, PO4: the voice tools' rebuild leaves each

@@ -57,16 +57,24 @@ class Fixture(unittest.TestCase):
     def generate(self) -> list[Record]:
         return generate.Generator(self.tree, 'ed').run().records
 
-    def write_built(self, records: list[Record]) -> None:
-        """The plugin's JSON as given, and the strings report a build of the
-        current store writes beside it."""
+    def write_built(self, records: list[Record] | None = None) -> list[Record]:
+        """Write the generated records and their strings report together.
+        Tests of broken plugins can supply their own records even when
+        the store fails to generate."""
+        try:
+            made = generate.Generator(self.tree, 'ed').run()
+        except generate.GenerateError:
+            if records is None:
+                raise
+            strings: list[generate.Resolved] = []
+        else:
+            strings = made.strings
+            if records is None:
+                records = made.records
         write(generate.built_json(self.tree, 'ed'), json.dumps(records, ensure_ascii=False))
         fx.write_shipped(self.tree, 'ed', records)
-        try:
-            made = generate.Generator(self.tree, 'ed').run().strings
-        except generate.GenerateError:
-            made = []
-        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(made))
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(strings))
+        return records
 
     def by_id(self, records: list[Record]) -> dict[str, Record]:
         return {str(r.get('id', r['type'])): r for r in records}
@@ -87,8 +95,7 @@ class Fixture(unittest.TestCase):
     def passes(self) -> list[Record]:
         """Generate, write the plugin and check it: load-order, mod-coverage
         and esm-reverts find nothing."""
-        built = self.generate()
-        self.write_built(built)
+        built = self.write_built()
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
         self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
         self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
@@ -647,8 +654,7 @@ class LoadOrderTests(Fixture):
     def setUp(self) -> None:
         super().setUp()
         self.make()
-        self.built = self.generate()
-        self.write_built(self.built)
+        self.built = self.write_built()
         self.maps = Maps(self.tree, 'ed')
 
     def check(self, plugin: list[Record], before_core: bool = False) -> list[str]:
@@ -675,8 +681,7 @@ class LoadOrderTests(Fixture):
         grid = dict(fx.path_grid('Hall', (0, 0)), points=[{'x': 1}], connections=[0])
         records = fx.source() + [fx.interior('Hall', ['rock', 'tree']), grid, fx.land((0, 0))]
         fx.write_source(self.tree, 'ed', records)
-        built = self.generate()
-        self.write_built(built)
+        built = self.write_built()
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
         self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
         with mod_source_lib.held():
@@ -1491,7 +1496,7 @@ class SplitCheckTests(Fixture):
         records = fx.source()
         records[8].update(speaker_id='ann', speaker_class='')
         self.make(records=records, core_files=core)
-        self.write_built(self.generate())
+        self.write_built()
         found = self.speaker_findings()
         self.assertEqual([(f.id, f.topic, f.words) for f in found],
                          [('k2', 'kept', ('Soy el capitán',))])
@@ -1511,7 +1516,7 @@ class SplitCheckTests(Fixture):
         self.make(records=records, core_files=core)
         if english:
             write(self.tree.english(fx.MASTER), json.dumps(fx.english() + english))
-        self.write_built(self.generate())
+        self.write_built()
         return [(f.id, f.topic, f.why) for f in self.speaker_findings()]
 
     def test_speaker_sex_judges_a_parent_line_the_mods_records_let_a_woman_reach(self) -> None:
@@ -1593,7 +1598,7 @@ class SplitCheckTests(Fixture):
         self.make(core_files=core)
         write(self.tree.place('core', 'phrase-forms'),
               '# phrase\ttopic\tnote\nforastera\tkept\tthe twin\n')
-        self.write_built(self.passes())
+        self.passes()
         rows = phrase_forms.layer_rows('ed')
         self.assertEqual(phrase_forms.mod_check('ed', rows), ([], []))
         write(self.tree.place('core', 'phrase-forms'), '# phrase\ttopic\tnote\n')
@@ -1621,7 +1626,7 @@ class LearnableTests(Fixture):
         write(self.tree.aligned('core'), '\t'.join(
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
-        self.write_built(self.generate())
+        self.write_built()
         return {item.topic_en: item.status for item in linkmap.mod_learnable('ed')}
 
     def test_a_new_topic_no_spanish_line_names_is_lost(self) -> None:
@@ -1766,7 +1771,7 @@ class LinkCheckTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         write(self.tree.place('core', 'links'), self.HEADER + 'link\tk2\t\trumores\t\t\n')
-        self.write_built(self.generate())
+        self.write_built()
 
     def test_a_copy_that_loses_a_parent_row_s_keyword_is_a_finding(self) -> None:
         """k2 still links "rumores" by core's row, so the row stays; the
@@ -1891,7 +1896,7 @@ class LinkCheckTests(Fixture):
         write(generate.built_json(self.tree, 'pp'), json.dumps(made.records, ensure_ascii=False))
         fx.write_shipped(self.tree, 'pp', made.records)
         write(generate.strings_report(self.tree, 'pp'), generate.strings_text(made.strings))
-        self.write_built(self.generate())
+        self.write_built()
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
         return [problem.message() for problem in problems]
 
@@ -2578,7 +2583,7 @@ class CoverageTests(Fixture):
 
     def test_the_fixture_is_covered(self) -> None:
         self.make()
-        self.write_built(self.generate())
+        self.write_built()
         self.assertEqual(self.run_check(), [])
 
     def test_a_string_with_neither_own_nor_partner_and_an_own_with_no_string_fail(
@@ -2620,7 +2625,7 @@ class CoverageTests(Fixture):
 
     def test_a_core_row_whose_english_moved_fails(self) -> None:
         self.make()
-        self.write_built(self.generate())
+        self.write_built()
         english = fx.english()
         english[7]['text'] = 'Rumor B, as core now reads it.'
         write(self.tree.english(fx.MASTER), json.dumps(english))
@@ -2683,7 +2688,7 @@ class InheritedTests(Fixture):
                  ('b', 'rumores', 'Rumor B es.', review.NONE)]
 
     def scanned(self) -> scan.Scan:
-        self.write_built(self.passes())
+        self.passes()
         return scan.scan('ed', set())
 
     def test_the_line_passes_the_checks_and_takes_its_donors_verdict(self) -> None:
@@ -2749,7 +2754,7 @@ class InheritedTests(Fixture):
         # the file the live record wins from, and only that plugin's row
         # counts, stale or with another verdict in the earlier plugin.
         self.setup_line()
-        self.write_built(self.generate())
+        self.write_built()
         rows = [r for r in generate.read_strings(self.tree, 'ed') if r['id'] == 'n1']
         self.assertEqual(rows[0]['donor_files'], [f'{fx.PLUGIN_DIR}.esp'])
         current = review.review_hash('Uno.', [], 'Topic')
@@ -2934,7 +2939,7 @@ class DonorSplitTests(Fixture):
         _table, twinned = player_sex.mod_pairs('ed')
         self.assertIn('its twin n1F is live',
                       [p.detail for p in player_sex.mod_unsplit('ed', twinned)])
-        self.write_built(self.generate())
+        self.write_built()
         # The scan reads the line's own row, which prune keeps.
         found = scan.scan('ed', set())
         self.assertNotIn('n1', [u.rec['id'] for u in found.unreviewed])

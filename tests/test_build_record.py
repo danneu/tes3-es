@@ -830,8 +830,8 @@ class Chain(ModLayer):
               'case "$1 $2" in\n'
               '"align core") [ -z "$BEFORE_ALIGN" ] || sh -c "$BEFORE_ALIGN"\n'
               '    python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
-              '    "$(python3 -m tools.layout english core)"\n'
-              '    out=$(python3 -m tools.layout aligned core)\n'
+              f'    "{self.tree.english(fx.MASTER).relative_to(self.root)}"\n'
+              f'    out="{self.tree.aligned("core").relative_to(self.root)}"\n'
               '    [ -z "$ALIGN_CHECK_TRACE" ] || python3 -c "import time; print(time.time_ns())" \\\n'
               '        > "$ALIGN_CHECK_TRACE.started"\n'
               '    [ -z "$REAL_ALIGN" ] || TES3ES_TRACE="$ALIGN_CHECK_TRACE" \\\n'
@@ -1169,10 +1169,10 @@ class EntryTests(Chain):
         self.assertTrue(held)
         self.assertFalse([p for p in held if align_cache.FOLDER in p])
 
-    def untraced_align(self, out: Path | None = None) -> str:
+    def untraced_align(self, out: Path) -> str:
         """An align run by hand, outside any chain; returns what it said."""
         done = subprocess.run(
-            [sys.executable, '-m', 'tools.tree.align', str(out or self.root / 'hand.tsv'),
+            [sys.executable, '-m', 'tools.tree.align', str(out),
              '--layer', 'core'], cwd=self.root, env=self.env, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         return done.stderr
@@ -1180,19 +1180,6 @@ class EntryTests(Chain):
     def stale_records(self) -> None:
         """Make the records' chain run again, with no input changed."""
         record.record_path(self.tree, 'ed').unlink()
-
-    def test_an_untraced_fill_after_a_chain_miss_leaves_the_mod_current(self) -> None:
-        # PO13 (I9): the parse-cache regression, for this cache.
-        self.env['REAL_ALIGN'] = '1'
-        self.assertNotIn('reused', self.by_hand(steps=None))
-        self.assert_current()
-        self.assertEqual(len(self.entries()), 1)
-        for entry in self.entries():
-            entry.unlink()
-        self.assertNotIn('reused', self.untraced_align())
-        self.assertEqual(len(self.entries()), 1)
-        self.assert_current()
-        self.assert_no_cache_path(self.sealed())
 
     def check_manifest(self, checked: Path) -> cache.Manifest:
         """The check manifest of the align that ran under a check's recorder
@@ -1255,10 +1242,12 @@ class EntryTests(Chain):
                     # The cold fill's check stays reusable through another
                     # process's fill and a prune, and every later phase.
                     cold, earlier = found, self.measured(found)
+                    self.assertEqual(len(self.entries()), 1)
                     for entry in self.entries():
                         entry.unlink()
                     self.assertNotIn('reused', self.untraced_align(fills / 'a.tsv'))
                     self.assertEqual(len(self.entries()), 1)
+                    self.assert_current()
                     self.assert_holds(cold, earlier, 'after a fill')
                     with mock.patch.object(align_cache, 'KEEP', 0):
                         align_cache.prune(self.root)
