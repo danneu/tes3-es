@@ -50,7 +50,6 @@ from typing import Any
 
 from tools.layout import Tree
 from tools.tree import shared
-from tools.tree.english import load as load_english
 
 FONT_LINE = re.compile(r'^# font: (\S+) sha256 ([0-9a-f]{64})$')
 HEIGHT_LINE = re.compile(r'^# height: (\d+)$')
@@ -215,19 +214,3 @@ class NameWidths:
             if found is not None:
                 budgets[key] = found
         return cls(font, budgets, problems or [])
-
-    @classmethod
-    def load(cls, layout: Tree, english: Iterable[Path], spanish: Iterable[Path],
-             layer: str | None = None) -> NameWidths | None:
-        """The layer's font (`release_font`) and the records of the given
-        dumps and plugin files."""
-        found = release_font(layout, layer)
-        if found is None:
-            return None
-        font, problems = found
-        records: list[dict[str, Any]] = []
-        for path in english:
-            records.extend(dict_records(load_english(path)))
-        for path in spanish:
-            records.extend(json_records(path))
-        return cls.from_records(font, records, problems)

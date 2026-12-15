@@ -53,7 +53,8 @@ both dumps missing. Mod fixtures keep the strings from the same build.
 Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups (TOOL-0522). The runner resolves tools once per
 search path and rechecks them before accepting hits (TOOL-0870).
-Build verification keys on
+Glossary lint shares each English dump between term and name width checks
+(TOOL-0405). Build verification keys on
 content across slots (TOOL-0679) and shares checks across layers
 separately for records and plugins (TOOL-0578). Topic checks reuse
 results while the shipped registries and other inputs match (TOOL-0874).

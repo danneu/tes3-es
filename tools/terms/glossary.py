@@ -88,10 +88,11 @@ import sys
 from typing import Any
 import unicodedata
 
+from tools.checks import name_width
 from tools.checks.name_width import NameWidths
 from tools.edit import sentence_case
 from tools.layout import Tree, tree as layout_tree
-from tools.tree import keeps, markers
+from tools.tree import english as dumps, keeps, markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
 from tools.terms import name_mentions
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Reservation, Term
@@ -214,28 +215,46 @@ def name_overflow(row: AlignedRow, name: str,
         "format's fixed field (DEC-0025).")
 
 
-def load_widths(layout: Tree, rows: list[AlignedRow]) -> NameWidths | None:
-    """The release font and the records behind the rows, in load order.
-
-    Records come from the English dumps the rows cite and every top-level
-    plugin file of the deepest row layer's ancestry, so an enchantment no
-    Spanish plugin overrides is still found. A stale font table is an error.
+def aligned_inputs(layout: Tree, rows: list[AlignedRow], *,
+                   include_texts: bool) -> tuple[NameWidths | None, list[tuple[str, str]]]:
+    """Read each cited master once for both name budgets and unpaired text.
+    Only masters in the layer's load order contribute to budgets. The fixer
+    needs no unpaired text, so it can skip dumps when there is no font.
     """
-    layers = {row["layer"] for row in rows}
-    if not layers:
-        return None
-    layer = max(layers, key=lambda name: len(layout.ancestry(name)))
-    cited = {Path(source).resolve()
-             for source in {source for row in rows for source in row["en_sources"]}}
-    english = [path for master in layout.masters(layer)
-               if (path := layout.english(master)).resolve() in cited]
-    spanish = [path for item in layout.ancestry(layer)
-               for directory in layout.plugin_dirs(item.id)
-               for path in sorted(directory.glob("*.json"))]
-    widths = NameWidths.load(layout, english, spanish, layer)
-    if widths is not None and widths.problems:
-        raise ValueError("; ".join(widths.problems))
-    return widths
+    if not rows:
+        return None, []
+    layer = max({row["layer"] for row in rows}, key=lambda name: len(layout.ancestry(name)))
+    found = name_width.release_font(layout, layer)
+    if found is None and not include_texts:
+        return None, []
+    sources = {source for row in rows for source in row["en_sources"]}
+    cited = {Path(source).resolve(): Path(source) for source in sorted(sources)}
+    records: list[dict[str, Any]] = []
+    texts: list[tuple[str, str]] = []
+    for master in layout.masters(layer):
+        path = layout.english(master)
+        resolved = path.resolve()
+        if resolved not in cited:
+            continue
+        del cited[resolved]
+        data = dumps.load(path)
+        if include_texts:
+            texts.extend(master_texts(data))
+        if found is not None:
+            records.extend(name_width.dict_records(data))
+    if include_texts:
+        for path in cited.values():
+            texts.extend(master_texts(dumps.load(path)))
+    if found is None:
+        return None, texts
+    font, problems = found
+    if problems:
+        raise ValueError("; ".join(problems))
+    for item in layout.ancestry(layer):
+        for directory in layout.plugin_dirs(item.id):
+            for path in sorted(directory.glob("*.json")):
+                records.extend(name_width.json_records(path))
+    return NameWidths.from_records(font, records), texts
 
 
 def one_letter_abbreviations(english: str, spanish: str) -> list[str]:
@@ -652,22 +671,17 @@ def seen_forms(term: CompiledTerm, hits: set[str], original: str, field_name: st
     return matched, narrowed, credited
 
 
-def master_texts(paths: Iterable[str | Path]) -> list[tuple[str, str]]:
-    """The English the aligned table does not pair, as (field, text): cell
-    names, topic ids and script source, from the English dumps at `paths`
-    (tools/tree/align.py says why the table leaves them out). A missing
-    dump is an error: the rows cite it, so `align` has not run."""
-    from tools.tree import english as dumps
+def master_texts(records: Iterable[dict[str, Any]]) -> list[tuple[str, str]]:
+    """The English fields tools/tree/align.py leaves unpaired."""
     texts: list[tuple[str, str]] = []
-    for path in sorted({str(path) for path in paths}):
-        for record in dumps.load(path):
-            kind = record.get("type")
-            if kind == "Cell" and record.get("name"):
-                texts.append(("name", str(record["name"])))
-            elif kind == "Dialogue" and record.get("id"):
-                texts.append(("id", str(record["id"])))
-            elif kind == "Script" and record.get("text"):
-                texts.append(("text", str(record["text"])))
+    for record in records:
+        kind = record.get("type")
+        if kind == "Cell" and record.get("name"):
+            texts.append(("name", str(record["name"])))
+        elif kind == "Dialogue" and record.get("id"):
+            texts.append(("id", str(record["id"])))
+        elif kind == "Script" and record.get("text"):
+            texts.append(("text", str(record["text"])))
     return texts
 
 
@@ -1036,7 +1050,7 @@ def mod_masters(store: Store, layer: str) -> list[tuple[str, str]]:
     texts = [(str(row["field"]).removesuffix(":literal"), str(row["english"]))
              for row in generate.read_strings(layout, layer)]
     dump = mod_source.dump_path(layout, layer, mod_source.pin_of(layout, layer).sha256)
-    return texts + master_texts([dump])
+    return texts + master_texts(dumps.load(dump))
 
 
 def name_family(kind: str) -> str:
@@ -1162,8 +1176,7 @@ def check(aligned: str | None = None, explain: bool = False,
     else:
         rows = list(read_aligned(aligned or store.layout.aligned(layer)))
         report_rows = rows
-        masters = master_texts(source for row in rows for source in row["en_sources"])
-        widths = load_widths(store.layout, rows)
+        widths, masters = aligned_inputs(store.layout, rows, include_texts=True)
         rows += l10n_rows(store.layout, {row["layer"] for row in rows})
         report = analyze(store, rows, widths, masters)
         report.mentions = mention_report(store, store.layout.layer(layer).id, report_rows, [])
@@ -1307,7 +1320,7 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
         protected_paths: Iterable[Path] | None = None) -> None:
     store = Store.load()
     rows = list(read_aligned(aligned))
-    widths = load_widths(store.layout, rows)
+    widths, _ = aligned_inputs(store.layout, rows, include_texts=False)
     report = analyze(store, rows, widths)
     names = require_unique(row for row in rows if row["field"] == "name")
     if any(item.status == "non-enforcement" and item.row["field"] == "name"

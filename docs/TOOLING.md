@@ -311,6 +311,9 @@ and a plugin file through `tools/tree/shared.py#parsed`, never `json.load`.
 both parses (`tools/checks/zygote.py`), with the cyclic collector off
 (`TES3ES_NO_GC`); tests and the voice UI keep it. A speed-up changes no
 metric, ratchet row, log or report.
+`tools/terms/glossary.py#aligned_inputs` matches citations by resolved path
+but opens masters through the loader's path. This lets unpaired text and
+name budgets share a parse even when the table names another checkout path.
 
 Why: A dozen checks parsed the same files; each builds one large heap and
 exits, which the collector only re-walks.

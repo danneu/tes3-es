@@ -564,8 +564,15 @@ class TermsCheckerTest(unittest.TestCase):
         self.dump([{"type": "Cell", "name": "Tel Fyr, Onyx Hall"},
                    {"type": "Dialogue", "id": "little secret"},
                    {"type": "Script", "text": 'MessageBox "A Cliff Racer!"'},
-                   {"type": "Npc", "id": "x", "name": "ignored"}], Path(row["en_sources"][0]))
-        masters = glossary.master_texts(row["en_sources"])
+                   {"type": "Spell", "id": "fire", "name": "ignored",
+                    "data": {"spell_type": "Spell"}}], Path(row["en_sources"][0]))
+        font = FontWidths({}, 16, 16, 0)
+        with patch.object(glossary.name_width, "release_font", return_value=(font, [])), \
+                patch.object(glossary.dumps, "load", wraps=glossary.dumps.load) as load:
+            widths, masters = glossary.aligned_inputs(self.tree(), [row], include_texts=True)
+        load.assert_called_once_with(self.tree().english("core"))
+        assert widths is not None
+        self.assertEqual(widths.budget("Spell", "fire"), MAGIC_SELECTION)
         self.assertEqual(self.absent([row], masters), [])
         self.assertEqual(len(self.absent([row])), 3)
 
@@ -958,7 +965,7 @@ class TermsCheckerTest(unittest.TestCase):
         with patch("tools.mods.generate.read_strings",
                    return_value=[{"field": "text", "english": "outlandish"}]), \
                 patch("tools.mods.source.pin_of"), patch("tools.mods.source.dump_path"), \
-                patch.object(glossary, "master_texts", return_value=[]):
+                patch.object(glossary.dumps, "load", return_value=[]):
             self.assertEqual(glossary.mod_masters(plain, "tr"), [])
             self.assertEqual(glossary.mod_masters(scoped, "tr"), [("text", "outlandish")])
 
