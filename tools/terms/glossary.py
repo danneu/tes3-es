@@ -692,26 +692,14 @@ def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
     rows' matches) nor any of the `masters` texts matches, one entry per
     defining layer, term and form; with `judged`, only the forms of terms a
     judged layer defines (`analyze`)."""
-    seen = set(seen)
-    texts = [(field_name, unescape(text)) for field_name, text in masters]
-    for scope in compiled.values():
-        for field_name, original in texts:
-            folded = fold(original)
-            matches = english_matches(scope, folded)
-            for position in matches.keys() | set(scope.reserved):
-                term = scope.terms[position]
-                matched, narrowed, _ = seen_forms(term, matches.get(position, set()),
-                                                  original, field_name, folded)
-                seen.update(form_key(term, "forward", form) for form in matched)
-                if term.names_only is not None and not is_name(field_name):
-                    continue
-                for forms, (_, en_patterns) in zip(term.required, term.reservations):
-                    seen.update(form_key(term, "required", form, layer)
-                                for (layer, form), pattern in zip(forms, en_patterns)
-                                if pattern.search(narrowed))
     absent: dict[SeenForm, dict[str, str]] = {}
+    scopes: list[tuple[CompiledScope, set[int]]] = []
     for scope in compiled.values():
-        for term in scope.terms:
+        # A reservation can match even without a forward hit. Keep it
+        # in every scope where its required form still needs a witness.
+        reserved: set[int] = set()
+        scopes.append((scope, reserved))
+        for position, term in enumerate(scope.terms):
             defining = term.resolved.ancestry[-1].layer
             wanted = [(defining, "forward", form) for form in
                       term.resolved.definition["matching"]["forward_english_forms"]]
@@ -722,8 +710,34 @@ def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
                     continue
                 folded = fold(form) if kind == "forward" else form
                 key = form_key(term, kind, folded, layer)
-                if key not in seen and key not in absent:
+                if key in seen:
+                    continue
+                if kind == "required":
+                    reserved.add(position)
+                if key not in absent:
                     absent[key] = {"term_id": key[1], "layer": key[0], "kind": kind, "form": form}
+    if not absent:
+        return []
+    for field_name, text in masters:
+        original = unescape(text)
+        folded = fold(original)
+        for scope, reserved in scopes:
+            matches = english_matches(scope, folded)
+            for position in matches.keys() | reserved:
+                term = scope.terms[position]
+                matched, narrowed, _ = seen_forms(term, matches.get(position, set()),
+                                                  original, field_name, folded)
+                for form in matched:
+                    absent.pop(form_key(term, "forward", form), None)
+                if term.names_only is not None and not is_name(field_name):
+                    continue
+                for forms, (_, en_patterns) in zip(term.required, term.reservations):
+                    for (layer, form), pattern in zip(forms, en_patterns):
+                        key = form_key(term, "required", form, layer)
+                        if key in absent and pattern.search(narrowed):
+                            absent.pop(key)
+            if not absent:
+                return []
     return [absent[key] for key in sorted(absent)]
 
 

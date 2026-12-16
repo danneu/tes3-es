@@ -95,6 +95,8 @@ fold as topic ids (TOOL-0640). The two load orders share each mod's text moves a
 (TOOL-0869). Load-order replays merge flat records in file order and
 sort only the differences (TOOL-0734). They group reference numbers by
 owner before scanning cells (TOOL-0793). Packs reuse the converter's digest (TOOL-0588).
+Lint stops searching master texts once it finds every missing form
+(TOOL-0651). Clip ownership stops at an empty set of paths (TOOL-0567).
 Learnability shares response filters with the English scan (TOOL-0831).
 The source check reuses checked mod records (TOOL-0791). Coverage
 reuses a verified generation for a non-draft layer (TOOL-0592). Children

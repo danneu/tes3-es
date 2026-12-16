@@ -1190,7 +1190,7 @@ Rejected: a sound-path row per line in `overrides.tsv` (a rule the data decides 
 
 ## TOOL-0567. A mod layer's clips sit on the paths it owns (2026-11-03)
 
-Rule: a mod layer owns a sound path one of its built lines plays (dialogue, `Say` or twin path) and no line of its parent's game does (`tools/voice/lines.py#owned`). Its `voice-text` reads the build's records as the engine merges them, refused when older than an input; holds every line to the clips of its layer chain; fails a clip or mark of its own on a path it does not own; and counts shared-clip groups only on owned paths. A clip only a `Say` plays is held to the subtitle, in every layer.
+Rule: a mod layer owns a sound path one of its built lines plays (dialogue, `Say` or twin path) and no line of its parent's game does (`tools/voice/lines.py#owned`). Stop subtracting ancestor paths when none remain. Its `voice-text` reads the build's records as the engine merges them, refused when older than an input; holds every line to the clips of its layer chain; fails a clip or mark of its own on a path it does not own; and counts shared-clip groups only on owned paths. A clip only a `Say` plays is held to the subtitle, in every layer.
 
 Why: PfP lines on paths no core line plays keep English audio under Spanish text; their clips must never shadow core's (plan/261103-1304).
 
@@ -1750,7 +1750,11 @@ Rejected: a parts table building names; judging words in a part; blaming a child
 
 ## TOOL-0651. A mod layer's own Spanish holds to its ancestry's terms (2026-11-26, plan/261126-1044/D7)
 
-Rule: a mod layer's run has `lint` (`python3 -m tools.terms.glossary check --layer <mod>`): its store's strings but script literals, and each `names` row once, in the layer's scope, which resolves its ancestors' terms and its own. An ancestor's string is the ancestor's run's. A finding's exception takes the mod layer as scope, in the term's collection; a layer beneath's on the same record, field, topic, term and direction covers it too. Only a mod layer's own exception excuses a name (TOOL-0693). Each run judges stale or absent only its own layers' exceptions, rules and forms. No pixel budgets. Batch term reasons share the scope.
+Rule: `python3 -m tools.terms.glossary check --layer <mod>` checks the mod's store strings except script literals and each `names` row once. Its scope includes its ancestors' terms and its own. Batch term reasons share that scope. No pixel budgets.
+
+Keep exceptions in the term's collection with the mod as scope. A descendant's exception for the same record, field, topic, term and direction covers it too, except for names (TOOL-0693). Each run judges only its layers' exceptions, rules and forms for staleness or absence.
+
+`tools/terms/glossary.py#absent_forms` stops searching master texts once all missing forms match. Required forms can match without forward hits.
 
 Why: no term held a mod's own text (plan/261126-1044/E10).
 

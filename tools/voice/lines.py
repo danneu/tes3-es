@@ -150,10 +150,14 @@ def owned(layout: Tree, layer: str,
     found = layout.layer(layer)
     if found.mod is None:
         return None
-    theirs = english_played(layout, found.parent) if found.parent else set()
+    paths = played(files if files is not None else record_files(layout, layer))
+    if paths and found.parent:
+        paths -= english_played(layout, found.parent)
     for ancestor in layout.ancestry(layer)[:-1]:
-        theirs |= played(record_files(layout, ancestor.id))
-    return played(files if files is not None else record_files(layout, layer)) - theirs
+        if not paths:
+            break
+        paths -= played(record_files(layout, ancestor.id))
+    return paths
 
 
 def mod_sources(layout: Tree, layer: str) -> tuple[list[catalog.Source], set[str]]:

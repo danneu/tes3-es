@@ -190,6 +190,13 @@ class ModClipTests(ModLayer):
         self.assertEqual(lines.owned(self.tree, 'ed'), {'a/m/x9', 'a/m/x8'})
         self.assertIsNone(lines.owned(self.tree, 'core'))
 
+    def test_no_played_paths_need_no_parent_game(self) -> None:
+        with mock.patch.object(lines, 'english_played') as english, \
+                mock.patch.object(lines, 'record_files') as records:
+            self.assertEqual(lines.owned(self.tree, 'ed', []), set())
+        english.assert_not_called()
+        records.assert_not_called()
+
     def test_a_stale_build_is_refused(self) -> None:
         self.publish_core()
         with self.assertRaisesRegex(lines.StaleBuild, '0002_kept.json changed'):

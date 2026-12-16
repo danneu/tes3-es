@@ -554,6 +554,14 @@ class TermsCheckerTest(unittest.TestCase):
                          [("forward", "Beram Journal Entry 1"), ("forward", "Ring"),
                           ("forward", "Rings")])
 
+    def test_master_search_stops_at_the_last_missing_form(self) -> None:
+        self.collection("core", [term()])
+        store = Store.load(self.tree())
+        masters = iter([("name", "Ringing"), ("name", "Ring"), ("name", "Unused")])
+        report = glossary.analyze(store, [self.row("nothing", "nada")], masters=masters)
+        self.assertEqual(report.absent, [])
+        self.assertEqual(list(masters), [("name", "Unused")])
+
     def test_english_outside_the_table_counts(self) -> None:
         """Cell names, topic ids and script source come from the dumps."""
         hall = term("hall", "Onyx Hall", "Salón de Ónice")
@@ -595,6 +603,8 @@ class TermsCheckerTest(unittest.TestCase):
         self.collection("core", [outlander])
         self.assertEqual(self.absent([self.row("an outlander", "un forastero")]),
                          [("required", "outlandr")])
+        self.assertEqual(self.absent([self.row("an outlander", "un forastero")],
+                                     [("text", "outlandr")]), [])
 
     def test_an_absent_form_fails_the_check(self) -> None:
         self.collection("core", [term(), term("bell", "Bell", "Campana")])
