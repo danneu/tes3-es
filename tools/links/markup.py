@@ -189,16 +189,26 @@ def keywords(layer: str | None, layout: Tree | None = None,
     return out
 
 
-def keywords_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
+def keywords_for_dirs(src_dirs: Iterable[str],
+                      loaded: dict[str, merge.File] | None = None) -> dict[str, str]:
     """`keywords` of the layer that declares the first of `src_dirs` a layer
     declares; none when no layer declares any (a test's fixture plugins). A
-    folder no layer declares (an ini folder) is passed over."""
+    folder no layer declares (an ini folder) is passed over. Reuse only
+    the declared dumps. A command may supply other files of the same name."""
+    layout = tree()
     for directory in src_dirs:
         try:
-            layer = tree().plugin_layer(directory)
+            layer = layout.plugin_layer(directory)
         except LayoutError:
             continue
-        return keywords(layer)
+        held: dict[str, list[tuple[str, str]]] = {}
+        if loaded:
+            base = layout.translation(layer)
+            paths = {f'{m}.esm': str(layout.english(m)) for m in layout.masters(base)}
+            if all(path in loaded for path in paths.values()):
+                masters = {name: loaded[path] for name, path in paths.items()}
+                held[base] = translation_rows(base, layout, masters)
+        return keywords(layer, layout, held)
     return {}
 
 

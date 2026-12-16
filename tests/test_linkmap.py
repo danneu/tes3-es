@@ -428,6 +428,7 @@ class CheckTest(Fixture):
         # (FmF) looked for rows on its sibling Fm, which holds none, and failed.
         self.four_way("El contrabando, amiga, ya verás.")
         self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        self.assertEqual(topic_graph.aligned_copies(self.aligned), {"g1f", "g1ff"})
         self.assertEqual(self.check(), [])
         self.rewrite("g1fF", "Nada, amiga.")
         self.assertEqual(self.check(), [("unreachable", "g1fF", "contrabando", "")])

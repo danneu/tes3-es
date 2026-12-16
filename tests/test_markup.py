@@ -13,7 +13,7 @@ from fixture_layers import Declared, build, build_plugins, write
 import mod_fixture as fx
 
 from tools import layout
-from tools.links import markup
+from tools.links import linkmap, markup
 from tools.mods import source as mod_source
 
 HEADER = '# master\tkind\ttopic_en\ttopic_es\tnote\n'
@@ -156,6 +156,17 @@ class TranslationRowsTest(unittest.TestCase):
                 rows = [('Balmora', '~Balmora~'), ('forastero', '~forastero~')]
                 self.assertEqual(markup.rows('core'), rows)
                 self.assertEqual(markup.keywords('core'), dict(rows))
+                dirs = [str(d) for d in tree.plugin_dirs('core')]
+                path = tree.english('Morrowind')
+                master = linkmap.master_files([str(path)])[0]
+                with mock.patch('tools.tree.english.load', side_effect=AssertionError):
+                    self.assertEqual(markup.keywords_for_dirs(dirs, {str(path): master}),
+                                     dict(rows))
+                # A custom dump with the same name cannot supply the built game's keywords.
+                other = root / path.name
+                write(other, json.dumps([fx.header([], file_type='Esm'), fx.topic('Vas')]))
+                custom = linkmap.master_files([str(other)])[0]
+                self.assertEqual(markup.keywords_for_dirs(dirs, {str(other): custom}), dict(rows))
                 self.assertEqual([p.name for p in markup.write('core', out)],
                                  ['Morrowind (es).mrk'])
                 self.assertEqual((out / 'Morrowind (es).mrk').read_bytes(),

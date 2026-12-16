@@ -832,13 +832,11 @@ def journal_records(files: Iterable[Iterable[Record]]) -> list[tuple[Record, str
     return list(found.values())
 
 
-def aligned_copies(layer: str | None) -> set[str]:
-    """The ids (engine_fold) the layer's aligned.tsv pairs as speaker- or
-    player-sex copies, which share their sibling's rows (TOOL-0276); none
-    when the layer has no aligned table."""
-    from tools.layout import tree
-    path = tree().aligned(layer)
-    return read_english_text(str(path))[2] if path.exists() else set()
+def aligned_copies(aligned: str) -> set[str]:
+    """The speaker- and player-sex copies that share a sibling's rows
+    (TOOL-0276). A merged game supplies its own English text."""
+    return {engine_fold(iid) for iid, _, _, match in topic_collisions.dialogue_rows(aligned)
+            if match in align.COPY_MATCHES}
 
 
 def unescape(text: str) -> str:

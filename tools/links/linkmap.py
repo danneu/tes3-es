@@ -673,10 +673,11 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     (tools/links/markup.py#keywords_for_dirs) keep each topic they name
     to its marker."""
     masters = master_files(en_paths)
+    loaded = dict(zip(en_paths, masters, strict=True))
     return load_files_tree(aligned, src_dirs, en_paths, (f.records for f in masters),
                            align.json_files(topic_graph.actor_files(src_dirs)
                                             + topic_graph.spanish_dialogue_files(src_dirs)),
-                           registry, keywords=markup.keywords_for_dirs(src_dirs), under=True,
+                           registry, keywords=markup.keywords_for_dirs(src_dirs, loaded), under=True,
                            placed=placements(masters), respell=True)
 
 
@@ -896,7 +897,10 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     tree.journals = journal_views(en_journals, es_journals)
     if not views:
         return tree
-    by_key, by_id, copies = topic_graph.read_english_text(aligned)
+    if game is None:
+        by_key, by_id, copies = topic_graph.read_english_text(aligned)
+    else:
+        copies = topic_graph.aligned_copies(aligned)
     owners = line_owners(lines, copies, twins)
     reused = reused_ids(lines)
 
@@ -1578,7 +1582,7 @@ class Spoken:
         # translation's plugins hold only the scripts they change.
         self.whole = es_files is not None
         # A mod layer's parent may have no aligned table yet: no copies then.
-        copies = (topic_graph.read_english_text(aligned)[2]
+        copies = (topic_graph.aligned_copies(aligned)
                   if es_files is None or os.path.exists(aligned) else set())
         self.owners: Owners = line_owners(self.lines, copies, twins)
         self.reused = reused_ids(self.lines)
@@ -2199,7 +2203,7 @@ def learnable(aligned: str, src_dirs: list[str], en_paths: list[str],
     with topic_collisions.shared_reads():
         tree = _scan_topics(aligned, src_dirs, en_paths, en_files, es_files, registry,
                             keywords, forms, under, placed, respell=True, learn_lines=lines)
-        owners = line_owners(tree.lines, topic_graph.read_english_text(aligned)[2])
+        owners = line_owners(tree.lines, topic_graph.aligned_copies(aligned))
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
     for line in lines:
@@ -2478,7 +2482,6 @@ class ModGame:
     added to the parent's; `own` are the layer's own rows, drops apart."""
     en_files: list[list[Record]]
     es_files: list[list[Record]]
-    es_scripts: list[list[Record]]
     aligned: str
     src_dirs: list[str]
     en_paths: list[str]
@@ -2650,7 +2653,6 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     manifest = Manifest(rows.parent + rows.own)
     manifest.elsewhere = declared_elsewhere(layer)
     return ModGame([game_records(english)], [es],
-                   [[r for r in es if r.get("type") == "Script"]],
                    str(layout.aligned(maps.translation)),
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
@@ -3022,7 +3024,7 @@ def mod_learnable(layer: str) -> list[Learn]:
     game = mod_game(layer, place=True)
     return learnable(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                      game.es_files, game.registry, game.manifest,
-                     es_script_files=game.es_scripts, keywords=game.keywords,
+                     es_script_files=game.es_files, keywords=game.keywords,
                      forms=game.forms, placed=game.placed)
 
 
@@ -3642,11 +3644,12 @@ def run_main(argv: list[str]) -> int:
         manifest = Manifest(read_map(args.map))
         # Read once: the tree and the learn paths walk the same records.
         masters = master_files(args.en)
+        loaded = dict(zip(args.en, masters, strict=True))
         en_files = [f.records for f in masters]
         es_files = list(align.json_files(topic_graph.actor_files(src)
                                          + topic_graph.spanish_dialogue_files(src)))
         result = learnable(args.aligned, src, args.en, en_files, es_files, registry,
-                           manifest, keywords=markup.keywords_for_dirs(src),
+                           manifest, keywords=markup.keywords_for_dirs(src, loaded),
                            placed=placements(masters))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:

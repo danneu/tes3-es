@@ -314,11 +314,15 @@ metric, ratchet row, log or report.
 `tools/terms/glossary.py#aligned_inputs` matches citations by resolved path
 but opens masters through the loader's path. This lets unpaired text and
 name budgets share a parse even when the table names another checkout path.
-`tools/links/linkmap.py#mod_game` reuses the dialogue scan's English
-masters for actor placement and keyword lookup. It reads each mod's
-world separately because the dialogue scan omits the mod's cell
-references. Keywords still use the joined Spanish plugins because
-the engine sees the built records.
+Link checks reuse the dialogue scan's English masters for actor
+placement and keyword lookup. `tools/links/markup.py#keywords_for_dirs`
+matches dump paths because a custom input can have a master's name.
+`tools/links/linkmap.py#mod_game` reads each mod's world separately
+because the dialogue scan omits the mod's cell references. Keywords
+still use the joined Spanish plugins because the engine sees the built
+records. A merged game supplies its own English text, so it needs only
+the copy IDs from `tools/links/topic_graph.py#aligned_copies` for line
+ownership.
 `tools/links/topic_collisions.py#dialogue_rows` shares aligned dialogue
 within a scan. Topic votes and line owners need the same rows. Keeping
 only dialogue fields lets the scan release source paths and other text.
