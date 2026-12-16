@@ -387,7 +387,7 @@ def without_world(rec: Record) -> Record:
 # A record's end and the next one's start in a list written two spaces
 # deep, as tes3conv and the generator write theirs: a JSON string holds no
 # raw line break, so the text means nothing else in such a list.
-BOUNDARY = b'\n  },\n  {'
+BOUNDARY = re.compile(rb'\n  \},\n  \{')
 KIND = re.compile(rb'  \{\n    "type": "(\w+)"')
 # The start of a field of a record, in the same form.
 FIELD = b'\n    "'
@@ -428,9 +428,9 @@ def pieces(raw: bytes | mmap.mmap) -> Iterator[bytes]:
     """The text of each record of a list written two spaces deep (`spaced`)."""
     start = len(b'[\n')
     end = raw.rfind(b'\n  }\n]') + len(b'\n  }')
-    while (cut := raw.find(BOUNDARY, start, end)) >= 0:
-        yield raw[start:cut + len(b'\n  }')]
-        start = cut + len(b'\n  },\n')
+    while match := BOUNDARY.search(raw, start, end):
+        yield raw[start:match.start() + len(b'\n  }')]
+        start = match.end() - len(b'  {')
     yield raw[start:end]
 
 

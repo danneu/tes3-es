@@ -70,6 +70,7 @@ inputs keep their digests across runs (TOOL-0522).
 The runner resolves tools once per search path. It rechecks the shared
 tools and each reused job's own programs before accepting hits (TOOL-0870).
 Glossary lint shares each English dump between term and name width checks.
+Mod readers scan record boundaries in the mapped file (TOOL-0701).
 Link checks share masters across dialogue, actor placement and
 keyword lookup. Topic votes and line owners share aligned dialogue
 within a scan (TOOL-0405). Build verification keys on

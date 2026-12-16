@@ -2312,6 +2312,8 @@ class SourceTests(Fixture):
                          json.dumps(found, indent=2), json.dumps(found), json.dumps(found, indent=1)):
                 with self.subTest(text=text[:20], count=len(found)):
                     path.write_text(text, encoding='utf-8')
+                    with patch.object(mod_source_lib, 'BATCH_BYTES', 1):
+                        self.assertEqual(mod_source_lib.read_records(path), found)
                     self.assertEqual(mod_source_lib.read_kinds(path, {'Npc'}),
                                      [r for r in found if r['type'] == 'Npc'])
 
