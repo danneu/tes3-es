@@ -51750,6 +51750,80 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "charter.concept",
+      "english": {
+        "canonical": "charter",
+        "aliases": [],
+        "inflections": [
+          "charters"
+        ],
+        "sense": "An Imperial or ducal grant of rights to a company, town or house: the Caldera Mining Company's right to mine ebony, an Imperial charter town, a mine or settlement charter, the East Empire Company's charter. Not a guild's Charter (its founding rules)."
+      },
+      "spanish": {
+        "preferred": "cédula",
+        "inflections": [
+          "cédulas"
+        ],
+        "alternatives": [
+          {
+            "form": "autorización",
+            "reason": "\"without a charter\" and \"unchartered\" (strongholds, raw ebony, a thieves' line) read naturally as \"sin autorización\"."
+          },
+          {
+            "form": "Estatutos",
+            "reason": "a guild's Charter is its founding rules, not a grant: \"Estatutos imperiales del Gremio de Luchadores\" (bk_charterFG, bk_charterMG) and the lines that cite them."
+          },
+          {
+            "form": "estatutos",
+            "reason": "the guild sense in running prose (bk_OriginOfTheMagesGuild)."
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "charter",
+          "charters",
+          "Charter"
+        ],
+        "forward_spanish_forms": [
+          "cédula",
+          "cédulas",
+          "autorización",
+          "Estatutos",
+          "estatutos"
+        ]
+      },
+      "rationale": "Owner, 2026-12-16: \"cédula (real)\" is the historical Spanish word for a crown grant to companies and towns, known across Latin America from colonial history, and it already carried 28 of the 31 noun uses outside the guild sense; the three outliers (2109116831571521025, 17662281552325555, 6434190082697010510) now follow it. \"chartered\" is rendered by sense (\"con licencia\", \"autorizada\", \"ciudades con fuero\") and needs no form here.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "concesión",
+          "reason": "the modern administrative word (Mexican law's \"concesión minera\"): right for mining but wrong for town and settlement charters and the East Empire Company, and reads bureaucratic, not Imperial."
+        },
+        {
+          "form": "carta",
+          "reason": "a calque that reads as a letter or a menu; \"carta puebla\" is too obscure."
+        },
+        {
+          "form": "fuero",
+          "reason": "a town's or estate's privileges, not a company's mining right."
+        },
+        {
+          "form": "contrato",
+          "reason": "a contract between parties, not a sovereign grant."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
