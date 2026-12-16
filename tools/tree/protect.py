@@ -47,6 +47,7 @@ LINKED_TYPES = {"Topic"}
 # match: keywordsearch.cpp:51-63 accepts a keyword as soon as the trie
 # spells it out, so the topic "sanador" still links inside "sanadora".
 LINK_SEPARATORS = "\n\r \t'\"(["
+SEPARATOR = re.compile("[" + re.escape(LINK_SEPARATORS) + "]")
 
 # Record types whose text the engine draws without parsing hypertext.
 # Ini: the class-quiz and level-up strings are drawn by InfoBoxDialog and
@@ -152,17 +153,17 @@ def trie_matches(text: str, trie: Mapping[str, list]) -> list[Match]:
     """
     low = engine_fold(text)
     out: list[Match] = []
-    for i in range(len(low)):
-        if i and low[i - 1] not in LINK_SEPARATORS:
-            continue
+    end = len(low)
+    # Prepend a separator so each match starts at the candidate's index
+    # in the original text, including the candidate at zero.
+    for boundary in SEPARATOR.finditer(" " + low):
+        i = j = boundary.start()
         node: Mapping[str, list] = trie
-        for j in range(i, len(low)):
-            step = node.get(low[j])
-            if step is None:
-                break
+        while j < end and (step := node.get(low[j])) is not None:
             node, phrase = step
+            j += 1
             if phrase is not None:
-                out.append((i, j + 1, phrase))
+                out.append((i, j, phrase))
     return out
 
 

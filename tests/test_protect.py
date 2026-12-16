@@ -77,6 +77,11 @@ class EngineMatchingTest(unittest.TestCase):
         self.assertEqual(idx.topics_in("Sjoring Corazón-de-Piedra, el sanador."),
                          {"sanador"})
 
+    def test_consecutive_separators_keep_original_offsets_and_all_prefixes(self) -> None:
+        trie = protect.build_trie(["sol", "solar"])
+        self.assertEqual(protect.trie_matches("Sol [SOLAR ", trie),
+                         [(0, 3, "sol"), (5, 8, "sol"), (5, 10, "solar")])
+
     def test_the_start_of_the_text_and_the_engine_separators_open_a_match(self) -> None:
         idx = self.vocab("vivec")
         for text in ("Vivec me llama.", 'dijo "Vivec"', "(Vivec)", "[Vivec]",

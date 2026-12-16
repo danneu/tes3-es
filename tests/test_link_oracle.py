@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -159,7 +160,8 @@ class CopyAgainstEngineTest(unittest.TestCase):
         self.assertEqual(copy(ids, texts), engine(ids, texts))
 
     def test_a_copy_that_misses_a_separator_differs(self) -> None:
-        with mock.patch.object(protect, 'LINK_SEPARATORS', protect.LINK_SEPARATORS.replace('[', '')):
+        missing = protect.LINK_SEPARATORS.replace('[', '')
+        with mock.patch.object(protect, 'SEPARATOR', re.compile('[' + re.escape(missing) + ']')):
             self.planted()
 
 

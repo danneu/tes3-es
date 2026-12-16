@@ -51,7 +51,9 @@ Rule: A tool that asks whether a text hyperlinks a topic uses
 OpenMW's KeywordSearch (references/openmw f4bec414,
 `apps/openmw/mwdialogue/keywordsearch.cpp`): a match starts at the text
 start or after a separator, needs nothing after it, and overlaps go to the
-longest match. One project policy sits on top, `protect.whole_word_only`.
+longest match. A compiled pattern finds the separators. The trie still
+returns every prefix before overlap resolution. One project policy sits
+on top, `protect.whole_word_only`.
 The reference text is read whole-word, so an accidental prefix link
 ("entrega" in "entregado") is never a demand. A rewrite is credited with
 every link the engine makes.
