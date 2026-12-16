@@ -381,7 +381,11 @@ class MarkupTest(unittest.TestCase):
                  'Many disdain weapons in favor of their claws.', 'in-favor-of'),
                 ('Un hombre en mi @línea de trabajo# tiene que vivir.', None, 'line-of-work'),
                 ('Quizá quieras hablar con el @archimago#.', None, 'quiza-quieras'),
-                ('¿O quizás quieres saber más?', None, 'quiza-quieras')):
+                ('¿O quizás quieres saber más?', None, 'quiza-quieras'),
+                ('Tal vez quieras @preguntarle# a Hasphat.', None, 'quiza-quieras'),
+                ('Pero a lo mejor quieres volver más tarde.', None, 'quiza-quieras'),
+                ('Nos vemos de vuelta en la oficina.', "I'll see you back at the office.",
+                 'see-you-back')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -401,7 +405,10 @@ class MarkupTest(unittest.TestCase):
                 ('Abdicó en favor de su hija.', 'He abdicated in favor of his daughter.'),
                 ('Un hombre de mi @oficio# tiene que vivir.', None),
                 ('Deberías hablar con el @archimago#.', None),
-                ('Quizá quiera unirse a nuestra familia.', None)):
+                ('Quizá quiera unirse a nuestra familia.', None),
+                ('O tal vez quieras tareas especiales.', None),
+                ('Nos vemos de vuelta en la oficina.', 'Back at the office, we meet.'),
+                ('Nos vemos en la oficina.', "I'll see you back at the office.")):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
