@@ -529,6 +529,16 @@ class HoldersTests(unittest.TestCase):
         self.assertEqual(merge.holders(files, groups), [
             {'int:hall', 'int:cave'}, {'ext:1,2', 'ext:4,5', 'int:cave'}, set(), {'int:hall'}])
 
+    def test_shared_move_only_reaches_groups_naming_its_master(self) -> None:
+        mod = merge.File('Mod.esp', ['Other.esm', 'M.esm'], [
+            {'type': 'Cell', 'data': {'grid': [1, 2]},
+             'references': [ref('rock', 3, 2, moved_cell=[4, 5])]},
+            interior('Hall', [ref('lamp', 3, 1)]),
+            interior('Cave', [ref('chair', 3, 0)])])
+        groups = [{('m.esm', 3)}, {('m.esm', 3), ('mod.esp', 3)}, {('other.esm', 3)}]
+        self.assertEqual(merge.holders([mod], groups), [
+            {'ext:1,2', 'ext:4,5'}, {'ext:1,2', 'ext:4,5', 'int:cave'}, {'int:hall'}])
+
 
 class ByTopicTests(unittest.TestCase):
     """TOOL-0734: `replay` merges each topic once per sequence of the files

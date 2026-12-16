@@ -53,6 +53,7 @@ Cells and path grids are a separate pass (`load_cells`), which only the
 """
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -532,34 +533,40 @@ def holding(files: list[File], nums: set[RefNum]) -> set[str]:
 
 
 def holders(files: list[File], groups: list[set[RefNum]]) -> list[set[str]]:
-    """`holding` for each set of `groups`, in one scan of the files'
-    references: a scan reads every reference of the masters."""
+    """Find each group's cells in one scan. A reference number belongs to
+    its file or one of its masters. Compare only the groups that name
+    that owner, and count a moved reference at both ends."""
     out: list[set[str]] = [set() for _nums in groups]
-    member: dict[RefNum, list[set[str]]] = {}
-    for found, nums in zip(out, groups):
-        for num in nums:
-            member.setdefault(num, []).append(found)
-    if not member:
-        return out
+    by_owner: dict[str, list[tuple[set[int], set[str]]]] = {}
+    for nums, found in zip(groups, out):
+        indexes: dict[str, set[int]] = defaultdict(set)
+        for owner, num in nums:
+            indexes[owner].add(num)
+        for owner, wanted in indexes.items():
+            by_owner.setdefault(owner, []).append((wanted, found))
     for content in files:
-        own = fold(content.name)
-        owners = [fold(m) for m in content.masters]
-        count = len(owners)
+        own = by_owner.get(fold(content.name), [])
+        masters = [by_owner.get(fold(m), []) for m in content.masters]
+        if not own and not any(masters):
+            continue
+        count = len(masters)
         for rec in content.records:
             if rec.get('type') != 'Cell':
                 continue
+            key = None
             for ref in rec.get('references') or ():
                 index = ref.get('mast_index') or 0
-                sets = member.get((owners[index - 1] if 0 < index <= count else own,
-                                   int(ref.get('refr_index') or 0)))
-                if sets is None:
-                    continue
-                keys = [cell_key(rec)]
-                target = ref.get('moved_cell')
-                if target is not None:
-                    keys.append(f'ext:{int(target[0])},{int(target[1])}')
-                for found in sets:
-                    found.update(keys)
+                matches = masters[index - 1] if 0 < index <= count else own
+                num = int(ref.get('refr_index') or 0)
+                for wanted, found in matches:
+                    if num not in wanted:
+                        continue
+                    if key is None:
+                        key = cell_key(rec)
+                    found.add(key)
+                    target = ref.get('moved_cell')
+                    if target is not None:
+                        found.add(f'ext:{int(target[0])},{int(target[1])}')
     return out
 
 
