@@ -2954,7 +2954,7 @@ Rejected: running `layer_findings` in the batch (it rebuilds the games below, mi
 
 ## TOOL-0821. `linkmap` owes an English link only where some actor may pass the line and an answer together (2026-12-11, extends TOOL-0764)
 
-Rule: an owed English link (`tools/links/linkmap.py#english_links`) needs some actor that may pass the line's filters and one response's at once (`tools/links/topic_graph.py#Side.reaches`, `tools/links/topic_collisions.py#Actors.may_answer`): both sides' Local and Not filters on one script, and a cell where it may stand, the next exterior included. It says no only on proof: an id with no record, an unplaced actor, and one a script, result or levelled list can move or spawn (`Actors.roaming`) may stand anywhere it can reach. A row's in-use test keeps the field test.
+Rule: an owed English link (`tools/links/linkmap.py#english_links`) needs some actor that may pass the line's filters and one response's at once (`tools/links/topic_graph.py#Side.reaches`, `tools/links/topic_collisions.py#Actors.may_answer`): both sides' Local and Not filters on one script, and a cell where it may stand, the next exterior included. It says no only on proof: an id with no record, an unplaced actor, and one a script, result or levelled list can move or spawn (`Actors.roaming`) may stand anywhere it can reach. A row's in-use test keeps the field test. Both tests skip a response's own topics after `tools/links/topic_graph.py#Side.link_sets` resolves overlaps. An echo can hide a shorter match even though the player already knows the topic.
 
 Why: Tamriel Rebuilt's baseline owed 598 links no speaker reaches: TR's answers read script locals vanilla speakers lack, or only TR NPCs elsewhere answer.
 

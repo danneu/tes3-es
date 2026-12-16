@@ -105,7 +105,7 @@ import argparse
 import os
 import sys
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Container, Iterable
 from itertools import pairwise
 from typing import TYPE_CHECKING, Any
 
@@ -361,11 +361,13 @@ class Side:
             self._compatible[key] = found
         return found
 
-    def link_sets(self, text: str, who: Speaker, cells: bool = False
+    def link_sets(self, text: str, who: Speaker, cells: bool = False,
+                  own: Container[str] = ()
                   ) -> tuple[set[str], set[str]]:
         """(whole-word links, all engine links) for one speaker's line: the
         topics the keyword walk over every topic keeps (`matches`) that the
-        speaker can answer (`answers`).
+        speaker can answer (`answers`). Drop the response's own topics after
+        resolving overlaps so they still hide shorter matches.
 
         Both graph directions need both views of the same keyword walk. Build
         them together so each language's text traverses its topic trie once.
@@ -374,7 +376,7 @@ class Side:
             return set(), set()
         found = self.matches(text)
         all_hits = {phrase for _beg, _end, phrase in found
-                    if self.answers(phrase, who, cells)}
+                    if phrase not in own and self.answers(phrase, who, cells)}
         whole_hits = {phrase for _beg, _end, phrase in
                       protect.whole_word_only(text, found)
                       if phrase in all_hits}
@@ -863,20 +865,15 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
             ) -> tuple[list[str], list[str]]:
     """(missing English topic ids, stray Spanish topic ids), as `engine_fold`
     keys them."""
-    own_es = engine_fold(line.topic)
-    own_en = {engine_fold(n) for n in en_of.get(own_es, [own_es])}
-    echo = line.dialogue_type == "Topic"
-
-    en_ref, en_all = english.link_sets(en_text, *english_who(english, line, en_text))
-    es_ref, es_all = spanish.link_sets(line.text, line.who, cells=True)
-    if echo:
-        en_ref -= own_en
-        en_all -= own_en
-        es_ref.discard(own_es)
-        es_all.discard(own_es)
-
     def paired(topic: str) -> set[str]:
         return {engine_fold(n) for n in en_of.get(topic, [topic])}
+
+    own_es = engine_fold(line.topic)
+    echo = line.dialogue_type == "Topic"
+    own_en = paired(own_es) if echo else set()
+    en_ref, en_all = english.link_sets(en_text, *english_who(english, line, en_text), own=own_en)
+    es_ref, es_all = spanish.link_sets(line.text, line.who, cells=True,
+                                       own=(own_es,) if echo else ())
 
     covered: set[str] = set()
     for topic in es_all:

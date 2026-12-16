@@ -556,12 +556,10 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
     excuse a link and the notes an intentional link owes read those.
     `reach=False` keeps every whole-word link of the field test."""
     who, cells = topic_graph.english_who(english, line, en_text)
-    whole, linked = english.link_sets(en_text, who, cells)
+    whole, linked = english.link_sets(en_text, who, cells,
+                                      own=own if line.dialogue_type == "Topic" else ())
     if reach:
         whole = {topic for topic in whole if english.reaches(topic, who, cells)}
-    if line.dialogue_type == "Topic":
-        whole -= own
-        linked -= own
     return whole, linked
 
 

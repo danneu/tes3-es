@@ -165,6 +165,15 @@ class TopicGraphTest(unittest.TestCase):
 
 
 class SideTest(unittest.TestCase):
+    def test_an_echo_still_hides_a_shorter_topic(self) -> None:
+        side = topic_graph.Side()
+        who = filters("caius")
+        for topic_id in ("ash", "ash storm", "rain"):
+            side.add_topic(topic_id)
+            side.add_response(topic_id, who)
+        self.assertEqual(side.link_sets("Ash storm or rain?", who, own={"ash storm"}),
+                         ({"rain"}, {"rain"}))
+
     def test_ids_that_differ_in_a_capital_outside_a_to_z_are_two_topics(self) -> None:
         # The engine folds only A to Z, so each id keeps its own responses.
         side = topic_graph.Side()
