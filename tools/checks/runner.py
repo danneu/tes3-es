@@ -1032,11 +1032,11 @@ def fingerprint(layout: Tree, layer: str) -> JsonObject:
     sources: dict[str, str | None] = {}
     for item in run_mods(layout, layer):
         try:
-            pin = mod_source.pin_of(layout, item.id)
-            path = layout.source(item.id) / pin.file
+            plugin, extras = mod_source.pin_names(layout, item.id)
+            path = layout.source(item.id) / plugin
             sources[item.id] = file_sha(path) if path.is_file() else None
             # The other English files the pin holds, such as a Lua catalog.
-            for name in pin.files:
+            for name in extras:
                 place = mod_source.file_place(layout, item.id, name)
                 sources[f'{item.id}:{name}'] = file_sha(place) if place else None
         except (OSError, ValueError):

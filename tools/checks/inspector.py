@@ -57,7 +57,8 @@ def mod_plugin(layout: Tree, layer: str) -> Path:
 def english_mod(layout: Tree, layer: str) -> Path:
     """A mod layer's pinned English mod file, in place."""
     from tools.mods import source as mod_source
-    return layout.source(layer) / mod_source.pin_of(layout, layer).file
+    plugin, _ = mod_source.pin_names(layout, layer)
+    return layout.source(layer) / plugin
 
 
 def mod_line(layout: Tree, layer: str) -> list[str]:

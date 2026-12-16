@@ -872,6 +872,12 @@ Rejected: letting the store hand a file out twice (a caller may change what it g
 
 Rule: a check may start a program no trace sees only when its key holds that program's inputs and outputs (`tools/checks/cache.py#SPAWNS`, `tools/checks/cache.py#declared`, `tools/checks/runner.py#declared_outputs`). The build declares the assets its archive packs, as `git ls-files` lists them and by content, and outputs its out folder, the staged assets and their OPENMW_DATA copies. A mod layer's `mod-source` outputs its dump, its build its plugin; tes3conv reads only what its own job read or wrote. A mod layer's check takes its base check's programs. Cache lookups share the run's file hashes across traced and declared inputs (`tools/checks/cache.py#holds`). Checks often use the same masters. A matching byte digest from the scan settles a traced file immediately. A missing scan entry cannot confirm a missing file. Each sample before and after an executed job starts fresh so a change during the job prevents reuse. The build leaves an ini already packed untouched.
 
+`tools/checks/runner.py#fingerprint` and `tools/checks/inspector.py#english_mod`
+need the same filenames. `tools/mods/source.py#pin_names` rereads the
+pin for each trace and shares the names only for identical bytes.
+This avoids parsing a large record table for each load order while
+preserving validation and keeping the source files in the checks.
+
 Why: refusing the build and every mod check by name kept a no-change `just check-quick` at about 27 s and 110 CPU seconds; most of those checks start no program at all.
 
 Rejected: keeping them never reused (most of the quick run's cost); comparing out files by modified time.

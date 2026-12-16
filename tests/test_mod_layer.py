@@ -3478,6 +3478,24 @@ class RunnerTests(Fixture):
         self.assertTrue(runner.inspect(self.tree, out, own)['passed'])  # control
         self.assertFalse(runner.inspect(self.tree, out)['passed'])
 
+    def test_load_orders_and_fingerprints_share_only_an_unchanged_pin(self) -> None:
+        self.make()
+        path = self.tree.path('ed', 'mod-source')
+        pin = mod_source_lib.read_pin(path)
+        with patch.object(mod_source_lib, 'parse_pin', wraps=mod_source_lib.parse_pin) as parse:
+            self.assertEqual(inspector.english_mod(self.tree, 'ed'), self.tree.source('ed') / fx.MOD)
+            self.assertIsNotNone(runner.fingerprint(self.tree, 'core')['sources']['ed'])
+            parse.assert_called_once()
+        mod_source_lib.write_pin(path, dataclasses.replace(pin, file='New.ESP',
+                                                          files={'extra/en.yaml': 'sha'}))
+        self.assertEqual(inspector.english_mod(self.tree, 'ed'), self.tree.source('ed') / 'New.ESP')
+        self.assertEqual(runner.fingerprint(self.tree, 'core')['sources'],
+                         {'ed': None, 'ed:extra/en.yaml': None})
+        with path.open('a') as handle:
+            handle.write('bad = 1\n')
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'fingerprints'):
+            inspector.english_mod(self.tree, 'ed')
+
     def test_the_fingerprint_names_the_mod_source(self) -> None:
         self.make()
         before = runner.fingerprint(self.tree, 'core')['sources']

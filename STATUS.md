@@ -58,8 +58,8 @@ Build record tests share the cold build, alignment rebuilds and replacement
 failures within each scenario. Mod fixtures keep the strings from the same
 build.
 Quick runs share file statuses and hashes of external tools' inputs
-across cache lookups. They compare traced inputs directly with matching
-scan digests (TOOL-0522). The runner resolves tools once per
+across cache lookups. They share validated filenames for unchanged
+mod pins and compare traced inputs with scan digests (TOOL-0522). The runner resolves tools once per
 search path and rechecks them before accepting hits (TOOL-0870).
 Glossary lint shares each English dump between term and name width checks.
 Link checks share masters across dialogue, actor placement and

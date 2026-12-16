@@ -38,6 +38,7 @@ import argparse
 from collections.abc import Collection, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from functools import lru_cache
 import hashlib
 import json
 import marshal
@@ -161,12 +162,29 @@ def file_sha(path: Path) -> str:
 
 # --- the pin ---------------------------------------------------------------
 
-def read_pin(path: Path) -> Pin:
+def pin_bytes(path: Path) -> bytes:
     try:
-        data = path.read_bytes()
+        return path.read_bytes()
     except OSError as error:
         raise SourceError(f'{path}: {error}') from error
-    return parse_pin(path, data)
+
+
+def read_pin(path: Path) -> Pin:
+    return parse_pin(path, pin_bytes(path))
+
+
+def pin_names(layout: Tree, layer: str) -> tuple[str, tuple[str, ...]]:
+    """The English plugin and extra files the checks must hash or load.
+    Read the whole pin each time so a trace sees it and edits take effect."""
+    path = layout.path(layer, 'mod-source')
+    return _pin_names(path, pin_bytes(path))
+
+
+@lru_cache(maxsize=32)
+def _pin_names(path: Path, raw: bytes) -> tuple[str, tuple[str, ...]]:
+    """Share only immutable names. A full Pin has mutable record and file tables."""
+    pin = parse_pin(path, raw)
+    return pin.file, tuple(pin.files)
 
 
 def parse_pin(path: Path, raw: bytes) -> Pin:
