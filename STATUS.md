@@ -46,8 +46,9 @@ current (TOOL-0873).
 Checkouts share snapshot slots. Cached root listings and external tools'
 local inputs follow the active slot (TOOL-0752). Quick runs share the
 unit suite across layers of one checkout and skip parsing trailing
-record fingerprints when finding its inputs (TOOL-0875). Cache tests
-reuse the latest pass between edits, including file size and symlink changes.
+record fingerprints when finding its inputs (TOOL-0875). The runner splits
+the cache tests across workers (TOOL-0622). They reuse the latest pass
+between edits, including file size and symlink changes.
 Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. The cold run also starts the failure and recovery test.
 Build record tests share the cold build, alignment rebuilds and replacement
