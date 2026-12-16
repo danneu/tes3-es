@@ -193,14 +193,19 @@ def esc(s):
 
 # --- src ------------------------------------------------------------------
 
+# Entry id, folded Spanish topic, English text and match kind.
+DialogueRow = tuple[str, str, str, str]
+
+
 class Reads:
-    """What `speaker` and `Actors.add` read off one record or script text,
+    """What a game reads from records, scripts and aligned dialogue,
     kept while `shared_reads` holds: the models one check builds over one
     game's records (linkmap.py#mod_problems) read each record once. A
     record is kept by identity, held so its id stays its own."""
 
     def __init__(self) -> None:
         self.speakers: dict[int, tuple[dict[str, Any], dict[str, str]]] = {}
+        self.dialogue: dict[str, list[DialogueRow]] = {}
         self.calls: dict[str, "Calls"] = {}
         self.locals: dict[str, tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
 
@@ -212,7 +217,7 @@ _reads: Reads | None = None
 @contextlib.contextmanager
 def shared_reads() -> Iterator[None]:
     """Keep `Reads` for the block, the outermost block's for a nested one.
-    No record or script text may change inside it: each answer is the
+    No record, script or alignment may change inside it: each answer is the
     first read's."""
     global _reads
     if _reads is not None:
@@ -1342,6 +1347,21 @@ def english_topic_index(en_topics: list[align.Topic],
     return by_entry, by_text
 
 
+def dialogue_rows(aligned: str | os.PathLike[str]) -> Iterable[DialogueRow]:
+    """Topic votes and line owners read the same aligned dialogue.
+    Keep only the fields they use while sharing a game's reads."""
+    path = os.fspath(aligned)
+    if _reads is not None and path in _reads.dialogue:
+        return _reads.dialogue[path]
+    rows = ((r["id"], engine_fold(r["topic"]), r["en"], r["match"])
+            for r in read_aligned(path, core_only=True)
+            if r["type"] == "DialogueInfo" and r["field"] == "text")
+    if _reads is None:
+        return rows
+    _reads.dialogue[path] = list(rows)
+    return _reads.dialogue[path]
+
+
 def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
                by_entry: dict[str, set[str]], by_text: dict[str, set[str]]
                ) -> tuple[dict[str, str], dict[str, list[str]]]:
@@ -1357,13 +1377,10 @@ def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
     The majority wins; a tie pairs nothing and is reported.
     """
     votes: dict[str, Counter[str]] = {}
-    for row in read_aligned(aligned, core_only=True):
-        if row.get("type") != "DialogueInfo" or row.get("field") != "text":
-            continue
-        topic = engine_fold(row.get("topic", ""))
+    for iid, topic, text, _match in dialogue_rows(aligned):
         if topic not in wanted:
             continue
-        cands = by_entry.get(row["id"].lower()) or by_text.get(row["en"]) or set()
+        cands = by_entry.get(iid.lower()) or by_text.get(text) or set()
         if len(cands) == 1:
             votes.setdefault(topic, Counter())[next(iter(cands))] += 1
     pairs: dict[str, str] = {}
@@ -1571,19 +1588,16 @@ def read_english(aligned: str | os.PathLike[str],
     the ones whose sibling's manifest rows apply (TOOL-0276)."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
-    rows = list(read_aligned(aligned, core_only=True))
-    for d in rows:
-        if d.get("type") != "DialogueInfo" or d.get("field") != "text":
-            continue
-        if copies is not None and d.get("match") in align.COPY_MATCHES:
-            copies.add(engine_fold(d["id"]))
-        i, topic = engine_fold(d["id"]), engine_fold(d.get("topic", ""))
-        if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:
+    for iid, topic, text, match in dialogue_rows(aligned):
+        i = engine_fold(iid)
+        if copies is not None and match in align.COPY_MATCHES:
+            copies.add(i)
+        if (i, topic) in by_key and by_key[(i, topic)] != text:
             raise ValueError(f"topic-collisions: ambiguous English for {i} topic {topic}")
-        by_key[(i, topic)] = d["en"]
+        by_key[(i, topic)] = text
         # Only genuinely topic-less legacy rows allow an id-only lookup.
         if not topic:
-            by_id[i] = d["en"]
+            by_id[i] = text
     return by_key, by_id
 
 

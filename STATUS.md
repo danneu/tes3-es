@@ -63,7 +63,8 @@ scan digests (TOOL-0522). The runner resolves tools once per
 search path and rechecks them before accepting hits (TOOL-0870).
 Glossary lint shares each English dump between term and name width checks.
 Mod link checks share masters across dialogue, actor placement and
-keyword lookup (TOOL-0405). Build verification keys on
+keyword lookup. Topic votes and line owners share aligned dialogue
+within a scan (TOOL-0405). Build verification keys on
 content across slots (TOOL-0679) and shares checks across layers
 separately for records and plugins (TOOL-0578). Topic checks reuse
 results while the shipped registries and other inputs match (TOOL-0874).

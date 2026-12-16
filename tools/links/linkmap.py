@@ -2196,9 +2196,10 @@ def learnable(aligned: str, src_dirs: list[str], en_paths: list[str],
     # Each language teaches a topic independently. No paired lines,
     # possible links, journal views or matched words enter this verdict.
     lines: list[topic_graph.Line] = []
-    tree = _scan_topics(aligned, src_dirs, en_paths, en_files, es_files, registry,
-                        keywords, forms, under, placed, respell=True, learn_lines=lines)
-    owners = line_owners(tree.lines, topic_graph.read_english_text(aligned)[2])
+    with topic_collisions.shared_reads():
+        tree = _scan_topics(aligned, src_dirs, en_paths, en_files, es_files, registry,
+                            keywords, forms, under, placed, respell=True, learn_lines=lines)
+        owners = line_owners(tree.lines, topic_graph.read_english_text(aligned)[2])
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
     for line in lines:

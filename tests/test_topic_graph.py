@@ -3,7 +3,9 @@ import os
 import tempfile
 import unittest
 from typing import Any
+from unittest.mock import patch
 
+from tools.tree import aligned  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
 from tools.links import topics as topic_registry  # noqa: E402
@@ -1012,7 +1014,14 @@ class TopicPairingTest(unittest.TestCase):
         self.write("nieve", topic(
             "nieve", "Topic", info("x1", "Topic", "Nieve, y de sobra.", "npc")))
         self.alignment([("x1", "nieve", "Snow, and plenty of it.")])
-        self.assertEqual(self.names().get("nieve"), ["snow"])
+        with patch.object(aligned, "parse_aligned", wraps=aligned.parse_aligned) as read:
+            with topic_collisions.shared_reads():
+                self.assertEqual(self.names().get("nieve"), ["snow"])
+                texts, _, _ = topic_graph.read_english_text(self.aligned)
+                self.assertEqual(texts["x1", "nieve"], "Snow, and plenty of it.")
+            read.assert_called_once()
+        self.alignment([("x1", "nieve", "Fresh snow.")])
+        self.assertEqual(topic_graph.read_english_text(self.aligned)[1]["x1"], "Fresh snow.")
 
     def test_without_the_aligned_rows_the_regenerated_topic_stays_unpaired(self) -> None:
         self.english(topic("snow", "Topic",

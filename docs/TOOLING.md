@@ -319,6 +319,9 @@ masters for actor placement and keyword lookup. It reads each mod's
 world separately because the dialogue scan omits the mod's cell
 references. Keywords still use the joined Spanish plugins because
 the engine sees the built records.
+`tools/links/topic_collisions.py#dialogue_rows` shares aligned dialogue
+within a scan. Topic votes and line owners need the same rows. Keeping
+only dialogue fields lets the scan release source paths and other text.
 
 Why: A dozen checks parsed the same files; each builds one large heap and
 exits, which the collector only re-walks.

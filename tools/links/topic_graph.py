@@ -116,7 +116,6 @@ from tools.tree.english import files as english_files  # noqa: E402
 from tools.tree.protect import engine_fold  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
-from tools.tree.aligned import read_aligned  # noqa: E402
 
 if TYPE_CHECKING:
     from tools.links.topics import Registry
@@ -795,16 +794,14 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
     by_id: dict[str, str] = {}
     copies: set[str] = set()
     clash: set[str] = set()
-    for row in read_aligned(aligned, core_only=True):
-        if row.get("type") != "DialogueInfo" or row.get("field") != "text":
-            continue
-        i, topic = engine_fold(row["id"]), engine_fold(row.get("topic", ""))
-        if row.get("match") in align.COPY_MATCHES:
+    for iid, topic, text, match in topic_collisions.dialogue_rows(aligned):
+        i = engine_fold(iid)
+        if match in align.COPY_MATCHES:
             copies.add(i)
-        by_key.setdefault((i, topic), row["en"])
-        if i in by_id and by_id[i] != row["en"]:
+        by_key.setdefault((i, topic), text)
+        if i in by_id and by_id[i] != text:
             clash.add(i)
-        by_id.setdefault(i, row["en"])
+        by_id.setdefault(i, text)
     for i in clash:
         by_id.pop(i, None)
     return by_key, by_id, copies
