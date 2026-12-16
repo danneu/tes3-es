@@ -93,7 +93,7 @@
     "flags": "",
     "id": "19843123472424815563",
     "prev_id": "3500247525422821",
-    "next_id": "1145677011254016993",
+    "next_id": "19843123472424815563F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -120,6 +120,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_RilmsShoes 110\r\nRemoveItem \"Shoes of St. Rilms\" 1\r\nPlayer->AddItem \"Shoes of St. Rilms\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19843123472424815563F",
+    "prev_id": "19843123472424815563",
+    "next_id": "1145677011254016993",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Como archicanóniga, puedes examinar los zapatos. Te los confío.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_RilmsShoes",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_RilmsShoes 110\r\nRemoveItem \"Shoes of St. Rilms\" 1\r\nPlayer->AddItem \"Shoes of St. Rilms\" 1"
@@ -128,7 +186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1145677011254016993",
-    "prev_id": "19843123472424815563",
+    "prev_id": "19843123472424815563F",
     "next_id": "1145677011254016993F",
     "data": {
       "dialogue_type": "Topic",
