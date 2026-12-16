@@ -287,6 +287,18 @@ class CompatibleTest(unittest.TestCase):
         self.assertFalse(topic_collisions.compatible(filters("Ána"),
                                                      filters(faction="Redoran"), actors=actors))
 
+    def test_placement_strips_spaces_and_folds_only_ascii_letters(self) -> None:
+        actors = topic_collisions.Actors()
+        actors.add(npc("Ána"))
+        actors.add(npc("ána"))
+        actors.place(topic_collisions.Placed(
+            [(" ÁTRIO ", " ÁNA ", True), (" Costa ", "ána", False, (0, 0))],
+            {(0, 0): " Costa ", (1, 0): " RÍO "}))
+        self.assertEqual(actors.placed, {"Ána": {"Átrio"}, "ána": {"costa"}})
+        self.assertEqual(actors.inner, {"Ána": {"Átrio"}})
+        self.assertEqual(actors.near, {"ána": {"costa", "rÍo"}})
+        self.assertEqual(actors.outdoors, {"costa", "rÍo"})
+
     def test_a_creature_ignores_the_npc_filters_in_a_game_of_creatures(self) -> None:
         """Two lines naming one scamp are compatible whatever their sex
         filters (filter.cpp#testActor tests the sex of an NPC only), even

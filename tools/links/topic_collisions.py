@@ -176,10 +176,6 @@ FACTION_FUNCTIONS = {"samefaction", "pcexpelled", "rankrequirement",
 # comparison.
 COMPARED_TYPES = {"Function", "Global", "Local", "NotLocal", "Journal", "Item", "Dead"}
 
-# Folds an id as the engine compares one: ASCII letters only
-# (components/misc/strings/lower.hpp), so "Ána" and "ána" stay apart.
-ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
-
 # The speaker_faction value that means "no faction" (ESM::DialInfo
 # mFactionLess), lowercased as `speaker` reads it.
 FACTIONLESS = "ffff"
@@ -252,10 +248,10 @@ def read_speaker(rec):
     joined by `SEP`; and `always`, "1" when the engine gives the response to
     any NPC in any state (no speaker, player or select filter; a low
     disposition falls back to Info Refusal, which still answers)."""
-    out = {f: str(rec.get(f) or "").strip().translate(ASCII_LOWER)
+    out = {f: engine_fold(str(rec.get(f) or "").strip())
            for f in SPEAKER_FIELDS if f != "sex"}
     data = rec.get("data") or {}
-    sex = str(data.get("speaker_sex") or "").strip().translate(ASCII_LOWER)
+    sex = engine_fold(str(data.get("speaker_sex") or "").strip())
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
@@ -263,7 +259,7 @@ def read_speaker(rec):
     filters = rec.get("filters") or []
     for select in filters:
         slot = SELECT_FIELDS.get(str(select.get("filter_type") or ""))
-        name = str(select.get("id") or "").strip().translate(ASCII_LOWER)
+        name = engine_fold(str(select.get("id") or "").strip())
         if slot is not None and name:
             picked[slot].add(name)
     for slot, names in picked.items():
@@ -274,7 +270,7 @@ def read_speaker(rec):
         out["no_npc"] = "1"
     # The player is in this faction (filter.cpp#testPlayer), so a speaker
     # of it fails SameFaction 0 (`not_excluded`).
-    out["pc_faction"] = str(rec.get("player_faction") or "").strip().translate(ASCII_LOWER)
+    out["pc_faction"] = engine_fold(str(rec.get("player_faction") or "").strip())
     player_rank = data.get("player_rank")
     ranked = isinstance(player_rank, int) and player_rank >= 0
     # RankRequirement is 0 once the player holds rank 9 in the speaker's
@@ -365,14 +361,14 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
         kind = str(select.get("filter_type") or "")
         if kind not in COMPARED_TYPES:
             continue
-        function = str(select.get("function") or "").strip().translate(ASCII_LOWER)
+        function = engine_fold(str(select.get("function") or "").strip())
         if kind == "Function" and function == "weather":
             out["weather"] = "1"
         value = (select.get("value") or {}).get("data")
         comparison = str(select.get("comparison") or "")
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             continue
-        name = str(select.get("id") or "").strip().translate(ASCII_LOWER)
+        name = engine_fold(str(select.get("id") or "").strip())
         if kind == "NotLocal":
             negated.setdefault(name, []).append((NEGATED.get(comparison, ""), float(value)))
             continue
@@ -554,22 +550,22 @@ def calls(code: str) -> Calls:
         for m in RAISE_RANK.finditer(line):
             target = m.group(1) or m.group(2)
             if target:
-                out.raised.append(target.strip().translate(ASCII_LOWER))
+                out.raised.append(engine_fold(target.strip()))
             else:
                 out.raises_self = True
         for m in MOVE.finditer(LITERAL.sub(
                 lambda q: q.group(0) if q.group(1) else '""', line)):
-            target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
+            target = engine_fold((m.group(1) or m.group(2) or "").strip())
             reach = OUTDOORS if m.group(3).lower() in OUTDOOR_MOVES else ANYWHERE
             if target:
                 out.moved[target] = max(out.moved.get(target, 0), reach)
             else:
                 out.moves_self = max(out.moves_self, reach)
         for m in SPAWN.finditer(line):
-            out.moved[(m.group(1) or m.group(2)).strip().translate(ASCII_LOWER)] = ANYWHERE
+            out.moved[engine_fold((m.group(1) or m.group(2)).strip())] = ANYWHERE
         for m in START_SCRIPT.finditer(line):
-            target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
-            script = (m.group(3) or m.group(4) or "").strip().translate(ASCII_LOWER)
+            target = engine_fold((m.group(1) or m.group(2) or "").strip())
+            script = engine_fold((m.group(3) or m.group(4) or "").strip())
             if target:
                 out.starts_on.append((target, script))
             elif script:
@@ -608,16 +604,16 @@ def raise_targets(code: str) -> tuple[list[str], bool]:
 
 def declared_locals(code: str) -> frozenset[str]:
     """The local variables a script's text declares, lowercased."""
-    return frozenset(m.group(1).translate(ASCII_LOWER) for raw in code.splitlines()
+    return frozenset(engine_fold(m.group(1)) for raw in code.splitlines()
                      if (m := LOCAL.match(raw.split(";", 1)[0])))
 
 
 def typed_locals(code: str, kind: str) -> frozenset[str]:
     """The locals a script's text declares of `kind` ("short", "long"),
     lowercased."""
-    return frozenset(m.group(1).translate(ASCII_LOWER) for raw in code.splitlines()
+    return frozenset(engine_fold(m.group(1)) for raw in code.splitlines()
                      if (m := LOCAL.match(raw.split(";", 1)[0]))
-                     and raw.strip().translate(ASCII_LOWER).startswith(kind))
+                     and engine_fold(raw.strip()).startswith(kind))
 
 
 # A placed reference: (cell name, reference id, whether the cell is an
@@ -724,9 +720,9 @@ class Actors:
         DialogueInfo whose result can raise its speaker. Others are
         ignored."""
         kind = rec.get("type")
-        key = str(rec.get("id") or "").strip().translate(ASCII_LOWER)
+        key = engine_fold(str(rec.get("id") or "").strip())
         gone = align.deleted(rec)
-        script = str(rec.get("script") or "").strip().translate(ASCII_LOWER)
+        script = engine_fold(str(rec.get("script") or "").strip())
         if kind in ("Npc", "Creature"):
             # A Follow or Escort package takes the actor anywhere, a Travel
             # one across the exteriors (`roaming`).
@@ -744,9 +740,9 @@ class Actors:
             if not gone:
                 rank = (rec.get("data") or {}).get("rank")
                 self.npcs[key] = Actor(
-                    str(rec.get("race") or "").strip().translate(ASCII_LOWER),
-                    str(rec.get("class") or "").strip().translate(ASCII_LOWER),
-                    str(rec.get("faction") or "").strip().translate(ASCII_LOWER),
+                    engine_fold(str(rec.get("race") or "").strip()),
+                    engine_fold(str(rec.get("class") or "").strip()),
+                    engine_fold(str(rec.get("faction") or "").strip()),
                     rank if isinstance(rank, int) else 0,
                     "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper()
                     else "male")
@@ -774,8 +770,8 @@ class Actors:
         elif kind == "DialogueInfo" and not gone:
             found = shared_calls(str(rec.get("script_text") or ""))
             if found.raised or found.raises_self or found.starts_self or found.starts_on:
-                who = str(rec.get("speaker_id") or "").strip().translate(ASCII_LOWER)
-                faction = str(rec.get("speaker_faction") or "").strip().translate(ASCII_LOWER)
+                who = engine_fold(str(rec.get("speaker_id") or "").strip())
+                faction = engine_fold(str(rec.get("speaker_faction") or "").strip())
                 self.result_calls.setdefault((who, faction), []).append(found)
             if found.moved or found.moves_self or found.starts_self or found.starts_on:
                 self.result_moves.append((speaker(rec), found))
@@ -783,7 +779,7 @@ class Actors:
             self.lists.pop(key, None)
             if not gone:
                 self.lists[key] = frozenset(
-                    str(entry[0]).strip().translate(ASCII_LOWER)
+                    engine_fold(str(entry[0]).strip())
                     for entry in rec.get("creatures") or () if entry)
         else:
             return
@@ -808,21 +804,22 @@ class Actors:
         names = placement.exteriors
         for ref in placement.refs:
             cell, rid, inside = ref[0], ref[1], ref[2]
-            key = rid.strip().translate(ASCII_LOWER)
+            key = engine_fold(rid.strip())
             if key in self.npcs or key in self.creatures:
-                placed.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
+                name = engine_fold(cell.strip())
+                placed.setdefault(key, set()).add(name)
                 if inside:
-                    indoor.add(cell.strip().translate(ASCII_LOWER))
-                    inner.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
+                    indoor.add(name)
+                    inner.setdefault(key, set()).add(name)
                 grid = ref[3] if len(ref) > 3 else None  # type: ignore[misc]
                 if grid is not None and names:
                     x, y = grid
                     near.setdefault(key, set()).update(
-                        names[(x + dx, y + dy)].strip().translate(ASCII_LOWER)
+                        engine_fold(names[(x + dx, y + dy)].strip())
                         for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (x + dx, y + dy) in names)
         self.placed, self.indoor, self.near = placed, indoor, near
         self.inner = inner
-        self.outdoors = frozenset(n.strip().translate(ASCII_LOWER) for n in names.values())
+        self.outdoors = frozenset(engine_fold(n.strip()) for n in names.values())
         self._changed()
 
     def _changed(self) -> None:

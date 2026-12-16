@@ -84,7 +84,8 @@ speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks share the NPC groups that pass each line's
 or response's record filters and group unconditional responses by
 speaker. They reject conflicting speaker ids before looking up either
-actor (TOOL-0788). The two load orders share each mod's text moves
+actor (TOOL-0788). Speaker filters and placement use the same case
+fold as topic ids (TOOL-0640). The two load orders share each mod's text moves
 (TOOL-0869). Load-order replays merge flat records in file order and
 sort only the differences (TOOL-0734). Packs reuse the converter's digest (TOOL-0588).
 Learnability shares response filters with the English scan (TOOL-0831).
