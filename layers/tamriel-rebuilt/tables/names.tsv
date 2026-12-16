@@ -1009,7 +1009,7 @@ MiscItem	Lucky Dice	Dados de la suerte
 MiscItem	Broken Poralia Family Sword	Espada rota de la familia Poralia	
 Weapon	Broken Poralia Family Sword	Espada rota de la familia Poralia	
 MiscItem	Thighbone of St. Llorar	Fémur de San Llorar	
-MiscItem	Bloodstone	Piedra de sangre	
+MiscItem	Bloodstone	Piedra de sangre	"sangre" stays lower case (owner ruling 2026-12-15): the quest item TR_m3_q_bloodstone(_actv) is the pebble from the pilgrim's shoe, not the shrine's stone. Its script TR_m3_TT_BloodstoneAct_script shows "A small red stone falls onto the ground near your feet."; journal TR_m3_TT_Bloodstone 70 (31687372580132644) says "a red pebble appeared near the wound on my foot". The shrine's stone is the rock under TR_furn_shrine_Bloodstone ("Upon this stone, Sharai the Herder ...", TR_m3_BloodstoneShrineScript); the item is left there as an offering (journal 72081438627223501, "I have left the Bloodstone as an offering"). The mineral topic bloodstone and TD's ingredient are also "piedra de sangre".
 MiscItem	Fake Dwemer Coin	Moneda dwemer falsa	
 MiscItem	Plume of Saint Llothis	Pluma de San Llothis	
 MiscItem	Seed Pack	Paquete de semillas	
