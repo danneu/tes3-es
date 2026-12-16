@@ -310,7 +310,9 @@ split (`unsplit` could not restore the file); rehashing every moved line
 Rule: A check reads an English dump through `tools/tree/english.py#load`
 and a plugin file through `tools/tree/shared.py#parsed`, never `json.load`.
 `just check` forks the checks from one loader process per run that holds
-both parses (`tools/checks/zygote.py`), with the cyclic collector off
+both parses (`tools/checks/zygote.py#serve`). The loader prepares its trace
+once per preload because it reads no new inputs between requests.
+Each child records its own reads separately. Checks turn the cyclic collector off
 (`TES3ES_NO_GC`); tests and the voice UI keep it. A speed-up changes no
 metric, ratchet row, log or report.
 `tools/terms/glossary.py#aligned_inputs` matches citations by resolved path

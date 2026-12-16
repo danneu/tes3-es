@@ -362,6 +362,22 @@ class LoaderTests(FixtureRoot):
     def logs(self, name: str) -> tuple[bytes, bytes]:
         return (self.root / f'{name}.out').read_bytes(), (self.root / f'{name}.err').read_bytes()
 
+    def test_later_children_inherit_the_english_preload(self) -> None:
+        # A missing dump never enters the store. Its failed read must
+        # reach every child forked after the loader tried to open it.
+        self.env[runner.cache.TRACE] = str(self.root)
+        dump = str(self.tree.english('M'))
+        steps = zygote.Plan(('python3 -m fixhello hello',), (), False)
+        for name, english in [('early', False), ('first', True), ('later', False)]:
+            folder = self.root / name
+            folder.mkdir()
+            env = dict(self.env, **{runner.cache.TRACE: str(folder)})
+            child = self.loader.run(name, steps, folder / 'out', folder / 'err', env, english)
+            self.assertEqual(child.wait(), 0)
+            assert self.loader.process is not None
+            inherited = json.loads((folder / f'{self.loader.process.pid}.json').read_text())
+            self.assertEqual(dump in inherited['tried'], name != 'early', name)
+
     def test_a_forked_check_writes_the_logs_a_subprocess_writes(self) -> None:
         child = self.run_child('hello', zygote.Plan(('python3 -m fixhello a "b c"',), (), False))
         self.assertEqual(child.wait(), 0)

@@ -306,6 +306,9 @@ def serve(root: Path, layer: str, requests: int, replies: int) -> int:
     tree = layouts.Tree(root)
     shared.preload_plugins([str(path) for directory in tree.plugin_dirs(layer)
                             for path in sorted(directory.rglob('*.json'))])
+    # Between preloads the parent only handles requests. Each child
+    # inherits the same reads and records its own from the fork on.
+    snapshot = None
     english_loaded = False
     if trace.RECORDER is not None:
         trace.RECORDER.forking = True
@@ -321,8 +324,9 @@ def serve(root: Path, layer: str, requests: int, replies: int) -> int:
                     shared.preload_english([str(tree.english(m)) for m in tree.masters(layer)],
                                            english.parse)
                     english_loaded = True
-                snapshot = (trace.RECORDER.snapshot(set(shared.stored()))
-                            if trace.RECORDER is not None else None)
+                    snapshot = None
+                if snapshot is None and trace.RECORDER is not None:
+                    snapshot = trace.RECORDER.snapshot(set(shared.stored()))
                 sys.stdout.flush()
                 sys.stderr.flush()
                 pid = os.fork()

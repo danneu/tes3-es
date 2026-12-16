@@ -67,6 +67,7 @@ Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups. They share validated filenames for unchanged
 mod pins and compare traced inputs with scan digests. Stable generated
 inputs keep their digests across runs (TOOL-0522).
+Forked checks share the loader trace until it loads English (TOOL-0405).
 The runner resolves tools once per search path. It rechecks the shared
 tools and each reused job's own programs before accepting hits (TOOL-0870).
 Glossary lint shares each English dump between term and name width checks.
