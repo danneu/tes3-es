@@ -104,14 +104,25 @@ changed ref="HEAD":
 # The check set, reusing each stored result whose inputs are unchanged
 # (tools/checks/cache.py), then every visible text the working tree (staged
 # and unstaged) changes against HEAD, for the committer to hold against the
-# owner's request. The list prints even when a check fails, and the recipe
-# exits with check-quick's status, else the list's (TOOL-0549). Run before
-# every commit. A release and a ratchet change need the full `just check`.
+# owner's request. Each set outside the bundle runs first when the tree
+# changes more than prose docs (tools/checks/sets.py, TOOL-0887); its run
+# rebuilds its stale game, which core's linkmap reads. The list prints even
+# when a check fails, and the recipe exits with the first failing
+# check-quick's status, else the list's (TOOL-0549). Run before every
+# commit. A release and a ratchet change need the full `just check`.
 precommit:
     #!/usr/bin/env bash
     set -uo pipefail
+    checks=0
+    heads=$(python3 -m tools.checks.sets) || checks=$?
+    for head in $heads; do
+        just check-quick "$head"
+        status=$?
+        [ "$checks" -eq 0 ] && checks=$status
+    done
     just check-quick
-    checks=$?
+    status=$?
+    [ "$checks" -eq 0 ] && checks=$status
     python3 -m tools.edit.changed HEAD
     listed=$?
     if [ "$listed" -eq 0 ]; then

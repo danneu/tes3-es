@@ -3464,3 +3464,12 @@ Rule: a `drop` row with id `+<layer>:<id>` is a layer's own row that hides the r
 Why: the owner, 2026-12-15: TR links that PfP's speakers turn off take game-scoped drops, with no text change; reachability wins, so a line no actor can say in that game owes no link.
 
 Rejected: plain drop rows (TR's own game keeps the link); en-drop rows (the English link is not at issue); skipping unreachable markers only in that game (a row for one is unreachable everywhere).
+
+
+## TOOL-0887. `just precommit` also checks each set outside the bundle (2026-12-15, amends TOOL-0526)
+
+Rule: when the working tree changes a check input beyond prose docs (`docs/`, a top-level `.md`), `just precommit` runs `just check-quick <head>` for each set outside the bundle before core's (`tools/checks/sets.py#heads_to_check`). That run rebuilds the set's stale game, which core's linkmap reads. The recipe exits with the first failing run's status.
+
+Why: core's run holds the bundle's set alone (TOOL-0647), so six Tamriel failures reached master on 2026-12-15 and surfaced only at the release gate. Doc checks run only in core's set.
+
+Rejected: always running those sets (a warm, unchanged run still cost 18 s per docs-only commit); a hand-kept list of the paths each set reads (it goes stale; the traced cache already skips what did not change).

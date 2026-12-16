@@ -120,8 +120,9 @@ it defers some integration checks until a full run. The console names
 them and the receipt lists each skipped job. See
 `tools/checks/runner.py#deferred_checks` for the selection rule. It reuses
 other results while their inputs hold (`tools/checks/cache.py`). `just precommit` runs
-`just check-quick`, then `just changed`, and must pass before every commit
-(TOOL-0526). The full `just check` is for a release, which runs it itself,
+`just check-quick` for each set outside the bundle unless the tree changes
+only prose docs, then for core, then `just changed`, and must pass before
+every commit (TOOL-0526, TOOL-0887). The full `just check` is for a release, which runs it itself,
 and a ratchet change, which `--ratchet` refuses from a partial or reused receipt
 (TOOL-0440). Both rebuild a stale mod layer,
 so no hand `just build <mod>` comes first (TOOL-0582). A mod layer has two
@@ -130,11 +131,11 @@ voice tools rebuild only the records, and `just build <mod>` or a check
 run packs the plugin file (TOOL-0588). A reviewed finding is accepted by a row in the
 layer's `keep/`; a row that excuses nothing fails its check.
 
-If a core edit leaves a game outside the bundle stale, run
-`just build-records tamriel-data` for the Tamriel set before
-`just precommit`. This refreshes stale records in parent order without
-packing plugins or running the set's checks. Use `just check-quick <layer>`
-when you also need to check that layer.
+Core's linkmap reads the Tamriel set's game. `just precommit` rebuilds it
+when it checks that set. If it is stale on a docs-only tree (after a
+checkout, say), run `just build-records tamriel-data`. This refreshes stale
+records in parent order without packing plugins or running the set's
+checks.
 
 ## A batch run
 

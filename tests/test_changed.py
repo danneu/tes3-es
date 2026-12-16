@@ -295,15 +295,19 @@ class PartsTest(unittest.TestCase):
 @unittest.skipUnless(shutil.which('just'), 'just runs the precommit recipe')
 class PrecommitRecipeTest(unittest.TestCase):
     """The real `precommit` recipe, with a stand-in `just check-quick` on
-    PATH and a stand-in `tools.edit.changed`."""
+    PATH and stand-ins for `tools.edit.changed` and `tools.checks.sets`."""
 
-    def run_recipe(self, checks: int, listed: int) -> subprocess.CompletedProcess[str]:
+    def run_recipe(self, checks: int, listed: int, heads: str = '',
+                   head_checks: int = 0) -> subprocess.CompletedProcess[str]:
         just = shutil.which('just')
         assert just is not None
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             shutil.copy(ROOT / 'justfile', root / 'justfile')
             (root / 'tools' / 'edit').mkdir(parents=True)
+            (root / 'tools' / 'checks').mkdir()
+            (root / 'tools' / 'checks' / '__init__.py').write_text('')
+            (root / 'tools' / 'checks' / 'sets.py').write_text(f'print({heads!r})\n')
             shutil.copy(ROOT / 'tools/commands.just', root / 'tools')
             (root / 'tools' / '__init__.py').write_text('')
             (root / 'tools' / 'edit' / '__init__.py').write_text('')
@@ -312,7 +316,8 @@ class PrecommitRecipeTest(unittest.TestCase):
             bin_folder = root / 'bin'
             bin_folder.mkdir()
             stub = bin_folder / 'just'
-            stub.write_text(f'#!/bin/sh\necho "stub just $*"\nexit {checks}\n')
+            stub.write_text(f'#!/bin/sh\necho "stub just $*"\n'
+                            f'[ -n "$2" ] && exit {head_checks}\nexit {checks}\n')
             stub.chmod(stub.stat().st_mode | stat.S_IXUSR)
             env = {**os.environ, 'PATH': f"{bin_folder}{os.pathsep}{os.environ['PATH']}"}
             return subprocess.run([just, '--justfile', str(root / 'justfile'), 'precommit'],
@@ -345,6 +350,20 @@ class PrecommitRecipeTest(unittest.TestCase):
         result = self.run_recipe(checks=0, listed=0)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('confirm each record', result.stdout)
+        self.assertNotIn('stub just check-quick td', result.stdout)
+
+    def test_each_other_set_runs_before_core(self) -> None:
+        # TOOL-0887: the set's run rebuilds the game core's linkmap reads.
+        result = self.run_recipe(checks=0, listed=0, heads='td')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertLess(result.stdout.index('stub just check-quick td'),
+                        result.stdout.index('stub just check-quick\n'))
+
+    def test_a_failed_other_set_fails_the_recipe_after_core_runs(self) -> None:
+        result = self.run_recipe(checks=0, listed=0, heads='td', head_checks=4)
+        self.assertEqual(result.returncode, 4, result.stderr)
+        self.assertIn('stub just check-quick\n', result.stdout)
+        self.assertIn('changed: HEAD', result.stdout)
 
 
 if __name__ == '__main__':
