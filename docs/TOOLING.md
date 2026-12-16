@@ -3323,7 +3323,9 @@ also depends on the programs it may start under `tools/checks/cache.py#SPAWNS`.
 Changing a video probe used to invalidate unrelated checks. Requiring
 only programs that actually ran would miss a tool that was absent
 during the previous run. Unit tests run without a trace and keep the
-full set. Each executed job still samples its own tools. Keep
+full set. For fresh samples before and after execution,
+`tools/checks/cache.py#sampled` selects the tools before searching PATH
+so it never resolves programs it would discard. Keep
 shared settings and every recipe the build calls in `justfile`. Only
 add independent recipes in `tools/commands.just`.
 

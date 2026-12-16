@@ -213,9 +213,11 @@ def sampled(name: str, root: Path, env: dict[str, str], command: list[str],
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
     its programs and the programs themselves. Lookups share the run's
     hashes. Each sample around an executed job starts fresh."""
-    hashes = hashes or Hashes(root)
     inputs = declared(name, root, env, command, hashes)
     path = env.get('PATH')
+    if hashes is None:
+        names = tuple(tool for tool in PROGRAMS if uses_program(name, tool))
+        return {'declared': inputs, 'programs': programs(path, root, names)}
     if path not in hashes.tools:
         hashes.tools[path] = programs(path, root, PROGRAMS)
     used = {tool: value for tool, value in hashes.tools[path].items() if uses_program(name, tool)}

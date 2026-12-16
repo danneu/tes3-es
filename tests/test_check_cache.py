@@ -692,6 +692,10 @@ class DeclaredInputTests(unittest.TestCase):
             with patch.object(cache, 'declared', return_value={}):
                 for name in ('typecheck', 'videos', 'mod:spell', cache.UNIT):
                     sample = cache.sampled(name, root, env, [], hashes)
+                    with patch.object(cache, 'programs', wraps=cache.programs) as resolve:
+                        self.assertEqual(cache.sampled(name, root, env, []), sample)
+                    self.assertEqual(set(resolve.call_args.args[2]),
+                                     set(sample['programs']) & set(cache.PROGRAMS))
                     tools = sample['programs']
                     self.assertEqual('ffprobe' in tools, name in ('videos', cache.UNIT))
                     self.assertEqual('hunspell' in tools, name in ('mod:spell', cache.UNIT))

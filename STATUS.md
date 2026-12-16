@@ -68,8 +68,9 @@ across cache lookups. They share validated filenames for unchanged
 mod pins and compare traced inputs with scan digests. Stable generated
 inputs keep their digests across runs (TOOL-0522).
 Forked checks share the loader trace until it loads English (TOOL-0405).
-The runner resolves tools once per search path. It rechecks the shared
-tools and each reused job's own programs before accepting hits (TOOL-0870).
+Cache lookups share tool searches by path and recheck them before
+accepting hits. Executed checks look up only the tools they can use
+(TOOL-0870).
 Glossary lint shares each English dump between term and name width checks.
 Mod readers scan record boundaries in the mapped file (TOOL-0701).
 Link checks share masters across dialogue, actor placement and
