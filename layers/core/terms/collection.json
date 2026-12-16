@@ -51795,6 +51795,13 @@
           "autorización",
           "Estatutos",
           "estatutos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bcharters?\\b",
+            "reason": "the owner's ruling of 2026-12-16 covers core's lines; the mod layers' 34 uses (a ship's charter, an order's charter, a conjurational charter, the Charter Roll books, Imperial company charters) wait on their own review.",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Owner, 2026-12-16: \"cédula (real)\" is the historical Spanish word for a crown grant to companies and towns, known across Latin America from colonial history, and it already carried 28 of the 31 noun uses outside the guild sense; the three outliers (2109116831571521025, 17662281552325555, 6434190082697010510) now follow it. \"chartered\" is rendered by sense (\"con licencia\", \"autorizada\", \"ciudades con fuero\") and needs no form here.",
@@ -51821,7 +51828,52 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "charter.concept",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Charters Roll",
+          "field": "name",
+          "topic": "",
+          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+        },
+        {
+          "term_id": "charter.concept",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Charter Roll",
+          "field": "name",
+          "topic": "",
+          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+        },
+        {
+          "term_id": "charter.concept",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Charters Record",
+          "field": "name",
+          "topic": "",
+          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+        },
+        {
+          "term_id": "charter.concept",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Charter Record",
+          "field": "name",
+          "topic": "",
+          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     }
