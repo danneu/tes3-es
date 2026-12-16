@@ -51640,7 +51640,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "worn-chest-door.object",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_CavernDoorTR",
+          "field": "text",
+          "topic": "",
+          "reason": "Prose, not a name: the story's last line, \"without another look at the worn cavern door\", reads \"sin mirar otra vez la gastada puerta de la caverna\". \"Gastada\" is sound Spanish for a door worn by use, and the owner's ruling of 2026-12-15 rejects only \"raído\" for chests and doors."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
