@@ -57,7 +57,8 @@ Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups. They compare traced inputs directly with matching
 scan digests (TOOL-0522). The runner resolves tools once per
 search path and rechecks them before accepting hits (TOOL-0870).
-Glossary lint shares each English dump between term and name width checks
+Glossary lint shares each English dump between term and name width checks.
+Link checks reuse the same masters for dialogue and actor placements
 (TOOL-0405). Build verification keys on
 content across slots (TOOL-0679) and shares checks across layers
 separately for records and plugins (TOOL-0578). Topic checks reuse

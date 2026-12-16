@@ -62,7 +62,6 @@ from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.protect import engine_fold  # noqa: E402
-from tools.tree.english import files as english_files  # noqa: E402
 from tools.links import markup  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
@@ -673,11 +672,12 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     cells place the actors (`placements`). The game's `.mrk` rows
     (tools/links/markup.py#keywords_for_dirs) keep each topic they name
     to its marker."""
-    return load_files_tree(aligned, src_dirs, en_paths, english_files(en_paths),
+    masters = master_files(en_paths)
+    return load_files_tree(aligned, src_dirs, en_paths, (f.records for f in masters),
                            align.json_files(topic_graph.actor_files(src_dirs)
                                             + topic_graph.spanish_dialogue_files(src_dirs)),
                            registry, keywords=markup.keywords_for_dirs(src_dirs), under=True,
-                           placed=placements(master_files(en_paths)), respell=True)
+                           placed=placements(masters), respell=True)
 
 
 def master_files(en_paths: list[str]) -> list["merge.File"]:
@@ -2502,9 +2502,7 @@ class ModGame:
     # The game with what the layer loads after (`with_orders`), when asked
     # and the layer loads after another.
     with_game: "WithGame | None" = None
-    # The layer's world (`world_files`), read with the `with_game`'s when
-    # `mod_game` builds that game; None leaves it to the reader.
-    world: list["merge.File"] | None = None
+    placed: Placed | None = None
 
 
 def own_texts(strings: Iterable[dict[str, object]]) -> set[str]:
@@ -2591,12 +2589,13 @@ def merged(*orders: list["merge.File"]) -> list["merge.State"]:
 
 
 def mod_game(layer: str, answers: bool = False, strict: bool = True,
-             loaded_with: bool = False) -> ModGame:
+             loaded_with: bool = False, *, place: bool = False) -> ModGame:
     """The inputs of `learnable` and `check` for a mod layer (`ModGame`),
     and who answers each topic (`draft_files`) when `answers`. Not
     `strict`, a drop row naming no parent link row is passed over
     (`layer_rows`). With `loaded_with`, also the game with what the layer
-    loads after (`WithGame`), its merge sharing the masters'."""
+    loads after (`WithGame`), its merge sharing the masters'. With
+    `place`, place the actors of the layer's own game too."""
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
@@ -2620,13 +2619,15 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     erased = [maps.english_state.topics[t].record for t in sorted(maps.erased_topics)]
     es = game_records(spanish, erased)
     with_game = None
-    world = None
+    # Maps keeps the masters' cells, but strips the mod files' references.
+    # Reuse only the complete masters when placing actors.
+    by_name = {f.name: f for f in maps.english_files}
+    held = {"master:" + str(layout.english(m)): by_name[f"{m}.esm"] for m in maps.masters}
+    actors = placements(world_files(layer, held=held)) if place else None
     # The game's `.mrk` rows and world files, each layer's read once for
     # both games.
     mrk: dict[str, list[tuple[str, str]]] = {}
     if others is not None:
-        held: dict[str, merge.File] = {}
-        world = world_files(layer, held=held)
         chain = others[0]
         outside = [item for item in chain
                    if item.id not in {a.id for a in layout.ancestry(layer)}]
@@ -2656,7 +2657,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                    links.twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
                    markup.keywords(layer, layout, mrk), phrase_forms.forms(layer),
-                   rows.orphans, own_texts(strings), with_game, world)
+                   rows.orphans, own_texts(strings), with_game, actors)
 
 
 @dataclass
@@ -2847,14 +2848,12 @@ def mod_tree(layer: str, loaded_with: bool = False, *,
     """A speaking mod layer's game (`mod_game`) and its spoken lines, each
     with the English the English game with the mod gives it; `loaded_with`
     as `mod_game` takes it."""
-    game = mod_game(layer, answers=True, strict=False, loaded_with=loaded_with)
+    game = mod_game(layer, answers=True, strict=False, loaded_with=loaded_with, place=True)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
                            game.keywords, game.forms,
-                           placed=placements(world_files(layer) if game.world is None
-                                             else game.world),
-                           respell=True, below_only=below_only)
+                           placed=game.placed, respell=True, below_only=below_only)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -3019,11 +3018,11 @@ def speaks(layer: str) -> bool:
 def mod_learnable(layer: str) -> list[Learn]:
     """`learnable` over a mod layer's game (`mod_game`), its world's
     cells placing the actors (`placements`)."""
-    game = mod_game(layer)
+    game = mod_game(layer, place=True)
     return learnable(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                      game.es_files, game.registry, game.manifest,
                      es_script_files=game.es_scripts, keywords=game.keywords,
-                     forms=game.forms, placed=placements(world_files(layer)))
+                     forms=game.forms, placed=game.placed)
 
 
 # --- command line -------------------------------------------------------------
@@ -3641,12 +3640,13 @@ def run_main(argv: list[str]) -> int:
     else:
         manifest = Manifest(read_map(args.map))
         # Read once: the tree and the learn paths walk the same records.
-        en_files = list(english_files(args.en))
+        masters = master_files(args.en)
+        en_files = [f.records for f in masters]
         es_files = list(align.json_files(topic_graph.actor_files(src)
                                          + topic_graph.spanish_dialogue_files(src)))
         result = learnable(args.aligned, src, args.en, en_files, es_files, registry,
                            manifest, keywords=markup.keywords_for_dirs(src),
-                           placed=placements(master_files(args.en)))
+                           placed=placements(masters))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\t".join(LEARN_COLUMNS) + "\n")

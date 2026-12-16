@@ -314,6 +314,9 @@ metric, ratchet row, log or report.
 `tools/terms/glossary.py#aligned_inputs` matches citations by resolved path
 but opens masters through the loader's path. This lets unpaired text and
 name budgets share a parse even when the table names another checkout path.
+`tools/links/linkmap.py#mod_game` reuses the dialogue scan's English
+masters to place actors. It reads each mod's world separately because
+the dialogue scan omits the mod's cell references.
 
 Why: A dozen checks parsed the same files; each builds one large heap and
 exits, which the collector only re-walks.

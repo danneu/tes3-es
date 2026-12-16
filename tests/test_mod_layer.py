@@ -1629,7 +1629,9 @@ class LearnableTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         self.write_built()
-        return {item.topic_en: item.status for item in linkmap.mod_learnable('ed')}
+        # The world uses the masters already read for dialogue.
+        with patch.object(linkmap, 'master_files', side_effect=AssertionError):
+            return {item.topic_en: item.status for item in linkmap.mod_learnable('ed')}
 
     def test_a_new_topic_no_spanish_line_names_is_lost(self) -> None:
         self.assertEqual(self.statuses('Dos, de los condenados.')['cursed'], 'lost')

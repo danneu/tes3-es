@@ -1142,7 +1142,10 @@ class PruneTest(Fixture):
              "text": "if ( GetJournalIndex MG_StolenReport >= 100 )\n\tRaiseRank\nendif"}]
         with open(os.path.join(self.plugin, "19_Npc.json"), "w", encoding="utf-8") as f:
             json.dump([dict(self.english[-2], name="Ajira")], f)
-        actors = self.tree().spanish.actors
+        from tools.tree import english
+        with patch.object(english, "load", wraps=english.load) as load:
+            actors = self.tree().spanish.actors
+        load.assert_called_once_with(self.en_path)
         self.assertTrue(actors.can_rise("ajira"))
         self.assertTrue(topic_collisions.compatible(
             topic_collisions.speaker({"speaker_id": "ajira"}),
