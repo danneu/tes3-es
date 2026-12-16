@@ -385,7 +385,12 @@ class MarkupTest(unittest.TestCase):
                 ('Tal vez quieras @preguntarle# a Hasphat.', None, 'quiza-quieras'),
                 ('Pero a lo mejor quieres volver más tarde.', None, 'quiza-quieras'),
                 ('Nos vemos de vuelta en la oficina.', "I'll see you back at the office.",
-                 'see-you-back')):
+                 'see-you-back'),
+                ('Soy una herrera. Hago y reparo armas.', None, 'article-trade'),
+                ('Solo soy un @escriba#.', None, 'article-trade'),
+                ('"Eres un altmer. Llevas túnica."', None, 'article-trade'),
+                ('Prefiero morir antes que volver a ser un esclavo.', None, 'article-trade'),
+                ('Sigo siendo una esclava, pero al menos como.', None, 'article-trade')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -408,7 +413,14 @@ class MarkupTest(unittest.TestCase):
                 ('Quizá quiera unirse a nuestra familia.', None),
                 ('O tal vez quieras tareas especiales.', None),
                 ('Nos vemos de vuelta en la oficina.', 'Back at the office, we meet.'),
-                ('Nos vemos en la oficina.', "I'll see you back at the office.")):
+                ('Nos vemos en la oficina.', "I'll see you back at the office."),
+                ('Soy herrera.', None),
+                ('Eres un forastero.', None),
+                ('Aún no eres un vampiro.', None),
+                ('De esto estoy seguro: no soy un khajiita.', None),
+                ('Soy un elfo del bosque, no un khajiita.', None),
+                ('Soy un mercader de paso.', None),
+                ('Eres buena gente, para ser un elfo oscuro.', None)):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
