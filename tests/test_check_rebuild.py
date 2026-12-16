@@ -244,26 +244,7 @@ class RecordedRebuildTests(Chain):
         self.assertEqual(self.stale(record.PLUGIN), {})
         self.assert_rebuilt_nothing(self.run_checks(), before)
 
-    def test_the_same_holds_with_reuse(self) -> None:
-        self.assert_passed(self.run_checks())
-        before = self.built_times()
-        # The second run saves the entries a fresh copy's byte code kept
-        # the first from saving; the third reuses them.
-        for _ in range(2):
-            quick = self.run_checks(reuse=True)
-            self.assert_rebuilt_nothing(quick, before)
-        self.assertTrue(any(row['reused_from'] for row in quick['checks']),
-                        'the quick run reused nothing')
-        self.edit_imported_module()
-        rebuilt = self.run_checks(reuse=True)
-        self.assert_rebuilt_once(rebuilt)
-        rows = self.rows(rebuilt)
-        for layer in LAYERS:
-            self.assertIsNone(rows[f'{layer}:voice-text']['reused_from'])
-        before = self.built_times()
-        self.assert_rebuilt_nothing(self.run_checks(reuse=True), before)
-
-    def test_a_run_without_a_layers_pack_rebuilds_only_its_records(self) -> None:
+    def test_a_records_only_run_then_a_pack_then_reuse_until_an_edit(self) -> None:
         # A mod layer's run reads the records of a layer its `load-order`
         # reads, never its plugin file, so it has no pack job for it
         # (runner.py#alone). With that layer stale, the run once refused
@@ -283,8 +264,25 @@ class RecordedRebuildTests(Chain):
         # Its plugin file stays stale until a run that packs it.
         self.assertEqual(list(self.stale(record.PLUGIN)), ['ed2'])
         self.assertNotIn('ed2:pack', self.printed)
-        self.assertTrue(self.run_checks()['passed'])
+        self.assert_passed(self.run_checks())
         self.assertEqual(self.stale(record.PLUGIN), {})
+
+        # Both layers now have current plugins. Prove the quick run
+        # can reuse each reader before an edit invalidates its result.
+        before = self.built_times()
+        quick = self.run_checks(reuse=True)
+        self.assert_rebuilt_nothing(quick, before)
+        rows = self.rows(quick)
+        for layer in LAYERS:
+            self.assertIsNotNone(rows[f'{layer}:voice-text']['reused_from'])
+        self.edit_imported_module()
+        rebuilt = self.run_checks(reuse=True)
+        self.assert_rebuilt_once(rebuilt)
+        rows = self.rows(rebuilt)
+        for layer in LAYERS:
+            self.assertIsNone(rows[f'{layer}:voice-text']['reused_from'])
+        before = self.built_times()
+        self.assert_rebuilt_nothing(self.run_checks(reuse=True), before)
 
     def break_generation(self) -> str:
         """Make every generation fail; return the module's text."""

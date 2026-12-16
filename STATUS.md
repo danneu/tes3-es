@@ -51,6 +51,8 @@ the cache tests across workers (TOOL-0622). They reuse the latest pass
 between edits, including file size and symlink changes.
 Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. The cold run also starts the failure and recovery test.
+The records-only test packs the missing plugin before checking that an
+edit invalidates the cached voice checks.
 Build record tests share the cold build, alignment rebuilds and replacement
 failures within each scenario. Mod fixtures keep the strings from the same
 build.
