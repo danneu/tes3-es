@@ -34,7 +34,7 @@ from tools.mods import (batch, catalogs, generate, merge, overrides, pack,
 from tools.mods.renames import Maps
 from tools.terms import glossary
 from tools.repo import ROOT
-from tools.tree import keeps
+from tools.tree import keeps, shared
 
 Record = dict[str, Any]
 
@@ -1629,9 +1629,12 @@ class LearnableTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         self.write_built()
-        # The world uses the masters already read for dialogue.
-        with patch.object(linkmap, 'master_files', side_effect=AssertionError):
-            return {item.topic_en: item.status for item in linkmap.mod_learnable('ed')}
+        # Placement and keyword lookup share the dialogue scan's masters.
+        with patch.object(shared, 'english', wraps=shared.english) as load:
+            learned = linkmap.mod_learnable('ed')
+        self.assertEqual([call.args[0] for call in load.call_args_list],
+                         [self.tree.english(fx.MASTER)])
+        return {item.topic_en: item.status for item in learned}
 
     def test_a_new_topic_no_spanish_line_names_is_lost(self) -> None:
         self.assertEqual(self.statuses('Dos, de los condenados.')['cursed'], 'lost')

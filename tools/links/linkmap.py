@@ -2626,7 +2626,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     actors = placements(world_files(layer, held=held)) if place else None
     # The game's `.mrk` rows and world files, each layer's read once for
     # both games.
-    mrk: dict[str, list[tuple[str, str]]] = {}
+    mrk = {maps.translation: markup.translation_rows(maps.translation, layout, by_name)}
     if others is not None:
         chain = others[0]
         outside = [item for item in chain

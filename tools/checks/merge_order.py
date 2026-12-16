@@ -121,11 +121,19 @@ def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File
 def files(layout: Tree, layer: str) -> list[merge.File]:
     """The build's content as our merge reads it, in load order (see the
     module docstring)."""
-    from tools.tree.english import load as load_english
     item = layout.layer(layer)
     if item.mod is not None:
         return with_mod_files(layout, item.id, [])
-    out = [content(f'{master}.esm', load_english(layout.english(master)))
+    return translation_files(layout, layer)
+
+
+def translation_files(layout: Tree, layer: str,
+                      masters: dict[str, merge.File] | None = None) -> list[merge.File]:
+    """The translation's masters in load order and its joined plugins.
+    A caller that already loaded the masters can supply them by file name."""
+    from tools.tree.english import load as load_english
+    out = [masters[f'{master}.esm'] if masters is not None else
+           content(f'{master}.esm', load_english(layout.english(master)))
            for master in layout.masters(layer)]
     for each in layout.ancestry(layer):
         for plugin in each.plugins:

@@ -35,11 +35,9 @@ writes none: its topics keep plain matching, as core's do. The engine reads
 every content file's `.mrk` into one map, the first file's row winning, so
 `keywords` merges the ancestry's rows in load order.
 
-A translation layer's rows (`translation_rows`) wait behind `TRANSLATION`,
-which stays False until the flip commit of
-docs/plans/impl/261210-2200-core-markup-links.md: a core `.mrk` stops every
-plain mention of a core topic from linking in every layer, so core cannot
-move alone. When on, they key every live Topic of the layer's game by the
+A core `.mrk` stops plain mentions of core topics from linking in every
+layer. A translation layer's rows (`translation_rows`) key every live
+Topic of the layer's game by the
 spelling the engine's store keeps (the English master's for a topic a
 master defines: `Store<ESM::Dialogue>::load` keeps the first spelling and
 core loads after the masters), so no topic keeps plain matching through a
@@ -68,8 +66,7 @@ SUFFIX = '.mrk'
 # `link-oracle` seed the copy of the matcher with the keywords, so a text
 # that held one would link there as in game, and fail as an undeclared link.
 MARK = '~'
-# Whether a translation layer's topics link only by markup. Off until the
-# plan's flip commit (module doc); tests turn it on with mock.patch.
+# Whether a translation layer's topics link only by markup.
 TRANSLATION = True
 
 
@@ -85,7 +82,7 @@ def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]
     layout = layout or tree()
     item = layout.layer(layer)
     if item.mod is None:
-        return translation_rows(item.id, layout) if TRANSLATION else []
+        return translation_rows(item.id, layout)
     if not item.markup:
         return []
     out: set[tuple[str, str]] = {(topic, keyword(topic)) for topic in unnamed(item.id, layout)}
@@ -103,13 +100,16 @@ def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]
     return sorted(out)
 
 
-def translation_rows(layer: str, layout: Tree) -> list[tuple[str, str]]:
+def translation_rows(layer: str, layout: Tree,
+                     masters: dict[str, merge.File] | None = None) -> list[tuple[str, str]]:
     """A translation layer's rows: every live Topic of its game (the
     masters, then the translation plugins of its ancestry), keyed as the
     engine's store spells it (`store_rows`). It reads the build's joined
-    plugin JSON and the English dumps (tools/checks/merge_order.py#files)."""
+    plugin JSON even when the caller supplies the English masters."""
+    if not TRANSLATION:
+        return []
     from tools.checks import link_oracle, merge_order
-    files = merge_order.files(layout, layer)
+    files = merge_order.translation_files(layout, layer, masters)
     return store_rows(link_oracle.store(file.records for file in files).values())
 
 
