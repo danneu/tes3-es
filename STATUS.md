@@ -77,7 +77,8 @@ Link checks skip searches that cannot use an English exception and skip
 speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks share the NPC groups that pass each line's
 or response's record filters and group unconditional responses by
-speaker (TOOL-0788). The two load orders share each mod's text moves
+speaker. They reject conflicting speaker ids before looking up either
+actor (TOOL-0788). The two load orders share each mod's text moves
 (TOOL-0869). Packs reuse the converter's digest (TOOL-0588).
 Learnability shares response filters with the English scan (TOOL-0831).
 The source check reuses checked mod records (TOOL-0791). Coverage

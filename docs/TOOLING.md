@@ -2766,6 +2766,10 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 Rule: `tools/links/topic_collisions.py#Actors._passing_groups` keeps the NPC groups that pass one set of record filters. It keys them by the fields `passes` reads. `Actors.witness` asks whether the line and response share any group. `Actors.may_answer` tests the shared groups against the remaining restrictions. `Actors.can_say` uses the recorded rank and tests a group's cells together unless a NotId names one of its NPCs.
 
+Rule: `tools/links/topic_collisions.py#compatible` rejects different
+speaker ids before consulting actor records. At most one actor remains
+to look up. When both sides name the same NPC, test both sets of filters.
+
 Rule: `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A response naming an actor can only shadow lines naming that actor. A response without an actor id can still cover a named NPC by class or other filters.
 
 Why: many lines can pair with the same response. Testing the whole game for each pair repeated the same work. Different cells can share a record test, while NPCs with the same record filters can have different script locals.

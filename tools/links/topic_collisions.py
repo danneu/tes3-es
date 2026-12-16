@@ -108,11 +108,11 @@ LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 # (`compatible`). The rank is tested only against a named NPC's record
 # (`passes`), so it is kept apart: `FILTER_FIELDS` is every filter
 # `compatible` reads, for a caller that caches its answer.
-SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
-                  "speaker_faction", "sex", "speaker_cell")
+NPC_FIELDS = ("speaker_race", "speaker_class", "speaker_faction", "sex")
+SPEAKER_FIELDS = ("speaker_id", *NPC_FIELDS, "speaker_cell")
 FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
 # The fields `passes` reads, which key `Actors._passing_groups`.
-PASSES_FIELDS = ("speaker_race", "speaker_class", "speaker_faction", "speaker_rank", "sex")
+PASSES_FIELDS = (*NPC_FIELDS, "speaker_rank")
 
 # The select filters that pick the speaker, by tes3conv filter_type, and
 # the `speaker` field each fills: `Actors.can_say` reads them, the
@@ -1242,27 +1242,22 @@ def compatible(line, resp, cells: bool = True,
         a, b = line["speaker_cell"], resp["speaker_cell"]
         if a and b and not (a.startswith(b) or b.startswith(a)):
             return False
-    if actors is not None:
-        for one, other in ((line, resp), (resp, line)):
-            key = one["speaker_id"]
-            if key and key in actors.creatures:
-                return other["speaker_id"] == key
-    for f in SPEAKER_FIELDS:
-        a, b = line[f], resp[f]
-        if f == "speaker_cell" or not a or not b or a == b:
-            continue
+    left, right = line["speaker_id"], resp["speaker_id"]
+    if left and right and left != right:
         return False
+    named = left or right
+    if named and actors is not None and named in actors.creatures:
+        return left == right
+    for f in NPC_FIELDS:
+        a, b = line[f], resp[f]
+        if a and b and a != b:
+            return False
     if not actors:
         return True
-    ids = (line["speaker_id"], resp["speaker_id"])
-    for one, other in ((line, resp), (resp, line)):
-        key = one["speaker_id"]
-        npc = actors.npc(key) if key else None
-        if npc is not None and not passes(npc, other):
-            return False
-    if not any(ids):
+    if not named:
         return actors.witness(line, resp)
-    return True
+    npc = actors.npc(named)
+    return npc is None or ((not left or passes(npc, resp)) and (not right or passes(npc, line)))
 
 
 def scan_src(dirs, actors: Actors | None = None):

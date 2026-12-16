@@ -305,6 +305,16 @@ class CompatibleTest(unittest.TestCase):
         self.assertFalse(self.compatible(self.work, filters("outsider")))
         self.assertTrue(self.compatible(self.work, filters("member")))
 
+    def test_different_ids_conflict_even_without_actor_records(self) -> None:
+        self.assertFalse(topic_collisions.compatible(filters("one"), filters("two")))
+
+    def test_one_named_npc_must_pass_both_sides(self) -> None:
+        member = filters("member")
+        high = filters("member", rank=4)
+        self.assertTrue(self.compatible(member, filters("member", rank=3)))
+        self.assertFalse(self.compatible(member, high))
+        self.assertFalse(self.compatible(high, member))
+
     def test_factionless_and_sex_filters_test_the_record(self) -> None:
         self.assertFalse(self.compatible(filters("member"), filters(faction="FFFF")))
         self.assertTrue(self.compatible(filters("outsider"), filters(faction="FFFF")))
