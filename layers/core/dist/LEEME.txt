@@ -97,6 +97,19 @@ en español, hecha para Expansion Delay @MOD_VERSION:expansion-delay@.
 Es el archivo opcional "Expansion Delay (es)" de la página de esta
 traducción en Nexus Mods y trae su propio LEEME.
 
+TAMRIEL REBUILT
+
+Si usas Tamriel Rebuilt, déjalo instalado en inglés con Tamriel_Data y
+pon encima sus versiones en español. Son dos archivos opcionales de la
+página de esta traducción en Nexus Mods: "Tamriel_Data (es)" y
+"TR_Mainland (es)". Instala los dos, en ese orden; cada uno trae su
+propio LEEME y dice para qué versión del mod en inglés está hecho.
+TR_Mainland (es) trae también, apagado, el archivo para el módulo
+opcional TR_Factions.esp.
+
+Tamriel Rebuilt en inglés sin su versión en español pierde líneas de
+diálogo y sale en inglés.
+
 PLUGINS OFICIALES
 
 Esta carpeta trae en español los plugins oficiales de Bethesda, apagados.
@@ -156,6 +169,23 @@ en su propia carpeta, no en tes3-es.
 Luego compara el nuevo pegar-en-openmw.cfg con lo que pegaste antes. Si
 algo cambió, borra de tu openmw.cfg las líneas que lista DESINSTALAR, pega
 el bloque nuevo y vuelve a corregir la ruta de data=.
+
+Si usas versiones en español de mods (Patch for Purists, Expansion Delay,
+Tamriel_Data, Tamriel Rebuilt), actualízalas a la vez que tes3-es: todas
+llevan el mismo número en su archivo VERSION. Si actualizas solo
+tes3-es, las frases de esos mods pierden sus enlaces a los temas de
+conversación de tes3-es.
+
+Tu partida guardada sigue sirviendo. Las entradas del diario y las
+respuestas que ya guardó conservan el texto de la versión con la que las
+leíste. Si vienes de la versión 0.0.10 o anterior, esas entradas y
+respuestas ya no muestran enlaces; lo que leas desde ahora sí.
+
+Si vienes de la versión 0.0.10: cinco temas cambiaron de nombre
+("necromancia", "asistentes", "Corky", "Protección de Eleidon" y "línea
+de trabajo" son ahora "nigromancia", "limosneros", "Corchito", "Amparo
+de Eleidon" y "oficio"). Tu partida los pierde de la lista hasta que un
+personaje vuelva a nombrarlos. Las misiones y el diario no cambian.
 
 DESINSTALAR
 

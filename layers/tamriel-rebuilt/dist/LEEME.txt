@@ -99,7 +99,13 @@ ACTUALIZAR Y DESINSTALAR
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta tamriel-rebuilt-es y descomprime la nueva en el mismo
 lugar. Si actualizas también el mod en inglés, usa la versión que nombra
-el nuevo LEEME.txt, y actualiza tamriel-data-es a la vez.
+el nuevo LEEME.txt.
+
+Actualiza esta carpeta a la vez que tes3-es, que tamriel-data-es y que
+las demás versiones en español de mods que uses: todas llevan el mismo
+número en su archivo VERSION. Con un tes3-es más nuevo que esta carpeta,
+las frases del mod pierden sus enlaces a los temas de conversación de
+tes3-es.
 
 Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
 será la tuya), la de TR_Factions (es).esp si la tienes, y después la

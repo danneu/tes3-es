@@ -39,6 +39,11 @@ INSTALACIÓN
    "adamantiumarmor (es).esp"? Arrástralos debajo de
    "Expansion Delay (es).esp". Si quedan encima, pueden perder objetos.
 
+   ¿Usas también Tamriel Rebuilt en español? Entonces sigue el orden del
+   LEEME de Tamriel_Data (es): los plugins oficiales en español van
+   encima de los archivos de Tamriel_Data, y "Expansion Delay (es).esp"
+   va debajo de los de Tamriel Rebuilt.
+
 7. Inicia OpenMW.
 
 INSTALACIÓN MANUAL (AVANZADO)
@@ -58,7 +63,9 @@ no arranca.
    este bloque va después del de patch-for-purists-es.
 
 3. Si tienes líneas de plugins oficiales en español, muévelas debajo de
-   las de este bloque. Si quedan encima, pueden perder objetos.
+   las de este bloque. Si quedan encima, pueden perder objetos. Con
+   Tamriel Rebuilt en español, sigue el orden del LEEME de
+   Tamriel_Data (es).
 
 4. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
    expansion-delay-es queda antes de las líneas de tes3-es o antes de la
@@ -78,6 +85,11 @@ El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta expansion-delay-es y descomprime la nueva en el mismo
 lugar. Si actualizas también el mod en inglés, usa la versión que nombra
 el nuevo LEEME.txt.
+
+Actualiza esta carpeta a la vez que tes3-es y que las demás versiones en
+español de mods que uses: todas llevan el mismo número en su archivo
+VERSION. Con un tes3-es más nuevo que esta carpeta, las frases del mod
+pierden sus enlaces a los temas de conversación de tes3-es.
 
 Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
 será la tuya) y después la carpeta expansion-delay-es:

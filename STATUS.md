@@ -16,7 +16,8 @@ commit subject ends in its `RUN-A###` token.
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.9 (tag `v0.0.9`) is the current one. The owner uploads it
+Release 0.0.10 (tag `v0.0.10`) is the current one. 0.0.11 is built and
+waits on the owner's in-game smoke (markup plan PO5) and go. The owner uploads it
 to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
 zip as the main file and the mod zips as optional files. Every layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
@@ -268,11 +269,6 @@ earlier owner call go to the owner.
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release (doors, HUD). No
   note, as nobody uses the mod yet; reopen if a player reports one.
-- **Next release's notes** (owner, 2026-12-15). LEEME/changelog: 0.0.10
-  saves lose the topics necromancia, asistentes, Corky, Protección de
-  Eleidon and línea de trabajo until an NPC says them again. The owner
-  renamed them to nigromancia, limosneros, Corchito, Amparo de Eleidon
-  and oficio (`layers/core/keep/shipped-topics-keep.tsv`).
 
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are

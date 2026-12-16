@@ -107,6 +107,17 @@ A la izquierda, el plugin en inglés:
 - No quites el # de un plugin que no tengas activado en inglés:
   OpenMW no arranca.
 
+TAMRIEL REBUILT
+
+Esta carpeta no trae Tamriel Rebuilt. Si lo usas, déjalo instalado en
+inglés con Tamriel_Data y pon encima sus versiones en español: los
+archivos opcionales "Tamriel_Data (es)" y "TR_Mainland (es)" de la
+página de tes3-es en Nexus Mods. Pega sus bloques después del de
+tes3-es-completo, como dicen sus LEEME, y mueve la línea
+content=Expansion Delay (es).esp debajo de las suyas. Las líneas de los
+plugins oficiales en español se quedan donde están, encima de los
+bloques de Tamriel_Data y Tamriel Rebuilt.
+
 LA FUENTE
 
 El bloque también cambia la fuente del juego por la del proyecto,
@@ -160,6 +171,22 @@ se tocan: OpenMW los guarda en su propia carpeta, no en tes3-es-completo.
 Luego compara el nuevo pegar-en-openmw.cfg con lo que pegaste antes. Si
 algo cambió, borra de tu openmw.cfg las líneas que lista DESINSTALAR, pega
 el bloque nuevo y vuelve a corregir la ruta de data=.
+
+Si usas también Tamriel_Data (es) y TR_Mainland (es), actualízalos a la
+vez que esta carpeta: todos llevan el mismo número en su archivo
+VERSION. Si no, las frases de Tamriel Rebuilt pierden sus enlaces a los
+temas de conversación de tes3-es.
+
+Tu partida guardada sigue sirviendo. Las entradas del diario y las
+respuestas que ya guardó conservan el texto de la versión con la que las
+leíste. Si vienes de la versión 0.0.10 o anterior, esas entradas y
+respuestas ya no muestran enlaces; lo que leas desde ahora sí.
+
+Si vienes de la versión 0.0.10: cinco temas cambiaron de nombre
+("necromancia", "asistentes", "Corky", "Protección de Eleidon" y "línea
+de trabajo" son ahora "nigromancia", "limosneros", "Corchito", "Amparo
+de Eleidon" y "oficio"). Tu partida los pierde de la lista hasta que un
+personaje vuelva a nombrarlos. Las misiones y el diario no cambian.
 
 DESINSTALAR
 
