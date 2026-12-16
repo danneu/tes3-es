@@ -132,10 +132,10 @@ run packs the plugin file (TOOL-0588). A reviewed finding is accepted by a row i
 layer's `keep/`; a row that excuses nothing fails its check.
 
 Core's linkmap reads the Tamriel set's game. `just precommit` rebuilds it
-when it checks that set. If it is stale on a docs-only tree (after a
-checkout, say), run `just build-records tamriel-data`. This refreshes stale
-records in parent order without packing plugins or running the set's
-checks.
+when it checks that set, and on a docs-only tree refreshes its stale
+records alone (TOOL-0887). Before a bare `just check-quick`, run
+`just build-records tamriel-data`. This refreshes stale records in parent
+order without packing plugins or running the set's checks.
 
 ## A batch run
 

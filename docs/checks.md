@@ -71,7 +71,8 @@ says where to go.
   Core's run holds the bundle's set alone: a layer outside it (`[mod]
   bundle = false` and the layers below) is checked by `just check <head>`
   (TOOL-0647). `just precommit` also runs `just check-quick <head>` unless the
-  tree changes only prose docs (TOOL-0887).
+  tree changes only prose docs; then it only rebuilds those sets' stale
+  records, which core's `linkmap` reads (TOOL-0887).
 - **Unit tests** run first in every `just check`
   (`tools/checks/unit_tests.py`); they are not a check name. A
   `just check-quick` reuses their last pass across layers of the same

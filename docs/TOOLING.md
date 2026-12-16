@@ -3468,8 +3468,8 @@ Rejected: plain drop rows (TR's own game keeps the link); en-drop rows (the Engl
 
 ## TOOL-0887. `just precommit` also checks each set outside the bundle (2026-12-15, amends TOOL-0526)
 
-Rule: when the working tree changes a check input beyond prose docs (`docs/`, a top-level `.md`), `just precommit` runs `just check-quick <head>` for each set outside the bundle before core's (`tools/checks/sets.py#heads_to_check`). That run rebuilds the set's stale game, which core's linkmap reads. The recipe exits with the first failing run's status.
+Rule: when the working tree changes a check input beyond prose docs (`docs/`, a top-level `.md`), `just precommit` runs `just check-quick <head>` for each set outside the bundle before core's (`tools/checks/sets.py#heads_to_check`). That run rebuilds the set's stale game, which core's linkmap reads. On a prose-only tree it instead rebuilds the stale records of each game outside the bundle (`tools/checks/sets.py#refresh`, as `just build-records <head>` does), since those games go stale whenever master's core changes. The recipe exits with the first failing run's status.
 
-Why: core's run holds the bundle's set alone (TOOL-0647), so six Tamriel failures reached master on 2026-12-15 and surfaced only at the release gate. Doc checks run only in core's set.
+Why: core's run holds the bundle's set alone (TOOL-0647), so six Tamriel failures reached master on 2026-12-15 and surfaced only at the release gate. Doc checks run only in core's set. A docs-only precommit after another commit changed core failed core's linkmap on a stale Tamriel game (2026-12-15).
 
-Rejected: always running those sets (a warm, unchanged run still cost 18 s per docs-only commit); a hand-kept list of the paths each set reads (it goes stale; the traced cache already skips what did not change).
+Rejected: always running those sets (a warm, unchanged run still cost 18 s per docs-only commit); rebuilding in core's check run (its build chain plans only the bundle's layers); a hand-kept list of the paths each set reads (it goes stale; the traced cache already skips what did not change).

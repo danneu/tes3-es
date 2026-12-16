@@ -1,5 +1,6 @@
 """`just precommit` checks each set outside the bundle unless the working
-tree changes only prose docs (tools/checks/sets.py, TOOL-0887)."""
+tree changes only prose docs, and then refreshes those sets' stale
+records instead (tools/checks/sets.py, TOOL-0887)."""
 
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import sets
 from tools.checks.runner import without_git_env
+from tools.voice.rebuild import RebuildError
 
 
 class HeadsTests(unittest.TestCase):
@@ -37,6 +39,24 @@ class HeadsTests(unittest.TestCase):
                      f'{layers}/td/DEVIATIONS.md', 'tools/x.py', 'tests/t.py', 'justfile'):
             with self.subTest(path=path):
                 self.assertEqual(sets.heads_to_check(self.tree, ['docs/a.md', path]), ['td'])
+
+    def test_games_are_every_mod_layer_outside_the_bundle(self) -> None:
+        self.assertEqual(sets.outside_games(self.tree), ['td', 'tr'])
+
+    def test_refresh_rebuilds_those_games(self) -> None:
+        asked: list[list[str]] = []
+
+        def rebuild(_tree: layout.Tree, layers: list[str]) -> list[str]:
+            asked.append(layers)
+            return []
+        self.assertEqual(sets.refresh(self.tree, rebuild), 0)
+        self.assertEqual(asked, [['td', 'tr']])
+
+    def test_a_failed_refresh_fails(self) -> None:
+        def rebuild(_tree: layout.Tree, layers: list[str]) -> list[str]:
+            raise RebuildError('boom', layers)
+        with mock.patch('sys.stderr'):
+            self.assertEqual(sets.refresh(self.tree, rebuild), 1)
 
 
 class ChangedTests(unittest.TestCase):

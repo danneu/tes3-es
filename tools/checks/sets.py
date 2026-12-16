@@ -5,8 +5,12 @@ that changes what a set outside the bundle reads would pass precommit
 unchecked. Every such set installs on the bundle's, so any check input
 can change its results. This prints the head of each set outside the
 bundle, one per line, when the working tree (staged, unstaged and
-untracked inputs) changes a check input against HEAD beyond prose docs,
-and prints nothing otherwise.
+untracked inputs) changes a check input against HEAD beyond prose docs.
+
+Otherwise it prints nothing and rebuilds those sets' stale records
+itself (`refresh`): core's linkmap reads their games, which go stale
+whenever core changes, even on a commit that touches only docs. When the
+records are current this only checks them.
 
 Rejected: always checking those sets (a warm run with nothing changed
 still costs seconds on every docs-only commit); a hand-kept list of the
@@ -15,8 +19,9 @@ did not change, tools/checks/cache.py).
 """
 from __future__ import annotations
 
-import sys
+from collections.abc import Callable
 from pathlib import Path
+import sys
 
 from tools import layout
 from tools.checks.runner import git, is_input, nul_paths, untracked_inputs, without_git_env
@@ -55,10 +60,39 @@ def heads_to_check(tree: layout.Tree, paths: list[str]) -> list[str]:
     return outside_heads(tree)
 
 
-def main() -> int:
-    for head in heads_to_check(layout.tree(), changed(ROOT)):
-        print(head)
+def outside_games(tree: layout.Tree) -> list[str]:
+    """Each mod layer of a set outside the bundle, heads first: the games
+    core's linkmap may read (tools/links/linkmap.py#needed_below)."""
+    out: list[str] = []
+    for head in outside_heads(tree):
+        out += [item.id for item in [tree.layer(head), *tree.below(head)]
+                if item.mod is not None and item.id not in out]
+    return out
+
+
+def refresh(tree: layout.Tree, rebuild: Callable[[layout.Tree, list[str]], list[str]]) -> int:
+    """Rebuild the stale records of every game outside the bundle with
+    `rebuild` (tools/voice/rebuild.py#rebuild), as `just build-records
+    <head>` does; return 1, saying why on stderr, if that fails."""
+    from tools.voice.rebuild import RebuildError
+    try:
+        rebuild(tree, outside_games(tree))
+    except (RebuildError, OSError) as error:
+        print(f'precommit: cannot refresh the games core reads: {error}', file=sys.stderr)
+        return 1
     return 0
+
+
+def main() -> int:
+    tree = layout.tree()
+    heads = heads_to_check(tree, changed(ROOT))
+    for head in heads:
+        print(head)
+    if heads:
+        return 0
+    from tools.voice import rebuild
+    return refresh(tree, lambda t, layers: rebuild.rebuild(
+        t, layers, note=lambda text: print(f'precommit: {text}', file=sys.stderr)))
 
 
 if __name__ == '__main__':

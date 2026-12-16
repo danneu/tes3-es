@@ -106,7 +106,8 @@ changed ref="HEAD":
 # and unstaged) changes against HEAD, for the committer to hold against the
 # owner's request. Each set outside the bundle runs first when the tree
 # changes more than prose docs (tools/checks/sets.py, TOOL-0887); its run
-# rebuilds its stale game, which core's linkmap reads. The list prints even
+# rebuilds its stale game, which core's linkmap reads. On a prose-only tree
+# sets.py rebuilds those games' stale records instead. The list prints even
 # when a check fails, and the recipe exits with the first failing
 # check-quick's status, else the list's (TOOL-0549). Run before every
 # commit. A release and a ratchet change need the full `just check`.
