@@ -1854,3 +1854,19 @@ Why: The owner, 2026-12-15. The release gate found "Continuar" (a MessageBox but
 
 Rejected: the infinitive everywhere (about 1,000 lines change and the player stops sounding like a speaker); the imperative on MessageBox buttons (they label an action on an object, as GUIDELINES has said).
 
+## DEC-0889. No article before a noun that only states a trade, race or station (2026-12-16)
+
+Rule: After "ser" (and "seguir siendo", "volver a ser"), a noun that only states someone's trade, race, nationality or station takes no article: "Soy herrera.", "Es khajiita.", "volver a ser esclavo". "Un"/"una" stays when the noun judges, accuses or classifies ("eres un forastero", "es un ladrón", "para ser un elfo oscuro"), is modified, contrasts ("un noble, no un aventurero"), is denied with emphasis, or names a kind of being ("un vampiro"). The calque lexicon row `article-trade` catches the first- and second-person plain case.
+
+Why: The owner, 2026-12-16. Spanish drops the article before a bare predicate noun of profession or origin; "Soy una herrera." copies the English "I am a smith". A read of all 1,122 article hits across the layers found about 130 plain cases; the 75 "eres un forastero" lines keep the article, which there adds the scornful classifying tone Mexican speech gives it.
+
+Rejected: dropping the article in every hit (loses the evaluative tone of "un forastero"); no rule (leaves a steady calque).
+
+## DEC-0890. A discourse "Now," is not "Ahora," (2026-12-16)
+
+Rule: "Ahora," is for time: at this moment, from now on, as against before. A "Now," that opens a request, dismissal, hand-over or new topic takes the form its sense needs ("Y ahora,", "Bueno,", "Ahora bien,", "Pues bien,", "Así que", or nothing). No imperative follows "Ahora,": write "Ahora vete.", not "Ahora, vete.".
+
+Why: The owner, 2026-12-16. A read of all 186 sentence-opening "Ahora," lines found about 134 discourse uses, where the Spanish read as a translated English marker. No pattern separates the two senses, so the rule is applied by reading and no lexicon row checks it.
+
+Rejected: leaving "Ahora," as a discourse marker (it reads as a calque in most of these lines); a lexicon row (it would flag the temporal lines).
+

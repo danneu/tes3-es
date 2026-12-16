@@ -222,6 +222,12 @@ respect the batch's scope.
 - Accents are written on capitals too: "Ébano", "Índice".
 - Inverted marks always open questions and exclamations.
 - Journal entries are first person, past tense, matching the English.
+- After "ser", a noun that only states a trade, race, nationality or station
+  takes no article ("Soy herrera.", "Es khajiita."); "un"/"una" stays when the
+  noun judges, classifies or contrasts ("eres un forastero") (DEC-0889).
+- "Ahora," is for time only. A discourse "Now," takes the form its sense
+  needs ("Bueno,", "Ahora bien,", "Y ahora,", or nothing), and no imperative
+  follows "Ahora," (DEC-0890).
 - UI labels are not speech. A MessageBox with one dismiss button uses
   "Aceptar", the word of the sOK setting; script MessageBox buttons and
   GameSetting labels are short, in the infinitive or a noun phrase, and a
