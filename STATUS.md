@@ -83,7 +83,8 @@ speaker filters when indexing English cells or pairing Spanish journal topics
 or response's record filters and group unconditional responses by
 speaker. They reject conflicting speaker ids before looking up either
 actor (TOOL-0788). The two load orders share each mod's text moves
-(TOOL-0869). Packs reuse the converter's digest (TOOL-0588).
+(TOOL-0869). Load-order replays merge flat records in file order and
+sort only the differences (TOOL-0734). Packs reuse the converter's digest (TOOL-0588).
 Learnability shares response filters with the English scan (TOOL-0831).
 The source check reuses checked mod records (TOOL-0791). Coverage
 reuses a verified generation for a non-draft layer (TOOL-0592). Children

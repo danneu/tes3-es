@@ -559,6 +559,17 @@ class ByTopicTests(unittest.TestCase):
             records.insert(0, line('lead', ''))    # it carries: the whole merge
         return merge.File(name, masters, records)
 
+    def test_flat_differences_follow_key_order_and_the_last_writer(self) -> None:
+        tree = {'type': 'Static', 'id': 'tree'}
+        rock = {'type': 'Static', 'id': 'rock'}
+        a = merge.File('A.esp', [], [tree, dict(rock, flags='DELETED')])
+        b = merge.File('B.esp', [], [dict(tree, flags='DELETED'), rock])
+        orders = [load_order.Placed('declared', [a, b]), load_order.Placed('moved', [b, a])]
+        where = load_order.scope([a], [a, b], [b])
+        self.assertEqual(load_order.replay(orders, where), [
+            "moved: Static:rock is not live; the declared order's is from B.esp",
+            "moved: Static:tree is live from A.esp; the declared order erases it"])
+
     def test_by_topic_says_what_the_whole_merge_says(self) -> None:
         rng = random.Random(733)
         fast = 0
@@ -580,7 +591,8 @@ class ByTopicTests(unittest.TestCase):
                                                     for item in order.files])
                     for order in lean]
             parts = {id(item): load_order.split(item) for item in same.values()}
-            whole = load_order.whole(lean, where)
+            whole = load_order.whole(orders, where)
+            self.assertEqual(load_order.whole(lean, where), whole)
             self.assertEqual(load_order.replay(orders, where), whole)
             alone = {key: found for key, found in parts.items() if found is not None}
             if len(alone) == len(parts):

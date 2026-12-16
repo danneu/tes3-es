@@ -663,12 +663,14 @@ def world_differences(want: View, got: View) -> list[str]:
     """Where the flat records, watched cells, path grids and RefNums of
     `got` differ from the declared order's, as `differences` says it."""
     out: list[str] = []
-    for flat in sorted(set(want.flat) | set(got.flat)):
+    changed: dict[tuple[str, str], str] = {}
+    for flat in want.flat.keys() | got.flat.keys():
         c, d = want.flat.get(flat), got.flat.get(flat)
         if not same(c[0] if c else None, d[0] if d else None):
-            out.append(f'{flat[0]}:{flat[1]} is ' + (f'live from {d[1]}' if d else 'not live')
-                       + (f'; the declared order\'s is from {c[1]}' if c else
-                          '; the declared order erases it'))
+            changed[flat] = (f'{flat[0]}:{flat[1]} is ' + (f'live from {d[1]}' if d else 'not live')
+                             + (f"; the declared order's is from {c[1]}" if c else
+                                '; the declared order erases it'))
+    out.extend(changed[key] for key in sorted(changed))
     for key in sorted(set(want.cells) | set(got.cells)):
         e, f = want.cells.get(key), got.cells.get(key)
         if e is not None and f is not None and same(e[0], f[0]) and e[2] == f[2]:
@@ -828,7 +830,7 @@ class Parts:
     the file with only its cells and path grids."""
     problems: list[str]
     topics: dict[str, list[Record]]
-    flat: dict[tuple[str, str], Record]
+    flat: dict[tuple[str, str], tuple[Record, str]]
     world: merge.File
 
 
@@ -843,7 +845,7 @@ def split(item: merge.File) -> Parts | None:
         return None
     problems: list[str] = []
     topics: dict[str, list[Record]] = {}
-    flat: dict[tuple[str, str], Record] = {}
+    flat: dict[tuple[str, str], tuple[Record, str]] = {}
     world: list[Record] = []
     current: str | None = None
     erased = False
@@ -872,7 +874,7 @@ def split(item: merge.File) -> Parts | None:
             world.append(rec)
         key = merge.flat_key(rec)
         if key is not None:
-            flat[key] = rec
+            flat[key] = (rec, item.name)
         if not merge.deleted(rec):
             current, erased = None, False
     return Parts(problems, topics, flat, merge.File(item.name, item.masters, world))
@@ -959,13 +961,11 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
         refuses the rest (`merge.loadable`)."""
         problems = refused + [p for item in loaded for p in parts[id(item)].problems]
         flat: dict[tuple[str, str], tuple[Record, str]] = {}
-        for key in where.flat:
-            for item in reversed(loaded):
-                rec = parts[id(item)].flat.get(key)
-                if rec is not None:
-                    if not merge.deleted(rec):
-                        flat[key] = (rec, item.name)
-                    break
+        # Trimming already limited each file to the keys in scope.
+        # Keep deletions until the last writer has won.
+        for item in loaded:
+            flat.update(parts[id(item)].flat)
+        flat = {key: entry for key, entry in flat.items() if not merge.deleted(entry[0])}
         world_view = view(merging, where)
         return View(problems, {}, flat, world_view.cells, world_view.grids, world_view.shared)
 

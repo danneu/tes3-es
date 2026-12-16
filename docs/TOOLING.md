@@ -2348,6 +2348,12 @@ Rejected: a keep file for meant markers (a record note holds one record's reason
 
 Rule: (1) When each trimmed file's dialogue reads alone (no INFO joins an earlier file's topic or follows a DELETED DIAL), the replay merges and compares each topic once per sequence of its writing files (`tools/checks/load_order.py#by_topic`); else each order whole. (2) finish parses only journals naming a chunk's stem (`tools/runs/run_loop.py#find_journals`), and warns only for those.
 
+For flat records, `tools/checks/load_order.py#by_topic` overlays each
+loaded file's entries in order. Trimming already limits them to the
+keys in scope. Keep a deletion until every file has loaded so it hides
+an earlier value. Sorting only the differences keeps the report in key
+order without sorting every unchanged record for each order.
+
 Why: (1) The factions errata replay reloaded every file after the mod's place in 3053 orders: about 8 minutes, now about 2 with identical output. (2) An old c14 run's garbled results warned on a c17 finish.
 
 Rejected: sharing a sequence's merge with longer ones (9 GB peak); keeping each sequence's state; an index of journals by chunk.
