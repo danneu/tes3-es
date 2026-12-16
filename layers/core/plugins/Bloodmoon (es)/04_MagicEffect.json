@@ -2,6 +2,35 @@
   {
     "type": "MagicEffect",
     "flags": "",
+    "effect_id": "DetectAnimal",
+    "icon": "s\\Tx_S_Detect_Animal.tga",
+    "texture": "vfx_particle064.tga",
+    "bolt_sound": "",
+    "cast_sound": "",
+    "hit_sound": "",
+    "area_sound": "",
+    "cast_visual": "VFX_MysticismCast",
+    "bolt_visual": "VFX_MysticismBolt",
+    "hit_visual": "VFX_MysticismHit",
+    "area_visual": "VFX_MysticismArea",
+    "description": "El lanzador de este efecto puede detectar cualquier entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye a todos los tipos de monstruos. La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan los animales.\r\n",
+    "data": {
+      "school": "Mysticism",
+      "base_cost": 0.75,
+      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
+      "color": [
+        241,
+        228,
+        239
+      ],
+      "speed": 1.0,
+      "size": 1.0,
+      "size_cap": 50.0
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "flags": "",
     "effect_id": "SummonWolf",
     "icon": "s\\Tx_S_Smmn_Wolf.dds",
     "texture": "vfx_summon.tga",
