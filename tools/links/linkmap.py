@@ -395,11 +395,9 @@ class View:
     es_links: dict[str, set[str]]   # Spanish topic (engine_fold) -> matched words
     en_ref: set[str] = field(default_factory=set)   # English whole-word links
     en_all: set[str] = field(default_factory=set)   # every English link
-    # The links some speaker of the line might see (`Side.possible`): a
-    # superset of `es_links` and `en_ref`, which the rows a game needs are
-    # judged by, so no row a window may show is deleted.
+    # The Spanish links some speaker might see (`Side.possible`).
+    # A row stays in use even if only one speaker can see the link.
     maybe: dict[str, set[str]] = field(default_factory=dict)
-    en_maybe: set[str] = field(default_factory=set)
 
     @property
     def where(self) -> str:
@@ -474,10 +472,26 @@ class Tree:
             self._marked[id(side)] = side.markup()
         return self._marked[id(side)]
 
-    def en_free_reach(self, view: View, en_topic: str) -> bool:
-        """`free_reach` for the aligned English line."""
-        return view.en_free and self.english.answers(
-            en_topic, *topic_graph.english_who(self.english, view.line, view.en_text))
+    def possible_exceptions(self, view: View, topics: set[str]) -> set[str]:
+        """English topics a speaker might see that have exception rows."""
+        text = view.en_text
+        if not text or not topics:
+            return set()
+        line = view.line
+        if view.en_free:
+            # A substitution can name every topic the speaker answers.
+            who = topic_graph.english_who(self.english, line, text)
+            return {t for t in topics if self.english.answers(t, *who)}
+        # Markers and alternate keywords can link an id absent from the text.
+        if "@" not in text and not self.english.keywords:
+            folded = engine_fold(text)
+            if not any(t in folded for t in topics):
+                return set()
+        found = self.english.possible(text, *topic_graph.english_who(self.english, line, text))
+        whole = {t for _b, _e, t in protect.whole_word_only(text, found) if t in topics}
+        if line.dialogue_type == "Topic":
+            whole -= self.paired(engine_fold(line.topic))
+        return whole
 
     def links(self, view: View, topic: str, free: bool = True) -> bool:
         """Whether the view's line links `topic`, or will once the lines
@@ -539,7 +553,7 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
     A whole-word link is owed only where some actor may pass both the
     line's filters and one of the topic's responses, Locals and placement
     included (`topic_graph.Side.reaches`). Every link stays the broader
-    field test (`Side.answers`), as `english_maybe` does: the rows that
+    field test (`Side.answers`), as `Tree.possible_exceptions` does: the rows that
     excuse a link and the notes an intentional link owes read those.
     `reach=False` keeps every whole-word link of the field test."""
     who, cells = topic_graph.english_who(english, line, en_text)
@@ -550,15 +564,6 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
         whole -= own
         linked -= own
     return whole, linked
-
-
-def english_maybe(line: topic_graph.Line, en_text: str, english: topic_graph.Side,
-                  own: set[str]) -> set[str]:
-    """The English whole-word links some speaker of the line might see
-    (`Side.possible`), `english_links`' first set at most widened."""
-    found = english.possible(en_text, *topic_graph.english_who(english, line, en_text))
-    whole = {phrase for _b, _e, phrase in protect.whole_word_only(en_text, found)}
-    return whole - own if line.dialogue_type == "Topic" else whole
 
 
 def topic_pairs(en_paths: list[str],
@@ -907,11 +912,9 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                 raw = by_id.get(engine_fold(line.id))
             en_text = topic_graph.unescape(raw) if raw else None
         view = spanish_view(line, spanish, reused, owners, en_text, below_only=below_only)
-        if en_text:
+        if en_text and not below_only:
             own = tree.paired(engine_fold(line.topic))
-            if not below_only:
-                view.en_ref, view.en_all = english_links(line, en_text, english, own)
-            view.en_maybe = english_maybe(line, en_text, english, own)
+            view.en_ref, view.en_all = english_links(line, en_text, english, own)
         tree.views.append(view)
     return tree
 
@@ -1216,16 +1219,10 @@ def check_views(tree: Tree, manifest: Manifest,
         # 5. intent against the English
         if view.en_text is None:
             continue
-        # A row excusing an English link some speaker might see is in use
-        # (`View.en_maybe`); the links the Spanish owes stay `en_ref`.
-        maybe_en = view.en_maybe | ({t for t in set(english_rows) | set(manifest.en_rules)
-                                     if tree.en_free_reach(view, t)}
-                                    if view.en_free else set())
-        for en_topic in sorted(maybe_en - view.en_ref):
+        maybe = tree.possible_exceptions(view, english_rows.keys() | manifest.en_rules.keys())
+        for en_topic in maybe - view.en_ref:
             if not any(en_topic in tree.paired(t) for t in intent):
-                row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)
-                if row is not None:
-                    manifest.use(row)
+                manifest.use(english_rows.get(en_topic) or manifest.en_rules[en_topic])
         for en_topic in sorted(view.en_ref):
             partners = [t for t in intent if en_topic in tree.paired(t)]
             if partners:
@@ -2885,8 +2882,9 @@ def mod_problems(layer: str, *, below_only: bool = False
     neither dialogue nor speakers (`speaks`) leaves the parent's game, which
     the parent's run judges, so every own row is stale and no game is
     loaded. With `below_only`, only the manifest is meaningful. Every
-    owed English link is among the possible links (`View.en_maybe`),
-    so rule 5 marks the same exceptions without computing obligations."""
+    owed English link with an exception is among the possible exceptions
+    (`Tree.possible_exceptions`), so rule 5 marks the same rows without
+    computing obligations."""
     layout = layout_tree()
     if not speaks(layer):
         rows = read_map(str(layout.place(layer, "links")), layered=True)

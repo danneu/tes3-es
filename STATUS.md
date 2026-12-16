@@ -65,8 +65,8 @@ results while the shipped registries and other inputs match (TOOL-0874).
 Core link edits leave the unit pass current (TOOL-0790). Parent runs
 skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
-Link checks skip redundant searches and speaker
-filters when indexing English cells or pairing Spanish journal topics
+Link checks skip searches that cannot use an English exception and skip
+speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks share the NPC groups that pass each line's
 or response's record filters and group unconditional responses by
 speaker (TOOL-0788). The two load orders share each mod's text moves

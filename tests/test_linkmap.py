@@ -1267,9 +1267,12 @@ class PruneTest(Fixture):
 
     def test_a_parent_gets_the_same_row_and_marker_use_as_the_full_check(self) -> None:
         self.greeting("g1", "Vas and smuggling.", "@Vas# y nada más.")
+        # Even after the wildcard is used, a later line can use its own row.
+        self.greeting("g2", "Smuggling.", "Nada.")
         self.write_tree()
         rows = [L.Row("link", "g1", "", "Vas", "", "", 1, self.map),
-                L.Row("en-drop", "*", "", "smuggling", "", "note", 2, self.map)]
+                L.Row("en-drop", "*", "", "smuggling", "", "note", 2, self.map),
+                L.Row("en-drop", "g2", "", "smuggling", "", "note", 3, self.map)]
 
         def usage(below_only: bool) -> L.Below:
             tree = L.load_files_tree(self.aligned, [self.plugin], [self.en_path],
@@ -1280,9 +1283,25 @@ class PruneTest(Fixture):
             return L.below_of(manifest)
 
         full = usage(False)
-        self.assertEqual(full.needed, {(self.map, 1), (self.map, 2)})
+        self.assertEqual(full.needed, {(self.map, 1), (self.map, 2), (self.map, 3)})
         self.assertTrue(full.markers)
         self.assertEqual(usage(True), full)
+
+    def test_an_english_exception_can_match_without_spelling_the_topic_id(self) -> None:
+        self.greeting("g1", "@traffic#.", "Nada.")
+        self.greeting("g2", "Trade.", "Nada.")
+        tree = self.tree()
+        for iid, forms, keywords in (("g1", {"traffic": "smuggling"}, {}),
+                                     ("g2", {}, {"smuggling": "trade"})):
+            with self.subTest(iid=iid):
+                english, _, _ = topic_graph.scan_english_files([self.english])
+                english.forms = forms
+                english.keywords = keywords
+                tree.english = english
+                row = L.Row("en-drop", iid, "", "smuggling", "", "note", 1, self.map)
+                manifest = L.Manifest([row])
+                L.check_views(tree, manifest)
+                self.assertEqual(L.needed(manifest), {(self.map, 1)})
 
     def test_the_log_names_each_deleted_row(self) -> None:
         log = os.path.join(self.root, "deleted.tsv")
@@ -1497,9 +1516,12 @@ class ReachTest(Fixture):
             align.json_files(topic_graph.spanish_dialogue_files([self.plugin])), None,
             L.GameEnglish(en_files), {"g1f": "g1"})
         views = {v.line.id: v for v in tree.views if v.line.topic == "Greeting 1"}
-        self.assertEqual((set(views["g1F"].en_ref), set(views["g1F"].en_maybe)),
-                         (set(views["g1"].en_ref), set(views["g1"].en_maybe)))
+        self.assertEqual(views["g1F"].en_ref, views["g1"].en_ref)
         self.assertEqual(L.check_views(tree, L.Manifest([])), [])
+        # Neither twin can use an exception for the Balmora response.
+        exception = L.Row("en-drop", "g1", "", "smuggling", "", "note")
+        problems = L.check_views(tree, L.Manifest([exception]))
+        self.assertEqual([(p.problem, p.row) for p in problems], [("stale", exception)])
 
 
 def topic_graph_info(iid: str, text: str) -> Record:

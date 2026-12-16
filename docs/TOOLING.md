@@ -3385,6 +3385,11 @@ skips the spoken lines' English index and copy owners. Keep the Spanish
 response ids for topic aliases, but skip speaker filters and dialogue
 order when checking journals alone
 (`tools/links/topic_graph.py#scan_spanish_files`).
+`tools/links/linkmap.py#Tree.possible_exceptions` looks for possible
+English links only among topics an exception covers. Plain text must
+contain the folded topic id unless the game supplies another keyword.
+A marker can name a topic through a phrase form. A substitution can
+name any topic the speaker answers.
 
 Why: The trie returns matches in start order. If no neighbours overlap,
 no match can hide another. The speaker test depends on the topic and
