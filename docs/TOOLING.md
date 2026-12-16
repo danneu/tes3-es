@@ -2774,7 +2774,7 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. Every NPC gets a response in every state if it is plain and has no actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A named opener can shadow only that actor. An unnamed one can cover a named NPC by class or other filters.
+Rule: `tools/links/topic_collisions.py#read_speaker` starts with a copy of the empty speaker filters and fills only the fields the record sets. Group only present filters. Every NPC gets a response in every state if it is plain and has no actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A named opener can shadow only that actor. An unnamed one can cover a named NPC by class or other filters.
 
 `tools/links/topic_collisions.py#compatible` rejects conflicting ids before lookup. Test both sides for a shared id. `tools/links/topic_collisions.py#Actors._passing_groups` keys NPC groups by the fields `passes` reads. `witness` looks for shared groups. `may_answer` checks their remaining restrictions. `can_say` uses recorded rank and tests cells together unless NotId names a group member.
 
@@ -3303,7 +3303,7 @@ for core includes inherited actors, which would change the inputs.
 
 Rule: a speaking mod layer that loads after others (`[mod] after`) also has its check walk the game a player of all of them loads (`tools/layout.py#Tree.loaded_with`), in install order, so each journal entry is the last layer's copy. Rule J runs there over that game's rows (`tools/links/linkmap.py#with_findings`); a finding its own game lacks names that game, and a row it uses is in use. Its `linkmap` and `linkmap-below` jobs wait for those layers' source checks and builds (`tools/checks/runner.py#after_of`).
 
-Both games use the same text moves and twins from each mod's string report (`tools/links/linkmap.py#GameRows`). Apply the moves separately in each load order because the preceding layers determine which rows move.
+Both games use the same text moves and twins from each mod's string report (`tools/links/linkmap.py#GameRows`). Combine twin owners in load order so the last copy wins. Apply the moves separately in each load order because the preceding layers determine which rows move.
 
 Why: PfP's copies of core journal entries replace core's in a game with PfP and the TR set, and lost the TR markers G2 gave core. No check walked that game.
 

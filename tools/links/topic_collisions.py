@@ -238,6 +238,9 @@ def speaker(rec):
     return held[1]
 
 
+EMPTY_SPEAKER = dict.fromkeys(SAYER_FIELDS, "")
+
+
 def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
     """The filters of one DialogueInfo, lowercased, empty string for "any".
 
@@ -248,14 +251,15 @@ def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
     joined by `SEP`; and `always`, "1" when the engine gives the response to
     any NPC in any state (no speaker, player or select filter; a low
     disposition falls back to Info Refusal, which still answers)."""
-    out = {f: engine_fold(str(rec.get(f) or "").strip())
-           for f in SPEAKER_FIELDS if f != "sex"}
+    out = EMPTY_SPEAKER.copy()
+    for field in SPEAKER_FIELDS:
+        if field != "sex" and (value := rec.get(field)):
+            out[field] = engine_fold(str(value).strip())
     data = rec.get("data") or {}
     sex = engine_fold(str(data.get("speaker_sex") or "").strip())
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
-    out.update(dict.fromkeys(SELECT_FIELDS.values(), ""))
     picked: dict[str, set[str]] = {}
     filters = rec.get("filters") or []
     for select in filters:
@@ -266,7 +270,8 @@ def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
                 picked.setdefault(slot, set()).add(name)
     for slot, names in picked.items():
         out[slot] = SEP.join(sorted(names))
-    out.update(select_bars(filters))
+    if filters:
+        select_bars(filters, out)
     disposition = data.get("disposition")
     if isinstance(disposition, int) and disposition > MAX_DISPOSITION:
         out["no_npc"] = "1"
@@ -346,8 +351,8 @@ def satisfiable(tests: list[tuple[str, float]], whole: bool, boolean: bool) -> b
     return lo == hi and not lo_open and not hi_open and lo not in banned
 
 
-def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
-    """`BAR_FIELDS` from a line's select filters: "never" when the
+def select_bars(filters: list[dict[str, Any]], out: dict[str, str]) -> None:
+    """Fill `out` from a line's select filters: "never" when the
     comparisons on one variable leave it no value; "npc_only" when a
     function a creature fails (`NPC_FUNCTIONS`) must hold; "faction_only"
     when one an actor without a faction fails must hold. A value the
@@ -355,7 +360,6 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     (`Actors`)."""
     groups: dict[tuple[str, str, str], list[tuple[str, float]]] = {}
     negated: dict[str, list[tuple[str, float]]] = {}
-    out = dict.fromkeys(BAR_FIELDS, "")
     for select in filters:
         kind = str(select.get("filter_type") or "")
         if kind not in COMPARED_TYPES:
@@ -379,7 +383,7 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
             if function in FACTION_FUNCTIONS:
                 out["faction_only"] = "1"
     if not groups and not negated:
-        return out
+        return
     dead_locals: set[str] = set()
     short_locals: set[str] = set()
     long_locals: set[str] = set()
@@ -420,7 +424,6 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     out["dead_locals"] = SEP.join(sorted(dead_locals))
     out["short_locals"] = SEP.join(sorted(short_locals))
     out["long_locals"] = SEP.join(sorted(long_locals))
-    return out
 
 
 @dataclass(frozen=True)

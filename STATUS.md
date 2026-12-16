@@ -86,11 +86,11 @@ Keyword matching walks the trie only at candidate starts (TOOL-0142).
 Link checks skip searches that cannot use an English exception and skip
 speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks drop echoes after resolving overlaps and before
-testing speakers (TOOL-0821). They group only present speaker filters. They share
+testing speakers (TOOL-0821). They fill one set of speaker filters per record. They share
 the NPC groups that pass each line's or response's record filters and
 group unconditional responses by speaker. They reject conflicting speaker ids before looking up either
 actor (TOOL-0788). Speaker filters and placement use the same case
-fold as topic ids (TOOL-0640). The two load orders share each mod's text moves
+fold as topic ids (TOOL-0640). The two load orders share each mod's text moves and twin owners
 (TOOL-0869). Load-order replays merge flat records in file order and
 sort only the differences (TOOL-0734). They group reference numbers by
 owner before scanning cells (TOOL-0793). Packs reuse the converter's digest (TOOL-0588).

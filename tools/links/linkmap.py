@@ -2442,30 +2442,26 @@ class GameRows:
         self.path = default_map(layer)
         self.add(layer, strings, placed)
         chain = [item.id for item in layout.ancestry(layer) if item.mod is not None]
-        self.rows = self.apply(chain, strict)
-        self.twins = {k: v for name in chain for k, v in self.layers[name].twins.items()}
+        self.rows, self.twins = self.apply(chain, strict)
 
     def add(self, layer: str, strings: list[dict[str, object]], placed: list[Record]) -> None:
         self.layers[layer] = LayerLinks(read_map(default_map(layer), layered=True),
                                         text_moves(strings, placed), twin_owners(strings))
 
-    def apply(self, chain: list[str], strict: bool) -> Layered:
+    def apply(self, chain: list[str], strict: bool) -> tuple[Layered, dict[str, str]]:
         from tools.mods import generate  # noqa: E402
         layout = layout_tree()
         rows = read_map(default_map(layout.translation(chain[0])))
+        twins: dict[str, str] = {}
         for layer in chain:
             if layer not in self.layers:
                 self.add(layer, generate.read_strings(layout, layer),
                          generate.read_placed(layout, layer, world=False))
             links = self.layers[layer]
+            twins.update(links.twins)
             result = layer_rows(rows, links.rows, links.moves, default_map(layer), strict)
             rows = result.parent + result.own
-        return result
-
-    def loaded_with(self, chain: list[Any]) -> list[Row]:
-        # Only the mod's own game judges a drop with no parent row.
-        rows = self.apply([item.id for item in chain], strict=False)
-        return rows.parent + rows.own
+        return result, twins
 
 
 @dataclass
@@ -2635,16 +2631,15 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                    if item.id not in {a.id for a in layout.ancestry(layer)}]
         files = {merge.fold(str(n)): item.id for item in outside
                  for n in (item.mod, item.overlay) if n is not None}
+        # Only the mod's own game judges a drop with no parent row.
+        combined, twins = links.apply([item.id for item in chain], strict=False)
         with_game = WithGame([item.id for item in outside],
                              [game_records(states[-2])], [game_records(states[-1], erased)],
-                             chain_registry(maps, chain), Manifest(links.loaded_with(chain)),
+                             chain_registry(maps, chain), Manifest(combined.parent + combined.own),
                              chain_keywords(chain, layout, mrk),
                              {k: v for item in chain
                               for k, v in phrase_forms.forms(item.id).items()},
-                             {k: v for item in chain
-                              for k, v in twin_owners(
-                                  strings if item.id == layer
-                                  else generate.read_strings(layout, item.id)).items()},
+                             twins,
                              placements(world_files(layer, layout.ancestry(maps.translation)
                                                     + chain, held)),
                              texts_of(states[-1], files))
