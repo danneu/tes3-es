@@ -81,6 +81,7 @@ import sys
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
+from operator import itemgetter
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -239,6 +240,16 @@ def speaker(rec):
 
 
 EMPTY_SPEAKER = dict.fromkeys(SAYER_FIELDS, "")
+_sayer_values = itemgetter(*SAYER_FIELDS)
+
+
+def sayer_key(who: dict[str, str]) -> tuple[str, ...]:
+    """Read all speaker filters in field order. A partial speaker map
+    means the same as a complete one with its missing filters empty."""
+    try:
+        return _sayer_values(who)
+    except KeyError:
+        return tuple(who.get(field, "") for field in SAYER_FIELDS)
 
 
 def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
@@ -898,7 +909,7 @@ class Actors:
         rank, `SAYER_FIELDS`, the cell): the creature or NPC the line
         names, else some NPC. Without `place` the cell and the placing go
         untested (a fixture with no cell)."""
-        key = tuple(who.get(f, "") for f in SAYER_FIELDS)
+        key = sayer_key(who)
         found = self._say.get(key)
         if found is None:
             found = self._can_say(who)
@@ -1004,8 +1015,7 @@ class Actors:
             return True
         if not cells:
             line = dict(line, speaker_cell="")
-        key = (tuple(line.get(f, "") for f in SAYER_FIELDS),
-               tuple(resp.get(f, "") for f in SAYER_FIELDS), stand)
+        key = (sayer_key(line), sayer_key(resp), stand)
         found = self._answer.get(key)
         if found is None:
             found = self._may_answer(line, resp, stand)

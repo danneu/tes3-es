@@ -350,7 +350,7 @@ class Side:
         response, which adds the Local and Not filters and, unless not
         `stand`, where the actors may stand. Remembered by every filter
         `may_answer` reads."""
-        key = (phrase, tuple(who.get(f, "") for f in topic_collisions.SAYER_FIELDS)
+        key = (phrase, topic_collisions.sayer_key(who)
                + ("reach", "cells" if cells else "", "stand" if stand else ""))
         found = self._compatible.get(key)
         if found is None:

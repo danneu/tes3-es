@@ -702,6 +702,13 @@ class MayAnswerTest(unittest.TestCase):
         self.inside = [("Vivec, Temple", "eno", True), ("Port Telvannis, Hall", "tr_npc", True)]
         self.outside = {(0, 0): "Sadrith Mora", (5, 5): "Port Telvannis"}
 
+    def test_an_omitted_filter_means_any_until_the_speaker_sets_it(self) -> None:
+        who = filters("tr_npc")
+        del who["locals"]
+        self.assertTrue(self.actors.may_answer(who, filters()))
+        who["locals"] = "nolore"
+        self.assertFalse(self.actors.may_answer(who, filters()))
+
     def test_matching_records_can_have_different_script_locals(self) -> None:
         temple = line(speaker_faction="Temple")
         lore = line(speaker_class="Agent", filters=[select("Local", "NoLore")])

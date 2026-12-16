@@ -2774,9 +2774,11 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#read_speaker` starts with a copy of the empty speaker filters and fills only the fields the record sets. Group only present filters. Every NPC gets a response in every state if it is plain and has no actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A named opener can shadow only that actor. An unnamed one can cover a named NPC by class or other filters.
+Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. Speech and reachability share `tools/links/topic_collisions.py#sayer_key`. Missing filters count as empty.
 
-`tools/links/topic_collisions.py#compatible` rejects conflicting ids before lookup. Test both sides for a shared id. `tools/links/topic_collisions.py#Actors._passing_groups` keys NPC groups by the fields `passes` reads. `witness` looks for shared groups. `may_answer` checks their remaining restrictions. `can_say` uses recorded rank and tests cells together unless NotId names a group member.
+Every NPC always gets a plain response without actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. Named openers shadow only that actor. Unnamed ones can cover named NPCs by class or other filters.
+
+`tools/links/topic_collisions.py#compatible` rejects conflicting ids before lookup. Test both sides for a shared id. `tools/links/topic_collisions.py#Actors._passing_groups` groups NPCs by the fields `passes` reads. `witness` finds shared groups. `may_answer` checks remaining restrictions. `can_say` uses recorded rank and tests cells together unless NotId names a member.
 
 Why: Lines in different cells share record tests. Matching NPCs can have different script locals.
 
