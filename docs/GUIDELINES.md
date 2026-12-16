@@ -223,9 +223,11 @@ respect the batch's scope.
 - Inverted marks always open questions and exclamations.
 - Journal entries are first person, past tense, matching the English.
 - UI labels are not speech. A MessageBox with one dismiss button uses
-  "Aceptar", the word of the sOK setting; Choice buttons and GameSetting
-  labels are short, in the infinitive or a noun phrase, and a sibling
-  family (sTake, sTakeAll, sPickUp) shares one verb. The dialogue tables
+  "Aceptar", the word of the sOK setting; script MessageBox buttons and
+  GameSetting labels are short, in the infinitive or a noun phrase, and a
+  sibling family (sTake, sTakeAll, sPickUp) shares one verb. A dialogue
+  Choice the player says to an NPC is speech, not a label: it takes the
+  form the speech needs ("Continúa.", "Tómalo.") (DEC-0888). The dialogue tables
   for "vale" and "okay" never apply to a button.
 - A pass's target overrides a decided glossary term when they conflict
   (melocotón was decided before the variety target; it became durazno).

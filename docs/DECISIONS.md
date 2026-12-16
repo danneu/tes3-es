@@ -1845,3 +1845,12 @@ Rule: Where a Khajiit calls itself "this one", the Spanish is the demonstrative 
 Why: The owner, 2026-12-15. The English speaker points at itself in the third person, as with bare "Khajiit" (DEC-0571); "este"/"esta" keeps that pattern, and most Khajiit lines already said it. A scan of every Khajiit speaker's "this one" line found the speaker's sex followed everywhere but four core lines any Khajiit says ("curar al adicto al skooma"), which said "Este" in a woman's mouth too.
 
 Rejected: "este khajiita" or "este que habla" (add words the English lacks, as DEC-0571 rejected); first person (loses the speech pattern).
+
+## DEC-0888. A dialogue Choice is speech; a MessageBox button is a label (2026-12-15)
+
+Rule: A Choice in a dialogue line, which the player says to the NPC, takes the form the speech needs, usually the imperative or a full sentence ("Continúa.", "Tómalo."). A button of a script's MessageBox on an object, and a GameSetting label, is a UI action and takes the infinitive or a noun phrase ("Continuar", "Tomarlo."). The two may share English; `twins` holds their literal pairs in its keep file.
+
+Why: The owner, 2026-12-15. The release gate found "Continuar" (a MessageBox button) beside "Continúa" (about 1,000 dialogue Choices) for the same English. The dialogue Choices address a person, so an infinitive there reads as a menu, not as the player talking.
+
+Rejected: the infinitive everywhere (about 1,000 lines change and the player stops sounding like a speaker); the imperative on MessageBox buttons (they label an action on an object, as GUIDELINES has said).
+

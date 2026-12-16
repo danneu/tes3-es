@@ -237,6 +237,7 @@ cites.
 - A %Faction line with no faction filter reads "la facción %Faction"; filtered copies, and lines with a speaker id, keep "del/de la %Faction". (DEC-0347)
 - A Spanish line overriding a master info reuses its English id, else it adds a second line; a live twin beside a DELETED stub keeps its ids. A Tribunal info Bloodmoon re-saves has one id in both plugins. (DEC-0178, DEC-0351)
 - A Choice button granting a spell names it in sentence case, save shrine cures; a title in a Choice literal takes single quotes; "Nevermind" is "Olvídalo." ("No me interesa." where its quest uses it); a button takes a period only where its English does. (DEC-0333, DEC-0339, DEC-0454)
+- A dialogue Choice the player says to an NPC is speech and takes the form it needs ("Continúa."); a script MessageBox button or GameSetting label takes the infinitive or a noun phrase ("Continuar"). (DEC-0888)
 - Blessings take the subjunctive ("Que los Nueve te concedan sabiduría"); "¿Dónde vas?" is accepted. (DEC-0342)
 - Idioms: "sino que" for "but rather", "rumbo a" not "camino de", no Rioplatense "igual" or "te hablo"; "me agradeció que" and "me dio las gracias por" both fine. (DEC-0128, DEC-0139, DEC-0141)
 - Fixed formulas and character lines are settled in their entries and hold in every copy. (DEC-0053, DEC-0055, DEC-0056, DEC-0062, DEC-0063, DEC-0066, DEC-0073, DEC-0074, DEC-0077, DEC-0078, DEC-0128, DEC-0258)
