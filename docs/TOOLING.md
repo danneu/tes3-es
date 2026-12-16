@@ -878,6 +878,14 @@ pin for each trace and shares the names only for identical bytes.
 This avoids parsing a large record table for each load order while
 preserving validation and keeping the source files in the checks.
 
+For traced inputs under `tmp/`, `tools/checks/cache.py#Hashes.file`
+can reuse a digest if the open file still matches its device, inode,
+size, modification time and change time. Save those fields only if
+they held through the read and both times predate the race window
+in `tools/build/in_place.py#RACY_NS`. This avoids rereading large dumps
+on warm runs. Missing or changed fields require a fresh hash.
+Outputs still need a content check.
+
 Why: refusing the build and every mod check by name kept a no-change `just check-quick` at about 27 s and 110 CPU seconds; most of those checks start no program at all.
 
 Rejected: keeping them never reused (most of the quick run's cost); comparing out files by modified time.

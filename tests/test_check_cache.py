@@ -64,6 +64,65 @@ class CacheTests(CacheFixture):
         (second / 'late.txt').touch()
         self.assertEqual(lookup(), 'file changed: late.txt')
 
+    def test_only_an_unchanged_generated_input_keeps_its_saved_digest(self) -> None:
+        product = self.root / 'tmp/game.json'
+        product.write_text('old')
+        log = self.root / 'empty.log'
+        log.touch()
+        folder = self.root / 'cache'
+        command = ['python3', '-c', 'pass']
+        found = cache.Manifest(files={str(product)})
+        with patch.object(cache, 'RACY_NS', -10**18):
+            cache.store(folder, 'typecheck', command, found, {}, {}, self.root,
+                        cache.Hashes(self.root, still=True), 'run1', log, log,
+                        cache.sampled('typecheck', self.root, {}, command), 0)
+
+        def lookup() -> str:
+            return cache.lookup(folder, 'typecheck', command, {}, {}, self.root,
+                                cache.Hashes(self.root))[1]
+
+        hashed: list[str] = []
+        digest = cache.hashlib.file_digest
+
+        def count(handle: Any, algorithm: str) -> Any:
+            hashed.append(handle.name)
+            return digest(handle, algorithm)
+
+        with patch.object(cache.hashlib, 'file_digest', count):
+            self.assertEqual(lookup(), 'hit')
+            self.assertNotIn(str(product), hashed)
+            path = cache.entry_path(folder, 'typecheck')
+            original = path.read_text()
+            entry = json.loads(original)
+            entry['products']['tmp/game.json'][-1] -= 1  # Only ctime differs.
+            path.write_text(json.dumps(entry))
+            self.assertEqual(lookup(), 'hit')
+            self.assertIn(str(product), hashed)
+            hashed.clear()
+            del entry['products']
+            path.write_text(json.dumps(entry))
+            self.assertEqual(lookup(), 'hit')
+            self.assertIn(str(product), hashed)
+            hashed.clear()
+            path.write_text(original)
+
+            before = product.stat()
+            other = product.with_suffix('.new')
+            other.write_text('new')
+            os.utime(other, ns=(before.st_atime_ns, before.st_mtime_ns))
+            other.replace(product)
+            self.assertEqual(lookup(), 'file changed: tmp/game.json')
+            self.assertIn(str(product), hashed)
+            product.write_text('old')
+            self.assertEqual(lookup(), 'hit')
+
+    def test_a_recent_product_cannot_lend_its_digest_to_a_later_run(self) -> None:
+        write(self.root / 'tmp/game.json', 'old')
+        hashes = cache.Hashes(self.root, still=True)
+        with patch.object(cache, 'RACY_NS', 10**18):
+            self.assertIsNotNone(hashes.file('tmp/game.json'))
+        self.assertNotIn('tmp/game.json', hashes.products)
+
     def test_a_missing_read_list_cannot_hide_a_race(self) -> None:
         self.run_checks()
         path = cache.entry_path(runner.cache_dir(self.tree, 'core'), 'typecheck')

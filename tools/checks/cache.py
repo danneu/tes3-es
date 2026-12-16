@@ -85,6 +85,7 @@ from tools.build.in_place import RACY_NS
 from tools.build import inputs as build_inputs
 from tools.build.inputs import CHAIN_PROGRAMS, PACKED, program, programs, relative
 from tools.checks import trace
+from tools.layout import TMP
 
 JsonObject: TypeAlias = dict[str, Any]
 
@@ -221,6 +222,10 @@ def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
     return {k: env.get(k) for k in sorted(chosen - ENV_SKIP)}
 
 
+def file_status(st: os.stat_result) -> tuple[int, int, int, int, int]:
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
 class Hashes:
     """File digests for one run: seeded from the runner's basis (repository
     files, by relative path, with `regular` holding stat fields for regular
@@ -236,6 +241,7 @@ class Hashes:
                  still: bool = False, regular: dict[str, str] | None = None,
                  codes: Path | None = None) -> None:
         self.root = root
+        self.started_ns = time.time_ns()
         # Each code digest by the sha256 of the bytes it was taken of,
         # kept in `codes` across runs: by content, so never stale.
         self.codes_path = codes
@@ -245,7 +251,8 @@ class Hashes:
         self.base = str(root)
         self.seed = dict(seed or {})
         self.regular = regular or {}
-        self.memo: dict[tuple[str, int, int, int, int], str] = {}
+        self.memo: dict[tuple[str, tuple[int, ...]], str] = {}
+        self.products: dict[str, list[int | str]] = {}
         self.listings: dict[tuple[str, int, int, int, int], str | None] = {}
         self.still: dict[tuple[str, str], str | None] | None = {} if still else None
         self.lock = threading.Lock()
@@ -263,8 +270,10 @@ class Hashes:
     def full(self, path: str) -> str:
         return os.path.join(self.base, path)
 
-    def file(self, path: str) -> str | None:
-        """The sha256 of a file, or None when it is not a readable file."""
+    def file(self, path: str, expected: str | None = None, saved: object = None) -> str | None:
+        """The sha256 of a file, or None when it is not a readable file.
+        A generated input can keep its expected digest while the open
+        file still has the identity and times saved with that digest."""
         if path in self.seed:
             return self.seed[path]
         full = self.full(path)
@@ -274,13 +283,24 @@ class Hashes:
             return None
         if not stat.S_ISREG(st.st_mode):
             return 'dir' if stat.S_ISDIR(st.st_mode) else None
-        key = (full, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        status = file_status(st)
+        key = (full, status)
         with self.lock:
             found = self.memo.get(key)
         if found is None:
             try:
                 with open(full, 'rb') as handle:
+                    product = path.startswith(TMP + os.sep)
+                    if (product and expected is not None and saved == [expected, *status]
+                            and file_status(os.fstat(handle.fileno())) == status):
+                        return expected
                     found = hashlib.file_digest(handle, 'sha256').hexdigest()
+                    # A write in the same clock tick could keep a recent
+                    # status. Only save an older one that held through the read.
+                    if (product and self.still is not None
+                            and max(st.st_mtime_ns, st.st_ctime_ns) < self.started_ns - RACY_NS
+                            and file_status(os.fstat(handle.fileno())) == status):
+                        self.products[path] = [found, *status]
             except OSError:
                 return None
             with self.lock:
@@ -892,6 +912,7 @@ def store(cache: Path, name: str, command: list[str], found: Manifest, fingerpri
     rel = sorted({relative(root, p) for p in found.files} | set(untraced(name, command)))
     code = {relative(root, p) for p in found.code}
     entry['files'] = {p: hashes.code(p) if p in code else hashes.file(p) for p in rel}
+    entry['products'] = {p: hashes.products[p] for p in rel if p in hashes.products}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}
     entry['probes'] = {p: hashes.kind(p) for p in sorted(relative(root, d) for d in found.probes)}
     entry['stats'] = {relative(root, p): trace.probe_now(hashes.full(relative(root, p)), how)
@@ -942,12 +963,14 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
     names = {k for k in entry.get('env', {})}
     if entry.get('env') != environment(env, names):
         return None, 'environment changed'
+    products = entry.get('products', {})
     for path, value in entry['files'].items():
         # Most inputs already match the scan by byte digest. A missing
         # seed says nothing about whether the file exists.
         if value is not None and hashes.seed.get(path) == value:
             continue
-        current = hashes.code(path) if build_inputs.is_code(value) else hashes.file(path)
+        current = (hashes.code(path) if build_inputs.is_code(value)
+                   else hashes.file(path, value, products.get(path)))
         if current != value:
             return None, f'file changed: {path}'
     checks: list[tuple[str, Callable[[str], Any]]] = [
