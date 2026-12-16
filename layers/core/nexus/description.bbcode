@@ -130,6 +130,30 @@ El orden de los plugins oficiales puede variar. Solo importa que queden debajo d
 
 Usa la versión del mod que se indica arriba. Con otra, parte del texto puede salir en inglés. El [font=Courier New]LEEME.txt[/font] de cada archivo da los pasos completos.
 
+[size=5][b]Tamriel Rebuilt y Tamriel_Data (opcional)[/b][/size]
+Si juegas con Tamriel Rebuilt, descarga también sus dos versiones en español. Están en los archivos opcionales de esta página:
+[list]
+[*][url=https://www.nexusmods.com/morrowind/mods/44537]Tamriel_Data[/url] 26.08 → [b]Tamriel_Data (es)[/b]: objetos, criaturas, hechizos, libros, lugares, temas y diálogos. Trae sus propias correcciones extra y los textos de los scripts Lua del mod.
+[*][url=https://www.nexusmods.com/morrowind/mods/42145]Tamriel Rebuilt[/url] 26.11.19 ([font=Courier New]TR_Mainland.esm[/font]) → [b]TR_Mainland (es)[/b]: ciudades, misiones, personajes, libros y diálogos. Trae también, apagado, [font=Courier New]TR_Factions (es).esp[/font], para el módulo opcional [font=Courier New]TR_Factions.esp[/font].
+[/list]
+Las frases con voz de estos mods se oyen en inglés. Tamriel Rebuilt en inglés sin su versión en español pierde líneas de diálogo y sale en inglés.
+
+[b]Cómo se instala:[/b]
+[list=1]
+[*]Instala Tamriel_Data y Tamriel Rebuilt en inglés como dicen sus autores y déjalos activados. Los archivos en español no los reemplazan.
+[*]Descomprime los dos archivos. En el lanzador, pestaña "Data Directories", pulsa "Append" y elige [font=Courier New]tamriel-data-es[/font] y después [font=Courier New]tamriel-rebuilt-es[/font], en ese orden.
+[*]En "Content Files", marca [font=Courier New]Tamriel_Data - correcciones extra (es).esp[/font], [font=Courier New]Tamriel_Data (es).omwscripts[/font] y [font=Courier New]TR_Mainland (es).esp[/font]. [font=Courier New]Tamriel_Data (es).esp[/font] se marca solo.
+[*]¿Tienes activado [font=Courier New]TR_Factions.esp[/font]? Marca también [font=Courier New]TR_Factions (es).esp[/font]. Si no, déjalo sin marcar: sin el plugin en inglés, OpenMW no arranca.
+[*]¿Usas Patch for Purists (es) o plugins oficiales en español? Sus archivos se quedan encima de los de Tamriel_Data. [font=Courier New]Expansion Delay (es).esp[/font] va al final, después de los de Tamriel Rebuilt.
+[/list]
+A mano: pega al final de tu [font=Courier New]openmw.cfg[/font] el bloque de [font=Courier New]pegar-en-openmw.cfg[/font] de cada carpeta, primero el de [font=Courier New]tamriel-data-es[/font] y después el de [font=Courier New]tamriel-rebuilt-es[/font], y pon la ruta de cada carpeta en su línea [font=Courier New]data=[/font]. La línea de [font=Courier New]Expansion Delay (es).esp[/font] va después de los dos bloques. Si falta el mod en inglés, o si un bloque queda antes del de tes3-es, fuera de ese orden o antes del archivo en inglés de su mod, OpenMW no arranca y dice qué archivo falta o está fuera de orden.
+
+[b]El aviso:[/b] [font=Courier New]Tamriel_Data (es).omwscripts[/font] muestra un aviso en el menú principal si un archivo en inglés no es la versión para la que se hizo la traducción, si falta un archivo en español o si el orden está mal. Con otra versión de los mods en inglés, OpenMW arranca igual, pero puede faltar diálogo y quedar texto en inglés. El aviso y los textos de los scripts Lua salen en español si elegiste "Spanish" en el paso 7 de la instalación.
+
+[b]Actualizar:[/b] actualiza estos dos archivos a la vez que tes3-es y que las demás versiones en español de mods que uses: todos llevan el mismo número en su archivo [font=Courier New]VERSION[/font]. Si actualizas solo tes3-es, las frases de los mods pierden sus enlaces a los temas de conversación.
+
+[b]Desinstalar:[/b] si quitas [font=Courier New]tamriel-data-es[/font], quita también [font=Courier New]tamriel-rebuilt-es[/font]: sin la primera, la segunda no arranca. El [font=Courier New]LEEME.txt[/font] de cada archivo dice qué líneas borrar.
+
 [size=5][b]Plugins oficiales (opcional)[/b][/size]
 Morrowind GOTY trae los plugins oficiales de Bethesda. La carpeta de tes3-es ya trae la versión en español de estos, apagada:
 [list]
