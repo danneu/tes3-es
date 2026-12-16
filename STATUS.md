@@ -73,8 +73,8 @@ Glossary lint shares each English dump between term and name width checks.
 Link checks share masters across dialogue, actor placement and
 keyword lookup. Topic votes and line owners share aligned dialogue
 within a scan (TOOL-0405). Build verification keys on
-content across slots (TOOL-0679) and shares checks across layers
-separately for records and plugins (TOOL-0578). Topic checks reuse
+content across slots (TOOL-0679) and shares matching file checks
+between records and plugins (TOOL-0578). Topic checks reuse
 results while the shipped registries and other inputs match (TOOL-0874).
 Core link edits leave the unit pass current (TOOL-0790). Parent runs
 skip spoken link details used only for findings (TOOL-0836). Script

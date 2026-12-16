@@ -872,9 +872,10 @@ def load(path: Path) -> Record | None:
 
 # --- checking ----------------------------------------------------------------------
 
-# Records and plugins can come from different snapshots. Keep each
-# product kind's last value so alternating checks can reuse both.
-_Load = dict[tuple[str, str, str, str], tuple[Any, str | None]]
+# Keep a verdict per file signature so records and plugins can share
+# matching reads without evicting another snapshot's verdict. Other
+# reads, such as stat and lstat probes, can differ by product kind.
+_Load = dict[tuple[str, str | tuple[int, ...], str, str], tuple[Any, str | None]]
 _LOAD: ContextVar[_Load | None] = ContextVar('_LOAD', default=None)
 # What the chain's programs resolve to now, once per check or per load.
 _PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PROGRAMS',
@@ -888,8 +889,8 @@ _VOUCHED: dict[tuple[str, str], Any] = {}
 
 @contextmanager
 def one_load() -> Iterator[None]:
-    """Share checks across layers of each product kind while their
-    sealed inputs agree. Nested blocks share the outer load."""
+    """Share checks across layers while their sealed inputs agree.
+    Nested blocks share the outer load."""
     if _LOAD.get() is not None:
         yield
         return
@@ -1100,7 +1101,7 @@ def sealed(layout: Tree, name: str, kind: str) -> Record:
     programs = _PROGRAMS.set({}) if _PROGRAMS.get() is None else None
     try:
         for part, path, why, value in differences(rec):
-            key = (root, kind, part, path)
+            key = (root, tuple(value[1] or ()) if part == 'file' else kind, part, path)
             previous = memo.get(key) if memo is not None else None
             if previous is not None and previous[0] == value:
                 found = previous[1]

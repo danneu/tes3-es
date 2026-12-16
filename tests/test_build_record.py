@@ -578,16 +578,21 @@ class RecordTests(ModLayer):
                 self.assert_stale(re.escape(f'{path} changed'))
             self.assert_current()
 
-    def test_plugin_and_records_keep_their_own_verdicts_in_one_load(self) -> None:
+    def test_plugin_and_records_share_matching_files_in_one_load(self) -> None:
         # Two snapshots can hold the same bytes under different inodes.
         path = self.core_file().relative_to(self.root).as_posix()
         packed = self.record_pack()
         digest, stamp = self.sealed()['files'][path]
         other = None if stamp else record.signature(self.core_file().stat())
-        packed['files'][path] = [digest, other]
+        packed['files'][path] = [digest, stamp]
         target = record.record_path(self.tree, 'ed', record.PLUGIN)
         target.write_text(json.dumps(packed))
         with record.one_load(), mock.patch.object(record, 'differs', wraps=record.differs) as check:
+            self.assert_plugin_current()
+            self.assertEqual(sum(call.args[1:3] == ('file', path)
+                                 for call in check.call_args_list), 1)
+            packed['files'][path] = [digest, other]
+            target.write_text(json.dumps(packed))
             self.assert_plugin_current()
             check.reset_mock()
             self.assert_plugin_current()
