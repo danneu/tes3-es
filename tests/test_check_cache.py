@@ -682,6 +682,25 @@ class DeclaredInputTests(unittest.TestCase):
                              {str(layout.english('M')),
                               *(align.product_path(aligned, n) for n in align.PRODUCTS)})
 
+    def test_only_hits_that_use_a_changed_tool_invalidate_the_run(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            tool = write(root / 'bin' / 'ffprobe', '#!/bin/sh\nexit 0\n')
+            tool.chmod(0o755)
+            env = {'PATH': str(tool.parent)}
+            hashes = cache.Hashes(root)
+            with patch.object(cache, 'declared', return_value={}):
+                for name in ('typecheck', 'videos', 'mod:spell', cache.UNIT):
+                    sample = cache.sampled(name, root, env, [], hashes)
+                    tools = sample['programs']
+                    self.assertEqual('ffprobe' in tools, name in ('videos', cache.UNIT))
+                    self.assertEqual('hunspell' in tools, name in ('mod:spell', cache.UNIT))
+            write(tool, '#!/bin/sh\nexit 1\n')
+            hits = {'typecheck': env['PATH']}
+            self.assertEqual(hashes.changed_programs(hits), [])
+            hits['videos'] = env['PATH']
+            self.assertEqual(hashes.changed_programs(hits), ['program ffprobe'])
+
     def test_videos_keys_on_the_videos_its_table_names(self) -> None:
         # ffprobe reads each named video out of every trace's sight.
         self.assertIn('ffprobe', cache.SPAWNS['videos'])
@@ -821,8 +840,13 @@ class RecipeProgramTests(unittest.TestCase):
                 self.assertLessEqual(started, allowed, f'{name}: recipe {recipe}')
 
     def test_every_program_a_recipe_may_start_is_keyed(self) -> None:
-        allowed = self.PLAIN.union(*self.DECLARED.values(), *cache.SPAWNS.values())
-        self.assertLessEqual(allowed, set(cache.PROGRAMS))
+        recipes = self.PLAIN.union(*self.DECLARED.values())
+        self.assertLessEqual(recipes, set(cache.SHARED_PROGRAMS))
+        for name, tools in cache.SPAWNS.items():
+            for tool in tools:
+                self.assertIn(tool, cache.PROGRAMS)
+                self.assertTrue(cache.uses_program(name, tool))
+                self.assertTrue(cache.uses_program(cache.UNIT, tool))
 
     def test_the_parser_sees_a_new_program(self) -> None:
         body = [['rsync -a "$x" "$y"'], ['L=$(', [['variable', 'layout']], ' layer "a")'],
@@ -852,6 +876,16 @@ class UnitReuseTests(CacheFixture):
 
     def ran(self) -> int:
         return (self.root / 'tmp' / 'units.log').read_text().count('ran')
+
+    def test_replacing_ffprobe_reruns_units_but_keeps_typecheck(self) -> None:
+        tool = write(self.root / 'bin' / 'ffprobe', '#!/bin/sh\nexit 0\n')
+        tool.chmod(0o755)
+        with patch.dict(os.environ, PATH=f"{tool.parent}{os.pathsep}{os.environ['PATH']}"):
+            self.units()
+            write(tool, '#!/bin/sh\nexit 1\n')
+            result = self.units()
+        self.assertEqual(result['unit_tests']['cache'], 'program changed: ffprobe')
+        self.assertEqual(self.row(result)['cache'], 'hit')
 
     def test_a_passing_run_is_reused_and_names_its_receipt(self) -> None:
         first = self.units()

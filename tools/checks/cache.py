@@ -151,10 +151,9 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # recipes' shell and the programs the recipes and SPAWNS name
 # (tests/test_check_cache.py pins the recipes' against this). A program in
 # the nix store is its path; any other is keyed on its content.
-PROGRAMS: tuple[str, ...] = (
-    *CHAIN_PROGRAMS, 'clang++', 'c++', 'link-oracle', 'ffprobe',
-    'hunspell', 'git', 'rsync', 'dream_archivetool', 'rm', 'chmod', 'danmw-inspect',
-)
+SHARED_PROGRAMS = (*CHAIN_PROGRAMS, 'git', 'rsync', 'dream_archivetool', 'rm', 'chmod')
+CHECK_PROGRAMS = frozenset.union(*SPAWNS.values()) - set(SHARED_PROGRAMS)
+PROGRAMS = (*SHARED_PROGRAMS, *sorted(CHECK_PROGRAMS))
 # The run's own byte code folder is new each run (`private_byte_code`).
 ENV_SKIP: frozenset[str] = frozenset({TRACE, trace.PYCACHE})
 # The repository files `just` reads out of every trace's sight.
@@ -202,6 +201,12 @@ def blocked(env: dict[str, str]) -> str | None:
     return None
 
 
+def uses_program(name: str, tool: str) -> bool:
+    """Recipes and build verification need the shared tools. Only traced
+    jobs restrict their other programs to those allowed by SPAWNS."""
+    return name == UNIT or tool not in CHECK_PROGRAMS or tool in SPAWNS.get(base(name), ())
+
+
 def sampled(name: str, root: Path, env: dict[str, str], command: list[str],
             hashes: Hashes | None = None) -> JsonObject:
     """The parts of a key no trace records, sampled when the check starts
@@ -213,7 +218,8 @@ def sampled(name: str, root: Path, env: dict[str, str], command: list[str],
     path = env.get('PATH')
     if path not in hashes.tools:
         hashes.tools[path] = programs(path, root, PROGRAMS)
-    return {'declared': inputs, 'programs': hashes.tools[path]}
+    used = {tool: value for tool, value in hashes.tools[path].items() if uses_program(name, tool)}
+    return {'declared': inputs, 'programs': used}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
@@ -257,14 +263,16 @@ class Hashes:
         self.still: dict[tuple[str, str], str | None] | None = {} if still else None
         self.lock = threading.Lock()
 
-    def changed_programs(self, paths: set[str | None]) -> list[str]:
+    def changed_programs(self, paths: dict[str, str | None]) -> list[str]:
         """Recheck the tool searches that supplied hits before accepting the run."""
         changed: set[str] = set()
-        for path in paths:
+        for path in set(paths.values()):
             before = self.tools[path]
             after = programs(path, self.root, PROGRAMS)
-            changed.update(name for name in before.keys() | after.keys()
-                           if before.get(name) != after.get(name))
+            for tool in before.keys() | after.keys():
+                if before.get(tool) != after.get(tool) and any(
+                        p == path and uses_program(name, tool) for name, p in paths.items()):
+                    changed.add(tool)
         return [f'program {name}' for name in sorted(changed)]
 
     def full(self, path: str) -> str:

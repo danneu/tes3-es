@@ -3317,8 +3317,13 @@ of distinct tool directories and drops Codex helper directories.
 Cache lookups share program identities by search path within a run.
 Resolving the same tools for every job repeated the same filesystem
 search. Before accepting hits, `tools/checks/cache.py#Hashes.changed_programs`
-checks those paths again so replacing a tool after its last lookup
-invalidates the run. Each executed job still samples its own tools. Keep
+checks those paths again. Both checks use `tools/checks/cache.py#uses_program`.
+Build verification and shell recipes need shared tools. A traced check
+also depends on the programs it may start under `tools/checks/cache.py#SPAWNS`.
+Changing a video probe used to invalidate unrelated checks. Requiring
+only programs that actually ran would miss a tool that was absent
+during the previous run. Unit tests run without a trace and keep the
+full set. Each executed job still samples its own tools. Keep
 shared settings and every recipe the build calls in `justfile`. Only
 add independent recipes in `tools/commands.just`.
 
