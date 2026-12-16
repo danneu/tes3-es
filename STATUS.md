@@ -22,6 +22,10 @@ to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
 zip as the main file and the mod zips as optional files. Every layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
+Next release's notes: the topic "deuda monetaria" is now "dinero adeudado"
+(owner, 2026-12-16), a sixth renamed topic in the LEEME's saves note beside
+"Protección de Eleidon"; 0.0.11's build predates it.
+
 A run goes through `just run` (TOOL-0345). Books take the combined brief
 (`docs/briefs/20260909-books-brief.md` plus
 `docs/briefs/20260924-books-brief-addendum.md`):

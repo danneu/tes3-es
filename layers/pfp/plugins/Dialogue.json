@@ -5968,7 +5968,20 @@
   },
   {
     "type": "Dialogue",
-    "id": "deuda monetaria",
+    "id": "deuda por pagar",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1776711282874231269",
+    "text": "No tienes dinero suficiente para pagar su deuda. Vuelve cuando tengas los 400 septims que me debe.",
+    "_english": {
+      "text": "d86c661eeb4085cb"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "dinero adeudado",
     "dialogue_type": "Topic"
   },
   {
@@ -6045,19 +6058,6 @@
     "text": "No era @Lirielle Stoine# quien debía el dinero, sino su hermano Ruran Stoine. Ruran murió asesinado y no creo que Lirielle tenga 2000 septims. Tendrás que encontrar el oro que tenía Ruran Stoine o pagar los 2000 septims tú misma.",
     "_english": {
       "text": "a797ae0d93588882"
-    }
-  },
-  {
-    "type": "Dialogue",
-    "id": "deuda por pagar",
-    "dialogue_type": "Topic"
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1776711282874231269",
-    "text": "No tienes dinero suficiente para pagar su deuda. Vuelve cuando tengas los 400 septims que me debe.",
-    "_english": {
-      "text": "d86c661eeb4085cb"
     }
   },
   {
@@ -20482,7 +20482,7 @@
   {
     "type": "DialogueInfo",
     "id": "2292341144983871",
-    "text": "Helviane Desele le debe 200 septims a uno de nuestros clientes. Entrégame el dinero de la @deuda# de Desele.",
+    "text": "Helviane Desele le debe 200 septims a uno de nuestros clientes. Entrégame el @dinero adeudado# por Desele.",
     "_english": {
       "text": "e25f9ca00ed7938c"
     }
@@ -20538,7 +20538,7 @@
   {
     "type": "DialogueInfo",
     "id": "584514766536817770",
-    "text": "Helviane Desele le debe 200 septims a uno de nuestros clientes. Entrégame el dinero de la @deuda# de Desele.",
+    "text": "Helviane Desele le debe 200 septims a uno de nuestros clientes. Entrégame el @dinero adeudado# por Desele.",
     "_english": {
       "text": "e25f9ca00ed7938c"
     }
