@@ -933,6 +933,17 @@ class PossibleTest(unittest.TestCase):
         self.assertEqual([m[2] for m in side.possible("La casa roja %PCName.", guard)],
                          ["casa", "casa roja"])
 
+    def test_only_a_plain_response_without_actor_filters_answers_every_npc(self) -> None:
+        for response, plain, always in (
+                (line(), True, True),
+                (line(speaker_id="guard"), True, False),
+                (line(player_faction="Hlaalu"), False, False),
+                (line(data={"player_rank": 0}), False, False),
+                (line(filters=[select("NotId", "guard")]), False, False)):
+            with self.subTest(response=response):
+                self.assertEqual(bool(response["plain"]), plain)
+                self.assertEqual(bool(response["always"]), always)
+
     def test_a_rival_with_a_disposition_hides_nothing(self) -> None:
         """Below its disposition a response falls back to Info Refusal,
         which may hold no answer (filter.cpp#Filter::list): the rival is

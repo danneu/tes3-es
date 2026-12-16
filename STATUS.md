@@ -82,9 +82,9 @@ skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
 Link checks skip searches that cannot use an English exception and skip
 speaker filters when indexing English cells or pairing Spanish journal topics
-(TOOL-0877). Link checks share the NPC groups that pass each line's
-or response's record filters and group unconditional responses by
-speaker. They reject conflicting speaker ids before looking up either
+(TOOL-0877). Link checks group only present speaker filters. They share
+the NPC groups that pass each line's or response's record filters and
+group unconditional responses by speaker. They reject conflicting speaker ids before looking up either
 actor (TOOL-0788). Speaker filters and placement use the same case
 fold as topic ids (TOOL-0640). The two load orders share each mod's text moves
 (TOOL-0869). Load-order replays merge flat records in file order and

@@ -238,7 +238,7 @@ def speaker(rec):
     return held[1]
 
 
-def read_speaker(rec):
+def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
     """The filters of one DialogueInfo, lowercased, empty string for "any".
 
     Besides the speaker fields (`FILTER_FIELDS`) it holds the select
@@ -255,13 +255,15 @@ def read_speaker(rec):
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
-    picked: dict[str, set[str]] = {slot: set() for slot in SELECT_FIELDS.values()}
+    out.update(dict.fromkeys(SELECT_FIELDS.values(), ""))
+    picked: dict[str, set[str]] = {}
     filters = rec.get("filters") or []
     for select in filters:
         slot = SELECT_FIELDS.get(str(select.get("filter_type") or ""))
-        name = engine_fold(str(select.get("id") or "").strip())
-        if slot is not None and name:
-            picked[slot].add(name)
+        if slot is not None:
+            name = engine_fold(str(select.get("id") or "").strip())
+            if name:
+                picked.setdefault(slot, set()).add(name)
     for slot, names in picked.items():
         out[slot] = SEP.join(sorted(names))
     out.update(select_bars(filters))
@@ -276,13 +278,13 @@ def read_speaker(rec):
     # RankRequirement is 0 once the player holds rank 9 in the speaker's
     # faction (filter.cpp#getSelectStructInteger): "rank_needed" when no
     # 0 passes, "pc_top_rank" when the player's rank floor is 9.
-    out["pc_top_rank"] = "1" if isinstance(player_rank, int) and player_rank >= 9 else ""
+    out["pc_top_rank"] = "1" if ranked and player_rank >= 9 else ""
     needs = [(str(f.get("comparison") or ""), (f.get("value") or {}).get("data"))
              for f in filters if str(f.get("filter_type") or "") == "Function"
              and str(f.get("function") or "").strip().lower() == "rankrequirement"]
     out["rank_needed"] = "1" if any(isinstance(w, (int, float)) and not compare(c, 0, w)
                                     for c, w in needs) else ""
-    if ranked and not str(rec.get("player_faction") or "").strip():
+    if ranked and not out["pc_faction"]:
         # The player's rank in the speaker's own faction
         # (filter.cpp#testPlayer): a speaker with none fails, and the player
         # is in it, so SameFaction holds.
@@ -299,12 +301,9 @@ def read_speaker(rec):
     # "plain": nothing but the actor fields (`FILTER_FIELDS`) restricts
     # the response, so every actor that passes them gets it.
     out["plain"] = "1" if (
-        not filters and not str(rec.get("player_faction") or "").strip() and not ranked
+        not filters and not out["pc_faction"] and not ranked
         and not (isinstance(disposition, int) and disposition > 0)) else ""
-    out["always"] = "1" if (
-        not filters and not any(out[f] for f in FILTER_FIELDS)
-        and not str(rec.get("player_faction") or "").strip() and not ranked
-        and not (isinstance(disposition, int) and disposition > 0)) else ""
+    out["always"] = "1" if out["plain"] and not any(out[f] for f in FILTER_FIELDS) else ""
     return out
 
 
@@ -356,7 +355,7 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     (`Actors`)."""
     groups: dict[tuple[str, str, str], list[tuple[str, float]]] = {}
     negated: dict[str, list[tuple[str, float]]] = {}
-    out = {f: "" for f in BAR_FIELDS}
+    out = dict.fromkeys(BAR_FIELDS, "")
     for select in filters:
         kind = str(select.get("filter_type") or "")
         if kind not in COMPARED_TYPES:
@@ -379,6 +378,8 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
                 out["npc_only"] = "1"
             if function in FACTION_FUNCTIONS:
                 out["faction_only"] = "1"
+    if not groups and not negated:
+        return out
     dead_locals: set[str] = set()
     short_locals: set[str] = set()
     long_locals: set[str] = set()
@@ -389,8 +390,10 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     for field, function in (("pc_sex", "pcsex"), ("same_sex", "samesex"),
                             ("same_faction", "samefaction")):
         tests = groups.get(("Function", function, ""), [])
+        if not tests:
+            continue
         held = [v for v in (0, 1) if all(compare(c, v, w) for c, w in tests)]
-        out[field] = str(held[0]) if tests and len(held) == 1 else ""
+        out[field] = str(held[0]) if len(held) == 1 else ""
     for (kind, function, name), tests in groups.items():
         if kind == "Local":
             tests = tests + [t for t in negated.get(name, []) if t[0]]

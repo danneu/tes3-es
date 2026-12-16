@@ -2770,17 +2770,13 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#Actors._passing_groups` keeps the NPC groups that pass one set of record filters. It keys them by the fields `passes` reads. `Actors.witness` asks whether the line and response share any group. `Actors.may_answer` tests the shared groups against the remaining restrictions. `Actors.can_say` uses the recorded rank and tests a group's cells together unless a NotId names one of its NPCs.
+Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. Every NPC gets a response in every state if it is plain and has no actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A named opener can shadow only that actor. An unnamed one can cover a named NPC by class or other filters.
 
-Rule: `tools/links/topic_collisions.py#compatible` rejects different
-speaker ids before consulting actor records. At most one actor remains
-to look up. When both sides name the same NPC, test both sets of filters.
+`tools/links/topic_collisions.py#compatible` rejects conflicting ids before lookup. Test both sides for a shared id. `tools/links/topic_collisions.py#Actors._passing_groups` keys NPC groups by the fields `passes` reads. `witness` looks for shared groups. `may_answer` checks their remaining restrictions. `can_say` uses recorded rank and tests cells together unless NotId names a group member.
 
-Rule: `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. A response naming an actor can only shadow lines naming that actor. A response without an actor id can still cover a named NPC by class or other filters.
+Why: Lines in different cells share record tests. Matching NPCs can have different script locals.
 
-Why: many lines can pair with the same response. Testing the whole game for each pair repeated the same work. Different cells can share a record test, while NPCs with the same record filters can have different script locals.
-
-Rejected: keeping a separate answer for each pair still made both checks scan NPCs. Dropping placement would change which lines the game can show.
+Rejected: Caching pairs still scanned NPCs. Dropping placement changes which lines the game can show.
 
 ## TOOL-0789. A build dumps each mod's source before its chains start (2026-12-10, extends TOOL-0582)
 
