@@ -51798,13 +51798,23 @@
         ],
         "excluded_english": [
           {
-            "pattern": "(?i)\\bcharters?\\b",
-            "reason": "the owner's ruling of 2026-12-16 covers core's lines; the mod layers' 34 uses (a ship's charter, an order's charter, a conjurational charter, the Charter Roll books, Imperial company charters) wait on their own review.",
+            "pattern": "(?i)\\bcharter (?:negotiation|enforcement)\\b|\\bhonou?r the charter as written\\b|\\bre-?negotiated this charter\\b|\\busual charter\\b|\\bnegotiation of her charter\\b",
+            "reason": "a ship's charter (the Oran Plantation's hire of the 'Glinting Moth'): a freight contract, rendered \"flete\", not a sovereign grant.",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bcharter company\\b",
+            "reason": "a chartered company as a kind of firm: the historical \"compañía privilegiada\", not a mention of its grant.",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bconjurational charter\\b",
+            "reason": "a conjuration's ritual formula, jointly invoked with a Daedra Lord: \"carta conjuratoria\", not a grant.",
             "scope": "tamriel-data"
           }
         ]
       },
-      "rationale": "Owner, 2026-12-16: \"cédula (real)\" is the historical Spanish word for a crown grant to companies and towns, known across Latin America from colonial history, and it already carried 28 of the 31 noun uses outside the guild sense; the three outliers (2109116831571521025, 17662281552325555, 6434190082697010510) now follow it. \"chartered\" is rendered by sense (\"con licencia\", \"autorizada\", \"ciudades con fuero\") and needs no form here.",
+      "rationale": "Owner, 2026-12-16: \"cédula (real)\" is the historical Spanish word for a crown grant to companies and towns, known across Latin America from colonial history, and it already carried 28 of the 31 noun uses outside the guild sense; the three outliers (2109116831571521025, 17662281552325555, 6434190082697010510) now follow it. \"chartered\" is rendered by sense (\"con licencia\", \"autorizada\", \"ciudades con fuero\") and needs no form here. Owner, 2026-12-16: the Tamriel layers follow the same split (a company's or colony's grant is \"cédula\", an order's or guild's charter \"estatutos\"); the sense rules keep their other senses.",
       "provenance": "documented",
       "rejected": [
         {
@@ -51838,7 +51848,7 @@
           "id": "names:Book:Charters Roll",
           "field": "name",
           "topic": "",
-          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+          "reason": "the Bal Foyen Council's register of its proclamations and resolutions (TR_m4-114_CharterRoll_01, ChartersRecord_01 text), not a grant: \"Rollo/Registro de ordenanzas\"."
         },
         {
           "term_id": "charter.concept",
@@ -51849,7 +51859,7 @@
           "id": "names:Book:Charter Roll",
           "field": "name",
           "topic": "",
-          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+          "reason": "the Bal Foyen Council's register of its proclamations and resolutions (TR_m4-114_CharterRoll_01, ChartersRecord_01 text), not a grant: \"Rollo/Registro de ordenanzas\"."
         },
         {
           "term_id": "charter.concept",
@@ -51860,7 +51870,7 @@
           "id": "names:Book:Charters Record",
           "field": "name",
           "topic": "",
-          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+          "reason": "the Bal Foyen Council's register of its proclamations and resolutions (TR_m4-114_CharterRoll_01, ChartersRecord_01 text), not a grant: \"Rollo/Registro de ordenanzas\"."
         },
         {
           "term_id": "charter.concept",
@@ -51871,7 +51881,7 @@
           "id": "names:Book:Charter Record",
           "field": "name",
           "topic": "",
-          "reason": "Tamriel Rebuilt's register of charters (\"Rollo/Registro de ordenanzas\"); the mod layers' charter uses wait on their own review (owner's ruling of 2026-12-16 covers core)."
+          "reason": "the Bal Foyen Council's register of its proclamations and resolutions (TR_m4-114_CharterRoll_01, ChartersRecord_01 text), not a grant: \"Rollo/Registro de ordenanzas\"."
         }
       ],
       "legacy_notes": [],
