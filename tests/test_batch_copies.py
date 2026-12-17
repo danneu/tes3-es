@@ -363,7 +363,7 @@ class JournalGroupsTests(unittest.TestCase):
             ('any', 'Done.', {'Hecho.': ['1'], 'Listo.': ['2']})])
 
     # A later stage that repeats an earlier entry and adds a sentence
-    # (TR_m7_HO_TT_05 110 and 120, TOOL-XXXX).
+    # (TR_m7_HO_TT_05 110 and 120, TOOL-0891).
     RAVIRO = 'Gethis Raviro was executed by the Camonna Tong.'
     EXPELLED = 'He expelled me from the Temple.'
 
