@@ -111,6 +111,15 @@ class CopiesTests(unittest.TestCase):
         self.assertEqual([(g.kind, g.who) for g in found.problems('w.000')],
                          [('journal', 'any')])
 
+    def test_a_journal_entry_that_extends_another_is_held_to_it(self) -> None:
+        a = line('1', 'I found the staff in the ruin.', 'Encontré el bastón en la ruina.',
+                 topic='TT_5', kind='Journal')
+        b = line('2', 'I found the staff in the ruin. I kept it.', topic='TT_5', kind='Journal')
+        found = self.find([a, b], [('w.000', [
+            item(b, 'Hallé el bastón en la ruina. Me lo quedé.')])])
+        self.assertEqual([(g.kind, g.en) for g in found.problems('w.000')],
+                         [('journal', 'I found the staff in the ruin.')])
+
     def test_a_twins_keep_row_accepts_a_group_until_its_wordings_change(self) -> None:
         a, b = line('1', 'Yes.'), line('2', 'Yes.')
         files = [('w.000', [item(a, 'Sí.'), item(b, 'Sí, sí.')])]
@@ -340,18 +349,92 @@ class QuoteBodyTests(unittest.TestCase):
 class JournalGroupsTests(unittest.TestCase):
     def test_markers_and_gender_agreement_do_not_split_a_group(self) -> None:
         rows: list[Any] = [
-            {'id': '1', 'en': 'I met the wise woman.', 'es': 'Conocí a la @mujer sabia#.'},
-            {'id': '2', 'en': 'I met the  wise woman.', 'es': 'Conocí a la mujer sabia.'},
-            {'id': '3', 'en': 'Done.', 'es': 'Hecho.'},
-            {'id': '4', 'en': 'Done.', 'es': 'Hecha.'},
+            {'topic': 'TT_5', 'id': '1', 'en': 'I met the wise woman.', 'es': 'Conocí a la @mujer sabia#.'},
+            {'topic': 'TT_5', 'id': '2', 'en': 'I met the  wise woman.', 'es': 'Conocí a la mujer sabia.'},
+            {'topic': 'TT_5', 'id': '3', 'en': 'Done.', 'es': 'Hecho.'},
+            {'topic': 'TT_5', 'id': '4', 'en': 'Done.', 'es': 'Hecha.'},
         ]
         self.assertEqual(twin_drift.journal_groups(rows), [])
 
     def test_two_wordings_are_one_group(self) -> None:
-        rows: list[Any] = [{'id': '1', 'en': 'Done.', 'es': 'Hecho.'},
-                           {'id': '2', 'en': 'Done.', 'es': 'Listo.'}]
+        rows: list[Any] = [{'topic': 'TT_5', 'id': '1', 'en': 'Done.', 'es': 'Hecho.'},
+                           {'topic': 'TT_5', 'id': '2', 'en': 'Done.', 'es': 'Listo.'}]
         self.assertEqual(twin_drift.journal_groups(rows), [
             ('any', 'Done.', {'Hecho.': ['1'], 'Listo.': ['2']})])
+
+    # A later stage that repeats an earlier entry and adds a sentence
+    # (TR_m7_HO_TT_05 110 and 120, TOOL-XXXX).
+    RAVIRO = 'Gethis Raviro was executed by the Camonna Tong.'
+    EXPELLED = 'He expelled me from the Temple.'
+
+    def test_an_entry_that_extends_another_is_held_to_its_shared_sentences(self) -> None:
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '110', 'en': f'{self.RAVIRO} {self.EXPELLED}',
+             'es': 'La @Camonna Tong# ejecutó a Gethis Raviro. Me expulsó del Templo.'},
+            {'topic': 'TT_5', 'id': '120', 'en': f'{self.RAVIRO} {self.EXPELLED} I complied.',
+             'es': 'La Camonna Tong ejecutó a Gethis Raviro. Me echó del Templo. Y lo hice.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [
+            ('any', self.EXPELLED, {'Me echó del Templo.': ['120'],
+                                    'Me expulsó del Templo.': ['110']})])
+
+    def test_a_sentence_inside_another_entry_groups_after_the_same_sentence(self) -> None:
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '1', 'en': f'{self.RAVIRO} {self.EXPELLED}',
+             'es': 'La Camonna Tong ejecutó a Gethis Raviro. Me expulsó del Templo.'},
+            {'topic': 'TT_5', 'id': '2',
+             'en': f'I came back to Hlan Oek.  {self.RAVIRO} {self.EXPELLED} I refused.',
+             'es': 'Volví a Hlan Oek. La Camonna Tong mató a Gethis Raviro. '
+                   'Me echó del Templo. Me negué.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [
+            ('any', self.EXPELLED, {'Me echó del Templo.': ['2'],
+                                    'Me expulsó del Templo.': ['1']})])
+
+    def test_a_one_sentence_entry_groups_with_an_entry_it_opens(self) -> None:
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '1', 'en': self.EXPELLED, 'es': 'Me expulsó del Templo.'},
+            {'topic': 'TT_5', 'id': '2', 'en': f'{self.EXPELLED} I refused.',
+             'es': 'Me echó del Templo. Me negué.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [
+            ('any', self.EXPELLED, {'Me echó del Templo.': ['2'],
+                                    'Me expulsó del Templo.': ['1']})])
+
+    def test_a_sentence_after_another_sentence_may_point_back(self) -> None:
+        """TR_m0_HH_TholerAndas 20 and 21: "In his letter" opens one entry
+        and follows "carrying a letter" in the other ("En ella")."""
+        letter = 'In his letter, Tholer Andas congratulated me.'
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '20', 'en': letter,
+             'es': 'En su carta, Tholer Andas me felicitó.'},
+            {'topic': 'TT_5', 'id': '21', 'en': f'A stranger brought me a letter. {letter}',
+             'es': 'Un extraño me trajo una carta. En ella, Tholer Andas me felicitó.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [])
+
+    def test_short_sentences_and_entries_that_do_not_pair_are_left_out(self) -> None:
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '1', 'en': f'{self.RAVIRO} I complied.',
+             'es': 'La Camonna Tong ejecutó a Gethis Raviro. Y lo hice.'},
+            {'topic': 'TT_5', 'id': '2', 'en': f'{self.RAVIRO} I complied. I left.',
+             'es': 'La Camonna Tong ejecutó a Gethis Raviro. Obedecí. Me fui.'},
+            # Merged into one Spanish sentence: position cannot pair it.
+            {'topic': 'TT_5', 'id': '3', 'en': f'{self.RAVIRO} I refused.',
+             'es': 'Tras la ejecución de Gethis Raviro a manos de la Camonna Tong, me negué.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [])
+
+    def test_a_sentence_two_journals_share_is_no_group(self) -> None:
+        """Across quests a sentence follows other sentences, which may
+        name what it leaves out."""
+        rows: list[Any] = [
+            {'topic': 'TT_5', 'id': '1', 'en': f'{self.RAVIRO} {self.EXPELLED}',
+             'es': 'La Camonna Tong ejecutó a Gethis Raviro. Me expulsó del Templo.'},
+            {'topic': 'TT_6', 'id': '2', 'en': f'{self.EXPELLED} I left.',
+             'es': 'Me echó del Templo. Me fui.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [])
 
 
 def book(rid: str, en: str, es: str = '') -> generate.Resolved:

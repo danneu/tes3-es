@@ -254,12 +254,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Copy gate misses extended journal entries**. `tools/mods/copies.py`
-  groups journal entries by their whole English
-  (`tools/checks/twin_drift.py#journal_groups`), so an entry that extends
-  another's sentences is never compared with it: TR_m7_HO_TT_05 entries
-  120 to 132 against 110 and 111.
-
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
   Caius never offers his orders. Fixed in the tree: the id is "órdenes",

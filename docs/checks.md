@@ -559,7 +559,9 @@ and **Rule** (the log entry that holds the why).
 - Guards: one English line reads one way: per speaker, else per Spanish
   topic (Voice topics apart), script literals by their English, and lines
   that differ only by a race name or in format; on a mod layer also its
-  journal entries and quest names, by their English across journals, and
+  journal entries and quest names, by their English across journals, with
+  each English sentence two entries of one journal share after the same
+  sentence (an entry that extends another), and
   its books, by their English across the books of the layer and its mod
   ancestors. A mod layer's batch dry run holds a run's own copies to the same rules
   before anything is written: each chunk against every other chunk of
@@ -590,7 +592,7 @@ and **Rule** (the log entry that holds the why).
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
   TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758, TOOL-0772, TOOL-0786,
-  TOOL-0787.
+  TOOL-0787, TOOL-XXXX.
 
 ### `choice-period`
 

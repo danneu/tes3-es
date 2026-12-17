@@ -22,7 +22,8 @@ lines by speaker id, the lines with no speaker id by Spanish topic, a
 female twin apart from its male line, a script literal by its English
 alone, gender agreement and a speaker-sex split's word pairs aside. A
 group of journal entries or quest names is one English text, whatever
-the journal (`twin_drift.journal_groups`), and so is a group of book
+the journal, or one sentence two entries of a journal share after the same
+sentence (`twin_drift.journal_groups`), and so is a group of book
 texts, whatever the book (`twin_drift.book_groups`, TOOL-0758). Only the layer's own strings are
 compared here; a copy of a parent's line is the `twins` check's to judge
 after the apply.

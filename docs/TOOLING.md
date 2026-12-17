@@ -3516,3 +3516,12 @@ Rule: when the working tree changes a check input beyond prose docs (`docs/`, a 
 Why: core's run holds the bundle's set alone (TOOL-0647), so six Tamriel failures reached master on 2026-12-15 and surfaced only at the release gate. Doc checks run only in core's set. A docs-only precommit after another commit changed core failed core's linkmap on a stale Tamriel game (2026-12-15).
 
 Rejected: always running those sets (a warm, unchanged run still cost 18 s per docs-only commit); rebuilding in core's check run (its build chain plans only the bundle's layers); a hand-kept list of the paths each set reads (it goes stale; the traced cache already skips what did not change).
+
+
+## TOOL-XXXX. A journal entry that extends another is held to its shared sentences (2026-12-16, extends TOOL-0733)
+
+Rule: `twin_drift.journal_groups` also groups an English sentence of `copies.SENTENCE_WORDS` words or more that two entries of one journal hold after the same English sentence, or both first. Each member's Spanish is the sentence in its place (`tools/mods/copies.py#sentence_pairs`); an entry whose sides do not pair stays out. The `twins` check and the batch copy gate both count these groups as kind `journal`.
+
+Why: entries were compared only by whole English, so a later stage that repeats an earlier entry and adds a sentence (TR_m7_HO_TT_05 120 against 110) was never compared with it.
+
+Rejected: any shared sentence, in any journal or after any sentence (6 TR hits, 4 of them a pronoun or a dropped subject pointing back to the sentence before); a new keep kind (`journal` rows already excuse groups).

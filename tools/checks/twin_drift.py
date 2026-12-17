@@ -84,8 +84,10 @@ shows its most common English line, and a keep row names that line.
 A sixth count, a mod layer's alone, covers journal texts (`journal_groups`,
 TOOL-0733): journal entries and quest names of the layer's own lines whose
 English is one text and whose Spanish differs, across journals, since two
-journals of one quest share a title and often an entry. A keep row of kind
-"journal" names them with "any" as who. Core's journals are left out: they
+journals of one quest share a title and often an entry, and an English
+sentence two entries of one journal share after the same sentence, since a
+later entry often repeats an earlier one's sentences (TOOL-XXXX). A keep row of kind "journal" names them with "any"
+as who. Core's journals are left out: they
 hold such groups that no pass has judged.
 
 A seventh count, a mod layer's alone, covers book texts (`book_groups`,
@@ -1210,16 +1212,60 @@ def journal_groups(rows: list[AlignedRow]) -> list[Group]:
     writes the same entry in two journals (TOOL-0733). `rows` are the
     journal entries and quest names alone; who is ANY_SPEAKER. A group
     inside one journal is a speakerless group too (`collect` keys it by the
-    journal's id), so a mod layer's run counts it here only."""
+    journal's id), so a mod layer's run counts it here only.
+
+    An entry often extends another: a later stage repeats the earlier
+    entry's sentences and adds one (TOOL-XXXX). So an English sentence of
+    `copies.SENTENCE_WORDS` words or more that two different entries of one
+    journal hold after the same English sentence (or both first) is a group
+    too, its members' Spanish taken from the sentence in its place
+    (`copies.sentence_pairs`); an entry whose sides do not pair sentence by
+    sentence stays out of it, and a one-sentence entry joins with its whole
+    text. After another sentence, or in another quest, a sentence may point
+    back with a pronoun or drop a subject just named ("En ella" for "In his
+    letter"), so its Spanish may differ."""
+    from tools.mods import copies  # noqa: E402  (copies imports this module)
     table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
-    for row in rows:
-        en, es = " ".join(said_english(row).split()), row["es"].strip()
+    # A shared sentence: its journal, the English sentence before it ('' for
+    # the first) and itself.
+    Place = tuple[str, str, str]
+    shared: dict[Place, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+
+    def add(into: dict[str, list[str]], es: str, rid: str) -> None:
         if "@" in es:
             es = markers.shown(es)
-        if en and es and row["id"] not in table[en][es]:
-            table[en][es].append(row["id"])
+        if es and rid not in into[es]:
+            into[es].append(rid)
+
+    entries: list[tuple[AlignedRow, str, list[Place]]] = []
+    texts: dict[Place, set[str]] = defaultdict(set)
+    for row in rows:
+        en = " ".join(said_english(row).split())
+        if en:
+            add(table[en], row["es"].strip(), row["id"])
+        journal = engine_fold(row["topic"])
+        english = copies.sentences(en, copies.EN_BREAK)
+        places = [(journal, before, sentence)
+                  for before, sentence in zip([""] + english, english)]
+        entries.append((row, en, places))
+        for place in places:
+            texts[place].add(en)
+    # The English alone finds the shared sentences, so only the entries
+    # that hold one have their Spanish split.
+    for row, en, places in entries:
+        held = {i for i, place in enumerate(places) if len(texts[place]) > 1
+                and len(place[2].split()) >= copies.SENTENCE_WORDS}
+        if not held:
+            continue
+        pairs = ([(en, row["es"].strip())] if len(places) == 1
+                 else copies.sentence_pairs(en, row["es"]) or [])
+        for i, (_sentence, es) in enumerate(pairs):
+            if i in held:
+                add(shared[places[i]], es, row["id"])
     found = [(ANY_SPEAKER, en, dict(variants)) for en, variants in table.items()
              if len(variants) > 1 and not deliberate(en, variants, False)]
+    found += [(ANY_SPEAKER, place[2], dict(variants)) for place, variants in shared.items()
+              if len(variants) > 1 and not deliberate(place[2], variants, False)]
     return sorted(found, key=lambda g: g[1])
 
 
