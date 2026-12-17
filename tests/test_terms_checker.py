@@ -554,6 +554,28 @@ class TermsCheckerTest(unittest.TestCase):
                          [("forward", "Beram Journal Entry 1"), ("forward", "Ring"),
                           ("forward", "Rings")])
 
+    def test_master_forms_keep_each_scopes_sense_rules(self) -> None:
+        ring = term()
+        ring["matching"]["excluded_english"] = [
+            {"pattern": r"\bRing Road\b", "reason": "A place.", "scope": "td"}]
+        store = self.chain([ring], [])
+        scopes = {name: glossary.compile_scope(store, name) for name in ("td", "core")}
+        road = [("text", "Ring Road")]
+        self.assertEqual(glossary.absent_forms(scopes, set(), road), [])
+        missing = glossary.absent_forms({"td": scopes["td"]}, set(), road)
+        self.assertEqual([item["form"] for item in missing], ["Ring"])
+
+    def test_master_required_forms_still_obey_names_only(self) -> None:
+        ring = term()
+        ring["matching"]["names_only"] = {"reason": "An item name."}
+        ring["reservations"] = [{"spanish_forms": ["anillo"],
+                                 "required_english_forms": ["Band"],
+                                 "reason": "Reserved."}]
+        self.collection("core", [ring])
+        rows = [self.row("Ring", "Anillo", field="name", kind="Clothing")]
+        self.assertEqual(self.absent(rows, [("text", "Band")]), [("required", "Band")])
+        self.assertEqual(self.absent(rows, [("name", "Band")]), [])
+
     def test_master_search_stops_at_the_last_missing_form(self) -> None:
         self.collection("core", [term()])
         store = Store.load(self.tree())

@@ -74,7 +74,8 @@ Forked checks share the loader trace until it loads English (TOOL-0405).
 Cache lookups share tool searches by path and recheck them before
 accepting hits. Executed checks look up only the tools they can use
 (TOOL-0870).
-Glossary lint shares each English dump between term and name width checks.
+Glossary lint shares English dumps across term and name width checks.
+It searches masters only for missing forms (TOOL-0651).
 Mod readers scan record boundaries in the mapped file (TOOL-0701).
 Link checks share masters across dialogue, actor placement and
 keyword lookup. The oracle skips speaker filters and reuses verified mods

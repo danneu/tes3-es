@@ -1756,7 +1756,7 @@ Rule: `python3 -m tools.terms.glossary check --layer <mod>` checks the mod's sto
 
 Keep exceptions in the term's collection with the mod as scope. A descendant's exception for the same record, field, topic, term and direction covers it too, except for names (TOOL-0693). Each run judges only its layers' exceptions, rules and forms for staleness or absence.
 
-`tools/terms/glossary.py#absent_forms` stops searching master texts once all missing forms match. Required forms can match without forward hits.
+`tools/terms/glossary.py#absent_forms` searches master texts only for forms the aligned rows missed. Keep each scope's sense rules until one accepts the form. Stop when all match. Required forms can match without forward hits.
 
 Why: no term held a mod's own text (plan/261126-1044/E10).
 
