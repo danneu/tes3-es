@@ -1856,7 +1856,7 @@ Rejected: the infinitive everywhere (about 1,000 lines change and the player sto
 
 ## DEC-0889. No article before a noun that only states a trade, race or station (2026-12-16)
 
-Rule: After "ser" (and "seguir siendo", "volver a ser"), a noun that only states someone's trade, race, nationality or station takes no article: "Soy herrera.", "Es khajiita.", "volver a ser esclavo". "Un"/"una" stays when the noun judges, accuses or classifies ("eres un forastero", "es un ladrón", "para ser un elfo oscuro"), is modified, contrasts ("un noble, no un aventurero"), is denied with emphasis, or names a kind of being ("un vampiro"). The calque lexicon row `article-trade` catches the first- and second-person plain case.
+Rule: After "ser" (and "seguir siendo", "volver a ser"), a noun that only states someone's trade, race, nationality or station takes no article: "Soy herrera.", "Es khajiita.", "volver a ser esclavo". "Un"/"una" stays when the noun judges, accuses or classifies ("eres un forastero", "es un ladrón", "para ser un elfo oscuro"), is modified ("Soy una mujer sabia", owner 2026-12-16), contrasts ("un noble, no un aventurero"), is denied with emphasis, or names a kind of being ("un vampiro"). The calque lexicon row `article-trade` catches the first- and second-person plain case.
 
 Why: The owner, 2026-12-16. Spanish drops the article before a bare predicate noun of profession or origin; "Soy una herrera." copies the English "I am a smith". A read of all 1,122 article hits across the layers found about 130 plain cases; the 75 "eres un forastero" lines keep the article, which there adds the scornful classifying tone Mexican speech gives it.
 
