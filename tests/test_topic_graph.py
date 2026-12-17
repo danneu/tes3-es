@@ -165,6 +165,35 @@ class TopicGraphTest(unittest.TestCase):
 
 
 class SideTest(unittest.TestCase):
+    def test_equal_speaker_filters_keep_separate_response_ids(self) -> None:
+        side = topic_graph.Side()
+        side.add_topic("ash")
+        side.add_response("ash", line(), "a")
+        side.add_response("ash", line(filters=[select("Journal", "q")]), "b")
+        self.assertTrue(side.answers("ash", filters("guard")))
+        self.assertEqual(len(side.distinct_responses("ash")), 1)
+        self.assertTrue(side.always("ash"))
+        side.drop_response("ash", "a")
+        self.assertFalse(side.always("ash"))
+        self.assertTrue(side.answers("ash", filters("guard")))
+        side.add_response("ash", filters("noble"), "b")
+        self.assertFalse(side.answers("ash", filters("guard")))
+        side.drop_topic("ash")
+        self.assertFalse(side.answers("ash", filters("noble")))
+
+    def test_reachability_keeps_responses_with_different_exclusions(self) -> None:
+        side = topic_graph.Side()
+        side.actors.add(npc("guard"))
+        side.add_topic("ash")
+        guard = filters("guard")
+        barred = line(filters=[select("NotId", "guard")])
+        side.add_response("ash", barred, "a")
+        side.add_response("ash", line(), "b")
+        side.add_response("ash", barred, "c")
+        self.assertTrue(side.reaches("ash", guard))
+        side.drop_response("ash", "b")
+        self.assertFalse(side.reaches("ash", guard))
+
     def test_an_echo_still_hides_a_shorter_topic(self) -> None:
         side = topic_graph.Side()
         who = filters("caius")

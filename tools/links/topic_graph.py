@@ -193,6 +193,7 @@ class Side:
         # from discovery (`possible`).
         self.others: dict[str, str] = {}
         self._discovery: protect.Trie | None = None
+        self._distinct: dict[str, list[Speaker]] = {}
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
         # shown form -> topic id for the `@form#` explicit links
         # (tools/links/phrase_forms.py); the English side has none.
@@ -236,6 +237,7 @@ class Side:
             if iid:
                 slots[info] = len(found)
             found.append(who)
+        self._distinct.pop(key, None)
         self._compatible.clear()
 
     def drop_topic(self, tid: str) -> None:
@@ -249,6 +251,7 @@ class Side:
         self._discovery = None
         self.responses.pop(key, None)
         self._slots.pop(key, None)
+        self._distinct.pop(key, None)
         self._compatible.clear()
 
     def drop_response(self, tid: str, iid: str) -> None:
@@ -263,6 +266,7 @@ class Side:
         for info, at in slots.items():
             if at > index:
                 slots[info] = at - 1
+        self._distinct.pop(key, None)
         self._compatible.clear()
 
     def answered_by(self, responses: dict[str, list[Speaker]]) -> "Side":
@@ -327,6 +331,18 @@ class Side:
                 return self.cells[key]
         return None
 
+    def distinct_responses(self, phrase: str) -> list[Speaker]:
+        """One response per set of speaker filters for answers and reaches.
+
+        Keep the full list for INFO replacements, deletions and tests of
+        unconditional responses, which also depend on player filters."""
+        found = self._distinct.get(phrase)
+        if found is None:
+            found = list({topic_collisions.sayer_key(r): r
+                          for r in self.responses.get(phrase, ())}.values())
+            self._distinct[phrase] = found
+        return found
+
     def answers(self, phrase: str, who: Speaker, cells: bool = False) -> bool:
         """Whether some actor who passes `who` can answer the topic
         `phrase`: one of its responses is `topic_collisions.compatible`
@@ -339,7 +355,7 @@ class Side:
         if found is None:
             found = any(topic_collisions.compatible(who, response, cells=cells,
                                                     actors=self.actors)
-                        for response in self.responses.get(phrase, ()))
+                        for response in self.distinct_responses(phrase))
             self._compatible[key] = found
         return found
 
@@ -357,7 +373,7 @@ class Side:
             found = any(topic_collisions.compatible(who, response, cells=cells,
                                                     actors=self.actors)
                         and self.actors.may_answer(who, response, cells, stand)
-                        for response in self.responses.get(phrase, ()))
+                        for response in self.distinct_responses(phrase))
             self._compatible[key] = found
         return found
 

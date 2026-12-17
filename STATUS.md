@@ -98,8 +98,9 @@ speaker filters when indexing English cells or pairing Spanish journal topics
 testing speakers (TOOL-0821). They read each line's select filters once
 and share the speaker fields for speech and reachability. They share
 the NPC groups that pass each line's or response's record filters and
-group unconditional responses by speaker. They reject conflicting speaker ids before looking up either
-actor (TOOL-0788). Speaker filters and placement use the same case
+group unconditional responses by speaker. They test each distinct set of
+response filters once and reject conflicting speaker ids before actor
+lookup (TOOL-0788). Speaker filters and placement use the same case
 fold as topic ids (TOOL-0640). Mod link checks release coordinates
 while reading cells. Both orders share a scan for actor reference
 indexes and merge all moves and all versions of those indexes

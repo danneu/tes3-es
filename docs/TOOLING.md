@@ -2780,15 +2780,15 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. `tools/links/topic_collisions.py#select_bars` reads names and tests comparisons in one pass. Speech and reachability share `tools/links/topic_collisions.py#sayer_key`. Missing filters count as empty.
+Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. `tools/links/topic_collisions.py#select_bars` reads names and tests comparisons in one pass. Speech and reachability share `tools/links/topic_collisions.py#sayer_key`. Missing filters count as empty. `tools/links/topic_graph.py#Side` tests one response per key for compatibility and reachability.
 
 Every NPC always gets a plain response without actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. Named openers shadow only that actor. Unnamed ones can cover named NPCs by class or other filters.
 
 `tools/links/topic_collisions.py#compatible` rejects conflicting ids before lookup. Test both sides for a shared id. `tools/links/topic_collisions.py#Actors._passing_groups` groups NPCs by the fields `passes` reads. `witness` finds shared groups. `may_answer` checks remaining restrictions. `can_say` uses recorded rank and tests cells together unless NotId names a member.
 
-Why: Lines in different cells share record tests. Matching NPCs can have different script locals.
+Why: Identical speaker filters give identical answers. Matching NPCs can have different script locals.
 
-Rejected: Caching pairs still scanned NPCs. Dropping placement changes which lines the game can show.
+Rejected: Merging INFOs loses replacements and player conditions. Caching pairs still scanned NPCs. Placement affects speech.
 
 ## TOOL-0789. A build dumps each mod's source before its chains start (2026-12-10, extends TOOL-0582)
 
