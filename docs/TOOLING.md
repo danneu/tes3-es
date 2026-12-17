@@ -2824,7 +2824,7 @@ Rejected: adding TD's, TR's and TRF's builds and `linkmap` jobs to core's run (o
 
 ## TOOL-0793. `load-order` merges a topic's shared writer prefix once and scans references once (2026-12-10, extends TOOL-0734)
 
-Rule: `load-order` merges each topic's writer sequences as a trie, one topic at a time: a shared prefix merges once, and `Merge.copy` branches it (`tools/checks/load_order.py#topic_states`). Its walk uses a stack, no self-calling closure: checks run without the collector (TOOL-0405), so that cycle would keep every topic's states. `tools/mods/merge.py#holders` groups each set of reference numbers by owner. A file can name only its own references and its masters' references. This lets the scan skip unrelated files and compare indexes directly without building a list for every reference. `places` folds each name once.
+Rule: `tools/checks/load_order.py#topic_states` merges shared writer prefixes once per topic and branches with `Merge.copy`. An explicit stack avoids a closure cycle that would retain every state with collection off (TOOL-0405). `tools/mods/merge.py#holders` groups reference numbers by owner so each file checks only its own and its masters' indexes. `tools/checks/load_order.py#places` skips permutations when a required master has a unique name and falls in a later gap. The full order settles ties and duplicate names.
 
 Why: Output and every topic state matched before and after on five layers. Interleaved, collector off: factions 108 and 114 s of CPU to 90 and 89 s; Mainland 66 to 62 and 64 s; peak memory up 0.4 to 2%. Topics have about three sequences each; cProfile overstated the gain.
 

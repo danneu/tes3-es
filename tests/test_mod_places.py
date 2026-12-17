@@ -124,6 +124,22 @@ class PlacesTests(unittest.TestCase):
         self.assertEqual([order.label for order in orders],
                          ['Late.esp after C1.esp', 'Late.esp after C2.esp'])
 
+    def test_a_master_can_share_its_mods_place_but_must_load_first(self) -> None:
+        parent = merge.File('Parent.esm', [], [])
+        child = merge.File('Child.esp', ['PARENT.esm'], [])
+        middle = [merge.File('C.esp', [], []), merge.File('P.esp', [], [])]
+        mods = [(child, 'C.esp'), (parent, 'P.esp')]
+        orders = load_order.places([], middle, mods)
+        self.assertEqual([order.files for order in orders], [[parent, child, *middle]])
+
+        # The first file of that name already supplies the master.
+        earlier = merge.File('parent.esm', [], [])
+        orders = load_order.places([earlier], middle, mods)
+        self.assertEqual([order.files for order in orders], [
+            [earlier, child, parent, *middle],
+            [earlier, parent, child, *middle],
+            [earlier, child, middle[0], parent, middle[1]]])
+
 
 class TogetherTests(unittest.TestCase):
     """tools/checks/load_order.py#together: only the mods that write

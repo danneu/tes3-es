@@ -104,7 +104,8 @@ orders split or end. Both games share text moves and twin owners. Only
 possible moves need speaker records (TOOL-0869). Load-order replays
 merge flat records in file order and
 sort only the differences (TOOL-0734). They group reference numbers by
-owner before scanning cells (TOOL-0793). Packs reuse the converter's digest (TOOL-0588).
+owner before scanning cells and skip placements that put a required
+master too late (TOOL-0793). Packs reuse the converter's digest (TOOL-0588).
 Twins checks select lines by speaker before comparing their text (TOOL-0456).
 Lint stops searching master texts once it finds every missing form
 (TOOL-0651). Clip ownership stops at an empty set of paths (TOOL-0567).

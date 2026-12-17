@@ -80,6 +80,7 @@ Usage: python3 -m tools.checks.load_order --layer ID
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from dataclasses import dataclass, field
 import itertools
 import json
@@ -322,6 +323,13 @@ def places(base: list[merge.File], middle: list[merge.File],
     latest = [names.index(merge.fold(plugin)) for _mod, plugin in mods]
     needs = [(folded[id(mod)], [merge.fold(master) for master in mod.masters])
              for mod, _plugin in mods]
+    # A mod that supplies a master must be in the same gap or an earlier
+    # one. Leave ties and duplicate names to the full order check.
+    counts = Counter(folded[id(item)] for item in base + middle)
+    counts.update(name for name, _ in needs)
+    unique = {name: i for i, (name, _) in enumerate(needs) if counts[name] == 1}
+    edges = [(unique[master], i) for i, (_, masters) in enumerate(needs)
+             for master in masters if master in unique]
     loose = frozenset(range(len(mods))) if free is None else free
 
     def ways_of(members: list[int]) -> list[tuple[int, ...]]:
@@ -337,6 +345,8 @@ def places(base: list[merge.File], middle: list[merge.File],
     out: list[Placed] = []
     for gaps in itertools.product(*(range(n + 1) if i in loose else range(1)
                                     for i, n in enumerate(latest))):
+        if any(gaps[parent] > gaps[child] for parent, child in edges):
+            continue
         groups: dict[int, list[int]] = {}
         for n, gap in enumerate(gaps):
             groups.setdefault(gap, []).append(n)
