@@ -1552,6 +1552,27 @@ class PlacementsTest(unittest.TestCase):
     """`placements` names a cell as the engine shows it
     (worldimp.cpp#World::getCellName) and marks an ordinary interior."""
 
+    def test_actor_filter_keeps_overrides_and_moves_in_both_orders(self) -> None:
+        from tools.mods import merge
+
+        def cell(*refs: dict[str, Any]) -> dict[str, Any]:
+            return {"type": "Cell", "data": {"grid": [0, 0]}, "references": list(refs)}
+
+        master = merge.File("M.esm", [], [cell(
+            {"id": "A", "refr_index": 1}, {"id": "A", "refr_index": 2},
+            {"id": " B ", "refr_index": 3}, {"id": "rock", "refr_index": 4})])
+        patch_file = merge.File("P.esp", ["M.esm"], [cell(
+            {"id": "rock", "mast_index": 1, "refr_index": 1},
+            {"deleted": True, "mast_index": 1, "refr_index": 2},
+            {"id": "rock", "refr_index": 5, "moved_cell": [1, 0]})])
+        a = merge.load([merge.File("en", [], [{"type": "Npc", "id": "a"}])])
+        b = merge.load([merge.File("es", [], [{"type": "Creature", "id": "b"}])])
+        worlds = [([master], (a, a)), ([master, patch_file], (a, b))]
+        expected = [L.placements(files, games) for files, games in worlds]
+        self.assertEqual(L.actor_placements(*worlds), expected)
+        self.assertEqual(expected[1], L.Placed([("", " B ", False, (0, 0))],
+                                               {(0, 0): "", (1, 0): ""}))
+
     def test_an_unnamed_exterior_falls_back_to_its_region_id_then_the_default(self) -> None:
         from tools.mods import merge
 

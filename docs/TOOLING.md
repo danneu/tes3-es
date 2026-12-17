@@ -3034,7 +3034,7 @@ Rejected: stripping by each layer's own view; only reporting them.
 
 ## TOOL-0831. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
 
-Rule: `tools/links/linkmap.py#learnable` counts an English line only if one actor can say it and answer the topic, including placement and Locals (`tools/links/topic_graph.py#Side.reaches`, TOOL-0821). Like `check`, it uses the masters' cells for core and the world's for mods. `tools/links/linkmap.py#world_files` reuses source paths and digests checked for this game and releases position and rotation arrays while reading mod references. The cell and any move determine placement. After merging cells, `tools/links/linkmap.py#placements` keeps mod actors from either language and every exterior name for neighbors. The English scan collects lines with response filters. Learnability accepts all engine matches, including prefixes. AddTopic paths are unchanged.
+Rule: `tools/links/linkmap.py#learnable` counts an English line only if one actor can say it and answer the topic, including placement and Locals (TOOL-0821). The English scan collects lines with response filters. All engine matches count, including prefixes. AddTopic paths stay unchanged. `tools/links/linkmap.py#world_files` reuses verified sources and releases coordinates. `tools/links/linkmap.py#actor_placements` keeps every version of each possible actor reference index across both languages and load orders. An object or deletion can replace an actor. Moves can create exteriors, so each order merges all moves and keeps every exterior name for neighbors.
 
 Why: five TR topics including "herne" and "leaving" have answers only in other towns. Those lines teach nothing in either language.
 

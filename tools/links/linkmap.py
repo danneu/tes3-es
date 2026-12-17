@@ -743,6 +743,41 @@ def world_files(layer: str, items: list[Any] | None = None,
 Placed = topic_collisions.Placed
 
 
+def actor_ids(games: tuple["merge.State", "merge.State"]) -> set[str]:
+    """Ids an actor owns in either language."""
+    return {rid.strip() for game in games for kind, rid in game.flat
+            if kind in ("Npc", "Creature")}
+
+
+def actor_placements(*worlds: tuple[list["merge.File"], tuple["merge.State", "merge.State"]]
+                     ) -> list[Placed | None]:
+    """Merge only references that can affect actor placement in these worlds.
+
+    Keep every version of an actor's reference, including a later object or
+    deletion. Ignoring the owner can only keep extra references when
+    unrelated owners share an index. A move can create an exterior
+    even when it moves no actor. Keep all moves and all cell headers.
+    """
+    from tools.mods import merge  # noqa: E402
+    files = {id(f): f for order, _ in worlds for f in order}
+    actors = {rid for _, games in worlds for rid in actor_ids(games)}
+    indices = {int(ref.get("refr_index") or 0)
+               for f in files.values() for rec in f.records if rec.get("type") == "Cell"
+               for ref in rec.get("references") or []
+               if engine_fold(str(ref.get("id") or "").strip()) in actors}
+
+    def trimmed(rec: Record) -> Record:
+        if rec.get("type") != "Cell" or not rec.get("references"):
+            return rec
+        return dict(rec, references=[ref for ref in rec["references"]
+                                     if int(ref.get("refr_index") or 0) in indices
+                                     or ref.get("moved_cell") is not None])
+
+    small = {key: merge.File(f.name, f.masters, [trimmed(r) for r in f.records])
+             for key, f in files.items()}
+    return [placements([small[id(f)] for f in order], games) for order, games in worlds]
+
+
 def placements(files: list["merge.File"],
                games: tuple["merge.State", "merge.State"] | None = None) -> Placed | None:
     """The live references of the game the content files load (`Placed`),
@@ -769,10 +804,9 @@ def placements(files: list["merge.File"],
             elif rec.get("type") == "GameSetting" and rid.lower() == "sdefaultcellname":
                 default = str((rec.get("value") or {}).get("data") or "")
     cells = merge.load_cells(files)
-    # Only filter after moves and deletions settle. Keep every exterior
+    # Resolve actor ids after moves and deletions settle. Keep every exterior
     # name, since the player can stand next to the speaker.
-    actors = ({rid.strip() for game in games for kind, rid in game.flat
-               if kind in ("Npc", "Creature")} if games is not None else None)
+    actors = actor_ids(games) if games is not None else None
     out: list[tuple[str, str, bool, tuple[int, int] | None]] = []
     exteriors: dict[tuple[int, int], str] = {}
     for cell in cells.cells.values():
@@ -2664,10 +2698,16 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     # Reuse only the complete masters when placing actors.
     by_name = {f.name: f for f in maps.english_files}
     held = {"master:" + str(layout.english(m)): by_name[f"{m}.esm"] for m in maps.masters}
-    actors = (placements(world_files(layer, held=held, locations=maps.locations),
-                         (english, spanish)) if place else None)
-    # The game's `.mrk` rows and world files, each layer's read once for
-    # both games.
+    worlds = []
+    if place:
+        worlds.append((world_files(layer, held=held, locations=maps.locations), (english, spanish)))
+    if others is not None:
+        items = layout.ancestry(maps.translation) + others[0]
+        worlds.append((world_files(layer, items, held, maps.locations), (states[-2], states[-1])))
+    placed_worlds = actor_placements(*worlds)
+    del worlds, held
+    actors = placed_worlds[0] if place else None
+    # Both games share each layer's keyword rows.
     mrk = {maps.translation: markup.translation_rows(maps.translation, layout, by_name)}
     for key in topics:
         mrk[key] = markup.rows(key, layout, loaded=topics)
@@ -2686,9 +2726,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                              {k: v for item in chain
                               for k, v in phrase_forms.forms(item.id).items()},
                              twins,
-                             placements(world_files(layer, layout.ancestry(maps.translation)
-                                                    + chain, held, maps.locations),
-                                        (states[-2], states[-1])),
+                             placed_worlds[-1],
                              texts_of(states[-1], files))
     manifest = Manifest(rows.parent + rows.own)
     manifest.elsewhere = declared_elsewhere(layer)

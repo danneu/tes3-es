@@ -100,7 +100,8 @@ the NPC groups that pass each line's or response's record filters and
 group unconditional responses by speaker. They reject conflicting speaker ids before looking up either
 actor (TOOL-0788). Speaker filters and placement use the same case
 fold as topic ids (TOOL-0640). Mod link checks release coordinates
-while reading cells and keep only actor references after merging them
+while reading cells. Both orders share a scan for actor reference
+indexes and merge all moves and all versions of those indexes
 (TOOL-0831). Parent views share translation plugins and parse mod
 records on demand (TOOL-0521). Link checks merge shared files once until load
 orders split or end. Both games share text moves and twin owners. Only
