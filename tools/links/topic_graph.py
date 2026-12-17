@@ -400,8 +400,15 @@ class Side:
         hides nothing: the window walks the text with the player's name and
         the like put in (dialogue.cpp), which can change which overlapping
         topic wins. An explicit link is kept when the speaker answers it."""
+        return self.possible_with_overlap(text, who, cells)[0]
+
+    def possible_with_overlap(self, text: str, who: Speaker, cells: bool = False
+                              ) -> tuple[list[protect.Match], bool]:
+        """Possible links and whether any keywords overlap before speaker
+        filtering. Without overlaps the ordinary link search agrees."""
         if not text:
-            return []
+            return [], False
+        overlaps = False
         creature = who["speaker_id"] in self.actors.creatures
         out: list[protect.Match] = []
         pieces = [(0, text)] if "@" not in text else list(markers.segments(text))
@@ -410,8 +417,9 @@ class Side:
             hidden: set[int] = set()
             # The trie lists matches in start order. Only overlapping
             # neighbours can make a discovery search necessary.
-            if (not creature and "%" not in plain and "^" not in plain
-                    and any(left[1] > right[0] for left, right in pairwise(raw))):
+            overlap = any(left[1] > right[0] for left, right in pairwise(raw))
+            overlaps |= overlap
+            if overlap and not creature and "%" not in plain and "^" not in plain:
                 taught = {phrase for _b, _e, phrase in
                           protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
                                                    plain)}
@@ -422,7 +430,7 @@ class Side:
         out += [(beg, end, phrase) for beg, end, _form, phrase in self.marker_topics(text)
                 if phrase is not None and self.answers(phrase, who, cells)]
         out.sort(key=lambda m: (m[0], m[1]))
-        return out
+        return out, overlaps
 
     def marker_topics(self, text: str) -> list[tuple[int, int, str, str | None]]:
         """Each explicit `@form#` of `text`: (start, end, form, the topic

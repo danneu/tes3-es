@@ -83,7 +83,8 @@ Core link edits leave the unit pass current (TOOL-0790). Parent runs
 skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
 Keyword matching walks the trie only at candidate starts (TOOL-0142).
-Link checks skip searches that cannot use an English exception and skip
+Link checks reuse possible Spanish links when keywords do not overlap.
+They skip searches that cannot use an English exception and skip
 speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks drop echoes after resolving overlaps and before
 testing speakers (TOOL-0821). They read each line's select filters once

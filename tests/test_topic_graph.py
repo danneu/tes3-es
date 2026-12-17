@@ -811,6 +811,18 @@ class PossibleTest(unittest.TestCase):
         noble = line(speaker_class="Noble")
         self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
 
+    def test_an_unanswerable_overlap_before_a_marker_still_changes_exact_links(self) -> None:
+        from tools.links import linkmap
+
+        side = self.side(line(speaker_faction="Redoran"))
+        side.add_topic("puerta")
+        side.add_response("puerta", line())
+        spoken = topic_graph.Line({"id": "g", "text": "La casa roja y la @puerta# abierta.",
+                                   "speaker_class": "Guard"}, "Greeting")
+        view = linkmap.spanish_view(spoken, side, set(), {})
+        self.assertEqual(view.es_links, {"puerta": {"puerta"}})
+        self.assertEqual(view.maybe, {"casa": {"casa"}, "puerta": {"puerta"}})
+
     def test_a_deleted_topic_hides_nothing(self) -> None:
         """A later file's deleted Dialogue record erases the topic
         (esmstore.cpp), in either scan: "casa" links in "La casa roja"."""

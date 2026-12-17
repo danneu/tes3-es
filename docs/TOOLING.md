@@ -3427,28 +3427,25 @@ Rejected: a binary header reader (the fingerprint pass already parses the header
 
 ## TOOL-0877. Skip searches that cannot affect a link (2026-12-14)
 
-Rule: `tools/links/topic_graph.py#Side.note_cell` reads the English cell
-directly. Only a topic response needs all the speaker filters.
-`tools/links/topic_graph.py#Side.possible` checks what the player
-learns only when one match could hide another. Use each resolved match
-directly in `tools/links/linkmap.py#spanish_links`. A journal-only check
-skips the spoken lines' English index and copy owners. Keep the Spanish
-response ids for topic aliases, but skip speaker filters and dialogue
-order when checking journals alone
+Rule: `tools/links/topic_graph.py#Side.note_cell` reads only the English cell.
+Topic responses need speaker filters. `tools/links/linkmap.py#spanish_view`
+uses possible links as exact links unless keywords overlap before speaker
+filtering. Only overlaps need a discovery search
+(`tools/links/topic_graph.py#Side.possible_with_overlap`).
+
+Journal checks keep Spanish response ids for aliases and skip speaker
+filters, dialogue order, the spoken English index and copy owners
 (`tools/links/topic_graph.py#scan_spanish_files`).
-`tools/links/linkmap.py#Tree.possible_exceptions` looks for possible
-English links only among topics an exception covers. Plain text must
-contain the folded topic id unless the game supplies another keyword.
-A marker can name a topic through a phrase form. A substitution can
-name any topic the speaker answers.
+`tools/links/linkmap.py#Tree.possible_exceptions` searches only topics
+an English exception covers. Plain text must contain the folded id unless
+the game supplies another keyword. Markers can use phrase forms.
+Substitutions can name any topic the speaker answers.
 
-Why: The trie returns matches in start order. If no neighbours overlap,
-no match can hide another. The speaker test depends on the topic and
-speaker, so the first walk already gives the words to report.
+Why: Matches arrive in start order. If no neighbors overlap, the same
+speaker test gives the same words in both searches.
 
-Rejected: Dropping the discovery search for overlapping matches. A
-longer greeting can keep the player from learning the longer topic,
-leaving the shorter one visible.
+Rejected: Testing overlap after speaker filtering. A longer topic the
+speaker cannot answer can still win the exact search.
 
 ## TOOL-0878. `typography` holds "daedra" and "aedra" to lower case (2026-12-14, extends TOOL-0823)
 

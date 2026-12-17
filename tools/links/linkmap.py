@@ -503,7 +503,8 @@ class Tree:
         return (topic in view.maybe and self.reached(self.spanish, view, topic)) or (
             free and self.free_reach(view, topic)) or (
             self.waiting is not None
-            and topic in spanish_links(view.line, self.waiting, possible=True)
+            and topic in spanish_links(view.line, self.waiting.possible(
+                view.line.text, view.line.who, cells=True))
             and self.reached(self.waiting, view, topic))
 
 
@@ -513,22 +514,14 @@ class Tree:
 word_at = topic_collisions.word_at
 
 
-def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side,
-                  possible: bool = False) -> dict[str, set[str]]:
-    """Spanish topic (engine_fold) -> the words it links through, for one line.
-
-    The set of topics is `Side.link_sets` (keyword walk, longest match,
-    speaker compatibility); the words come from the same resolved matches.
-    `possible` asks instead for every link some speaker might see
-    (`Side.possible`). A Topic response naming its own topic is not a link
-    (self-echo).
-    """
+def spanish_links(line: topic_graph.Line, matches: Iterable[protect.Match],
+                  check: topic_graph.Side | None = None) -> dict[str, set[str]]:
+    """Words linking each Spanish topic, excluding the response's own topic.
+    Check the speaker only for matches that have yet to pass that test."""
     out: dict[str, set[str]] = {}
     own = engine_fold(line.topic) if line.dialogue_type == "Topic" else None
-    matches = (spanish.possible(line.text, line.who, cells=True) if possible
-               else spanish.matches(line.text))
     for beg, end, phrase in matches:
-        if phrase != own and (possible or spanish.answers(phrase, line.who, cells=True)):
+        if phrase != own and (check is None or check.answers(phrase, line.who, cells=True)):
             out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
     return out
 
@@ -656,9 +649,13 @@ def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
                  reused: set[str], owners: Owners,
                  en_text: str | None = None, *, below_only: bool = False) -> View:
     """The Spanish half of a View: the line's key and what links in it."""
+    matches, overlap = spanish.possible_with_overlap(line.text, line.who, cells=True)
+    maybe = spanish_links(line, matches)
+    exact = {} if below_only else maybe
+    if overlap and not below_only:
+        exact = spanish_links(line, spanish.matches(line.text), check=spanish)
     return View(line, line.topic if engine_fold(line.id) in reused else "",
-                sibling_of(line, owners), en_text, {} if below_only else spanish_links(line, spanish),
-                maybe=spanish_links(line, spanish, possible=True))
+                sibling_of(line, owners), en_text, exact, maybe=maybe)
 
 
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
