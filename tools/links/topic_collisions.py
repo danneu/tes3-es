@@ -271,18 +271,6 @@ def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
-    picked: dict[str, set[str]] = {}
-    filters = rec.get("filters") or []
-    for select in filters:
-        slot = SELECT_FIELDS.get(str(select.get("filter_type") or ""))
-        if slot is not None:
-            name = engine_fold(str(select.get("id") or "").strip())
-            if name:
-                picked.setdefault(slot, set()).add(name)
-    for slot, names in picked.items():
-        out[slot] = SEP.join(sorted(names))
-    if filters:
-        select_bars(filters, out)
     disposition = data.get("disposition")
     if isinstance(disposition, int) and disposition > MAX_DISPOSITION:
         out["no_npc"] = "1"
@@ -295,23 +283,13 @@ def read_speaker(rec: dict[str, Any]) -> dict[str, str]:
     # faction (filter.cpp#getSelectStructInteger): "rank_needed" when no
     # 0 passes, "pc_top_rank" when the player's rank floor is 9.
     out["pc_top_rank"] = "1" if ranked and player_rank >= 9 else ""
-    needs = [(str(f.get("comparison") or ""), (f.get("value") or {}).get("data"))
-             for f in filters if str(f.get("filter_type") or "") == "Function"
-             and str(f.get("function") or "").strip().lower() == "rankrequirement"]
-    out["rank_needed"] = "1" if any(isinstance(w, (int, float)) and not compare(c, 0, w)
-                                    for c, w in needs) else ""
-    if ranked and not out["pc_faction"]:
-        # The player's rank in the speaker's own faction
-        # (filter.cpp#testPlayer): a speaker with none fails, and the player
-        # is in it, so SameFaction holds.
+    own_faction = ranked and not out["pc_faction"]
+    if own_faction:
+        # A rank in the speaker's faction requires one and implies SameFaction.
         out["faction_only"] = "1"
-        same = [(str(f.get("comparison") or ""), (f.get("value") or {}).get("data"))
-                for f in filters if str(f.get("filter_type") or "") == "Function"
-                and str(f.get("function") or "").strip().lower() == "samefaction"]
-        if any(isinstance(w, (int, float)) and not compare(c, 1, w) for c, w in same):
-            out["never"] = "1"
-        if out["pc_top_rank"] and out["rank_needed"]:
-            out["never"] = "1"
+    filters = rec.get("filters") or []
+    if filters:
+        select_bars(filters, out, own_faction)
     # A response below its disposition falls back to Info Refusal, which
     # may hold no answer for the speaker (filter.cpp#Filter::list).
     # "plain": nothing but the actor fields (`FILTER_FIELDS`) restricts
@@ -362,17 +340,22 @@ def satisfiable(tests: list[tuple[str, float]], whole: bool, boolean: bool) -> b
     return lo == hi and not lo_open and not hi_open and lo not in banned
 
 
-def select_bars(filters: list[dict[str, Any]], out: dict[str, str]) -> None:
+def select_bars(filters: list[dict[str, Any]], out: dict[str, str], own_faction: bool) -> None:
     """Fill `out` from a line's select filters: "never" when the
     comparisons on one variable leave it no value; "npc_only" when a
     function a creature fails (`NPC_FUNCTIONS`) must hold; "faction_only"
     when one an actor without a faction fails must hold. A value the
     records do not fix (a local, a global, the player) counts as reachable
     (`Actors`)."""
+    picked: dict[str, set[str]] = {}
     groups: dict[tuple[str, str, str], list[tuple[str, float]]] = {}
     negated: dict[str, list[tuple[str, float]]] = {}
     for select in filters:
         kind = str(select.get("filter_type") or "")
+        name = engine_fold(str(select.get("id") or "").strip())
+        slot = SELECT_FIELDS.get(kind)
+        if slot is not None and name:
+            picked.setdefault(slot, set()).add(name)
         if kind not in COMPARED_TYPES:
             continue
         function = engine_fold(str(select.get("function") or "").strip())
@@ -380,19 +363,30 @@ def select_bars(filters: list[dict[str, Any]], out: dict[str, str]) -> None:
             out["weather"] = "1"
         value = (select.get("value") or {}).get("data")
         comparison = str(select.get("comparison") or "")
-        if not isinstance(value, (int, float)) or isinstance(value, bool):
+        if not isinstance(value, (int, float)):
             continue
-        name = engine_fold(str(select.get("id") or "").strip())
+        if kind == "Function":
+            excludes_zero = not compare(comparison, 0, value)
+            if function == "rankrequirement" and excludes_zero:
+                out["rank_needed"] = "1"
+                if own_faction and out["pc_top_rank"]:
+                    out["never"] = "1"
+            if own_faction and function == "samefaction" and not compare(comparison, 1, value):
+                out["never"] = "1"
+            if excludes_zero and not isinstance(value, bool):
+                if function in NPC_FUNCTIONS:
+                    out["npc_only"] = "1"
+                if function in FACTION_FUNCTIONS:
+                    out["faction_only"] = "1"
+        if isinstance(value, bool):
+            continue
         if kind == "NotLocal":
             negated.setdefault(name, []).append((NEGATED.get(comparison, ""), float(value)))
             continue
         groups.setdefault((kind, "" if kind == "Local" else function, name), []).append(
             (comparison, float(value)))
-        if kind == "Function" and not compare(comparison, 0, value):
-            if function in NPC_FUNCTIONS:
-                out["npc_only"] = "1"
-            if function in FACTION_FUNCTIONS:
-                out["faction_only"] = "1"
+    for slot, names in picked.items():
+        out[slot] = SEP.join(sorted(names))
     if not groups and not negated:
         return
     dead_locals: set[str] = set()

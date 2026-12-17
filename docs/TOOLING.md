@@ -2780,7 +2780,7 @@ Rejected: always running them (TOOL-0688), which proved every commit's tests afr
 
 ## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
 
-Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. Speech and reachability share `tools/links/topic_collisions.py#sayer_key`. Missing filters count as empty.
+Rule: `tools/links/topic_collisions.py#read_speaker` groups only present filters. `tools/links/topic_collisions.py#select_bars` reads names and tests comparisons in one pass. Speech and reachability share `tools/links/topic_collisions.py#sayer_key`. Missing filters count as empty.
 
 Every NPC always gets a plain response without actor filters. `tools/links/topic_graph.py#Openers` groups unconditional responses by speaker. Named openers shadow only that actor. Unnamed ones can cover named NPCs by class or other filters.
 
