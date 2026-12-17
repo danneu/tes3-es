@@ -2633,7 +2633,12 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
-    maps = Maps(layout, layer, world=False)
+    topics: dict[str, tuple[str, ...]] = {}
+
+    def remember_topics(name: str, records: list[Record]) -> None:
+        topics[name] = markup.topic_ids(records)
+
+    maps = Maps(layout, layer, world=False, on_source=remember_topics)
     parent = maps.parent
     source = maps.load_source(layer)
     mod = plugin_file(source.pin.file, source.records)
@@ -2664,6 +2669,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     # The game's `.mrk` rows and world files, each layer's read once for
     # both games.
     mrk = {maps.translation: markup.translation_rows(maps.translation, layout, by_name)}
+    for key in topics:
+        mrk[key] = markup.rows(key, layout, loaded=topics)
     if others is not None:
         chain = others[0]
         outside = [item for item in chain

@@ -144,11 +144,12 @@ class TranslationRowsTest(unittest.TestCase):
             tree = build(root, Declared('core', masters=['Morrowind'],
                                         plugins=[('Morrowind (es)', 'Morrowind')]))
             write(tree.english('Morrowind'), json.dumps(
-                [fx.header([], file_type='Esm'), fx.topic('Balmora')]))
+                [fx.header([], file_type='Esm'), fx.topic('Balmora'), fx.topic('gone')]))
             write(tree.plugin_dirs('core')[0] / '00_Header.json',
                   json.dumps([fx.header([['Morrowind.esm', 100]])]))
             write(tree.plugin_dirs('core')[0] / '01_Dialogue/0000_forastero.json',
-                  json.dumps([fx.topic('forastero')]))
+                  json.dumps([fx.topic('gone', deleted=True), fx.topic('forastero'),
+                              fx.info('line', '', 'Hola.')]))
             build_plugins(tree, 'core')
             out = root / 'out'
             out.mkdir()

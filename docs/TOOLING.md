@@ -2914,7 +2914,7 @@ Rejected: a quest state in the strings report (every mod layer must rebuild befo
 
 ## TOOL-0809. The link tools model the keyword switch; the accident kind is gone (2026-12-11, extends TOOL-0722)
 
-Rule: with `tools/links/markup.py#TRANSLATION` on, every layer's `.mrk` keys each live topic as `~id~`; install removes a plugin's own `.mrk` its build no longer writes. `link-oracle` and `linkmap` load the same rows (`tools/links/markup.py#keywords_for_dirs`, `tools/links/topic_graph.py#respelled`). A replaced line's rows are judged on the line that replaced it. `links.tsv` holds `link`, `en-accident`, `en-drop` and a mod layer's `drop`; `seed` writes a `link` row for every Spanish link.
+Rule: With `tools/links/markup.py#TRANSLATION` on, each layer keys live topics as `~id~`. Install removes obsolete plugin `.mrk` files. Link checks use the same rows. `tools/links/linkmap.py#mod_game` takes topic names from verified English mods before merging. Only dialogue headers affect the keyword store, so `tools/links/markup.py#translation_rows` skips other joined records. A replacement line inherits the original's rows. `links.tsv` holds `link`, `en-accident`, `en-drop` and a mod's `drop`. `seed` declares every Spanish link.
 
 Why: C7 of docs/plans/impl/261210-2200-core-markup-links.md. A topic links only by a marker, written on purpose, so no Spanish link is an accident. Plain matching made `link-oracle` report 10,227 differences on core; loading the `.mrk` brought it to 0.
 

@@ -75,17 +75,19 @@ def keyword(topic: str) -> str:
     return f'{MARK}{topic}{MARK}'
 
 
-def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]:
+def rows(layer: str | None, layout: Tree | None = None, *,
+         loaded: dict[str, tuple[str, ...]] | None = None) -> list[tuple[str, str]]:
     """The `.mrk` rows of the topics `layer` itself defines, (key, keyword),
     sorted: the named and the unnamed (module doc); none for a layer that
-    keeps plain links."""
+    keeps plain links. `loaded` holds English topic ids from this game's
+    verified mod sources, by layer."""
     layout = layout or tree()
     item = layout.layer(layer)
     if item.mod is None:
         return translation_rows(item.id, layout)
     if not item.markup:
         return []
-    out: set[tuple[str, str]] = {(topic, keyword(topic)) for topic in unnamed(item.id, layout)}
+    out = {(topic, keyword(topic)) for topic in unnamed(item.id, layout, loaded)}
     if not layout.has(item.id, 'topics'):
         return sorted(out)
     path = layout.place(item.id, 'topics')
@@ -109,7 +111,7 @@ def translation_rows(layer: str, layout: Tree,
     if not TRANSLATION:
         return []
     from tools.checks import link_oracle, merge_order
-    files = merge_order.translation_files(layout, layer, masters)
+    files = merge_order.translation_files(layout, layer, masters, dialogue_only=True)
     return store_rows(link_oracle.store(file.records for file in files).values())
 
 
@@ -122,18 +124,23 @@ def store_rows(live: Iterable[tuple[str, str]]) -> list[tuple[str, str]]:
                    if kind == 'Topic' and written.strip()})
 
 
-def unnamed(layer: str, layout: Tree) -> list[str]:
+def unnamed(layer: str, layout: Tree, loaded: dict[str, tuple[str, ...]] | None) -> list[str]:
     """The English ids of the live topics the mod layer's English mod adds
     that no `topics.tsv` of its ancestry (its own included) names and no
     ancestor's English mod defines, as the mod spells them, in its order."""
+    def topics_of(name: str) -> tuple[str, ...]:
+        if loaded is not None and name in loaded:
+            return loaded[name]
+        return english_topics(name, layout)
+
     named: set[str] = set()
     for item in layout.ancestry(layer):
         registry = topic_registry.read_registry(layout.place(item.id, 'topics'))
         named |= {engine_fold(row.topic_en) for row in registry.rows
                   if row.kind == 'Topic' and row.topic_en}
         if item.id != layer and item.mod is not None:
-            named |= {engine_fold(topic) for topic in english_topics(item.id, layout)}
-    return [topic for topic in english_topics(layer, layout) if engine_fold(topic) not in named]
+            named |= {engine_fold(topic) for topic in topics_of(item.id)}
+    return [topic for topic in topics_of(layer) if engine_fold(topic) not in named]
 
 
 # The live Topic ids of each English mod read in this process, by the
@@ -154,14 +161,21 @@ def english_topics(layer: str, layout: Tree) -> tuple[str, ...]:
     key = tuple((path, shared.signature(str(path))) for path in paths)
     if key not in _TOPICS:
         pin, path = mod_source.located(layout, layer)
-        found: dict[str, str] = {}
-        for rec in mod_source.dumped(layout, layer, path, pin.sha256, {'Dialogue'}):
-            topic = str(rec.get('id') or '')
-            if (rec.get('dialogue_type') == 'Topic' and topic.strip()
-                    and not merge.deleted(rec)):
-                found.setdefault(engine_fold(topic), topic)
-        _TOPICS[key] = tuple(found.values())
+        records = mod_source.dumped(layout, layer, path, pin.sha256, {'Dialogue'})
+        _TOPICS[key] = topic_ids(records)
     return _TOPICS[key]
+
+
+def topic_ids(records: Iterable[merge.Record]) -> tuple[str, ...]:
+    """Live English topics in file order, keeping the first spelling."""
+    found: dict[str, str] = {}
+    for rec in records:
+        if rec.get('type') != 'Dialogue':
+            continue
+        topic = str(rec.get('id') or '')
+        if rec.get('dialogue_type') == 'Topic' and topic.strip() and not merge.deleted(rec):
+            found.setdefault(engine_fold(topic), topic)
+    return tuple(found.values())
 
 
 def held_rows(layer: str, layout: Tree,

@@ -45,7 +45,9 @@ class ChainText(test_mod_chain.Chain):
 
     def test_learnable_reads_the_translation_alignment(self) -> None:
         self.build('td', 'tr')
-        self.assertEqual(linkmap.mod_learnable('tr'), [])
+        # The dialogue scan has already verified both English mods.
+        with mock.patch.object(linkmap.markup, 'english_topics', side_effect=AssertionError):
+            self.assertEqual(linkmap.mod_learnable('tr'), [])
 
     def test_a_line_that_drifts_from_a_mod_ancestors_line_is_a_twin_group(self) -> None:
         # TR's guard says TD's English line in other Spanish words.

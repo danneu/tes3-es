@@ -128,9 +128,12 @@ def files(layout: Tree, layer: str) -> list[merge.File]:
 
 
 def translation_files(layout: Tree, layer: str,
-                      masters: dict[str, merge.File] | None = None) -> list[merge.File]:
+                      masters: dict[str, merge.File] | None = None, *,
+                      dialogue_only: bool = False) -> list[merge.File]:
     """The translation's masters in load order and its joined plugins.
-    A caller that already loaded the masters can supply them by file name."""
+    A caller that already loaded the masters can supply them by file name.
+    For keyword rows only the joined plugins' DIALs affect the store."""
+    from tools.mods.source import read_kinds
     from tools.tree.english import load as load_english
     out = [masters[f'{master}.esm'] if masters is not None else
            content(f'{master}.esm', load_english(layout.english(master)))
@@ -141,8 +144,9 @@ def translation_files(layout: Tree, layer: str,
             if not joined.is_file():
                 raise InspectError(f'{joined.relative_to(layout.root)} is missing; '
                                    f'run `just build {each.id}`')
-            out.append(content(f'{plugin.directory}.esp',
-                               json.loads(joined.read_text(encoding='utf-8'))))
+            records = (read_kinds(joined, {'Header', 'TES3', 'Dialogue'}) if dialogue_only
+                       else json.loads(joined.read_text(encoding='utf-8')))
+            out.append(content(f'{plugin.directory}.esp', records))
     return out
 
 

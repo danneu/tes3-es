@@ -34,7 +34,7 @@ layer on a mod layer sees the parent mod's records as its parent's.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from functools import cached_property
 import os
@@ -110,12 +110,15 @@ fold = merge.fold
 class Maps:
     """The parent's maps and merged state, seen from one mod layer."""
 
-    def __init__(self, layout: Tree, layer: str, world: bool = True) -> None:
+    def __init__(self, layout: Tree, layer: str, world: bool = True, *,
+                 on_source: Callable[[str, list[merge.Record]], None] | None = None) -> None:
         """Without `world`, each mod ancestor's records are read without the
-        world's bulk (tools/mods/source.py#WORLD_FIELDS)."""
+        world's bulk (tools/mods/source.py#WORLD_FIELDS). `on_source` reads
+        each verified mod's records before the merge changes topic order."""
         self.layout = layout
         self.world = world
         self.locations: dict[str, tuple[Path, str]] = {}
+        self.on_source = on_source
         self.layer = layout.layer(layer)
         if self.layer.parent is None:
             raise MapError(f'layer {self.layer.id} has no parent')
@@ -489,6 +492,8 @@ class Maps:
         game can use the same dump without parsing the pin again."""
         loaded = source.load(self.layout, layer, world=self.world)
         self.locations[layer] = loaded.path, loaded.pin.sha256
+        if self.on_source is not None:
+            self.on_source(layer, loaded.records)
         return loaded
 
     @held_property
