@@ -240,7 +240,7 @@ cites.
 - A dialogue Choice the player says to an NPC is speech and takes the form it needs ("Continúa."); a script MessageBox button or GameSetting label takes the infinitive or a noun phrase ("Continuar"). (DEC-0888)
 - After "ser", a noun that only states a trade, race, nationality or station takes no article ("Soy herrera."); "un"/"una" stays when it judges, classifies or contrasts ("eres un forastero"). (DEC-0889)
 - "Ahora," is for time only; a discourse "Now," takes the form its sense needs ("Bueno,", "Ahora bien,", "Y ahora,"), and no imperative follows "Ahora,". (DEC-0890)
-- "Most" is "la mayoría de" / "la mayor parte de"; "casi" is only for "almost", "nearly", "most everyone" and "most of the time". (DEC-0893)
+- "Most" is "la mayoría de" / "la mayor parte de"; "casi" is only for "almost", "nearly", "most everyone" and "most of the time"; the calque lexicon's `most-casi` row flags the slip. (DEC-0893)
 - A Choice that gives or keeps something narrates the act ("Le das la poción."). (DEC-0894)
 - Blessings take the subjunctive ("Que los Nueve te concedan sabiduría"); "¿Dónde vas?" is accepted. (DEC-0342)
 - Idioms: "sino que" for "but rather", "rumbo a" not "camino de", no Rioplatense "igual" or "te hablo"; "me agradeció que" and "me dio las gracias por" both fine. (DEC-0128, DEC-0139, DEC-0141)

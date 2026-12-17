@@ -410,7 +410,19 @@ class MarkupTest(unittest.TestCase):
                 ('Iba camino de @Caldera# cuando la conocí.', None, 'camino-de'),
                 ('Se rumorea que iba camino de @Gnaar Mok#.', None, 'camino-de'),
                 ('Lo vieron por última vez camino de Maelkashishi.', None, 'camino-de'),
-                ('Tengo un barco de leche camino de Elsweyr.', None, 'camino-de')):
+                ('Tengo un barco de leche camino de Elsweyr.', None, 'camino-de'),
+                ('Casi todos los nórdicos andan demasiado ocupados.', 'Most Nords are too busy.',
+                 'most-casi'),
+                ('Conozco estas montañas mejor que casi nadie.',
+                 'I know these mountains better than most.', 'most-casi'),
+                ('Casi ninguna sede de gremio está bajo tierra.',
+                 "Most guildhalls aren't underground.", 'most-casi'),
+                ('Paso casi todo el tiempo reparando barcos.',
+                 'I spend most of my time repairing ships.', 'most-casi'),
+                ('Casi toda la actividad del pueblo pasa por la taberna.',
+                 'Most local affairs are conducted at the tavern.', 'most-casi'),
+                ('Casi todos los @asuntos# pasan por su vocal.',
+                 'Most business goes through his mouth.', 'most-casi')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -461,7 +473,21 @@ class MarkupTest(unittest.TestCase):
                 ('Vas camino de perder mi confianza.', None),
                 ('Usó el shehai, o "camino de la espada".', None),
                 ('Antes de ponerse en camino de nuevo, habló.', None),
-                ('Encontró camino de vuelta a casa.', None)):
+                ('Encontró camino de vuelta a casa.', None),
+                ('Conozco a casi todo el mundo en la ciudad.', 'I know most everyone in town.'),
+                ('Casi todas las aldeas tienen un santuario.', 'Almost every village has a shrine.'),
+                # A field that says "nearly" anywhere is skipped whole: a known limit.
+                ('Casi todos huyeron; la mayoría volvió.', 'Nearly all fled; most came back.'),
+                ('Pasa casi todo el día fuera.', 'He is away most of the time.'),
+                ('Hunding pasaba casi todo el tiempo fuera.', 'Hunding was away most of the time.'),
+                ('La provincia estaba casi toda tierra adentro.',
+                 'The province was largely land-locked.'),
+                ('Casi todos lo admiran.', 'He is the most admired man in town.'),
+                ('Casi todos los guardias le son leales.', 'The guards are most loyal to him.'),
+                ('Casi todos están de acuerdo.', 'At most, three agree.'),
+                ('Casi todos los días voy al mercado.', 'Most likely I go to the market.'),
+                ('La mayoría de los nórdicos andan demasiado ocupados.', 'Most Nords are too busy.'),
+                ('Casi todos los nórdicos andan ocupados.', None)):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
