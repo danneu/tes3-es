@@ -467,11 +467,13 @@ a female player says in the feminine.
 
 ## TOOL-0456. Voice twin drift is ratcheted at 0 (2026-10-23, extends DEC-0455)
 
-Rule: `tools/checks/twin_drift.py` counts a speakerless group said only in
-Voice topics as it counts one of a spoken topic, and the layer's ratchet
-holds that `voice` count at 0, so any drifting Voice group fails `just
-check`. Written sounds stay excused (`#is_bark`), and a `twins-keep.tsv`
-row of kind topic excuses a group that must differ.
+Rule: `tools/checks/twin_drift.py#collect` selects lines by speaker before
+preparing text. Count speakerless groups heard only in Voice topics
+separately. Any drift there fails `just check` through the zero `voice`
+ratchet. Written sounds stay excused (`tools/checks/twin_drift.py#is_bark`).
+A `twins-keep.tsv` topic row excuses a group that must differ.
+A single Spanish variant cannot drift, so
+`tools/checks/twin_drift.py#frame_groups` skips its English comparison.
 
 Why: DEC-0455 holds the twins rule in Voice topics, and RUN-A415 left 0
 Voice groups. A count no check holds drifts again with the next pass.

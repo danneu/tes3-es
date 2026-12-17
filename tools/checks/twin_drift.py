@@ -769,15 +769,18 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     for row in rows:
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
+        iid = engine_fold(row["id"])
+        speaker = who.get(iid, "")
+        if bool(speaker) == speakerless:
+            continue
+        voice = engine_fold(row["topic"]) in voices
         # A line translates what its recording says (tools/tree/said.py).
         en, es = " ".join(said_english(row).split()), row["es"].strip()
         if "@" in es:  # a substring test first: few lines hold a marker
             # Any parsed kind stands for the rest: a journal entry is parsed too.
-            voice = engine_fold(row["topic"]) in voices
             es = markers.shown_as(es, "Voice" if voice else "Topic")
         line_en, seen = en, es
-        speaker = who.get(engine_fold(row["id"]), "")
-        if not en or not es or bool(speaker) == speakerless:
+        if not en or not es:
             continue
         if slots is not None:
             frame = slots.frame(en)
@@ -790,17 +793,17 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             # female twins of its group: identical English and filters get
             # identical Spanish, and its PcSex 1 filter is its own.
             who_key += FEMALE_PLAYER
-            twins.add(engine_fold(row["id"]))
+            twins.add(iid)
         key = (who_key, en)
         if row["match"] == align.MATCH_SEX_COPY:
-            copies.add(engine_fold(row["id"]))
-        if engine_fold(row["topic"]) not in voices:
+            copies.add(iid)
+        if not voice:
             spoken.add(key)
         ids = table[key][es]
         if row["id"] not in ids:
             ids.append(row["id"])
         if slots is not None and english is not None:
-            english.setdefault((key, es, engine_fold(row["id"])), ([], seen))[0].append(line_en)
+            english.setdefault((key, es, iid), ([], seen))[0].append(line_en)
     # The female twin of a speaker-sex copy is a speaker-sex copy too
     # (the chain Mm, MmF, Fm, FmF): its halves may differ by speaker.
     copies |= {i for i in twins if i[:-len(align.TWIN_SUFFIX)] in copies}
@@ -883,10 +886,12 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
         english: Lines = {}
         table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
+            if len(variants) < 2:
+                continue
             voice = key not in spoken
             lines = {line for es, ids in variants.items() for i in ids
                      for line in english[(key, es, engine_fold(i))][0]}
-            if len(variants) > 1 and len(lines) > 1 and not deliberate(
+            if len(lines) > 1 and not deliberate(
                     key[1], variants, voice, faction, sex, copies, words, splits,
                     frame.mask):
                 kind = "speaker" if not speakerless else "voice" if voice else "spoken"
