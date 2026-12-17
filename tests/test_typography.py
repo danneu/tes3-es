@@ -396,6 +396,8 @@ class MarkupTest(unittest.TestCase):
                  'article-trade'),
                 ('Soy una lord-maga.', None, 'article-trade'),
                 ('Solo soy un miembro.', None, 'article-trade'),
+                ('Vaya. Eres un Telvanni, pero has hecho justicia.', None, 'article-trade'),
+                ('Soy una redoran.', None, 'article-trade'),
                 ('Eres un %PCRank de la @Casa Redoran#.', None, 'article-rank'),
                 ('Ahora eres un %NextPCRank del Gremio.', None, 'article-rank')):
             self.assertEqual(calques(es, en), [row], es)
@@ -430,6 +432,8 @@ class MarkupTest(unittest.TestCase):
                 ('Eres buena gente, para ser un elfo oscuro.', None),
                 ('Solo soy un miembro de bajo rango.', None),
                 ('Eres un miembro ejemplar de nuestra comunidad.', None),
+                ('Sigo siendo una Redoran orgullosa.', None),
+                ('Luchas bien para ser un Redoran.', None),
                 ('Eres %PCRank de la Casa Redoran.', None),
                 ('No tengo tareas para un %PCRank.', None),
                 ('No eres un %PCRank, sino un %NextPCRank.', None)):

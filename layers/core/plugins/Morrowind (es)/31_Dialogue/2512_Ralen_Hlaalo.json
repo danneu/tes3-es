@@ -673,53 +673,6 @@
     "flags": "",
     "id": "2417726299210187913",
     "prev_id": "2032130488314169004",
-    "next_id": "2417726299210187913F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "nileno dorvayn",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Telvanni",
-    "sound_path": "",
-    "text": "Vaya. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Greater",
-        "id": "thanelen velas",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2417726299210187913F",
-    "prev_id": "2417726299210187913",
     "next_id": "21255162601950220166",
     "data": {
       "dialogue_type": "Topic",
@@ -735,7 +688,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Vaya. Eres una Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
+    "text": "Vaya. Eres Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -747,17 +700,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
@@ -766,54 +708,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21255162601950220166",
-    "prev_id": "2417726299210187913F",
-    "next_id": "21255162601950220166F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "nileno dorvayn",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Telvanni",
-    "sound_path": "",
-    "text": "Vaya. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Greater",
-        "id": "nine_toes",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "21255162601950220166F",
-    "prev_id": "21255162601950220166",
+    "prev_id": "2417726299210187913",
     "next_id": "1214524870542222003",
     "data": {
       "dialogue_type": "Topic",
@@ -829,7 +724,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Vaya. Eres una Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
+    "text": "Vaya. Eres Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -841,17 +736,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
@@ -860,54 +744,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1214524870542222003",
-    "prev_id": "21255162601950220166F",
-    "next_id": "1214524870542222003F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "nileno dorvayn",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Redoran",
-    "sound_path": "",
-    "text": "Vaya. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Greater",
-        "id": "thanelen velas",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1214524870542222003F",
-    "prev_id": "1214524870542222003",
+    "prev_id": "21255162601950220166",
     "next_id": "995171743056632606",
     "data": {
       "dialogue_type": "Topic",
@@ -923,7 +760,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Vaya. Eres una Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
+    "text": "Vaya. Eres Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -935,17 +772,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
@@ -954,54 +780,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "995171743056632606",
-    "prev_id": "1214524870542222003F",
-    "next_id": "995171743056632606F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "nileno dorvayn",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Redoran",
-    "sound_path": "",
-    "text": "Vaya. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Greater",
-        "id": "nine_toes",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "995171743056632606F",
-    "prev_id": "995171743056632606",
+    "prev_id": "1214524870542222003",
     "next_id": "15653252428859108",
     "data": {
       "dialogue_type": "Topic",
@@ -1017,7 +796,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Vaya. Eres una Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
+    "text": "Vaya. Eres Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la @Casa Hlaalu# se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -1029,17 +808,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Journal HH_Retaliation 150\r\nPlayer->AddItem Gold_001 1000\r\nModPCFacRep 10 \"Hlaalu\"\r\nModDisposition 15\r\nPlayer->ModReputation 1"
@@ -1048,7 +816,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15653252428859108",
-    "prev_id": "995171743056632606F",
+    "prev_id": "995171743056632606",
     "next_id": "1048721385605921375",
     "data": {
       "dialogue_type": "Topic",
