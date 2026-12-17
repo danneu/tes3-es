@@ -3757,6 +3757,67 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "house-slave.person",
+      "english": {
+        "canonical": "house slave",
+        "aliases": [],
+        "inflections": [
+          "house slaves"
+        ],
+        "sense": "A slave who serves in a house, the same post as core's household slave (term household-slave.person)."
+      },
+      "spanish": {
+        "preferred": "esclavo casero",
+        "inflections": [
+          "esclava casera",
+          "esclavos caseros",
+          "esclavas caseras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "house slave",
+          "house slaves"
+        ],
+        "forward_spanish_forms": [
+          "esclavo casero",
+          "esclava casera",
+          "esclavos caseros",
+          "esclavas caseras"
+        ]
+      },
+      "rationale": "Owner's ruling, 2026-12-17: the shipped topics say \"esclavo casero\" (core's household-slave.person), so the plugin's \"house slave\" says it too, never \"esclavo doméstico\"; a topic rename would cost saved games the topic they know.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "esclavo doméstico",
+          "reason": "the more common word, but it would part the running text from the shipped topic; a rename would cost saves their known topic (owner, 2026-12-17)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "house-slave.person",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "3270136100069159",
+          "field": "text",
+          "topic": "últimos rumores",
+          "reason": "\"freed his remaining house slaves\" reads \"liberó a los esclavos que le quedaban en su casa\": the house is said as a place, with no \"doméstico\" to follow the topic."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

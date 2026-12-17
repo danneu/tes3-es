@@ -51888,6 +51888,55 @@
       ],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "household-slave.person",
+      "english": {
+        "canonical": "household slave",
+        "aliases": [],
+        "inflections": [
+          "household slaves"
+        ],
+        "sense": "A slave who serves in a household, not in the fields or mines: core's topic \"household slaves\" (Savile Imayn's slave market) and TR's topic \"household slave\" (Dels Ravyn's quest)."
+      },
+      "spanish": {
+        "preferred": "esclavo casero",
+        "inflections": [
+          "esclava casera",
+          "esclavos caseros",
+          "esclavas caseras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "household slave",
+          "household slaves"
+        ],
+        "forward_spanish_forms": [
+          "esclavo casero",
+          "esclava casera",
+          "esclavos caseros",
+          "esclavas caseras"
+        ]
+      },
+      "rationale": "Owner's ruling, 2026-12-17: the topics \"esclavos caseros\" (core) and \"esclavo casero\" (tamriel-rebuilt) already shipped, and renaming a topic costs saved games the topic they already know, so the running text follows the topic: \"household slave\" is \"esclavo casero\" everywhere, never \"esclavo doméstico\". Tamriel Rebuilt's \"house slave\" follows it (tamriel-rebuilt term house-slave.person).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "esclavo doméstico",
+          "reason": "the more common word, but it would part the running text from the shipped topic; a rename would cost saves their known topic (owner, 2026-12-17)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
