@@ -1556,7 +1556,8 @@ class PlacementsTest(unittest.TestCase):
             cell("", "", [2, 0], "", "c"),
             cell("Vivec, Plaza", "IS_INTERIOR | BEHAVES_LIKE_EXTERIOR", [0, 0], "", "d"),
             cell("Vivec, Hall", "IS_INTERIOR", [0, 0], "", "e")]
-        found = L.placements([merge.File("Morrowind.esm", [], records)])
+        files = [merge.File("Morrowind.esm", [], records)]
+        found = L.placements(files)
         assert found is not None
         self.world_files_read_a_mod_s_default(records, cell)
         self.assertEqual(sorted(found.refs, key=lambda r: r[1]), [
@@ -1565,6 +1566,13 @@ class PlacementsTest(unittest.TestCase):
             ("Vivec, Hall", "e", True, None)])
         self.assertEqual(found.exteriors, {(0, 0): "Ascadian Isles", (1, 0): "Bare Region",
                                            (2, 0): "Wilderness"})
+
+        english = merge.load([merge.File("en.esm", [], [{"type": "Npc", "id": " A "}])])
+        spanish = merge.load([merge.File("es.esm", [], [{"type": "Creature", "id": "D"}])])
+        actors = L.placements(files, (english, spanish))
+        assert actors is not None
+        self.assertEqual(actors.exteriors, found.exteriors)
+        self.assertCountEqual(actors.refs, [ref for ref in found.refs if ref[1] in ("a", "d")])
 
     def world_files_read_a_mod_s_default(self, records: list[dict[str, object]],
                                          cell: Callable[..., dict[str, object]]) -> None:

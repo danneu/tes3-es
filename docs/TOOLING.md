@@ -3034,11 +3034,11 @@ Rejected: stripping by each layer's own view; only reporting them.
 
 ## TOOL-0831. `linkmap learnable` counts an English line only where its topic's answerer may stand (2026-12-12, extends TOOL-0821)
 
-Rule: an English spoken line makes a topic learnable only where some actor may pass the line and one of the topic's responses at once, placement and Locals included (`tools/links/topic_graph.py#Side.reaches`), as an owed link does (TOOL-0821). `tools/links/linkmap.py#learnable` applies it, and its command now loads the game's placements as `check` does (`placements`): the masters' cells for core, the world's for a mod layer. The English scan collects the lines with their response filters. Learnability reads all engine matches including prefixes, so it skips the whole-word comparison. AddTopic paths are unchanged.
+Rule: `tools/links/linkmap.py#learnable` counts an English line only if one actor can say it and answer the topic, including placement and Locals (`tools/links/topic_graph.py#Side.reaches`, TOOL-0821). Like `check`, it uses the masters' cells for core and the world's for mods. After merging cells, `tools/links/linkmap.py#placements` keeps mod actors from either language and every exterior name for neighbors. The English scan collects lines with response filters. Learnability accepts all engine matches, including prefixes. AddTopic paths are unchanged.
 
-Why: five of TR's lost topics ("herne", "leaving" and three more) have answerers only in other towns. The engine links a topic only for a speaker who has an answer, so those lines teach nothing in either language.
+Why: five TR topics including "herne" and "leaving" have answers only in other towns. Those lines teach nothing in either language.
 
-Rejected: baseline rows for each (they call a topic lost that the English never teaches); the field test alone, as before.
+Rejected: baseline rows would call a topic lost that English never teaches. Field tests alone miss placement.
 
 ## TOOL-0832. The batch's reach check passes a marker the English owes (2026-12-12, extends TOOL-0733)
 

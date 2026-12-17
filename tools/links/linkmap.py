@@ -735,12 +735,14 @@ def world_files(layer: str, items: list[Any] | None = None,
 Placed = topic_collisions.Placed
 
 
-def placements(files: list["merge.File"]) -> Placed | None:
+def placements(files: list["merge.File"],
+               games: tuple["merge.State", "merge.State"] | None = None) -> Placed | None:
     """The live references of the game the content files load (`Placed`),
     as the engine merges cells (tools/mods/merge.py#load_cells) and names
     them: an unnamed exterior by its region's name
     (apps/openmw/mwworld/worldimp.cpp#World::getCellName). An interior that
     behaves like an exterior is none (`Actors.indoor`).
+    With both language states, keep only actors from either side.
     None for a game with no cell (a test fixture), whose actors go
     unplaced (`Actors.place`)."""
     from tools.mods import merge  # noqa: E402
@@ -759,6 +761,10 @@ def placements(files: list["merge.File"]) -> Placed | None:
             elif rec.get("type") == "GameSetting" and rid.lower() == "sdefaultcellname":
                 default = str((rec.get("value") or {}).get("data") or "")
     cells = merge.load_cells(files)
+    # Only filter after moves and deletions settle. Keep every exterior
+    # name, since the player can stand next to the speaker.
+    actors = ({rid.strip() for game in games for kind, rid in game.flat
+               if kind in ("Npc", "Creature")} if games is not None else None)
     out: list[tuple[str, str, bool, tuple[int, int] | None]] = []
     exteriors: dict[tuple[int, int], str] = {}
     for cell in cells.cells.values():
@@ -775,8 +781,10 @@ def placements(files: list["merge.File"]) -> Placed | None:
         if "IS_INTERIOR" not in flags and isinstance(at, list) and len(at) == 2:
             grid = (int(at[0]), int(at[1]))
             exteriors[grid] = name
-        out += [(name, str(ref.record.get("id") or ""), inside, grid)
-                for ref in cell.live().values()]
+        for ref in cell.live().values():
+            rid = str(ref.record.get("id") or "")
+            if actors is None or engine_fold(rid.strip()) in actors:
+                out.append((name, rid, inside, grid))
     return Placed(out, exteriors)
 
 
@@ -2637,7 +2645,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     # Reuse only the complete masters when placing actors.
     by_name = {f.name: f for f in maps.english_files}
     held = {"master:" + str(layout.english(m)): by_name[f"{m}.esm"] for m in maps.masters}
-    actors = placements(world_files(layer, held=held)) if place else None
+    actors = placements(world_files(layer, held=held), (english, spanish)) if place else None
     # The game's `.mrk` rows and world files, each layer's read once for
     # both games.
     mrk = {maps.translation: markup.translation_rows(maps.translation, layout, by_name)}
@@ -2657,7 +2665,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                               for k, v in phrase_forms.forms(item.id).items()},
                              twins,
                              placements(world_files(layer, layout.ancestry(maps.translation)
-                                                    + chain, held)),
+                                                    + chain, held), (states[-2], states[-1])),
                              texts_of(states[-1], files))
     manifest = Manifest(rows.parent + rows.own)
     manifest.elsewhere = declared_elsewhere(layer)
