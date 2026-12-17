@@ -201,6 +201,8 @@ class Reads:
     record is kept by identity, held so its id stays its own."""
 
     def __init__(self) -> None:
+        self.trie: protect.Trie | None = None
+        self.matches: dict[str, list[protect.Match]] = {}
         self.speakers: dict[int, tuple[dict[str, Any], dict[str, str]]] = {}
         self.dialogue: dict[str, list[DialogueRow]] = {}
         self.calls: dict[str, "Calls"] = {}
@@ -225,6 +227,26 @@ def shared_reads() -> Iterator[None]:
         yield
     finally:
         _reads = None
+
+
+def plain_matches(text: str, trie: protect.Trie) -> list[protect.Match]:
+    """Share matches before testing the speaker, for plain text whose
+    keywords are the topic ids. A new topic can hide an old match and a
+    removed one can expose it, even if the old search found nothing."""
+    if _reads is None:
+        return protect.hyperlinks(text, trie)
+    held = _reads.matches
+    previous = _reads.trie
+    if previous is not trie:
+        if previous is not None and (changed := previous.phrases ^ trie.phrases):
+            for line in list(held):
+                folded = engine_fold(line)
+                if any(topic in folded for topic in changed):
+                    del held[line]
+        _reads.trie = trie
+    if text not in held:
+        held[text] = protect.hyperlinks(text, trie)
+    return held[text]
 
 
 def speaker(rec):

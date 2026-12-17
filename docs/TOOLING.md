@@ -3430,19 +3430,20 @@ Rejected: a binary header reader (the fingerprint pass already parses the header
 Rule: `tools/links/topic_graph.py#Side.note_cell` reads only the English cell.
 Topic responses need speaker filters. `tools/links/linkmap.py#spanish_view`
 uses possible links as exact links unless keywords overlap before speaker
-filtering. Only overlaps need a discovery search
-(`tools/links/topic_graph.py#Side.possible_with_overlap`).
+filtering. Only overlaps need a discovery search.
+
+`tools/links/topic_collisions.py#plain_matches` shares plain text matches
+before speaker tests when keywords are topic ids. Recheck text containing
+any added or removed id. Markers can use phrase forms.
+`tools/links/linkmap.py#Tree.possible_exceptions` searches only topics an
+English exception covers. Substitutions can name any topic the speaker answers.
 
 Journal checks keep Spanish response ids for aliases and skip speaker
 filters, dialogue order, the spoken English index and copy owners
 (`tools/links/topic_graph.py#scan_spanish_files`).
-`tools/links/linkmap.py#Tree.possible_exceptions` searches only topics
-an English exception covers. Plain text must contain the folded id unless
-the game supplies another keyword. Markers can use phrase forms.
-Substitutions can name any topic the speaker answers.
 
-Why: Matches arrive in start order. If no neighbors overlap, the same
-speaker test gives the same words in both searches.
+Why: Disjoint matches cannot hide each other. A changed keyword can
+affect only text containing it.
 
 Rejected: Testing overlap after speaker filtering. A longer topic the
 speaker cannot answer can still win the exact search.

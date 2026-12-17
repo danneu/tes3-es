@@ -374,7 +374,8 @@ class Side:
         """
         if not text:
             return set(), set()
-        found = self.matches(text)
+        found = (self.matches(text) if self.keywords or self.forms or "@" in text
+                 else topic_collisions.plain_matches(text, self.trie()))
         all_hits = {phrase for _beg, _end, phrase in found
                     if phrase not in own and self.answers(phrase, who, cells)}
         whole_hits = {phrase for _beg, _end, phrase in

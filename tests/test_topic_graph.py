@@ -1148,6 +1148,37 @@ class SharedReadsTest(unittest.TestCase):
         self.assertIsNot(again, first)
         self.assertEqual(again, first)
 
+    def test_shared_matches_follow_topic_changes_and_each_games_speakers(self) -> None:
+        def game(topic: str, speaker: str) -> topic_graph.Side:
+            side = topic_graph.Side()
+            for name in ("ash", "rain", topic):
+                side.add_topic(name)
+                side.add_response(name, filters(speaker))
+            return side
+
+        first = game("fog", "bob")
+        second = game("ash storm", "bob")
+        third = game("ash storm", "ann")
+        text = "ASH storm, fog and rain."
+        bob = filters("bob")
+        with topic_collisions.shared_reads():
+            self.assertEqual(first.link_sets(text, bob)[1], {"ash", "fog", "rain"})
+            self.assertEqual(second.link_sets(text, bob)[1], {"ash storm", "rain"})
+            self.assertEqual(third.link_sets(text, bob)[1], set())
+            self.assertEqual(first.link_sets(text, bob, own={"rain"})[1], {"ash", "fog"})
+
+    def test_markers_and_alternate_keywords_use_their_own_game(self) -> None:
+        plain, translated = topic_graph.Side(), topic_graph.Side()
+        for side in (plain, translated):
+            side.add_topic("rain")
+            side.add_response("rain", filters())
+        translated.forms = {"wet": "rain"}
+        translated.keywords = {"rain": "storm"}
+        with topic_collisions.shared_reads():
+            for text in ("@wet#", "storm"):
+                self.assertEqual(plain.link_sets(text, filters())[1], set())
+                self.assertEqual(translated.link_sets(text, filters())[1], {"rain"})
+
     def test_actors_read_alike_inside_and_outside(self) -> None:
         script = {"type": "Script", "id": "s1", "flags": "",
                   "text": "begin s1\nshort companion\nRaiseRank\nend"}

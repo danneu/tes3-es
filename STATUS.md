@@ -84,7 +84,8 @@ skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
 Keyword matching walks the trie only at candidate starts (TOOL-0142).
 Link checks reuse possible Spanish links when keywords do not overlap.
-They skip searches that cannot use an English exception and skip
+They share plain English matches across games when changed topics cannot
+affect them. They skip searches that cannot use an English exception and skip
 speaker filters when indexing English cells or pairing Spanish journal topics
 (TOOL-0877). Link checks drop echoes after resolving overlaps and before
 testing speakers (TOOL-0821). They read each line's select filters once
