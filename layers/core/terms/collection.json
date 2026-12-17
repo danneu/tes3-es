@@ -51937,6 +51937,118 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "the-mainland.place",
+      "english": {
+        "canonical": "the mainland",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Land across the water from an island: Morrowind across the Inner Sea from Vvardenfell, or Vvardenfell's main island seen from its offshore isles and Vivec's cantons."
+      },
+      "spanish": {
+        "preferred": "tierra firme",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "the mainland"
+        ],
+        "forward_spanish_forms": [
+          "tierra firme"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bthe mainland of Tamriel\\b",
+            "reason": "the continent of Tamriel, \"el continente de Tamriel\""
+          }
+        ]
+      },
+      "rationale": "Core's topic \"the mainland\" is \"tierra firme\" (core topics.tsv). Owner ruling 2026-12-17: core's lines say \"tierra firme\" where the English means mainland Morrowind or the main island across a strait, and keep \"continente\" where it means the continent of Tamriel. Moved here from tamriel-rebuilt so core, pfp and tamriel-data follow it too.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el continente",
+          "reason": "Morrowind and Vvardenfell are not continents, and core's topic id is \"tierra firme\". The continent of Tamriel keeps \"continente\" (excluded_english, exceptions)."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_restoration4",
+          "field": "text",
+          "topic": "",
+          "reason": "Set on Artaeum: Iachesis sets \"the mainland\" apart from Summerset, so it is the continent of Tamriel, \"el continente\"; the boat line follows her. Covers pfp's copy."
+        },
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_fragmentonartaeum",
+          "field": "text",
+          "topic": "",
+          "reason": "\"the mainland village of Runcibae\" is Summerset's main isle against Artaeum, \"isla principal\". Covers pfp's copy."
+        },
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_OnArtaeumPC",
+          "field": "text",
+          "topic": "",
+          "reason": "TD's copy of core's bk_fragmentonartaeum: Summerset's main isle, \"isla principal\"."
+        },
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_OnArtaeumOpenPC",
+          "field": "text",
+          "topic": "",
+          "reason": "TD's copy of core's bk_fragmentonartaeum: Summerset's main isle, \"isla principal\"."
+        },
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_FatherOfTheNibenPC",
+          "field": "text",
+          "topic": "",
+          "reason": "Topal sails from Summerset to the continent of Tamriel: \"struck the mainland\" and \"settled the mainland\" are \"el continente\"."
+        },
+        {
+          "term_id": "the-mainland.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_FatherOfTheNibenOpenPC",
+          "field": "text",
+          "topic": "",
+          "reason": "Topal sails from Summerset to the continent of Tamriel: \"struck the mainland\" and \"settled the mainland\" are \"el continente\"."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -3201,45 +3201,6 @@
       "limitations": []
     },
     {
-      "id": "the-mainland.place",
-      "english": {
-        "canonical": "the mainland",
-        "aliases": [],
-        "inflections": [],
-        "sense": "Morrowind across the Inner Sea from Vvardenfell."
-      },
-      "spanish": {
-        "preferred": "tierra firme",
-        "inflections": [],
-        "alternatives": [],
-        "unclassified": []
-      },
-      "matching": {
-        "policy": "legacy-v1",
-        "forward_english_forms": [
-          "the mainland"
-        ],
-        "forward_spanish_forms": [
-          "tierra firme"
-        ]
-      },
-      "rationale": "Core's topic \"the mainland\" is \"tierra firme\" (core topics.tsv), and the id fixes the term (C16, 2026-12-01). Core's Inner Sea line follows it (owner, 2026-12-17); core's other \"continente\" lines stay.",
-      "provenance": "documented",
-      "rejected": [
-        {
-          "form": "el continente",
-          "reason": "core's topic id is \"tierra firme\""
-        }
-      ],
-      "decision_refs": [],
-      "reservations": [],
-      "replacements": [],
-      "retired_replacements": [],
-      "exceptions": [],
-      "legacy_notes": [],
-      "limitations": []
-    },
-    {
       "id": "castellan.title",
       "english": {
         "canonical": "Castellan",
