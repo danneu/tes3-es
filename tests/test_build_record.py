@@ -1489,18 +1489,7 @@ class EntryTests(Chain):
         self.assertIn('aligned_sha256 B\n', Path(align.product_path(
             str(fresh), 'candidates')).read_text())
 
-    def test_only_a_name_that_could_shadow_a_module_changes_the_root(self) -> None:
-        # The import system lists the root; a Finder file or a new folder
-        # there is no input, a module that could shadow one imported is.
-        self.by_hand()
-        self.assertIn('.', self.sealed()['imports'])
-        write(self.root / '.DS_Store', '')
-        (self.root / 'artifacts').mkdir()
-        self.assert_current()
-        write(self.root / 'json.py', '')
-        self.assert_stale('the repository root gained or lost an entry that could shadow')
-
-    def test_a_name_that_could_shadow_a_module_landing_mid_chain(self) -> None:
+    def test_a_module_shadowed_during_and_after_a_build(self) -> None:
         # The root, tools and tools/checks are listed before a step's
         # recorder goes in (trace.py#import_caches): the names the import
         # system saw then are the step's view. outputs.py at the root could
@@ -1512,6 +1501,13 @@ class EntryTests(Chain):
         self.by_hand(steps=None)
         self.assert_current()
         self.assert_plugin_current()
+        # After recovery, only a name that could shadow an import matters.
+        self.assertIn('.', self.sealed()['imports'])
+        write(self.root / '.DS_Store', '')
+        (self.root / 'artifacts').mkdir()
+        self.assert_current()
+        write(self.root / 'json.py', '')
+        self.assert_stale('the repository root gained or lost an entry that could shadow')
 
     def test_a_callers_own_start_wins(self) -> None:
         self.by_hand(BUILD_STARTED_NS='123')

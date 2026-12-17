@@ -62,8 +62,9 @@ both dumps missing. The cold run also starts the failure and recovery test.
 The records-only test packs the missing plugin before checking that an
 edit invalidates the cached voice checks.
 Build record tests share the cold build, alignment rebuilds and replacement
-failures within each scenario. Mod fixtures keep the strings from the same
-build.
+failures within each scenario. The module shadowing test checks new names
+again after the build recovers. Mod fixtures keep the strings from the
+same build.
 Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups. They share validated filenames for unchanged
 mod pins and compare traced inputs with scan digests. Stable generated
