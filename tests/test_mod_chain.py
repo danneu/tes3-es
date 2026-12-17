@@ -180,6 +180,21 @@ class Chain(unittest.TestCase):
         for layer in ('tr', 'fa'):
             self.assertEqual(list(self.tree.out(layer).glob('*.mrk')), [], layer)
 
+    def test_only_the_requested_parent_view_reads_a_mod_product(self) -> None:
+        self.build('td')
+        with mock.patch.object(generate, 'read_built', wraps=generate.read_built) as built, \
+                mock.patch.object(generate, 'read_shipped', wraps=generate.read_shipped) as shipped:
+            game = Maps(self.tree, 'tr')
+            files = game.parent_files
+            built.assert_not_called()
+            shipped.assert_called_once()
+            plugins = game.parent_plugins
+            built.assert_called_once()
+            self.assertIs(files[0].records, plugins[0].records)
+            shipped.reset_mock()
+            self.assertEqual(Maps(self.tree, 'tr').parent_plugins, plugins)
+            shipped.assert_not_called()
+
     def test_td_loads_alone_and_tr_only_after_it(self) -> None:
         # D1: TD's Spanish plugin needs no TR file; TR's is refused without
         # TD's, as the engine refuses it alone or out of order.
@@ -301,20 +316,14 @@ class Chain(unittest.TestCase):
         per record for hours. The failure now stops the run, naming the
         build once, and a second read of the map raises it again unread."""
         from tools.mods import renames
-        real = generate.read_built
-        reads: list[str] = []
-
-        def read_built(*args: Any, **kwargs: Any) -> Any:
-            reads.append(args[1])
-            return real(*args, **kwargs)
         maps = renames.Maps(self.tree, 'tr')
-        with mock.patch.object(generate, 'read_built', read_built):
+        with mock.patch.object(generate, 'require_file', wraps=generate.require_file) as reads:
             with self.assertRaises(generate.GenerateError) as raised:
                 generate.Generator(self.tree, 'tr', maps).run()
             self.assertEqual(str(raised.exception).count('run the build first'), 1)
             with self.assertRaises(renames.InputError):
                 maps.parent_state
-        self.assertEqual(reads, ['td'])
+        reads.assert_called_once_with(self.tree, generate.built_json(self.tree, 'td'))
 
 
 if __name__ == '__main__':

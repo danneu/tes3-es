@@ -130,7 +130,7 @@ class Maps:
     # The caches that read only the parent, which `sibling` shares.
     PARENT_ONLY: tuple[str, ...] = (
         'registries', 'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back',
-        'parent_dialogue', 'english_files', 'spanish', 'parent_plugins', 'parent_files',
+        'parent_dialogue', 'english_files', 'translations', 'parent_plugins', 'parent_files',
         'english_state', 'parent_state', 'erased_topics', 'spanish_clips', 'clip_owners',
         'clip_says', 'clip_partners', 'parent_said', 'translation_states', 'core_names')
 
@@ -507,56 +507,47 @@ class Maps:
         return out
 
     @held_property
-    def spanish(self) -> list[tuple[Layer, merge.File]]:
-        """The Spanish content of the parent's ancestry, in load order: a
-        translation layer's plugins, and a mod ancestor's shipped plugin,
-        each as the file it walks (`parent_plugins`) and as the engine
-        reads it (`parent_files`). A translation plugin is both alike. A mod
-        ancestor walks as its built records, its lines in their place with
-        their sex copies after them, and loads as its shipped records, the
-        overlay on its English mod (tools/mods/overlay.py), which restates
-        each line twice; a stale build raises, as every reader of it does
-        (tools/mods/generate.py#current). A split line its
-        build moves holds its copies before it in the file
-        (tools/mods/generate.py#Generator.carry), so the walk reads them in
-        the engine's order (`carried_in_place`)."""
-        out: list[tuple[Layer, merge.File]] = []
+    def translations(self) -> dict[str, list[Layer]]:
+        """Both views of a translation plugin share the loader's one parse."""
+        return {item.id: [load_plugin(str(path)) for path in self.layout.plugin_dirs(item.id)]
+                for item in self.layout.ancestry(self.parent)}
+
+    def spanish(self, *, shipped: bool) -> Iterator[Layer]:
+        """The parent's plugins in load order. A mod has two views.
+        Read only the one the caller needs, checking its build either way."""
+        from tools.mods import generate  # it imports this module
         for item in self.layout.ancestry(self.parent):
-            for directory in self.layout.plugin_dirs(item.id):
-                plugin = load_plugin(str(directory))
-                out.append((plugin, merge.File(plugin.name, plugin.masters, plugin.records)))
-            if item.overlay is not None:
-                from tools.mods import generate  # it imports this module
-                try:
-                    built = generate.read_built(self.layout, item.id, self.world)
-                    shipped = generate.read_shipped(self.layout, item.id)
-                except generate.GenerateError as error:
-                    raise InputError(f'layer {item.id}: {error}') from error
-                where = str(generate.built_json(self.layout, item.id))
-                body = carried_in_place([r for r in built
-                                         if r.get('type') not in ('Header', 'TES3')])
-                out.append((Layer(item.overlay, header_masters(built), body, [where] * len(body)),
-                            merge.File(item.overlay, header_masters(shipped),
-                                       [r for r in shipped
-                                        if r.get('type') not in ('Header', 'TES3')])))
-        return out
+            yield from self.translations[item.id]
+            if item.overlay is None:
+                continue
+            try:
+                if shipped:
+                    # Name a missing build before its overlay, without parsing both.
+                    generate.require_file(self.layout, generate.built_json(self.layout, item.id))
+                    records = generate.read_shipped(self.layout, item.id)
+                else:
+                    records = generate.read_built(self.layout, item.id, self.world)
+                    generate.require_file(self.layout, generate.shipped_json(self.layout, item.id))
+            except generate.GenerateError as error:
+                raise InputError(f'layer {item.id}: {error}') from error
+            body = [r for r in records if r.get('type') not in ('Header', 'TES3')]
+            paths: list[str] = []
+            if not shipped:
+                body = carried_in_place(body)
+                paths = [str(generate.built_json(self.layout, item.id))] * len(body)
+            yield Layer(item.overlay, header_masters(records), body, paths)
 
     @held_property
     def parent_plugins(self) -> list[Layer]:
-        """The parent's plugins in load order, each record with the file it
-        comes from (`spanish`): the one read of the parent's content. Every
-        view of it (`parent_files`, `parent_dialogue`, a check's walk file
-        by file, `plugin_files`) shares these records, so none reads the
-        files again: a forked check gets the loader's parse only once
-        (tools/tree/shared.py)."""
-        return [plugin for plugin, _file in self.spanish]
+        """Walk built records with their source paths and a split line
+        before its copies, even when the build moved it (`carried_in_place`)."""
+        return list(self.spanish(shipped=False))
 
     @held_property
     def parent_files(self) -> list[merge.File]:
-        """The parent's content, in load order, as the engine reads it
-        (`spanish`): after `english_files`, the parent as the game loads
-        it."""
-        return [loaded for _plugin, loaded in self.spanish]
+        """Load the shipped overlays after `english_files` as the engine
+        does. An overlay restates each line twice."""
+        return [merge.File(p.name, p.masters, p.records) for p in self.spanish(shipped=True)]
 
     @held_property
     def english_state(self) -> merge.State:

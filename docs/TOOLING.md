@@ -868,11 +868,11 @@ Rejected: tags per tone (tags nudge any line of the voice); carrying across bank
 
 ## TOOL-0521. A mod check reads the parent's plugins once, through its one `Maps` (2026-10-25, extends TOOL-0494)
 
-Rule: a mod layer's check or build reads the parent's plugin files only through `tools/mods/renames.py#Maps.parent_plugins` and its views (`parent_files`, `parent_dialogue`, `plugin_files`), and keeps one `Maps` per process: it passes that `Maps` to the helpers it calls (`load_order.live_dialogue`, `player_sex.mod_pairs`) and asks `Maps.sibling` for another mod layer's. The `player-sex` gate reads each topic's followers once per pass (`tools/checks/player_sex.py#TopicView`).
+Rule: pass one `tools/mods/renames.py#Maps` to helpers and use `Maps.sibling` for siblings. Both views share translation plugins. For a mod ancestor, `Maps.parent_plugins` walks built records and `Maps.parent_files` loads shipped overlays. Check both products exist and parse only the requested view. Keep failed loads as well as successes. The player-sex gate reads each topic's followers once per pass (`tools/checks/player_sex.py#TopicView`).
 
-Why: a forked check gets the loader's parse of a file only once (`tools/tree/shared.py`), so every second reader parsed all of core's plugins again: `parent_dialogue` with `json.loads`, `speaker-sex` through `align.src_files`, a second `Maps` in `player-sex` and `layer-clash`. `player-sex` also re-read a whole topic four times per pair. Together about 16 CPU seconds per `just check`, with no change to any output.
+Why: a forked check gets one parse per file from `tools/tree/shared.py`. Independent readers parsed core repeatedly. Preparing both mod views also parsed Mainland's built records even when the engine needed only its overlay.
 
-Rejected: letting the store hand a file out twice (a caller may change what it gets); a cache of `led_by` kept on the `Index`, which `split` and `unsplit` change in place.
+Rejected: handing out a file twice from the store (a caller can change it), caching followers on the index (splits change them).
 
 ## TOOL-0522. `check-quick` reuses the build and the mod checks (2026-10-25, amends TOOL-0480)
 
@@ -3311,7 +3311,7 @@ for core includes inherited actors, which would change the inputs.
 
 Rule: a speaking mod layer that loads after others (`[mod] after`) also has its check walk the game a player of all of them loads (`tools/layout.py#Tree.loaded_with`), in install order, so each journal entry is the last layer's copy. Rule J runs there over that game's rows (`tools/links/linkmap.py#with_findings`); a finding its own game lacks names that game, and a row it uses is in use. Its `linkmap` and `linkmap-below` jobs wait for those layers' source checks and builds (`tools/checks/runner.py#after_of`).
 
-Both games use the same text moves and twins from each mod's string report (`tools/links/linkmap.py#GameRows`). Combine twin owners in load order so the last copy wins. Apply the moves separately in each load order because the preceding layers determine which rows move.
+Both games share text moves and twins (`tools/links/linkmap.py#GameRows`). Read speakers only if one topic both loses and gains the same words. The last twin owner wins. Apply moves per load order because earlier layers determine which rows move.
 
 Why: PfP's copies of core journal entries replace core's in a game with PfP and the TR set, and lost the TR markers G2 gave core. No check walked that game.
 

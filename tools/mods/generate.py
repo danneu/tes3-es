@@ -2172,6 +2172,12 @@ def tracer() -> tuple[int, str]:
     return id(trace.RECORDER), os.environ.get(trace.BUILD_ENV, '')
 
 
+def require_file(layout: Tree, path: Path) -> None:
+    """Name a missing build product before trying to read it."""
+    if not path.is_file():
+        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+
+
 def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> list[Record]:
     """The records of one of the layer's built lists, read once per
     process while the file keeps its status: a check that walks several
@@ -2180,8 +2186,7 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     status is taken with the stat no trace records, as the forked checks'
     store takes it (tools/tree/shared.py#signature): the first read of the
     file, and any read after it changed, is traced as before."""
-    if not path.is_file():
-        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    require_file(layout, path)
     current(layout, layer)
     where = os.path.abspath(path)
     key = (where, world, tracer())
@@ -2227,8 +2232,7 @@ def quest_name_keys(layout: Tree, layer: str) -> set[Key]:
     The store keeps no `quest_state`, so a text gate that reads the
     store's Spanish asks the build. Only the dialogue is parsed."""
     path = built_json(layout, layer)
-    if not path.is_file():
-        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    require_file(layout, path)
     current(layout, layer)
     out: set[Key] = set()
     topic = ''
@@ -2308,8 +2312,7 @@ def read_refused(layout: Tree, layer: str) -> dict[str, str]:
     if not layout.layer(layer).draft:
         return {}
     path = refusal_report(layout, layer)
-    if not path.is_file():
-        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    require_file(layout, path)
     current(layout, layer)
     out: dict[str, str] = {}
     for line in path.read_text(encoding='utf-8').splitlines():
@@ -2327,8 +2330,7 @@ def strings_report(layout: Tree, layer: str) -> Path:
 
 def read_strings(layout: Tree, layer: str) -> list[dict[str, Any]]:
     path = strings_report(layout, layer)
-    if not path.is_file():
-        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    require_file(layout, path)
     current(layout, layer)
     data = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(data, list):

@@ -601,6 +601,16 @@ class BatchTests(Fixture):
         found = linkmap.layer_rows(rows, [drop], {'k2': 'k1'})
         self.assertEqual((found.parent, found.drops), ([], [drop]))
 
+    def test_a_text_gained_in_another_topic_needs_no_speaker_lookup(self) -> None:
+        strings: list[Record] = [
+            {'type': 'DialogueInfo', 'field': 'text', 'dialogue_type': 'Topic',
+             'topic': topic, 'id': rid, 'english': text, 'core_en': old}
+            for topic, rid, text, old in (('Advice', 'a', 'New.', 'Old.'),
+                                         ('Rumors', 'b', 'Old.', None))]
+        with patch.object(generate, 'read_placed') as read:
+            self.assertEqual(linkmap.text_moves(strings, linkmap.ancestor_records('ed')), {})
+            read.assert_not_called()
+
     def test_a_parent_rows_follow_a_text_the_mod_moves_to_another_line(self) -> None:
         """Why it exists: PfP swaps the texts of two lines of one speaker
         (Arrille's advice, the Dagoth greetings), and core's rows, keyed by

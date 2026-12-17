@@ -2320,11 +2320,8 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
     `placed` the plugin's records, which give each line's speaker.
     """
     from tools.mods import store as mod_store  # noqa: E402
-    speakers = {engine_fold(str(r.get("id", ""))): tuple(str(r.get(k) or "").lower()
-                                                          for k in SPEAKER)
-                for r in placed if r.get("type") == "DialogueInfo"}
-    lost: dict[tuple[object, ...], list[str]] = {}
-    gained: dict[tuple[object, ...], list[str]] = {}
+    changes: list[tuple[str, str, tuple[str, ...] | None, tuple[str, ...]]] = []
+    missing: set[tuple[str, tuple[str, ...]]] = set()
     twins: dict[str, str] = {}
     for row in strings:
         if row.get("type") != "DialogueInfo" or row.get("field") != "text" or \
@@ -2334,12 +2331,26 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
         if row.get("twin_of"):
             twins[engine_fold(str(row["twin_of"]))] = rid
             continue
-        where = (engine_fold(str(row.get("topic", ""))), speakers.get(engine_fold(rid)))
         new = tuple(mod_store.words(str(row.get("english") or "")))
         core = row.get("core_en")
         old = tuple(mod_store.words(str(core))) if core is not None else None
         if old == new:
             continue
+        topic = engine_fold(str(row.get("topic", "")))
+        changes.append((rid, topic, old, new))
+        if old is not None:
+            missing.add((topic, old))
+
+    # Only a text lost and gained under the same topic needs a speaker.
+    if not any((topic, new) in missing for _, topic, _, new in changes):
+        return {}
+    speakers = {engine_fold(str(r.get("id", ""))): tuple(str(r.get(k) or "").lower()
+                                                          for k in SPEAKER)
+                for r in placed if r.get("type") == "DialogueInfo"}
+    lost: dict[tuple[object, ...], list[str]] = {}
+    gained: dict[tuple[object, ...], list[str]] = {}
+    for rid, topic, old, new in changes:
+        where = (topic, speakers.get(engine_fold(rid)))
         if old is not None:
             lost.setdefault(where + (old,), []).append(rid)
         gained.setdefault(where + (new,), []).append(rid)
@@ -2430,6 +2441,12 @@ class LayerLinks:
     twins: dict[str, str]
 
 
+def ancestor_records(layer: str) -> Iterator[Record]:
+    """Delay reading an ancestor's speakers until `text_moves` needs them."""
+    from tools.mods import generate  # noqa: E402
+    yield from generate.read_placed(layout_tree(), layer, world=False)
+
+
 class GameRows:
     """Read each mod's moves and twins once for both games. The rows a
     move acts on depend on load order, so apply it anew in each game.
@@ -2444,7 +2461,7 @@ class GameRows:
         chain = [item.id for item in layout.ancestry(layer) if item.mod is not None]
         self.rows, self.twins = self.apply(chain, strict)
 
-    def add(self, layer: str, strings: list[dict[str, object]], placed: list[Record]) -> None:
+    def add(self, layer: str, strings: list[dict[str, object]], placed: Iterable[Record]) -> None:
         self.layers[layer] = LayerLinks(read_map(default_map(layer), layered=True),
                                         text_moves(strings, placed), twin_owners(strings))
 
@@ -2455,8 +2472,7 @@ class GameRows:
         twins: dict[str, str] = {}
         for layer in chain:
             if layer not in self.layers:
-                self.add(layer, generate.read_strings(layout, layer),
-                         generate.read_placed(layout, layer, world=False))
+                self.add(layer, generate.read_strings(layout, layer), ancestor_records(layer))
             links = self.layers[layer]
             twins.update(links.twins)
             result = layer_rows(rows, links.rows, links.moves, default_map(layer), strict)
