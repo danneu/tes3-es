@@ -86,7 +86,7 @@ TOOL-0733): journal entries and quest names of the layer's own lines whose
 English is one text and whose Spanish differs, across journals, since two
 journals of one quest share a title and often an entry, and an English
 sentence two entries of one journal share after the same sentence, since a
-later entry often repeats an earlier one's sentences (TOOL-XXXX). A keep row of kind "journal" names them with "any"
+later entry often repeats an earlier one's sentences (TOOL-0891). A keep row of kind "journal" names them with "any"
 as who. Core's journals are left out: they
 hold such groups that no pass has judged.
 
@@ -1215,7 +1215,7 @@ def journal_groups(rows: list[AlignedRow]) -> list[Group]:
     journal's id), so a mod layer's run counts it here only.
 
     An entry often extends another: a later stage repeats the earlier
-    entry's sentences and adds one (TOOL-XXXX). So an English sentence of
+    entry's sentences and adds one (TOOL-0891). So an English sentence of
     `copies.SENTENCE_WORDS` words or more that two different entries of one
     journal hold after the same English sentence (or both first) is a group
     too, its members' Spanish taken from the sentence in its place

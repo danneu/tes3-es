@@ -3518,7 +3518,7 @@ Why: core's run holds the bundle's set alone (TOOL-0647), so six Tamriel failure
 Rejected: always running those sets (a warm, unchanged run still cost 18 s per docs-only commit); rebuilding in core's check run (its build chain plans only the bundle's layers); a hand-kept list of the paths each set reads (it goes stale; the traced cache already skips what did not change).
 
 
-## TOOL-XXXX. A journal entry that extends another is held to its shared sentences (2026-12-16, extends TOOL-0733)
+## TOOL-0891. A journal entry that extends another is held to its shared sentences (2026-12-16, extends TOOL-0733)
 
 Rule: `twin_drift.journal_groups` also groups an English sentence of `copies.SENTENCE_WORDS` words or more that two entries of one journal hold after the same English sentence, or both first. Each member's Spanish is the sentence in its place (`tools/mods/copies.py#sentence_pairs`); an entry whose sides do not pair stays out. The `twins` check and the batch copy gate both count these groups as kind `journal`.
 
