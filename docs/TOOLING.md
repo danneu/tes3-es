@@ -2102,7 +2102,7 @@ Rejected: a new cache or index, which the build's record already is; remembering
 
 ## TOOL-0701. A check holds a large mod's world once or not at all (2026-12-01, extends TOOL-0700, TOOL-0683)
 
-Rule: `tools/mods/source.py#batches` parses mapped lists in batches. A compiled pattern finds record boundaries in two-space JSON. Checks that skip references, path grid points and land pass `world=False`. Reading an omitted field raises. Other checks use `held` to share identical world records. `tools/mods/overlay.py#uncovered` resolves keys before skipping comparison of shared records. The runner limits concurrent checks' total `weight` to half the machine's memory.
+Rule: `tools/mods/source.py#batches` parses mapped lists in batches. A compiled pattern finds record boundaries in two-space JSON. Checks that skip references, path grid points and land pass `world=False`. Reading an omitted field raises. Other checks share identical world records through `held`. `tools/checks/mod_coverage.py#uncovered` resolves keys before comparing unshared records. Separate verification keeps builds current on check edits. The runner limits concurrent checks' total `weight` to half the machine's memory.
 
 Why: Mainland's dump is 666 MB; eight checks at once each parsed it one to four times. A full tamriel-data set peaked at 39.3 GiB; now 11.0 GiB (one sampled run each), heaviest check 10.6 to 4.7 GiB. All 106 receipt rows and every log but the unit tests', not compared, were identical. No speed-up is claimed: loads differed.
 

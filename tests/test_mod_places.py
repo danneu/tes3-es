@@ -3,7 +3,7 @@
 `load-order` replays each place an English mod can take before its overlay
 (tools/checks/load_order.py#places) and requires the same merged state in
 each; `mod-coverage` requires the overlay to write every record the mod
-writes (tools/mods/overlay.py#uncovered). Each test drops one part of a
+writes (tools/checks/mod_coverage.py#uncovered). Each test drops one part of a
 real overlay and shows a gate fails.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Any, cast
 import unittest
 import weakref
 
-from tools.checks import load_order
+from tools.checks import load_order, mod_coverage
 from tools.mods import merge, overlay
 
 Record = dict[str, Any]
@@ -85,7 +85,7 @@ def gates(records: list[Record], built: list[Record] = BUILT,
     plugin = load_order.plugin_file(OVERLAY, records)
     orders = load_order.places([MASTER], [*CORE, plugin], [(english, OVERLAY)])
     files = [MASTER, english, *CORE, plugin]
-    return (overlay.uncovered(records, OVERLAY, english, built, overlay.core_keys(CORE)),
+    return (mod_coverage.uncovered(records, OVERLAY, english, built, overlay.core_keys(CORE)),
             load_order.replay(orders, load_order.scope([english], files, [*CORE, plugin])))
 
 

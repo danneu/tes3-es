@@ -1014,13 +1014,17 @@ class EntryTests(Chain):
         # changed module only the parent's plugin build imports, the plugin
         # file alone (plan/261105-0615/I3).
         self.by_hand()
-        with (self.root / 'tools/checks/cache.py').open('a') as f:
-            f.write('\n# unrelated check edit\n')
+        # A comment would leave even a generator module current. Change
+        # executable code in the checks that inspect the finished build.
+        for check in ('cache', 'mod_coverage'):
+            with (self.root / f'tools/checks/{check}.py').open('a') as f:
+                f.write('\n_CHANGED = 1\n')
         self.assert_current()
         self.assert_plugin_current()
         parent_only = self.root / 'tools/build/master_sizes.py'
         for path, why, records in (
                 (self.root / 'tools/mods/generate.py', 'tools/mods/generate.py changed', True),
+                (self.root / 'tools/mods/overlay.py', 'tools/mods/overlay.py changed', True),
                 (self.root / 'tools/build/inputs.py', 'tools/build/inputs.py changed', True),
                 (parent_only, 'tools/build/master_sizes.py changed', False),
                 (self.master, f'the English master {fx.MASTER} changed', True),

@@ -28,7 +28,7 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            region the build holds as the mod does, and each other record
            but dialogue the build holds as the mod does that no core plugin
            writes; and it writes no cell, path grid, land or region, and
-           none of those other records (tools/mods/overlay.py#uncovered,
+           none of those other records (tools/checks/mod_coverage.py#uncovered,
            plan/261111-1152/D2, plan/261111-1152/PO1,
            plan/261113-0850/D5).
 
@@ -48,11 +48,97 @@ import sys
 from typing import Any
 
 from tools.build import record
+from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, store as mod_store
+from tools.mods.overlay import WORLD, Key, show
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
+
+
+def store_keys(item: merge.File) -> dict[Key, Record]:
+    """Every store key a content file writes, live or as a delete, with
+    the record that writes it last: a topic, a line under its topic, a
+    cell, a reference in its cell by RefNum, a path grid, a flat record."""
+    out: dict[Key, Record] = {}
+    topic = ''
+    number = merge.ref_nums(item)
+    for rec in item.records:
+        kind = rec.get('type')
+        if kind == 'Dialogue':
+            topic = merge.fold(rec.get('id'))
+            out[('Dialogue', topic)] = rec
+        elif kind == 'DialogueInfo':
+            out[('DialogueInfo', topic, merge.fold(rec.get('id')))] = rec
+        elif kind == 'Cell':
+            cell = merge.cell_key(rec)
+            out[('Cell', cell)] = rec
+            for ref in rec.get('references') or []:
+                out[('Reference', cell, *number(ref))] = ref
+        elif kind == 'PathGrid':
+            out[('PathGrid', merge.grid_key(rec))] = rec
+        elif kind not in ('Header', 'TES3'):
+            flat = merge.flat_key(rec)
+            out[flat if flat is not None else (str(kind), str(rec.get('id', rec.get('grid'))))] = rec
+    return out
+
+
+def unplaced(key: Key, rec: Record) -> Any:
+    """A store key's record as the key holds it: a cell's header without its
+    references, which have keys of their own; a reference without its
+    `mast_index`, which its key already reads."""
+    if key[0] == 'Cell':
+        return {k: v for k, v in rec.items() if k != 'references'}
+    if key[0] == 'Reference':
+        return {k: v for k, v in rec.items() if k != 'mast_index'}
+    return rec
+
+
+def uncovered(shipped: list[Record], name: str, english: merge.File,
+              built: list[Record], core: frozenset[Key]) -> list[str]:
+    """Report missing or redundant overlay records by store key.
+
+    Resolve each reference in its own file before comparing the records.
+    An omitted world record must agree with the English mod. A flat
+    record may also stay out only if no core plugin writes its key."""
+    plugin = merge.File(name, header_masters(shipped),
+                        [r for r in shipped if r.get('type') not in ('Header', 'TES3')])
+    # The build replays the mod under its name (module doc).
+    build = merge.File(english.name, header_masters(built),
+                       [r for r in built if r.get('type') not in ('Header', 'TES3')])
+    theirs = store_keys(english)
+    ours = store_keys(plugin)
+    held = store_keys(build)
+    dropped = {key[1] for key, rec in ours.items()
+               if key[0] == 'Dialogue' and merge.deleted(rec)}
+    out = [f'{show(key)}: {name} writes it; a mod plugin leaves every cell, path grid, land '
+           'and region to its English mod' for key in ours if key[0] in WORLD]
+    dialogue = ('Dialogue', 'DialogueInfo')
+    out += [f'{show(key)}: {name} writes it as {english.name} does, and no core plugin writes '
+            'it; a mod plugin leaves such a record to its English mod'
+            for key, rec in ours.items()
+            if key[0] not in (*WORLD, *dialogue, 'Reference') and key not in core
+            and key in theirs and theirs[key] == rec]
+    for key, rec in theirs.items():
+        if key[0] == 'DialogueInfo' and key[1] in dropped:
+            continue
+        if key in ours:
+            continue
+        if key[0] in dialogue:
+            out.append(f'{show(key)}: {english.name} writes it, {name} does not')
+        elif key not in held:
+            out.append(f'{show(key)}: {english.name} writes it, and neither {name} nor the '
+                       'build does')
+        # Shared records already match. The store keys above still resolve
+        # each reference against its own file's masters.
+        elif held[key] is not rec and unplaced(key, held[key]) != unplaced(key, rec):
+            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and the build '
+                       'holds it otherwise')
+        elif key[0] not in WORLD and key in core:
+            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and a core '
+                       'plugin writes it')
+    return out
 
 
 def record_problems(maps: Maps, source: list[Record], built: list[Record],
@@ -153,7 +239,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
         kept = merge.File(english.name, english.masters, [
             rec for rec, dial in generate.with_dialogue(english.records)
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused])
-        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept, built, core)
+        out += uncovered(shipped, str(layout.layer(layer).overlay), kept, built, core)
         try:
             if generate.read_shipped(layout, layer) != shipped:
                 out.append('the shipped records differ from the overlay of the records; '

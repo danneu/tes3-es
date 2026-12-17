@@ -7,6 +7,7 @@ import copy
 from typing import Any
 import unittest
 
+from tools.checks import mod_coverage
 from tools.mods import merge, overlay
 
 Record = dict[str, Any]
@@ -201,7 +202,7 @@ class UncoveredTests(unittest.TestCase):
 
     def uncovered(self, records: list[Record], built: list[Record] = BUILT,
                   core: frozenset[overlay.Key] = NO_CORE) -> list[str]:
-        return overlay.uncovered(records, 'Mod (es).esp', ENGLISH, built, core)
+        return mod_coverage.uncovered(records, 'Mod (es).esp', ENGLISH, built, core)
 
     def test_the_overlay_covers_the_english_mod(self) -> None:
         self.assertEqual(self.uncovered(shipped()), [])

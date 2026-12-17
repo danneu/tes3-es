@@ -42,13 +42,6 @@ shipped records from the build's:
 Dialogue is outside the flat rule: every topic and line ships, each line
 twice (plan/261113-0850/F7).
 
-`uncovered` is the rule as a check, stated over store keys rather than
-records: each key the English mod writes that the shipped records do not,
-unless it is a world key the build holds as the mod does or a flat key the
-build holds as the mod does and no core plugin writes; each world record
-they hold; and each flat record they hold that the mod writes alike and no
-core plugin writes (plan/261111-1152/PO1, plan/261113-0850/D5).
-
 `on_english` is the other way round: what the store holds of the two once
 the shipped plugin loads on the English mod, which the errata reads
 (plan/261113-0850/D4).
@@ -297,95 +290,5 @@ def chained(records: list[Record]) -> list[Record]:
     return out
 
 
-def store_keys(item: merge.File) -> dict[Key, Record]:
-    """Every store key a content file writes, live or as a delete, with
-    the record that writes it last: a topic, a line under its topic, a
-    cell, a reference in its cell by RefNum, a path grid, a flat record."""
-    out: dict[Key, Record] = {}
-    topic = ''
-    number = merge.ref_nums(item)
-    for rec in item.records:
-        kind = rec.get('type')
-        if kind == 'Dialogue':
-            topic = merge.fold(rec.get('id'))
-            out[('Dialogue', topic)] = rec
-        elif kind == 'DialogueInfo':
-            out[('DialogueInfo', topic, merge.fold(rec.get('id')))] = rec
-        elif kind == 'Cell':
-            cell = merge.cell_key(rec)
-            out[('Cell', cell)] = rec
-            for ref in rec.get('references') or []:
-                out[('Reference', cell, *number(ref))] = ref
-        elif kind == 'PathGrid':
-            out[('PathGrid', merge.grid_key(rec))] = rec
-        elif kind not in ('Header', 'TES3'):
-            flat = merge.flat_key(rec)
-            out[flat if flat is not None else (str(kind), str(rec.get('id', rec.get('grid'))))] = rec
-    return out
-
-
 def show(key: Key) -> str:
     return ':'.join(str(part) for part in key)
-
-
-def unplaced(key: Key, rec: Record) -> Any:
-    """A store key's record as the key holds it: a cell's header without its
-    references, which have keys of their own; a reference without its
-    `mast_index`, which its key already reads."""
-    if key[0] == 'Cell':
-        return {k: v for k, v in rec.items() if k != 'references'}
-    if key[0] == 'Reference':
-        return {k: v for k, v in rec.items() if k != 'mast_index'}
-    return rec
-
-
-def uncovered(shipped: list[Record], name: str, english: merge.File,
-              built: list[Record], core: frozenset[Key]) -> list[str]:
-    """Where the shipped records `shipped` of the plugin `name` break the
-    rule of plan/261111-1152/D2 and plan/261113-0850/D2 against the English
-    mod, the build's records `built` and the flat keys the core plugins
-    write `core` (module doc): each store key the mod writes that they do
-    not, a line of a topic they delete aside, a world key the build holds as
-    the mod does aside (a cell, a reference in it, a path grid, land or
-    region), and a flat key the build holds as the mod does and core does
-    not write aside; each world record they hold; and each flat record they
-    hold as the mod writes it under a key core does not write. With no
-    reference shipped, plan/261111-1152/PO3's delete of another object
-    cannot occur."""
-    plugin = merge.File(name, header_masters(shipped),
-                        [r for r in shipped if r.get('type') not in ('Header', 'TES3')])
-    # The build replays the mod under its name (module doc).
-    build = merge.File(english.name, header_masters(built),
-                       [r for r in built if r.get('type') not in ('Header', 'TES3')])
-    theirs = store_keys(english)
-    ours = store_keys(plugin)
-    held = store_keys(build)
-    dropped = {key[1] for key, rec in ours.items()
-               if key[0] == 'Dialogue' and merge.deleted(rec)}
-    out = [f'{show(key)}: {name} writes it; a mod plugin leaves every cell, path grid, land '
-           'and region to its English mod' for key in ours if key[0] in WORLD]
-    dialogue = ('Dialogue', 'DialogueInfo')
-    out += [f'{show(key)}: {name} writes it as {english.name} does, and no core plugin writes '
-            'it; a mod plugin leaves such a record to its English mod'
-            for key, rec in ours.items()
-            if key[0] not in (*WORLD, *dialogue, 'Reference') and key not in core
-            and key in theirs and theirs[key] == rec]
-    for key, rec in theirs.items():
-        if key[0] == 'DialogueInfo' and key[1] in dropped:
-            continue
-        if key in ours:
-            continue
-        if key[0] in dialogue:
-            out.append(f'{show(key)}: {english.name} writes it, {name} does not')
-        elif key not in held:
-            out.append(f'{show(key)}: {english.name} writes it, and neither {name} nor the '
-                       'build does')
-        # Shared records already match. The store keys above still resolve
-        # each reference against its own file's masters.
-        elif held[key] is not rec and unplaced(key, held[key]) != unplaced(key, rec):
-            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and the build '
-                       'holds it otherwise')
-        elif key[0] not in WORLD and key in core:
-            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and a core '
-                       'plugin writes it')
-    return out
