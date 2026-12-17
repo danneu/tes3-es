@@ -250,6 +250,13 @@ class UncoveredTests(unittest.TestCase):
                 self.assertEqual(len(found), 1, found)
                 self.assertIn('Mod (es).esp writes it; a mod plugin leaves every cell', found[0])
 
+    def test_a_shared_cell_still_uses_each_files_masters(self) -> None:
+        # The same chair reference now names another master.
+        built = [dict(BUILT[0], masters=[['Other.esm', 100]]), *BUILT[1:]]
+        self.assertEqual(self.uncovered(shipped(), built), [
+            'Reference:int:hall:m.esm:1: Mod.ESP writes it, and neither Mod (es).esp nor the '
+            'build does'])
+
     def test_a_world_record_the_build_holds_otherwise_is_reported(self) -> None:
         # The overlay refuses such a build; here the check sees it alone.
         cases = [

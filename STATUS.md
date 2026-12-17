@@ -76,7 +76,8 @@ accepting hits. Executed checks look up only the tools they can use
 (TOOL-0870).
 Glossary lint shares English dumps across term and name width checks.
 It searches masters only for missing forms (TOOL-0651).
-Mod readers scan record boundaries in the mapped file (TOOL-0701).
+Mod readers scan record boundaries in the mapped file. Coverage checks
+shared records by store key without copying them (TOOL-0701).
 Link checks share masters across dialogue, actor placement and
 keyword lookup. The oracle skips speaker filters and reuses verified mods
 for companion lookup (TOOL-0641). Keywords use the verified English mods and just the

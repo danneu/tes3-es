@@ -380,7 +380,9 @@ def uncovered(shipped: list[Record], name: str, english: merge.File,
         elif key not in held:
             out.append(f'{show(key)}: {english.name} writes it, and neither {name} nor the '
                        'build does')
-        elif unplaced(key, held[key]) != unplaced(key, rec):
+        # Shared records already match. The store keys above still resolve
+        # each reference against its own file's masters.
+        elif held[key] is not rec and unplaced(key, held[key]) != unplaced(key, rec):
             out.append(f'{show(key)}: {english.name} writes it, {name} does not, and the build '
                        'holds it otherwise')
         elif key[0] not in WORLD and key in core:
