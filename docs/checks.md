@@ -679,7 +679,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783, TOOL-XXXX.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783, TOOL-0892.
 
 ### `named-sex`
 
