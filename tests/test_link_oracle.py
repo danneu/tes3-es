@@ -15,6 +15,7 @@ from tools import layout
 from tools.checks import link_oracle as check
 from tools.checks import cache, runner
 from tools.links import link_oracle, markup
+from tools.mods import merge
 from tools.tree import protect, split
 
 ROOT = layout.tree().root
@@ -256,6 +257,16 @@ class CheckTest(unittest.TestCase):
         markup.write('core', tree.out('core'))
         return tree
 
+    def test_matching_all_texts_needs_no_speaker_filters(self) -> None:
+        tree = self.make('Tus @órdenes#.', 'Más @órdenes#.')
+        displayed, lines = check.copy_game(tree, 'core')
+        matcher, texts = check.copy_side(tree, 'core')
+        self.assertTrue(displayed.responses['órdenes'])
+        self.assertFalse(matcher.responses['órdenes'])
+        self.assertEqual(texts, [(line.id, line.text) for line in lines if line.text])
+        for _, text in texts:
+            self.assertEqual(check.copy_matches(matcher, text), check.copy_matches(displayed, text))
+
     def test_a_build_the_copy_reads_as_the_engine_does_passes(self) -> None:
         tree = self.make('Tus @órdenes#, y más rumores.', 'Suena la alarma.')
         found, lines = check.check(tree, 'core')
@@ -287,6 +298,19 @@ class CheckTest(unittest.TestCase):
                 contextlib.redirect_stdout(out):
             self.assertEqual(check.main(['link_oracle', '--layer', 'core']), 1)
         self.assertIn('link-oracle: 1 differences, 0 lines', out.getvalue())
+
+
+class CompanionTest(unittest.TestCase):
+    def test_an_unnamed_mod_topic_still_requires_its_companion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = fx.make(Path(tmp).resolve())
+            mod = merge.File(fx.MOD.lower(), [], [fx.topic('unlisted')])
+            with layout.override(tree), mock.patch.object(markup, 'TRANSLATION', False), \
+                    mock.patch.object(markup, 'english_topics', side_effect=AssertionError):
+                with self.assertRaisesRegex(link_oracle.OracleError, 'mrk is missing'):
+                    check.loads(tree, 'ed', [mod])
+                write(tree.out('ed') / 'Mod (es).mrk', 'unlisted\t~unlisted~\n')
+                self.assertEqual(check.loads(tree, 'ed', [mod]), [(tree.out('ed'), 'Mod (es).esp')])
 
 
 class DeclaredInputTest(unittest.TestCase):

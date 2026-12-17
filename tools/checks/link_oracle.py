@@ -43,6 +43,7 @@ from tools.checks.inspector import InspectError, ascii_fold
 from tools.layout import Tree, tree
 from tools.links import link_oracle as oracle
 from tools.links import markup, phrase_forms, topic_graph
+from tools.mods import merge
 from tools.tree import protect
 
 Record = dict[str, Any]
@@ -93,24 +94,27 @@ def spoken(records: Iterable[Record]) -> list[tuple[str, str]]:
     return out
 
 
-def copy_game(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[topic_graph.Line]]:
+def copy_game(layout: Tree, layer: str, *, filters: bool = True
+              ) -> tuple[topic_graph.Side, list[topic_graph.Line]]:
     """The copy's matcher as the link checks build it for the layer, and
     the spoken lines they judge: `linkmap check` for a translation layer,
-    `linkmap learnable` over the merged game for a mod layer."""
+    `linkmap learnable` over the merged game for a mod layer. Displayed
+    links need speaker filters. Matching every text does not."""
     if layout.layer(layer).mod is not None:
         from tools.links import linkmap
         game = linkmap.mod_game(layer)
         side, lines, _topics, _dead = topic_graph.scan_spanish_files(
-            game.es_files, game.forms, structural=False, keywords=game.keywords)
+            game.es_files, game.forms, structural=False, keywords=game.keywords, filters=filters)
     else:
         dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
-        side, lines, _topics, _dead = topic_graph.scan_spanish(dirs, structural=False)
+        side, lines, _topics, _dead = topic_graph.scan_spanish(
+            dirs, structural=False, filters=filters)
     return side, lines
 
 
 def copy_side(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[tuple[str, str]]]:
     """`copy_game`'s side and its lines' (id, text), those with a text."""
-    side, lines = copy_game(layout, layer)
+    side, lines = copy_game(layout, layer, filters=False)
     return side, [(line.id, line.text) for line in lines if line.text]
 
 
@@ -139,13 +143,19 @@ def differences(lines: Sequence[tuple[str, str]], engine: Sequence[Sequence[orac
     return out
 
 
-def loads(layout: Tree, layer: str) -> list[tuple[Path, str]]:
+def loads(layout: Tree, layer: str, files: Sequence[merge.File]) -> list[tuple[Path, str]]:
     """(out folder, content file) of each layer of the ancestry with
     markup rows (tools/links/markup.py#rows), whose companion files the
     engine reads; OracleError when its built `.mrk` is missing."""
     out: list[tuple[Path, str]] = []
+    loaded: dict[str, tuple[str, ...]] = {}
     for item in layout.ancestry(layer):
-        if not markup.rows(item.id, layout):
+        if item.mod is not None:
+            # Only reuse a verified English mod when its name identifies one file.
+            matches = [f for f in files if merge.fold(f.name) == merge.fold(item.mod)]
+            if len(matches) == 1:
+                loaded[item.id] = markup.topic_ids(matches[0].records)
+        if not markup.rows(item.id, layout, loaded=loaded):
             continue
         for content in layout.content(item.id):
             folder = layout.out(item.id)
@@ -173,16 +183,17 @@ def check(layout: Tree, layer: str) -> tuple[list[str], int]:
     files = merge_order.files(layout, layer)
     item = layout.layer(layer)
     own = files[-1:] if item.mod is not None else files[len(layout.masters(layer)):]
+    built = [pair for file in own for pair in spoken(file.records)]
+    live = store(file.records for file in files)
+    paths = loads(layout, layer, files)
+    del files, own
     side, judged = copy_side(layout, layer)
     # One text is matched once, under the first line that says it.
-    lines = list({text: (name, text) for name, text in
-                  reversed(judged + [pair for file in own for pair in spoken(file.records)])
-                  }.values())
-    live = store(file.records for file in files)
+    lines = list({text: (name, text) for name, text in reversed(judged + built)}.values())
     topics = {protect.engine_fold(written) for written, kind in live.values() if kind == 'Topic'}
     answers = oracle.engine_matches([written for written, _kind in live.values()],
                                     phrase_forms.forms(layer), [text for _name, text in lines],
-                                    layout.root, loads(layout, layer))
+                                    layout.root, paths)
     return differences(lines, [oracle.acted_on(matches, topics) for matches in answers],
                        [copy_matches(side, text) for _name, text in lines]), len(lines)
 

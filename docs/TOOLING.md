@@ -1672,11 +1672,11 @@ Rejected: a check for ids with a capital outside A to Z (it fails "Columbrete-É
 
 ## TOOL-0641. `link-oracle` holds the link model to OpenMW's own matcher (2026-11-13, plan/261113-1855, extends TOOL-0640)
 
-Rule: `link-oracle` (tools/checks/link_oracle.py) runs in every layer's check set. tools/links/link_oracle.py compiles the engine's `keywordsearch.cpp` and `translation.cpp`, unmodified, from `references/openmw`. The check seeds it with every Dialogue id the engine's store holds after the layer's load order, any type, and counts only a match naming a live Topic. It fails where tools/tree/protect.py#hyperlinks, seeded as the link checks seed it, links a spoken line differently, when no line was compared, or without the reference tree. A difference is fixed in the copy, never kept. tools/tree/protect.py#resolve_overlaps measures in UTF-8 bytes, as the engine does.
+Rule: Every layer runs tools/checks/link_oracle.py. The driver in tools/links/link_oracle.py compiles OpenMW's unmodified `keywordsearch.cpp` and `translation.cpp` from `references/openmw`. The engine gets every stored Dialogue id in load order and uses its verified mods to find required companions. Only live Topic matches count. The link checks seed tools/tree/protect.py#hyperlinks independently. Both match every spoken text regardless of speaker. Displayed links still need speaker filters. Fail on any difference, no comparisons or missing sources. Fix differences in the copy without exceptions. tools/tree/protect.py#resolve_overlaps measures UTF-8 bytes as OpenMW does.
 
-Why: the copy's tests share its assumptions; 0.0.9 passed them with a topic the game never linked.
+Why: The copy's tests share its assumptions. Release 0.0.9 passed with a topic the game never linked.
 
-Rejected: more unit tests of the copy; a skip without the reference tree; calling the engine's matcher from every tool (each would need a compiler).
+Rejected: More unit tests or skipping missing sources would leave gaps. Sharing seeds could hide mistakes. Running OpenMW in every tool would require a compiler everywhere.
 
 ## TOOL-0642. `id-case` keeps the two case folds agreeing on every id (2026-11-13, extends TOOL-0640)
 

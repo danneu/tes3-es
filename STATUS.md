@@ -77,7 +77,8 @@ accepting hits. Executed checks look up only the tools they can use
 Glossary lint shares each English dump between term and name width checks.
 Mod readers scan record boundaries in the mapped file (TOOL-0701).
 Link checks share masters across dialogue, actor placement and
-keyword lookup. Keywords use the verified English mods and just the
+keyword lookup. The oracle skips speaker filters and reuses verified mods
+for companion lookup (TOOL-0641). Keywords use the verified English mods and just the
 dialogue headers of joined translations (TOOL-0809). Topic votes and line
 owners share aligned dialogue within a scan (TOOL-0405). Build verification keys on
 content across slots (TOOL-0679) and shares matching file checks

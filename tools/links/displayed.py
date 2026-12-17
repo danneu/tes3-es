@@ -253,7 +253,7 @@ def build(layout: Tree, layer: str,
     written = {protect.engine_fold(name): name for name, kind in live.values() if kind == 'Topic'}
     topics = set(written)
     forms = phrase_forms.forms(layer)
-    loads = oracle_check.loads(layout, layer)
+    loads = oracle_check.loads(layout, layer, files)
     spoken = list(dict.fromkeys(line.text for line in lines if line.live and line.text))
     learned_matches = oracle.engine_matches([name for name, _kind in live.values()], forms,
                                             spoken, layout.root, loads)
