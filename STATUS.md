@@ -68,6 +68,8 @@ Quick runs share file statuses and hashes of external tools' inputs
 across cache lookups. They share validated filenames for unchanged
 mod pins and compare traced inputs with scan digests. Stable generated
 inputs keep their digests across runs (TOOL-0522).
+The errata build and base check index only logged records and possible
+twins. The build uses the same index for overlay order (TOOL-0645).
 Forked checks share the loader trace until it loads English (TOOL-0405).
 Cache lookups share tool searches by path and recheck them before
 accepting hits. Executed checks look up only the tools they can use

@@ -1704,7 +1704,7 @@ Rejected: one start per depth (two parents finish at different times).
 
 ## TOOL-0645. A mod layer's errata is judged on its English chain (2026-11-26, plan/261126-1044/D10)
 
-Rule: a mod layer's errata judges the log on core, then each mod ancestor's overlay and its own, each on its English mod (tools/build/errata.py#mod_errata). It carries only the groups its own overlay defines a half of that is judged against a record core's errata carries, a twin a mod splits against its male line; a half only an ancestor defines starts from the ancestor's record. Its header masters each English mod and overlay of the chain. `errata-base` checks the same scope and masters, and `load-order` replays each layer's chain with every errata in its place, a mod ancestor's errata moving with core's.
+Rule: `tools/build/errata.py#mod_errata` judges core and each ancestor's overlay through the current layer, each on its English mod. A layer carries a group if it defines a half judged against a record core carries. A mod's new twin uses the male line. `tools/build/errata.py#mod_records` keeps the last definition and position for logged records and possible twins in one pass. This preserves overlay order without a second index. The header masters each English mod and overlay in the chain. `errata-base` checks scope and masters. `load-order` replays each chain with erratas in place and with ancestor erratas moving with core's.
 
 Why: Tamriel Rebuilt's records sit on Tamriel_Data's, so a base from core alone would undo Tamriel_Data's changes.
 

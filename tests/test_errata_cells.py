@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import copy
-import json
 import unittest
 from typing import Any
 
@@ -255,12 +254,12 @@ class KeyedTest(CellFixture):
     def test_a_reference_is_keyed_by_its_cell_and_owner_not_its_index(self) -> None:
         head = {'type': 'Header', 'masters': [['A.esm', 1], ['B.esp', 1]]}
         records = [head, cell('Shop', door(mast_index=2), door(index=9, mast_index=0))]
-        self.assertEqual(gen.keyed(records),
+        self.assertEqual(list(gen.keyed(records)),
                          [((gen.CELL, 'int:shop', 'b.esp#7'), gen.bare(door()))])
         self.assertEqual(gen.placed(gen.bare(door()), 'b.esp', ['B.esp', 'A.esm'])['mast_index'], 1)
         with self.assertRaises(gen.ErrataError):
             gen.placed(gen.bare(door()), 'c.esp', ['B.esp'])
-        self.assertEqual(json.loads(json.dumps(gen.keyed(records[1:]))), [])
+        self.assertEqual(list(gen.keyed(records[1:])), [])
 
 
 class ReplayTest(unittest.TestCase):

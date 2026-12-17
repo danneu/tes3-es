@@ -833,7 +833,9 @@ class LayerErrataTest(LayerFixture):
         # so a line moved by a misplaced core errata goes back behind its
         # prev_id. Core's errata keeps core's order.
         self.log(ROW_ID, ROW_2)
-        self.overlay('pfp', topic(), line_2(prev_id='1F'), info('0', '2', [race(3)]))
+        # The last definition of line 0 sets both its value and its position.
+        self.overlay('pfp', topic(), info('0', '', [race(3)]),
+                     line_2(prev_id='1F'), info('0', '2', [race(3)]))
         out = self.erratas()
         self.assertEqual([r['id'] for r in out['core'][0][2:]], ['0', '2'])
         self.assertEqual([(r['id'], r['prev_id']) for r in out['pfp'][0][2:]],

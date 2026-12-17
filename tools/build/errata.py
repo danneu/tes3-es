@@ -106,7 +106,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from typing import Any
+from typing import Any, Iterator
 
 from tools.build import objects
 from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
@@ -1284,13 +1284,12 @@ def ref_owner(key: Key) -> str:
     return key[2].rpartition('#')[0]
 
 
-def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
+def keyed(records: list[Record]) -> Iterator[tuple[Key, Record]]:
     """A plugin's records of the types the generator copies, in order, each
     with its key; a DialogueInfo takes the topic of the DIAL before it.
     An interior's references that belong to a master of the plugin come as
     records too (`ref_key`, each `bare`), which needs the plugin's header:
     a row is never on a reference the plugin itself adds."""
-    out: list[tuple[Key, Record]] = []
     topic = ''
     masters: list[str] = []
     for rec in records:
@@ -1306,11 +1305,10 @@ def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
             for ref in rec.get('references') or []:
                 index = int(ref.get('mast_index') or 0)
                 if 0 < index <= len(masters):
-                    out.append((ref_key(cell, masters[index - 1],
-                                        int(ref.get('refr_index') or 0)), bare(ref)))
+                    key = ref_key(cell, masters[index - 1], int(ref.get('refr_index') or 0))
+                    yield key, bare(ref)
         elif kind in TYPES:
-            out.append((key_of(kind, topic, str(rec.get('id'))), rec))
-    return out
+            yield key_of(kind, topic, str(rec.get('id'))), rec
 
 
 # Each mod layer below a layer, in load order, with the records of its
@@ -1355,16 +1353,21 @@ class Last:
     """The last definition of a record or DIAL in the set's load order."""
     layer: str  # the layer whose plugin defines it
     record: Record
+    position: int = 0
 
 
-def mod_records(mods: ModPlugins) -> dict[Key, Last]:
-    """The last mod definition of each record, a deleted one included: the
-    mod still replaces it. A plugin may define a record twice; the later
-    one loads last."""
+def mod_records(made: Plan, mods: ModPlugins) -> dict[Key, Last]:
+    """The last definition and position of each record the log can judge.
+    A mod can split a line that core keeps whole. A delete still wins."""
+    if not mods:
+        return {}
+    wanted = {own_key(o) for o in made.overrides}
+    wanted.update(twin_key(o) for o in made.overrides if o.source.get('type') == DIALOGUE)
     out: dict[Key, Last] = {}
     for name, records in mods:
-        for key, rec in keyed(records):
-            out[key] = Last(name, rec)
+        for position, (key, rec) in enumerate(keyed(records)):
+            if key in wanted:
+                out[key] = Last(name, rec, position)
     return out
 
 
@@ -1698,6 +1701,11 @@ def own_key(override: Override) -> Key:
                   str(override.source.get('id')))
 
 
+def twin_key(override: Override) -> Key:
+    topic = str(override.hit.topic.get('id') or '')
+    return key_of(DIALOGUE, topic, align.twin_id(str(override.source.get('id'))))
+
+
 def mod_twin(override: Override, records: dict[Key, Last]) -> Key | None:
     """The female twin a mod layer splits off a line core keeps whole, when
     it does: the line's rows are judged on that twin too, or a fix would
@@ -1705,8 +1713,7 @@ def mod_twin(override: Override, records: dict[Key, Last]) -> Key | None:
     if override.source.get('type') != DIALOGUE or override.hit.twin() is not None:
         return None
     male = records.get(own_key(override))
-    topic = str(override.hit.topic.get('id') or '')
-    key = key_of(DIALOGUE, topic, align.twin_id(str(override.source.get('id'))))
+    key = twin_key(override)
     twin = records.get(key)
     if male is None or twin is None or align.pc_sex(male.record) != 0 \
             or align.pc_sex(twin.record) != 1:
@@ -1865,7 +1872,7 @@ def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
     lets no record yield is a problem: it went stale. Without `stale` the
     caller judges that across erratas (`erratas`). Without `dials` the
     carried topics' DIALs are not read: the result only judges."""
-    records = mod_records(mods)
+    records = mod_records(made, mods)
     out = Errata([], {}, set(), set(), set(), [], [])
     keep = keep or {}
     for group in halves(made, records, layer):
@@ -2052,19 +2059,13 @@ def mod_errata(made: Plan, chain: ModPlugins, core: Errata, dirs: list[Path],
     core's order for the lines (a line placed before its `prev_id` lands
     elsewhere when core's errata moved that one,
     components/esm3/infoorder.hpp#InfoOrder::insertInfo)."""
-    name, records = chain[-1]
+    name = chain[-1][0]
     # Each half's base is its last definition on the chain: a half only an
     # ancestor defines starts from the ancestor's record, not core's.
-    defined = mod_records(chain)
-    # Where the overlay defines each record: its last definition loads.
-    order = {key: n for n, (key, _rec) in enumerate(keyed(records))}
+    defined = mod_records(made, chain)
     wanted = {f.key() for f in core.carried()}
     out = Errata([], {}, set(), set(), set(), [], [], whole=True)
     for group in halves(made, defined, layer):
-        keys = [half.key if half.key is not None else
-                key_of(str(base.record.get('type')), str(half.hit.topic.get('id') or ''),
-                       str(base.record.get('id'))) for half, base in group]
-        mine = [k for k, (_half, base) in zip(keys, group) if base.layer == name]
         # In scope by the core record each half is judged against: a twin
         # an ancestor split off is judged against its male line, which is
         # what core's errata carries.
@@ -2073,7 +2074,10 @@ def mod_errata(made: Plan, chain: ModPlugins, core: Errata, dirs: list[Path],
         start = len(out.fixed)
         judge(group, out, keep, out.kept)
         for half, fixed in enumerate(out.fixed[start:]):
-            fixed.rank = (order.get(fixed.key(), min(order[k] for k in mine)), half)
+            last = defined.get(fixed.key())
+            position = last.position if last and last.layer == name else min(
+                base.position for _, base in group if base.layer == name)
+            fixed.rank = (position, half)
     add_dials(out, chain, dirs, layer)
     return out
 

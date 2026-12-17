@@ -315,7 +315,7 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
     `mods`, its English chain, the layer's own overlay last: it carries
     exactly the groups `in_scope`, each half the build yields or already
     holds fixed as its base, unchanged."""
-    theirs = gen.mod_records(mods)
+    theirs = gen.mod_records(made, mods)
     own = mods[-1][0] if mods else layer
     keep = keep or {}
     carried: dict[gen.Key, Record] = {}
