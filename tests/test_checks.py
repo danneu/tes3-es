@@ -467,6 +467,29 @@ class ChecksTests(unittest.TestCase):
         for names in seen:
             self.assertTrue(len(names) == 1 or sum(weights[n] for n in names) <= 4, names)
 
+    def test_a_ready_rebuild_gets_room_before_lighter_checks(self) -> None:
+        # The light check fits beside the tests, but starting it could
+        # keep the build waiting even after the tests finish.
+        weights = {'light': 1, checks.UNIT: 3, 'build': 4}
+        jobs = [checks.Job(name, [], None, (), chain=name == 'build') for name in weights]
+        pool = checks.Pool(self.root, self.root / 'pool')
+        pool.budget = 4
+        ended: list[str] = []
+
+        def weight(job: checks.Job) -> int:
+            if job.name == 'light':
+                self.assertIn(checks.UNIT, ended)
+            return weights[job.name]
+
+        def done(job: checks.Job, code: int | None, error: str | None) -> bool:
+            ended.append(job.name)
+            return code == 0
+
+        pool.weight = weight
+        with patch.object(pool, 'run', return_value=0):
+            pool.all(jobs, 2, done)
+        self.assertEqual(ended, [checks.UNIT, 'build', 'light'])
+
     def test_a_check_weighs_by_its_chain(self) -> None:
         layout.write_layer(self.root, 'm', 'core', [], [], mod='M.esp')
         tree = layout.Tree(self.root)

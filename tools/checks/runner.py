@@ -1998,13 +1998,16 @@ class Pool:
             done: Callable[[Job, int | None, str | None], bool]) -> None:
         """Run every job, at most `limit` at once and their `weight` within
         `budget` (a job too heavy for it runs alone), each once the jobs it
-        names in `after` have ended, in list order otherwise; `done(job,
+        names in `after` have ended. During a rebuild, chain steps and unit
+        tests go first, in their original order. `done(job,
         exit code, error)` runs in this thread as each one ends and says
         whether it passed. A job whose `after` names one that failed is
         not run: every job it waits for is a build it would read, so it
         ends at once with the error `not run` (plan/261104-2045/D6). A
         wait only for order (`order_only`) runs it all the same."""
         pending = list(jobs)
+        if any(job.chain for job in pending):
+            pending.sort(key=lambda job: not (job.chain or job.name == UNIT))
         ended: set[str] = set()
         failed: set[str] = set()
         running: dict[Future[int], Job] = {}
@@ -2021,6 +2024,10 @@ class Pool:
                                 continue
                             if self.budget is not None and running and self.weight(job) + sum(
                                     map(self.weight, running.values())) > self.budget:
+                                # Let running checks free enough memory for the build.
+                                # New light checks could keep its whole subtree waiting.
+                                if job.chain:
+                                    break
                                 continue  # a lighter one may fit
                             pending.remove(job)
                             broken = [name for name in job.after if name in failed

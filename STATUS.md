@@ -45,6 +45,8 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 ## Queue
 
 Quick checks defer integration checks on text edits (TOOL-0867).
+Ready rebuild steps get memory before lighter checks so child layers
+can start sooner (TOOL-0582).
 Compare runs with the same tool paths (TOOL-0870) and the same job
 selection. For slow runs, compare elapsed time with the CPU time
 in the loader log (TOOL-0871). The runner now avoids per-job receipt writes and expanding

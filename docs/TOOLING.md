@@ -1274,11 +1274,11 @@ Rejected: judging every live line again, which repeats core's verdicts and keep 
 
 ## TOOL-0582. `just check` keeps every mod layer current through the recorded rebuild (2026-11-04)
 
-Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` ask, under the run's build lock (TOOL-0863), which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` and `pack` each seal their record and check it from disk in the same process (`tools/build/record.py#main`). A job that waits for a failed one is `not run`.
+Rule: Under the build lock (TOOL-0863), `tools/checks/runner.py#Rebuild` skips current products. Stale layers run `tools/voice/rebuild.py#steps` in separate processes outside the result cache. Each chain records from one start. Each build and pack seals its record and checks it from disk in the same process (`tools/build/record.py#main`). A failed step blocks its readers. During rebuilds, `tools/checks/runner.py#Pool::all` gives ready chain steps and unit tests priority. A ready chain step waiting for memory holds back later jobs.
 
-Why: after an edit to code a mod build imports, `voice-text` failed until both mods were rebuilt by hand, and the runner's own generation sealed no record (plan/261104-2045/D6, I3).
+Why: A change to imported code once broke voice checks until a manual rebuild. Smaller checks can keep taking memory a build needs, delaying every check of its descendants.
 
-Rejected: running `rebuild.py` before the checks, which builds again unsealed after it (plan/261104-2045/RI7); rebuilding every run.
+Rejected: Rebuilding separately duplicates work and leaves the runner's generation unsealed. Starting long checks first can delay builds that other checks need.
 
 ## TOOL-0583. danmw-inspect comes from danmw pinned by commit (2026-11-04)
 
