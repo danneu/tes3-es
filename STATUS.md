@@ -44,6 +44,9 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 ## Queue
 
+The twins check reads speaker copies from the build for the mod and
+its ancestors (TOOL-0895).
+
 Quick checks defer integration checks on text edits (TOOL-0867).
 Ready rebuild steps get memory before lighter checks so child layers
 can start sooner (TOOL-0582).

@@ -4155,18 +4155,21 @@ class OwnSpeakerSplitTests(Fixture):
         # Regression: twin_drift read the copy n1W's English by its own id,
         # which no English record holds, and left it out of its groups.
         from tools.checks import twin_drift
+        from tools.tree import align
         self.setup()
         self.passes()
         write(self.tree.aligned('core'), '\t'.join(
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         table = twin_drift.mod_rows('ed')[0]
-        self.assertEqual({row['id']: row['en'] for row in table if row['id'] in ('n1', 'n1W')},
-                         {'n1': 'Kept one.', 'n1W': 'Kept one.'})
+        self.assertEqual({row['id']: (row['en'], row['match']) for row in table
+                          if row['id'] in ('n1', 'n1W')},
+                         {'n1': ('Kept one.', ''), 'n1W': ('Kept one.', align.MATCH_SEX_COPY)})
 
     def test_twin_drift_gives_an_ancestors_copy_its_lines_english(self) -> None:
         # The same for a child layer, which reads ed's built lines.
         from tools.checks import twin_drift
+        from tools.tree import align
         records = fx.source() + [fx.info('n1', 'k2', 'Kept one.')]
         self.make(records=records, store=[fx.header_own(records), self.MALE, self.FEMALE],
                   extra=[Declared('ch', parent='ed', mod='Child.esp')])
@@ -4188,8 +4191,9 @@ class OwnSpeakerSplitTests(Fixture):
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')
         table = twin_drift.mod_rows('ch')[0]
-        self.assertEqual({row['id']: row['en'] for row in table if row['id'] in ('n1', 'n1W')},
-                         {'n1': 'Kept one.', 'n1W': 'Kept one.'})
+        self.assertEqual({row['id']: (row['en'], row['match']) for row in table
+                          if row['id'] in ('n1', 'n1W')},
+                         {'n1': ('Kept one.', ''), 'n1W': ('Kept one.', align.MATCH_SEX_COPY)})
 
     def test_a_line_over_the_parents_keeps_its_text_and_the_copy_needs_ours(self) -> None:
         # The mod writes k2 over core's unsplit k2, with its English: the

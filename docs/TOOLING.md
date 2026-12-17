@@ -3542,8 +3542,8 @@ Rejected: any verb before the infinitive ("podría" and "debería" are also the 
 
 ## TOOL-0895. An `own-speaker-split` row splits the mod's own line by speaker sex (2026-12-17, extends TOOL-0497, TOOL-0783)
 
-Rule: an `own-speaker-split` row of a mod layer's `overrides.tsv` names a spoken line the mod writes, pinned to its filters as `split` is. The plugin writes it filtered Male, then a Female copy `<id>W`: the Male record with our own Spanish alone. One spec (`tools/mods/generate.py#own_split_spec`) gives both own-split kinds their axis and copy id for the build, `mapped_keys` and `topic_order`. `esm-reverts` holds each half to its exact sex. A line also split, split by the parent, deleted, voiced, donated or textless is refused.
+Rule: an `own-speaker-split` row of a mod layer's `overrides.tsv` names a spoken line the mod writes, pinned to its filters as `split` is. The plugin writes it filtered Male, then a Female copy `<id>W`: the Male record with our own Spanish alone. One spec (`tools/mods/generate.py#own_split_spec`) gives both own-split kinds their axis and copy id for the build, `mapped_keys` and `topic_order`. `esm-reverts` holds each half to its exact sex. Reject existing splits, deleted, voiced, donated and textless lines. `twins` uses the build's `speaker_copy` flag even when a copy precedes its line.
 
-Why: the owner (2026-12-17): Tamriel_Data's crusader line splits as core's does. The pin leaves out class: the words describe any speaker, and `_english` pins them.
+Why: The owner chose core's split for Tamriel_Data's crusader line. Its words apply to any class and `_english` pins them.
 
 Rejected: widening `speaker-split` (its readers would count a mod line twice); pinning the whole record (a typo fix in a new pin would refuse the row).
