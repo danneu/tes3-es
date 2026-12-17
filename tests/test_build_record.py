@@ -1333,16 +1333,27 @@ class EntryTests(Chain):
                           for path, value in held.items() if now[part][path] != value],
                          [], when)
 
-    def test_an_entry_published_during_the_chain_is_used(self) -> None:
-        # PO14 (D11): a hand run fills the key after the chain's start and
-        # before its align; the chain reuses it and stays current.
+    def test_alignment_reuse_after_clip_and_text_edits(self) -> None:
+        # PO16 (finding 3): a new clip stales the mod through its clip
+        # listings; its rebuild reuses the alignment.
         self.env['REAL_ALIGN'] = '1'
         self.by_hand(steps=None)
+        self.assert_current()
+        write(self.tree.place('core', 'audio') / 'a' / 'm' / 'X7.mp3', 'new clip')
+        self.assert_stale('gained, lost or renamed an entry')
+        self.assertIn('reused the computation', self.by_hand(steps=None))
+        self.assert_current()
+
+        # PO14 (D11): a hand run fills the key after the chain's start and
+        # before its align; the chain reuses it and stays current.
         self.core_file().write_text(self.core_file().read_text().replace('Uno.', 'Una.'))
-        self.env['BEFORE_ALIGN'] = (f'env -u {trace.BUILD_ENV} -u {outputs.STARTED} '
-                                    f'{sys.executable} -m tools.tree.align '
-                                    f'"{self.root / "hand.tsv"}" --layer core')
-        said = self.by_hand(steps=None)
+        # Only the chain's own hit counts. The hand run must miss.
+        log = self.root / 'hand.log'
+        fill = (f'env -u {trace.BUILD_ENV} -u {outputs.STARTED} '
+                f'{sys.executable} -m tools.tree.align '
+                f'"{self.root / "hand.tsv"}" --layer core 2>"{log}"')
+        said = self.by_hand(steps=None, BEFORE_ALIGN=fill)
+        self.assertNotIn('reused the computation', log.read_text())
         self.assertIn('reused the computation', said)
         self.assert_current()
 
@@ -1370,17 +1381,6 @@ class EntryTests(Chain):
                 self.assert_stale('is unverified')
                 added.unlink()
         self.by_hand(steps=None)
-        self.assert_current()
-
-    def test_an_mp3_only_publish_reuses_the_alignment(self) -> None:
-        # PO16 (finding 3): a new clip stales the mod through its clip
-        # listings; its rebuild reuses the alignment.
-        self.env['REAL_ALIGN'] = '1'
-        self.by_hand(steps=None)
-        self.assert_current()
-        write(self.tree.place('core', 'audio') / 'a' / 'm' / 'X7.mp3', 'new clip')
-        self.assert_stale('gained, lost or renamed an entry')
-        self.assertIn('reused the computation', self.by_hand(steps=None))
         self.assert_current()
 
     OLD_PROCESS = ('import sys\n'
