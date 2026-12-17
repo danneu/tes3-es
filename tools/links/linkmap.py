@@ -421,9 +421,6 @@ class Tree:
     views: list[View]
     en_of: dict[str, list[str]]     # Spanish topic (engine_fold) -> English names
     es_of: dict[str, list[str]]     # English topic (engine_fold) -> Spanish ids
-    en_topics: list[align.Topic]
-    es_topics: list[align.Topic]
-    dead: set[int]
     # `spanish` as it will be once a draft's lines have their Spanish
     # (`draft_files`); None when the game is no draft's.
     waiting: topic_graph.Side | None = None
@@ -869,7 +866,7 @@ def _scan_topics(aligned: str, src_dirs: list[str], en_paths: list[str],
         english.actors.place(placed)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
-    return Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics, dead)
+    return Tree(english, spanish, lines, [], en_of, es_of)
 
 
 def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
@@ -1711,8 +1708,7 @@ class EnglishLinks:
         view.en_text = en_text
         view.en_ref = {t for t in english_links(line, en_text, self.side, own)[0]
                        if self.es_of.get(t)}
-        tree = Tree(self.side, self.spoken.spanish, [line], [view], self.en_of, self.es_of,
-                    [], [], set())
+        tree = Tree(self.side, self.spoken.spanish, [line], [view], self.en_of, self.es_of)
         # Only the line's rows: `check_views` also lists every row unused.
         mine = Manifest(self.spoken.rows(manifest, iid, topic)
                         + list(manifest.en_rules.values()))
@@ -1919,7 +1915,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                 line.text = text
             views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.owners))
         tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
-                    {}, {}, [], [], set(), reach=spoken.whole)
+                    {}, {}, reach=spoken.whole)
         return check_views(tree, manifest)
 
     # A problem the lines and rows already had before the batch is not the

@@ -83,6 +83,8 @@ Core link edits leave the unit pass current (TOOL-0790). Parent runs
 skip spoken link details used only for findings (TOOL-0836). Script
 scans skip target searches on lines without commands (TOOL-0764).
 Keyword matching walks the trie only at candidate starts (TOOL-0142).
+Topic pairing looks up aliases only for unclaimed topics and indexes
+English votes only when an aligned row can use them (TOOL-0877).
 Link checks reuse possible Spanish links when keywords do not overlap.
 They share plain English matches across games when changed topics cannot
 affect them. They skip searches that cannot use an English exception and skip

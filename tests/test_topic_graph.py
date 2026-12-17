@@ -1091,6 +1091,24 @@ class TopicPairingTest(unittest.TestCase):
             "nieve", "Topic", info("x1", "Topic", "Nieve, y de sobra.", "npc")))
         self.assertIsNone(self.names().get("nieve"))
 
+    def test_an_unpaired_topic_without_aligned_rows_needs_no_english_index(self) -> None:
+        self.english(topic("snow", "Topic", info("s1", "Topic", "Snow.")))
+        self.write("nieve", topic("nieve", "Topic", info("x1", "Topic", "Nieve.")))
+        self.alignment([("x1", "otro", "Snow.")])
+        with patch.object(topic_collisions, "english_topic_index") as index:
+            self.assertNotIn("nieve", self.names(topic_registry.Registry([])))
+            index.assert_not_called()
+
+    def test_an_alias_needs_every_entry_under_one_spanish_topic(self) -> None:
+        self.english(topic("snow", "Topic", info("s1", "Topic", "Snow."),
+                           info("s2", "Topic", "More snow.")))
+        self.write("nieve", topic("nieve", "Topic", info("s1", "Topic", "Nieve.")))
+        registry = topic_registry.Registry([])
+        self.assertNotIn("nieve", self.names(registry))
+        self.write("otra", topic("otra", "Topic", info("s1", "Topic", "Otra."),
+                                 info("s2", "Topic", "Más nieve.")))
+        self.assertEqual(self.names(registry), {})
+
     def test_a_duplicated_english_topic_is_a_second_name_not_a_lost_link(self) -> None:
         """Bethesda shipped "pilgrimage" twice, once as the typo "pligrimage"."""
         self.english([

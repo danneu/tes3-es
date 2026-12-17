@@ -3438,9 +3438,10 @@ any added or removed id. Markers can use phrase forms.
 `tools/links/linkmap.py#Tree.possible_exceptions` searches only topics an
 English exception covers. Substitutions can name any topic the speaker answers.
 
-Journal checks keep Spanish response ids for aliases and skip speaker
-filters, dialogue order, the spoken English index and copy owners
-(`tools/links/topic_graph.py#scan_spanish_files`).
+`tools/links/topic_collisions.py#english_ids` checks entry ownership only
+for unclaimed English topics. `tools/links/topic_collisions.py#vote_pairs`
+indexes evidence on the first relevant aligned row. Journal checks skip
+speaker filters, dialogue order, the spoken English index and copy owners.
 
 Why: Disjoint matches cannot hide each other. A changed keyword can
 affect only text containing it.

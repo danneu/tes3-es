@@ -500,7 +500,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
 
     Building both views in one pass avoids parsing the large English master
     dumps again inside `topic_collisions.english_ids`. `structural=False`
-    omits signatures that direct registry pairing does not consume.
+    keeps pairing entries only for Topic dialogue and omits signatures.
     When supplied, `lines` collects the spoken lines for learnability,
     sharing each topic response's speaker filters.
     """
@@ -533,7 +533,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                     continue
                 iid = str(rec.get("id") or "").lower()
                 side.note_cell(rec)
-                if sig is not None:
+                if sig is not None and (structural or sig[1] == "Topic"):
                     sig[2].append((iid, align.info_sig(rec) if structural else "",
                                    str(rec.get("speaker_id") or ""),
                                    str(rec.get("script_text") or "")))
@@ -606,7 +606,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     Of other record groups only NPC records count: they fill the side's
     `actors`, and cannot contribute topics, lines, responses or rename
     stubs. `structural=False`
-    omits signatures that direct registry pairing does not consume.
+    keeps pairing entries only for Topic dialogue and omits signatures.
     `actors`, when given, are the records loaded under these files (the
     English masters under a translation's plugins), which they add to.
     `respell` says `keywords` hold a translation layer's rows (its own
@@ -660,7 +660,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     side.add_other(current)
             elif t == "DialogueInfo" and current is not None:
                 deleted = align.deleted(rec)
-                if sig is not None and not deleted:
+                if sig is not None and not deleted and (structural or kind == "Topic"):
                     sig[2].append((str(rec.get("id") or "").lower(),
                                    align.info_sig(signed) if structural else "",
                                    str(rec.get("speaker_id") or ""),

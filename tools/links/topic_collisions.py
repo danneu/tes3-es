@@ -1387,7 +1387,7 @@ def dialogue_rows(aligned: str | os.PathLike[str]) -> Iterable[DialogueRow]:
 
 
 def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
-               by_entry: dict[str, set[str]], by_text: dict[str, set[str]]
+               en_topics: list[align.Topic], in_topic: dict[tuple[int, str], dict[str, str]]
                ) -> tuple[dict[str, str], dict[str, list[str]]]:
     """({Spanish topic: English topic}, {topic: tied names}), the topics
     keyed by `engine_fold`.
@@ -1400,10 +1400,14 @@ def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
     id where the id survived translation and by the English text otherwise.
     The majority wins; a tie pairs nothing and is reported.
     """
+    index = None
     votes: dict[str, Counter[str]] = {}
     for iid, topic, text, _match in dialogue_rows(aligned):
         if topic not in wanted:
             continue
+        if index is None:
+            index = english_topic_index(en_topics, in_topic)
+        by_entry, by_text = index
         cands = by_entry.get(iid.lower()) or by_text.get(text) or set()
         if len(cands) == 1:
             votes.setdefault(topic, Counter())[next(iter(cands))] += 1
@@ -1481,17 +1485,16 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         if dtype == "Topic" and tid.strip():
             names.setdefault(engine_fold(tid), tid)
 
-    dropped = set(dead or ())
-    live = [n for n in range(len(es_topics)) if n not in dropped]
-    subset = [es_topics[n] for n in live]
+    dropped = dead or set()
+    subset = [topic for n, topic in enumerate(es_topics) if n not in dropped]
+    live_ids = {engine_fold(tid) for tid, kind, _infos in subset
+                if kind == "Topic" and tid.strip()}
     origins: dict[str, dict[str, str]] = {}
     if registry is not None:
         # The committed registry is the answer, and unlike pair_topics it can
         # be read without reparsing master metadata or guessing through the
         # merged three-master tree. Unioning rows with the same Spanish id is
         # intentional: the id can patch the same topic in several masters.
-        live_ids = {engine_fold(tid) for tid, kind, _infos in subset
-                    if kind == "Topic" and tid.strip()}
         # A fold's row with no Spanish id of its own takes the id it folds
         # into (tools/links/topics.py#fold_targets).
         for row in registry.rows:
@@ -1522,36 +1525,34 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
     # "pilgrimage" a second time under the typo "pligrimage": pair_topics is
     # one-to-one, so the Spanish "peregrinaje" can only win one of the two,
     # and the other would read as a missing link on every line.
-    owner: dict[str, set[str]] = {}
-    for n in live:
-        tid, dtype, infos = es_topics[n]
-        if dtype != "Topic" or not tid.strip():
-            continue
-        for iid, _s, _sp, _st in infos:
-            owner.setdefault(iid, set()).add(engine_fold(tid))
     claimed = {name for labels in origins.values() for name in labels}
-    for tid, dtype, infos in en_topics:
-        if dtype != "Topic" or not infos or engine_fold(tid) in claimed:
-            continue
-        owners = [owner.get(iid) for iid, _s, _sp, _st in infos]
+    unclaimed = [(tid, infos) for tid, dtype, infos in en_topics
+                 if dtype == "Topic" and infos and engine_fold(tid) not in claimed]
+    owner: dict[str, set[str]] = {iid: set() for _, infos in unclaimed
+                                  for iid, _s, _sp, _st in infos}
+    if owner:
+        for tid, dtype, infos in subset:
+            if dtype != "Topic" or not tid.strip():
+                continue
+            for iid, _s, _sp, _st in infos:
+                if iid in owner:
+                    owner[iid].add(engine_fold(tid))
+    for tid, infos in unclaimed:
+        owners = [owner[iid] for iid, _s, _sp, _st in infos]
         if all(o and o == owners[0] for o in owners) and len(owners[0]) == 1:
             es_id = next(iter(owners[0]))
             if es_id not in settled_without_english:
                 origins.setdefault(es_id, {})[engine_fold(tid)] = tid
-    unpaired = {engine_fold(es_topics[n][0]) for n in live
-                if es_topics[n][1] == "Topic" and es_topics[n][0].strip()
-                and not origins.get(engine_fold(es_topics[n][0]))
-                and engine_fold(es_topics[n][0]) not in settled_without_english}
+    unpaired = live_ids - origins.keys() - settled_without_english
     ties: dict[str, list[str]] = {}
     if aligned and unpaired and os.path.exists(aligned):
-        by_entry, by_text = english_topic_index(en_topics, in_topic)
-        voted, ties = vote_pairs(aligned, unpaired, by_entry, by_text)
+        voted, ties = vote_pairs(aligned, unpaired, en_topics, in_topic)
         for es_id, en_id in voted.items():
             origins.setdefault(es_id, {}).setdefault(en_id, names[en_id])
             unpaired.discard(es_id)
 
-    for n in live:  # a topic that kept its English id needs no pairing
-        key = engine_fold(es_topics[n][0])
+    for tid, _, _infos in subset:  # a topic that kept its English id needs no pairing
+        key = engine_fold(tid)
         if (not origins.get(key) and key in names
                 and key not in settled_without_english):
             origins[key] = {key: names[key]}
