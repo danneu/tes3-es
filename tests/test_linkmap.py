@@ -1593,7 +1593,11 @@ class PlacementsTest(unittest.TestCase):
                                          cell: Callable[..., dict[str, object]]) -> None:
         """A pinned mod that renames `sDefaultCellname` renames the cells
         with no usable region (`world_files`)."""
-        mod = [{"type": "Header", "masters": [["Morrowind.esm", 1]]},
+        from pathlib import Path
+        moved = cell("", "", [3, 0], "", "visitor")
+        moved["references"] = [{"id": "visitor", "refr_index": 2, "moved_cell": [1, 0],
+                                "translation": [1, 2, 3], "rotation": [0, 0, 0]}]
+        mod = [{"type": "Header", "masters": [["Morrowind.esm", 1]]}, moved,
                {"type": "GameSetting", "id": "sDefaultCellname", "flags": "",
                 "value": {"type": "String", "data": "Wastes"}}]
         item = SimpleNamespace(id="ed", masters=["Morrowind.esm"], mod="ed.esp")
@@ -1607,7 +1611,7 @@ class PlacementsTest(unittest.TestCase):
                              lambda paths: [merge.File("Morrowind.esm", [], records)
                                             for _path in paths]), \
                 patch("tools.mods.source.located",
-                      lambda _l, _i: (SimpleNamespace(file="ed.esp", sha256=""), "")), \
+                      lambda _l, _i: (SimpleNamespace(file="ed.esp", sha256=""), Path("ed.esp"))), \
                 patch("tools.mods.source.dumped", dumped):
             found = L.placements(L.world_files("ed"))
             # Two worlds of one check read each file once (`held`).
@@ -1617,12 +1621,14 @@ class PlacementsTest(unittest.TestCase):
                 return dumped(*args)
             held: dict[str, merge.File] = {}
             with patch("tools.mods.source.dumped", counted):
-                first = L.world_files("ed", held=held)
+                first = L.world_files("ed", held=held, locations={"ed": (Path("ed.esp"), "")})
                 again = L.world_files("ed", [item], held)
             self.assertEqual(reads, ["ed"])
             self.assertEqual([id(f) for f in first], [id(f) for f in again])
         assert found is not None
         self.assertIn(("Wastes", "c", False, (2, 0)), found.refs)
+        self.assertEqual([r for r in found.refs if r[1] == "visitor"],
+                         [("Bare Region", "visitor", False, (1, 0))])
 
 
 class SpeaksTest(unittest.TestCase):

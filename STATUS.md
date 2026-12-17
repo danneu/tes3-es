@@ -91,8 +91,9 @@ and share the speaker fields for speech and reachability. They share
 the NPC groups that pass each line's or response's record filters and
 group unconditional responses by speaker. They reject conflicting speaker ids before looking up either
 actor (TOOL-0788). Speaker filters and placement use the same case
-fold as topic ids (TOOL-0640). Mod link checks keep only actor references
-after merging cells (TOOL-0831). Parent views share translation plugins and parse mod
+fold as topic ids (TOOL-0640). Mod link checks release coordinates
+while reading cells and keep only actor references after merging them
+(TOOL-0831). Parent views share translation plugins and parse mod
 records on demand (TOOL-0521). Link checks merge shared files once until load
 orders split or end. Both games share text moves and twin owners. Only
 possible moves need speaker records (TOOL-0869). Load-order replays

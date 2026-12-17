@@ -38,12 +38,13 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import cached_property
 import os
+from pathlib import Path
 from typing import Any
 
 from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
-from tools.mods import merge, overlay, overrides as overrides_module, split_topics
+from tools.mods import merge, overlay, overrides as overrides_module, source, split_topics
 from tools.mods.source import SourceError, record_key
 from tools.tree import align, said as said_table
 from tools.tree.english import load as load_english
@@ -114,6 +115,7 @@ class Maps:
         world's bulk (tools/mods/source.py#WORLD_FIELDS)."""
         self.layout = layout
         self.world = world
+        self.locations: dict[str, tuple[Path, str]] = {}
         self.layer = layout.layer(layer)
         if self.layer.parent is None:
             raise MapError(f'layer {self.layer.id} has no parent')
@@ -482,6 +484,13 @@ class Maps:
 
     # --- the merged state ---------------------------------------------------
 
+    def load_source(self, layer: str) -> source.Source:
+        """Keep the checked path and digest so a later cell read in this
+        game can use the same dump without parsing the pin again."""
+        loaded = source.load(self.layout, layer, world=self.world)
+        self.locations[layer] = loaded.path, loaded.pin.sha256
+        return loaded
+
     @held_property
     def english_files(self) -> list[merge.File]:
         """The English files of the parent's ancestry, in load order
@@ -501,7 +510,8 @@ class Maps:
                                        if r.get('type') not in ('Header', 'TES3')]))
             if item.mod is not None:
                 try:
-                    out.append(overlay.english_file(self.layout, item.id, world=self.world)[0])
+                    loaded = self.load_source(item.id)
+                    out.append(overlay.english_file(self.layout, item.id, loaded)[0])
                 except (overlay.OverlayError, SourceError) as error:
                     raise InputError(f'layer {item.id}: {error}') from error
         return out

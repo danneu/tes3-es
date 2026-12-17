@@ -696,12 +696,15 @@ def master_files(en_paths: list[str]) -> list["merge.File"]:
 
 
 def world_files(layer: str, items: list[Any] | None = None,
-                held: dict[str, "merge.File"] | None = None) -> list["merge.File"]:
+                held: dict[str, "merge.File"] | None = None,
+                locations: Mapping[str, tuple[Path, str]] | None = None) -> list["merge.File"]:
     """A mod layer's English game as content files of what places its
     actors: each ancestor's masters' dumps, and each pinned English mod's
     cells, regions and game settings (`sDefaultCellname`), references read (tools/mods/source.py#dumped). The
     translation renames no cell, so the English cells are the game's.
     `items` replace the ancestry: the layers of a `loaded_with` game.
+    `locations` supplies the source paths and digests already checked
+    for this game. Otherwise verify the sources here.
     `held` keeps each file read, by master path or layer, so the worlds
     of one check's two games read each file once (`mod_game`)."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
@@ -721,11 +724,22 @@ def world_files(layer: str, items: list[Any] | None = None,
             out.append(held["master:" + path])
         if item.mod is not None:
             if "layer:" + item.id not in held:
-                pin, source = mod_source.located(layout, item.id)
-                records = list(mod_source.dumped(layout, item.id, source, pin.sha256,
-                                                 ("Header", "Cell", "Region", "GameSetting")))
+                if locations is None or item.id not in locations:
+                    pin, source = mod_source.located(layout, item.id)
+                    digest = pin.sha256
+                else:
+                    source, digest = locations[item.id]
+                kinds = ("Header", "Cell", "Region", "GameSetting")
+                records: list[Record] = []
+                for rec in mod_source.dumped(layout, item.id, source, digest, kinds):
+                    # The cell and any move determine placement. Release the
+                    # coordinates before loading the next batch.
+                    for ref in rec.get("references") or []:
+                        ref.pop("translation", None)
+                        ref.pop("rotation", None)
+                    records.append(rec)
                 held["layer:" + item.id] = merge.File(
-                    pin.file, header_masters(records),
+                    source.name, header_masters(records),
                     [r for r in records if r.get("type") != "Header"])
             out.append(held["layer:" + item.id])
     return out
@@ -2623,12 +2637,12 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     loads after (`WithGame`), its merge sharing the masters'. With
     `place`, place the actors of the layer's own game too."""
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
     maps = Maps(layout, layer, world=False)
     parent = maps.parent
-    source = mod_source.load(layout, layer, world=False)
+    source = maps.load_source(layer)
     mod = plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
     placed = generate.read_placed(layout, layer, world=False)
@@ -2652,7 +2666,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     # Reuse only the complete masters when placing actors.
     by_name = {f.name: f for f in maps.english_files}
     held = {"master:" + str(layout.english(m)): by_name[f"{m}.esm"] for m in maps.masters}
-    actors = placements(world_files(layer, held=held), (english, spanish)) if place else None
+    actors = (placements(world_files(layer, held=held, locations=maps.locations),
+                         (english, spanish)) if place else None)
     # The game's `.mrk` rows and world files, each layer's read once for
     # both games.
     mrk = {maps.translation: markup.translation_rows(maps.translation, layout, by_name)}
@@ -2672,7 +2687,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
                               for k, v in phrase_forms.forms(item.id).items()},
                              twins,
                              placements(world_files(layer, layout.ancestry(maps.translation)
-                                                    + chain, held), (states[-2], states[-1])),
+                                                    + chain, held, maps.locations),
+                                        (states[-2], states[-1])),
                              texts_of(states[-1], files))
     manifest = Manifest(rows.parent + rows.own)
     manifest.elsewhere = declared_elsewhere(layer)
@@ -2749,7 +2765,7 @@ def with_orders(layer: str, maps: "Maps", mod: "merge.File", built: "merge.File"
             english.append(by_name[merge.fold(item.mod)])
             spanish.append(by_name[merge.fold(item.overlay)])
         else:
-            english.append(overlay.english_file(layout, item.id, world=False)[0])
+            english.append(overlay.english_file(layout, item.id, maps.load_source(item.id))[0])
             shipped = generate.read_shipped(layout, item.id)
             spanish.append(merge.File(item.overlay, header_masters(shipped),
                                       [r for r in shipped
