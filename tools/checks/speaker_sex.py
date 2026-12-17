@@ -18,7 +18,9 @@ Greeting, Persuasion or Voice line that
     first-person verb ("soy", "estoy", "me siento", "por ser"...) and up to
     three degree words before a masculine word whose regular feminine the
     Spanish text also writes (`feminine`: "orgulloso", "apotecario",
-    "sanador", "campeón"); "soy el" and such a word ("soy el maestro");
+    "sanador", "campeón"); the same word after a first-person verb and an
+    infinitive ("temo quedar atrapado", `INFINITIVE`) or with the speaker
+    as object ("me pone nervioso", `OBJECT`); "soy el" and such a word ("soy el maestro");
     "soy %Name, el" and such a word ("Soy %Name, el gondolero"); "soy un"
     or "soy uno" (not "un poco"); "Encantado" or "Agradecido" opening a
     sentence; "yo mismo"; "estoy solo".
@@ -89,12 +91,35 @@ SPOKEN: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
 # The first person describing itself: a copula or a reflexive verb.
 FIRST_PERSON = (r"(?:soy|estoy|fui|seré|estaré|he sido|he estado|sentirme|me siento|me sentí"
                 r"|me sentiría|quedarme|me quedé|me quedo|me considero|me encuentro"
-                r"|me he vuelto|me volví|por ser|yo era|yo estaba|yo sería|yo estaría)")
+                r"|me he vuelto|me volví|me pongo|me puse|ponerme|me veo|me vi"
+                r"|por ser|yo era|yo estaba|yo sería|yo estaría)")
 # Words that may stand between the verb and what it says of the speaker.
 DEGREE = (r"(?:(?:muy|tan|más|mucho|demasiado|bastante|algo|un poco|ya|aún|todavía|no"
           r"|realmente|sumamente|lo bastante|lo suficientemente|casi|tal vez|totalmente"
           r"|completamente|siempre|nada|bien)\s+){0,3}")
 ADJECTIVE = re.compile(rf"\b{FIRST_PERSON}\s+{DEGREE}(\w+)\b", re.IGNORECASE)
+# A first-person verb before an infinitive that says the speaker's state:
+# "temo quedar atrapado", "quiero estar seguro". Each verb is first person
+# alone; "podría" or "debería" may be the third person, and stay out.
+# "quedarme" and the like are `FIRST_PERSON` verbs already.
+WISH = (r"(?:temo|quiero|prefiero|necesito|odio|detesto|espero|debo|puedo|suelo|intento"
+        r"|pienso|deseo|tengo que|voy a|me gustaría|me niego a)")
+INFINITIVE = re.compile(rf"\b{WISH}\s+(?:no\s+)?(?:quedar|estar|ser|parecer|acabar|terminar"
+                        rf"|resultar|verme|volverme)\s+{DEGREE}(\w+)\b",
+                        re.IGNORECASE)
+# The speaker as the object of a verb that puts it in a state: "me pone
+# nervioso", "me tiene preocupado", "me dejó plantado". After "que", "tener"
+# has a thing for object: "lo que me tienen preparado".
+OBJECT = re.compile(rf"\bme\s+(?:pone|ponen|ponía|ponían|puso|pusieron|pondrá|pondría"
+                    r"|(?<!que me )(?:tiene|tienen|tenía|tenían|tuvo)"
+                    r"|deja|dejan|dejaba|dejó|dejaron|dejará"
+                    r"|dejaría|vuelve|vuelven|volvió|mantiene|mantienen|hace sentir"
+                    rf"|hacen sentir|hizo sentir|haces sentir)\s+{DEGREE}(\w+)\b", re.IGNORECASE)
+# What "me" and such a verb put the speaker in is an adjective or participle
+# ("nervioso", "preocupado", "loco", "tranquilo"); not a preposition ("me
+# pusieron bajo"), a noun ("me tienen aprecio") or an infinitive with a
+# pronoun ("no me dejaron verlo").
+STATE = re.compile(r"(?:ado|ido|oso|to|cho|co|ro|do|no|vo|go|(?<!r)lo)$", re.IGNORECASE)
 ARTICLE = re.compile(rf"\b(?:soy|fui|seré|he sido|me considero|yo era)\s+{DEGREE}"
                      r"(?:un|uno)\b(?!\s+poco\b)(?:\s+\w+)?", re.IGNORECASE)
 FIXED = re.compile(r"\b(?:yo|mí|conmigo) mismo\b"
@@ -147,6 +172,9 @@ def masculine(word: str, vocabulary: set[str]) -> bool:
 def masculine_self(text: str, vocabulary: set[str]) -> list[str]:
     """The words of a line that describe its speaker as a man."""
     found = [m.group(0) for m in ADJECTIVE.finditer(text) if masculine(m.group(1), vocabulary)]
+    found += [m.group(0) for m in INFINITIVE.finditer(text) if masculine(m.group(1), vocabulary)]
+    found += [m.group(0) for m in OBJECT.finditer(text)
+              if STATE.search(m.group(1)) and masculine(m.group(1), vocabulary)]
     found += [m.group(0) for m in ARTICLE.finditer(text)]
     found += [m.group(0) for m in DEFINITE.finditer(text) if masculine(m.group(1), vocabulary)]
     found += [m.group(0) for m in APPOSITION.finditer(text) if masculine(m.group(1), vocabulary)]

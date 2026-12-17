@@ -345,17 +345,18 @@ and **Rule** (the log entry that holds the why).
 
 ### `variety`
 
-- Guards: no peninsular usage (vosotros, coger, vale...) is left, cell
+- Guards: no peninsular usage (vosotros, coger, vale...) or other
+  regionalism (DEC-0039: the Mexican "seguido" for "often") is left, cell
   names read from the `cell-names` table. A word the record's English
   holds (a name, foreign text) is not one.
 - Report: `tmp/<layer>/variety.tsv`, which `just batch-extract` reads.
-- Fix: a batch pass or a hand edit. A new peninsular word is a row of
+- Fix: a batch pass or a hand edit. A new peninsular or regional word is a row of
   `variety-lexicon.tsv` (pattern, note).
 - Keep: `variety-keep.txt` (`Type:id # reason`), only for the archaic or
   sacred register; it keeps only that register's hits. Its stale rows do
   not fail: the file is also the list of records no script edits, and only
   the owner removes a row.
-- Rule: DEC-0039, DEC-0506, TOOL-0505, TOOL-0770, TOOL-0773.
+- Rule: DEC-0039, DEC-0075, DEC-0506, TOOL-0505, TOOL-0770, TOOL-0773.
 
 ### `glyphs`
 
@@ -678,7 +679,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783, TOOL-XXXX.
 
 ### `named-sex`
 

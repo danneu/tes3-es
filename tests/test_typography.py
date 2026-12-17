@@ -390,7 +390,14 @@ class MarkupTest(unittest.TestCase):
                 ('Solo soy un @escriba#.', None, 'article-trade'),
                 ('"Eres un altmer. Llevas túnica."', None, 'article-trade'),
                 ('Prefiero morir antes que volver a ser un esclavo.', None, 'article-trade'),
-                ('Sigo siendo una esclava, pero al menos como.', None, 'article-trade')):
+                ('Sigo siendo una esclava, pero al menos como.', None, 'article-trade'),
+                ('¿Yo? Solo soy un cantinero.', None, 'article-trade'),
+                ('En vida fui un Boyante Armiger, un gallardo guerrero-poeta.', None,
+                 'article-trade'),
+                ('Soy una lord-maga.', None, 'article-trade'),
+                ('Solo soy un miembro.', None, 'article-trade'),
+                ('Eres un %PCRank de la @Casa Redoran#.', None, 'article-rank'),
+                ('Ahora eres un %NextPCRank del Gremio.', None, 'article-rank')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -420,7 +427,12 @@ class MarkupTest(unittest.TestCase):
                 ('De esto estoy seguro: no soy un khajiita.', None),
                 ('Soy un elfo del bosque, no un khajiita.', None),
                 ('Soy un mercader de paso.', None),
-                ('Eres buena gente, para ser un elfo oscuro.', None)):
+                ('Eres buena gente, para ser un elfo oscuro.', None),
+                ('Solo soy un miembro de bajo rango.', None),
+                ('Eres un miembro ejemplar de nuestra comunidad.', None),
+                ('Eres %PCRank de la Casa Redoran.', None),
+                ('No tengo tareas para un %PCRank.', None),
+                ('No eres un %PCRank, sino un %NextPCRank.', None)):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:

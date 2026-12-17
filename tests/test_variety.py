@@ -51,7 +51,8 @@ Qué follón; estoy cabreado, mosqueado por esa chorrada. Toca las narices.
 Vete a tomar por culo. El coste del camarero junto a la cuneta. Ve a por él.
 Espera hasta que no quede nada. Has de marcharte. Llevas razón. Va por libre.
 Enhorabuena. Algún que otro vendrá. Cuanto antes llegues, antes saldrás.
-Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta."""
+Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta.
+Pásate seguido. Ya no llegan tan seguido."""
         self.assertEqual(sorted(variety.lexicon_hits(text, lexicon)),
                          reference_lexicon_hits(text, lexicon))
 
@@ -125,6 +126,26 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                      "No le veo fundamento ni pruebas a lo que especula.",
                      "Es probablemente a causa del clima.",
                      "Intenta forzar la cerradura."):
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
+
+    def test_seguido_for_often_is_regional(self) -> None:
+        lexicon = variety.read_lexicon(variety.default_lexicon())
+        for text in ("Pásate seguido y veré si puedo hacerte un buen trato.",
+                     "Ya no nos llegan tan seguido como antes.",
+                     "Cuando enferman, cosa que pasa seguido, no pueden.",
+                     "Ha llegado bastante seguido al Pabellón.",
+                     "Viene muy seguido por aquí."):
+            with self.subTest(text=text):
+                self.assertEqual([w for _a, _b, w in variety.lexicon_hits(text, lexicon)],
+                                 ["seguido"])
+        for text in ("Si hubieras seguido mi consejo, no estarías aquí.",
+                     "Lo he seguido.", "Alguien me ha seguido, ¿verdad?",
+                     "Por cuarto día seguido, una niebla roja cubría la ciudad.",
+                     "Brotó un brazo, seguido enseguida por un cráneo.",
+                     "Un trueno seguido de lluvia.", "Acto seguido, se fue.",
+                     "Sigue todo seguido.", "Es muy seguido por los jóvenes.",
+                     "Fue seguido."):
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 

@@ -72,6 +72,35 @@ class WordsTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(speaker_sex.masculine_self(text, VOCABULARY), found)
 
+    def test_an_infinitive_or_an_object_pronoun_still_describes_the_speaker(self) -> None:
+        # The Codex pass's misses: core 130208973669912037 "temo quedar
+        # atrapado" and 1638734833268324166 "me pone nervioso".
+        vocabulary = VOCABULARY | {"atrapada", "nerviosa", "preocupada", "segura", "obligada",
+                                   "preparada", "primera", "tranquila", "baja", "aprecia",
+                                   "verla"}
+        for text, found in (
+                ("Temo quedar atrapado en alguna pelea.", ["Temo quedar atrapado"]),
+                ("Quiero estar seguro de eso.", ["Quiero estar seguro"]),
+                ("Al principio tengo que ser muy lento.", ["tengo que ser muy lento"]),
+                ("NO verlo me pone nervioso.", ["me pone nervioso"]),
+                ("Esto me tiene preocupado.", ["me tiene preocupado"]),
+                ("Lo que me pone nervioso es el lago.", ["me pone nervioso"]),
+                ("Me veo obligado a pedírtelo.", ["Me veo obligado"]),
+                ("Me pongo nervioso cuando llueve.", ["Me pongo nervioso"]),
+                # Not the speaker: another person, the third person, a thing.
+                ("Vas a quedar atrapado.", []),
+                ("Podría estar preocupado.", []),
+                ("No quiero pensar en lo que me tienen preparado.", []),
+                ("Ven a verme primero.", []),
+                ("Me deja solo.", []),
+                ("Eso me deja tranquilo.", ["me deja tranquilo"]),
+                # TR's false hits: a preposition, a noun, an infinitive.
+                ("Me pusieron bajo arresto.", []),
+                ("Allí me tienen mucho aprecio.", []),
+                ("No me dejaron verlo.", [])):
+            with self.subTest(text=text):
+                self.assertEqual(speaker_sex.masculine_self(text, vocabulary), found)
+
 
 class SpeakerTest(unittest.TestCase):
     def people(self) -> speaker_sex.World:

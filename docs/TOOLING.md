@@ -3522,3 +3522,12 @@ Rule: `twin_drift.journal_groups` also groups an English sentence of `copies.SEN
 Why: entries were compared only by whole English, so a later stage that repeats an earlier entry and adds a sentence (TR_m7_HO_TT_05 120 against 110) was never compared with it.
 
 Rejected: any shared sentence, in any journal or after any sentence (6 TR hits, 4 of them a pronoun or a dropped subject pointing back to the sentence before); a new keep kind (`journal` rows already excuse groups).
+
+
+## TOOL-XXXX. `speaker-sex` reads an infinitive and an object pronoun (2026-12-16, extends TOOL-0462)
+
+Rule: `tools/checks/speaker_sex.py#masculine_self` also reads a masculine word after a first-person verb and a copular infinitive ("temo quedar atrapado", `INFINITIVE`), after "me" and a verb that puts the speaker in a state ("me pone nervioso", `OBJECT`), and after "me pongo", "me puse", "ponerme", "me veo", "me vi". After "que", "me tiene" takes a thing for object ("lo que me tienen preparado") and passes.
+
+Why: the Codex pass of 2026-12-16 found two such lines women say (core 130208973669912037, 1638734833268324166) that the check passed: it read only a copula right after the subject.
+
+Rejected: any verb before the infinitive ("podría" and "debería" are also the third person); bare "verme" ("ven a verme primero").
