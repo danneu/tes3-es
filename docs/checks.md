@@ -19,7 +19,9 @@ says where to go.
   console prints the two log paths under a failed check. The last lines
   of a log are the summary counts the runner reads. A check that runs
   `danmw-inspect` copies its warnings into its stderr log; they never fail
-  it (TOOL-0583).
+  it (TOOL-0583). Compare elapsed seconds in the receipt with CPU seconds
+  and major page faults in `_loader.log` beside it. Only checks the loader
+  forked and collected have these figures (TOOL-0871).
 - **Since HEAD.** A run compares its counts with a baseline receipt: the
   layer's newest whose tree is HEAD's, else the nearest first-parent
   ancestor's (`HEAD~n`). The console's first line names it. A changed

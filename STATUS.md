@@ -46,7 +46,8 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 Quick checks defer integration checks on text edits (TOOL-0867).
 Compare runs with the same tool paths (TOOL-0870) and the same job
-selection. The runner now avoids per-job receipt writes and expanding
+selection. For slow runs, compare elapsed time with the CPU time
+in the loader log (TOOL-0871). The runner now avoids per-job receipt writes and expanding
 cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits and changes to ffprobe or the link oracle leave mod builds
 current (TOOL-0873).

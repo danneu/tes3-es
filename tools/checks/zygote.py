@@ -338,10 +338,14 @@ def serve(root: Path, layer: str, requests: int, replies: int) -> int:
                 print(f"zygote: {request['id']} pid {pid}", file=sys.stderr, flush=True)
                 reply(id=request['id'], pid=pid)
             while children:
-                pid, status = os.waitpid(-1, os.WNOHANG)
+                pid, status, usage = os.wait4(-1, os.WNOHANG)
                 if pid == 0:
                     break
-                reply(id=children.pop(pid), exit=os.waitstatus_to_exitcode(status))
+                name = children.pop(pid)
+                cpu = usage.ru_utime + usage.ru_stime
+                print(f"finished: {name} pid {pid} cpu={cpu:.6f}s major_faults={usage.ru_majflt}",
+                      file=sys.stderr, flush=True)
+                reply(id=name, exit=os.waitstatus_to_exitcode(status))
     finally:
         for pid in children:
             end(pid)

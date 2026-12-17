@@ -3350,6 +3350,9 @@ part of just's parser.
 Rule: `tools/checks/runner.py#execute_held` writes a running receipt,
 then saves results on success, failure or interruption. A hard kill
 leaves the running receipt and the job logs.
+When it collects a child's exit status, `tools/checks/zygote.py#serve`
+logs the CPU time and major page faults the kernel reports for that child.
+Elapsed time alone cannot tell how much CPU a slow check used.
 
 Why: Each completed job used to rewrite the entire input list and all
 the results so far. Replaying those writes for a warm core run took

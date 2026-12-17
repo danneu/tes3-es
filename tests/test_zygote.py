@@ -384,6 +384,8 @@ class LoaderTests(FixtureRoot):
         plain = subprocess.run(['python3', '-m', 'fixhello', 'a', 'b c'], cwd=self.root,
                                env=self.env, capture_output=True)
         self.assertEqual(self.logs('hello'), (plain.stdout, plain.stderr))
+        self.assertRegex((self.root / 'loader.log').read_text(),
+                         rf'finished: hello pid {child.pid} cpu=\d+\.\d+s major_faults=\d+')
 
     def test_a_recipe_echoes_its_lines_and_makes_its_folders(self) -> None:
         steps = zygote.Plan(('mkdir -p tmp/made', 'python3 -m fixhello "$@"'), ('x',), True)
