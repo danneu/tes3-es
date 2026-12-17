@@ -399,7 +399,13 @@ class MarkupTest(unittest.TestCase):
                 ('Vaya. Eres un Telvanni, pero has hecho justicia.', None, 'article-trade'),
                 ('Soy una redoran.', None, 'article-trade'),
                 ('Eres un %PCRank de la @Casa Redoran#.', None, 'article-rank'),
-                ('Ahora eres un %NextPCRank del Gremio.', None, 'article-rank')):
+                ('Ahora eres un %NextPCRank del Gremio.', None, 'article-rank'),
+                ('Lleva el sigilo de su casa.', 'He bears the sigil of his house.',
+                 'sigil-sigilo'),
+                ('Iba camino de @Caldera# cuando la conocí.', None, 'camino-de'),
+                ('Se rumorea que iba camino de @Gnaar Mok#.', None, 'camino-de'),
+                ('Lo vieron por última vez camino de Maelkashishi.', None, 'camino-de'),
+                ('Tengo un barco de leche camino de Elsweyr.', None, 'camino-de')):
             self.assertEqual(calques(es, en), [row], es)
         for es, en in (
                 ('Bueno, las reglas son las reglas.', None),
@@ -436,7 +442,21 @@ class MarkupTest(unittest.TestCase):
                 ('Luchas bien para ser un Redoran.', None),
                 ('Eres %PCRank de la Casa Redoran.', None),
                 ('No tengo tareas para un %PCRank.', None),
-                ('No eres un %PCRank, sino un %NextPCRank.', None)):
+                ('No eres un %PCRank, sino un %NextPCRank.', None),
+                ('Avanzó con sigilo.', 'He crept forward.'),
+                ('Avanzó con sigilo.', None),
+                ('Lleva el emblema de su casa.', 'He bears the sigil of his house.'),
+                ('Iba rumbo a @Caldera#.', None),
+                ('Toma el camino de la derecha.', None),
+                ('El camino de la astucia es la anticipación.', None),
+                ('Ábrelo a un día de camino de la Torre de Cristal.', None),
+                ('Queda de camino de aquí a Narsis.', None),
+                ('Emprendió el lento camino de regreso a la cueva.', None),
+                ('Deja que siga el sagrado Camino de Veloth.', None),
+                ('Vas camino de perder mi confianza.', None),
+                ('Usó el shehai, o "camino de la espada".', None),
+                ('Antes de ponerse en camino de nuevo, habló.', None),
+                ('Encontró camino de vuelta a casa.', None)):
             self.assertEqual(calques(es, en), [], es)
 
     def test_a_row_with_an_english_pattern_needs_that_english(self) -> None:
