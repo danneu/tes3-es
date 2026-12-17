@@ -532,7 +532,9 @@ Rejected: matching the twins' changed words anywhere in a line (427 to 1427 hits
 
 ## TOOL-0464. A placeholder is the engine's built-in name; letters glued after it are text (2026-10-23)
 
-Rule: `typography` and `batch-apply` read a %token as OpenMW does: the first built-in name the text after "%" starts with, any letters after it plain text (`tools/checks/typography.py#token_parts`). So the English "%PCRaces" is %PCRace and "s". The new `glued` rule fails a Spanish line that glues letters to a built-in token, and apply refuses an item that adds one.
+Rule: `typography` and `batch-apply` read a %token as OpenMW does: the first built-in name the text after "%" starts with, any letters after it plain text (`tools/checks/typography.py#token_parts`). So the English "%PCRaces" is %PCRace and "s". The `glued` rule rejects letters attached to a Spanish built-in token. Apply refuses an item that adds one.
+
+`tools/checks/typography.py#problems_of` skips scans when required punctuation is absent. A tag or placeholder in either language requires comparison.
 
 Why: the audit unglued "%PCRaces" (it printed "Elfo oscuros"); both gates read it as its own token, so the fix needed `--force`, and no check flagged the two lines still glued.
 

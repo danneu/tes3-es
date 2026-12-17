@@ -291,6 +291,11 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Más %PCRaces como tú.'), ['glued'])
         self.assertEqual(rules('%PCName, %PCRank. %CrimeGoldDiscount de oro.'), [])
 
+    def test_tags_and_placeholders_on_only_one_side_still_count(self) -> None:
+        self.assertEqual(rules('Hola.', 'Hi, %PCName.<BR>'), ['placeholders', 'markup'])
+        self.assertEqual(rules('Hola, %PCName.<BR>', 'Hi.'), ['placeholders', 'markup'])
+        self.assertEqual(rules('Hola.<BR>', 'Hi.'), ['markup'])
+
     def test_book_tags_match_the_english(self) -> None:
         en = '<DIV ALIGN="CENTER"><FONT SIZE="3">Title<BR>\r\n<IMG SRC="x.tga"><P>Body</FONT>'
         self.assertEqual(rules('<DIV ALIGN="LEFT"><FONT SIZE="3">Título<BR>'

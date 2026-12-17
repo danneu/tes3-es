@@ -259,6 +259,8 @@ def marks(text: str) -> list[tuple[str, str]]:
     A sentence ends at a period that is not part of an ellipsis and at a
     blank line; a single line break does not end one (verse, headings).
     """
+    if '?' not in text and '!' not in text and '¿' not in text and '¡' not in text:
+        return []
     found: list[tuple[str, str]] = []
     # Addresses are blanked while their tags still bound them.
     for paragraph in PARAGRAPH.split(plain(unlinked(text))):
@@ -298,6 +300,8 @@ WORD_SPACES = re.compile(r'(?<=[^\W_]) {2,}(?=\S)')
 def spaces(es: str, en: str | None) -> list[int]:
     """Offsets of double spaces the English does not explain. `en` None
     means the English is unknown: only a run after a word counts."""
+    if '  ' not in es:
+        return []
     if en is not None and not INNER_SPACES.search(en):
         return [m.start() for m in INNER_SPACES.finditer(es)]
     if en is None or not WORD_SPACES.search(en):
@@ -582,6 +586,8 @@ def signature_hyphens(text: str) -> list[int]:
     (`SIGNATURE_LINE`, `QUOTE_SOURCE`); Spanish signs "—Name"
     (DEC-0313(4)). A signature line next to another line that starts with
     "-" is a list item."""
+    if '-' not in text:
+        return []
     lines: list[tuple[int, str]] = []
     start = 0
     for m in [*LINE_ANY.finditer(text), None]:
@@ -676,7 +682,7 @@ def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Pro
         add('lord', at)
     for at, token in glued(text.es):
         add('glued', at, token)
-    if text.en:
+    if text.en and ('%' in text.en or '%' in text.es):
         old, new = placeholders(text.en), placeholders(text.es)
         if old != new:
             lost = ' '.join(sorted((old - new).elements()))
@@ -685,6 +691,7 @@ def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Pro
                                  (f'lost {lost}' if lost else '')
                                  + ('; ' if lost and added else '')
                                  + (f'added {added}' if added else '')))
+    if text.en and ('<' in text.en or '<' in text.es):
         en_tags, es_tags = markup(text.en), markup(text.es)
         changed = [f'{kind} {en_tags[kind]}->{es_tags[kind]}' for kind in MARKUP
                    if en_tags[kind] != es_tags[kind]]

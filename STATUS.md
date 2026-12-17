@@ -74,6 +74,8 @@ Forked checks share the loader trace until it loads English (TOOL-0405).
 Cache lookups share tool searches by path and recheck them before
 accepting hits. Executed checks look up only the tools they can use
 (TOOL-0870).
+Typography skips scans when the text lacks the required punctuation.
+It checks both languages for placeholders and tags (TOOL-0464).
 Glossary lint shares English dumps across term and name width checks.
 It searches masters only for missing forms (TOOL-0651).
 Mod readers scan record boundaries in the mapped file. Coverage checks
