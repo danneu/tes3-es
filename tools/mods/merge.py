@@ -54,6 +54,7 @@ Cells and path grids are a separate pass (`load_cells`), which only the
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -128,6 +129,25 @@ class File:
     name: str
     masters: list[str]
     records: list[Record]
+
+
+def header_master_sizes(recs: Iterable[Record]) -> list[tuple[str, int]]:
+    """(name, size) of each master the first header of `recs` lists: the
+    size is the master's file size the plugin was saved against."""
+    for rec in recs:
+        if rec.get("type") in ("Header", "TES3"):
+            return [(str(name), int(size)) for name, size in (rec.get("masters") or [])]
+    return []
+
+
+def header_masters(recs: list[Record]) -> list[str]:
+    return [name for name, _size in header_master_sizes(recs)]
+
+
+def plugin_file(name: str, records: list[Record]) -> File:
+    """A built plugin as a content file: its header masters and records."""
+    return File(name, header_masters(records),
+                [r for r in records if r.get('type') not in ('Header', 'TES3')])
 
 
 @dataclass

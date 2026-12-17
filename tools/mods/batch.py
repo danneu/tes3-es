@@ -1301,9 +1301,8 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
 
 def english_game(layout: Tree, layer: str, maps: Maps, source: Sequence[Record]) -> merge.State:
     """The English game with the mod's `source` loaded last."""
-    from tools.checks.load_order import plugin_file
     return merge.load(maps.english_files
-                      + [plugin_file(str(layout.layer(layer).mod), list(source))])
+                      + [merge.plugin_file(str(layout.layer(layer).mod), list(source))])
 
 
 def english_links(layout: Tree, maps: Maps, english: merge.State,

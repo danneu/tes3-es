@@ -50,7 +50,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree
 from tools.mods import merge, source as mod_source
 
@@ -152,9 +151,7 @@ def english_file(layout: Tree, layer: str,
     source = source or mod_source.load(layout, item.id, world)
     if merge.fold(source.pin.file) != merge.fold(item.mod):
         raise OverlayError(f'layer {item.id} names the mod {item.mod}, its pin {source.pin.file}')
-    return merge.File(source.pin.file, header_masters(source.records),
-                      [r for r in source.records if r.get('type') not in ('Header', 'TES3')]
-                      ), source.pin.size
+    return merge.plugin_file(source.pin.file, source.records), source.pin.size
 
 
 def records(built: list[Record], english: merge.File, size: int,

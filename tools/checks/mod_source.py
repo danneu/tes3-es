@@ -23,9 +23,9 @@ from pathlib import Path
 import re
 import sys
 
-from tools.checks.check_esm_reverts import header_master_sizes
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
+from tools.mods.merge import header_master_sizes
 from tools.mods.source import Record
 
 

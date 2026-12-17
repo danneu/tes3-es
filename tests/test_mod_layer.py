@@ -89,7 +89,7 @@ class Fixture(unittest.TestCase):
         plugin `records`."""
         maps = Maps(self.tree, 'ed')
         state = merge.load(maps.english_files + maps.parent_files
-                           + [load_order.plugin_file(fx.MOD, records)])
+                           + [merge.plugin_file(fx.MOD, records)])
         return [str(line.record['id']) for line in state.order(topic)]
 
     def passes(self) -> list[Record]:
@@ -613,6 +613,16 @@ class MergeTests(unittest.TestCase):
     def ids(self, state: merge.State, topic: str) -> list[str]:
         return [str(line.record['id']) for line in state.order(topic)]
 
+    def test_plugin_file_takes_masters_from_the_first_header_and_keeps_body_order(self) -> None:
+        body = [fx.topic('t'), fx.info('a', '', 'A')]
+        for kind in ('Header', 'TES3'):
+            with self.subTest(kind=kind):
+                head = {'type': kind, 'masters': [['B.esm', 30], ['A.esm', 20]]}
+                records = [head, body[0], {'type': 'Header', 'masters': []}, body[1]]
+                self.assertEqual(merge.plugin_file('P.esp', records),
+                                 merge.File('P.esp', ['B.esm', 'A.esm'], body))
+        self.assertEqual(merge.plugin_file('P.esp', body), merge.File('P.esp', [], body))
+
     def test_a_deleted_dial_erases_its_infos(self) -> None:
         state = self.load(('M.esm', [], [fx.topic('t'), fx.info('a', '', 'A')]),
                           ('P.esp', ['M.esm'], [fx.topic('t', deleted=True)]),
@@ -663,7 +673,7 @@ class LoadOrderTests(Fixture):
         keys = [(key, merge.deleted(r)) for r, d in generate.with_dialogue(fx.source())
                 for key in generate.mapped_keys(self.maps, r, d)]
         by = {generate.emitted_key(r, d): r for r, d in generate.with_dialogue(self.built)}
-        mine = load_order.plugin_file(fx.MOD, plugin)
+        mine = merge.plugin_file(fx.MOD, plugin)
         files = ([*self.maps.english_files, mine, *self.maps.parent_files] if before_core
                  else [*self.maps.english_files, *self.maps.parent_files, mine])
         targets, problems = load_order.target_orders(self.maps, fx.source(), {})
@@ -747,7 +757,7 @@ class DialogueOrderTests(Fixture):
         lines['b']['prev_id'] = 'c'
         maps = Maps(self.tree, 'ed')
         found = load_order.check(
-            maps.english_files + maps.parent_files + [load_order.plugin_file(fx.MOD, built)],
+            maps.english_files + maps.parent_files + [merge.plugin_file(fx.MOD, built)],
             fx.MOD, [], set(), maps.parent_state, {},
             load_order.target_orders(maps, records, {})[0])
         self.assertEqual(len(found), 1, found)

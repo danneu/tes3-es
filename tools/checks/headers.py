@@ -115,7 +115,7 @@ def mod_problems(masters: list[list[Any]], english: list[str], parent: list[str]
 
 def mod_header(layout: Tree, layer: str) -> list[str]:
     """The problems of a mod layer's shipped header (`mod_problems`)."""
-    from tools.checks.check_esm_reverts import header_masters
+    from tools.mods.merge import header_masters
     from tools.mods import generate, source as mod_source
     source = mod_source.load(layout, layer, world=False)
     head = generate.read_shipped(layout, layer)[0]

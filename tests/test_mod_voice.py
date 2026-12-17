@@ -17,7 +17,7 @@ import mod_fixture as fx
 from fixture_layers import Declared, write
 from tools import layout
 from tools.checks import check_esm_reverts, player_sex_review as review
-from tools.mods import generate, store as mod_store, strings as mod_strings
+from tools.mods import generate, merge, store as mod_store, strings as mod_strings
 from tools.mods.renames import Maps, clip_key
 
 Record = dict[str, Any]
@@ -330,9 +330,8 @@ class ClipPartnerTests(Fixture):
                 self.assertEqual(made.refused, [])
                 self.assertEqual(made.problems, [])
                 maps = Maps(self.tree, 'ed')
-                from tools.checks import load_order
-                state = generate.merge.load(maps.english_files + maps.parent_files
-                                            + [load_order.plugin_file(fx.MOD, made.records)])
+                state = merge.load(maps.english_files + maps.parent_files
+                                   + [merge.plugin_file(fx.MOD, made.records)])
                 self.assertEqual([line.record['id'] for line in state.order('kept')],
                                  ['k1', 'k2', 'n1'])
 
@@ -499,9 +498,8 @@ class DonorSplitTests(Fixture):
                             ([fx.not_cell('Hallway', 0), fx.pc_sex(value)], sound,
                              'Journal "q" 10', ''))
                     maps = Maps(self.tree, 'ed')
-                    from tools.checks import load_order
-                    state = generate.merge.load(maps.english_files + maps.parent_files
-                                                + [load_order.plugin_file(fx.MOD, made.records)])
+                    state = merge.load(maps.english_files + maps.parent_files
+                                       + [merge.plugin_file(fx.MOD, made.records)])
                     self.assertEqual([line.record['id'] for line in state.order('kept')],
                                      ['k1', 'k1F', 'k2', 'n1', 'n1F'])
 

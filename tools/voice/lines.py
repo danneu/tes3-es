@@ -4,7 +4,7 @@
 A translation layer ships its Spanish plugins. A mod layer ships the
 records its build writes (tools/mods/generate.py#built_json), seen as the
 engine holds them: each topic the plugin touches merged with the parent's
-in its final order (tools/checks/load_order.py#live_dialogue), so a twin
+in its final order (tools/mods/dialogue.py#live_dialogue), so a twin
 follows its male line and a parent's line on the same clip is beside it.
 The build places a twin by its male line's neighbour, not in file order.
 Those records are read only while the record of what their build read
@@ -91,8 +91,8 @@ def built(layout: Tree, layer: str) -> list[RecordFile]:
     """A mod layer's built records as the engine holds them (module doc),
     its dialogue first and then the rest, once `fresh`."""
     path = fresh(layout, layer)
-    from tools.checks import load_order
-    live = load_order.live_dialogue(layout, layer)
+    from tools.mods.dialogue import live_dialogue
+    live = live_dialogue(layout, layer)
     rest = [rec for rec in generate.read_built(layout, layer, world=False)
             if rec.get("type") not in ("Dialogue", "DialogueInfo")]
     return [RecordFile(path, live.records, frozenset(live.ours), writable=False),

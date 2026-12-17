@@ -584,14 +584,14 @@ def ancestry_renamed(layer: str) -> set[str]:
 def layer_index(layer: str | None) -> Index:
     """The lines a layer's verdicts and pairs name: its plugin directories,
     or for a mod layer the lines its plugin places as the engine holds them
-    (tools/checks/load_order.py#live_dialogue), a draft's lines that wait
+    (tools/mods/dialogue.py#live_dialogue), a draft's lines that wait
     for their Spanish included, under the plugin's name."""
     layout = tree()
     item = layout.layer(layer)
     if item.mod is not None:
-        from tools.checks import load_order  # noqa: E402
+        from tools.mods.dialogue import live_dialogue  # noqa: E402
         assert item.parent is not None
-        live = load_order.live_dialogue(layout, item.id)
+        live = live_dialogue(layout, item.id)
         index = Index(plugins=[live.plugin])
         index_file(index, live.plugin, live.plugin, live.records, live.placed)
         index.renamed = ancestry_renamed(item.parent)
@@ -1103,7 +1103,7 @@ def check(table: Table, index: Index, sex_words: SexWordRows = ()) -> list[Probl
 def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     """A mod layer's pairs as the engine holds them (plan G6 of
     docs/plans/20261023-pfp-replacement-layer.md): the plugin's lines in
-    the merged order of their topics (tools/checks/load_order.py#live_dialogue),
+    the merged order of their topics (tools/mods/dialogue.py#live_dialogue),
     and a row for each of the parent's pairs whose male line the plugin
     writes, with the parent's state and note and the halves' hashes as they
     stand. So `check` holds each pair's shape, order, fields, race,
@@ -1117,7 +1117,7 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     strings report names with their donors), is an accepted pair of its own,
     in place of any parent row for its id; one its donors keep whole
     (generate.py#donor_whole) is no pair. `maps` is the layer's, when the caller has loaded them."""
-    from tools.checks import load_order  # noqa: E402
+    from tools.mods.dialogue import live_dialogue  # noqa: E402
     from tools.mods import generate  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
@@ -1125,7 +1125,7 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     parent = layout.layer(name).parent
     assert parent is not None
     maps = maps or Maps(layout, name, world=False)
-    live = load_order.live_dialogue(layout, name, maps)
+    live = live_dialogue(layout, name, maps)
     index = Index(plugins=[live.plugin])
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
     index.renamed = ancestry_renamed(parent)

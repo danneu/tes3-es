@@ -87,19 +87,12 @@ import json
 import sys
 from typing import Any, Callable
 
-from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, split_topics, topic_order
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
 Key = tuple[str, ...]
-
-
-def plugin_file(name: str, records: list[Record]) -> merge.File:
-    """A built plugin as a content file: its header masters and records."""
-    return merge.File(name, header_masters(records),
-                      [r for r in records if r.get('type') not in ('Header', 'TES3')])
 
 
 def live_file(state: merge.State, key: Key) -> tuple[Record, str] | None:
@@ -1069,63 +1062,6 @@ def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
         return {}, problems + [f'no target order: {error}']
 
 
-@dataclass
-class Live:
-    """The dialogue the engine holds once the release order loads a mod
-    layer's plugin (`live_dialogue`), read from its build's records alone
-    in the English mod's place, which `problems` proves gives the shipped
-    plugin's end state: `records`, each topic the
-    plugin writes as its Dialogue record and then its live lines in the
-    merged order, each line's prev_id and next_id set to its neighbours
-    there (the engine keeps only the order), and the Python ids of the
-    lines the plugin wrote (`ours`) and of those a draft places too, which
-    wait for their Spanish (`placed`, a superset). The text checks of a mod
-    layer read it, so they judge what the player sees, whatever the
-    plugin's chain; the verdict tables name the placed lines. `state` is
-    the whole merged store, every topic included."""
-    plugin: str
-    records: list[Record]
-    ours: set[int]
-    placed: set[int] = field(default_factory=set)
-    state: merge.State = field(default_factory=merge.State)
-
-
-def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
-    """A draft is merged with its placed plugin, as `problems` proves its
-    order, so a line placed after one that waits for its Spanish sits where
-    it will; only the lines the built plugin holds are `ours`. `maps` is
-    the layer's, when the caller has loaded them."""
-    maps = maps or Maps(layout, layer, world=False)
-    name = layout.layer(layer).mod
-    assert name is not None
-    built = {generate.emitted_key(rec, dial)
-             for rec, dial in generate.with_dialogue(
-                 generate.read_built(layout, layer, world=False))}
-    placed = generate.read_placed(layout, layer, world=False)
-    state = merge.load(maps.english_files + maps.parent_files + [plugin_file(name, placed)])
-    out = Live(name, [], set(), state=state)
-    seen: set[str] = set()
-    for rec in placed:
-        if rec.get('type') != 'Dialogue' or merge.fold(rec.get('id')) in seen:
-            continue
-        seen.add(merge.fold(rec.get('id')))
-        topic = state.topics.get(merge.fold(rec.get('id')))
-        if topic is None:
-            continue
-        out.records.append(topic.record)
-        lines = topic.order.final()
-        for n, line in enumerate(lines):
-            here = dict(line.record, prev_id=str(lines[n - 1].record.get('id')) if n else '',
-                        next_id=str(lines[n + 1].record.get('id')) if n + 1 < len(lines)
-                        else '')
-            out.records.append(here)
-            if merge.fold(line.file) == merge.fold(name):
-                out.placed.add(id(here))
-                if generate.emitted_key(here, topic.record) in built:
-                    out.ours.add(id(here))
-    return out
-
-
 def english_orders(files: list[merge.File], mods: list[merge.File], layer_maps: list[Maps],
                    refused: list[dict[str, str]],
                    problems: list[str]) -> list[dict[tuple[str, str], list[str]]]:
@@ -1211,7 +1147,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         mod, size = overlay.english_file(layout, item.id, source)
         english.append(mod)
         placed = generate.read_placed(layout, item.id)
-        plugins.append(plugin_file(item.overlay, overlay.records(
+        plugins.append(merge.plugin_file(item.overlay, overlay.records(
             placed, mod, size, overlay.core_keys(mine.parent_files))))
         held = {generate.emitted_key(rec, dial): rec
                 for rec, dial in generate.with_dialogue(placed)}
@@ -1275,7 +1211,7 @@ def errata_file(layout: Tree, layer: str) -> merge.File | None:
     path = gen.plugin_json(layer)
     if not path.is_file():
         return None
-    return plugin_file(path.stem + '.esp', json.loads(path.read_text(encoding='utf-8')))
+    return merge.plugin_file(path.stem + '.esp', json.loads(path.read_text(encoding='utf-8')))
 
 
 def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
@@ -1327,7 +1263,7 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
             assert item.overlay is not None
             english.append(overlay.english_file(layout, item.id)[0])
             shipped.append((item.id, generate.read_shipped(layout, item.id)))
-            overlays.append(plugin_file(str(item.overlay), shipped[-1][1]))
+            overlays.append(merge.plugin_file(str(item.overlay), shipped[-1][1]))
             middle.append(overlays[-1])
             mine = errata_file(layout, item.id)
             if mine is not None:
@@ -1396,7 +1332,7 @@ def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:
         # which load before it here.
         ancestors = {a.overlay for a in layout.ancestry(item.id)[:-1] if a.overlay}
         keys = core | overlay.core_keys([p for p in plugins if p.name in ancestors])
-        plugins.append(plugin_file(item.overlay, overlay.records(
+        plugins.append(merge.plugin_file(item.overlay, overlay.records(
             generate.read_placed(layout, item.id), mod, size, keys)))
     files = base + english + spanish + plugins
     state = merge.load(files)
@@ -1422,7 +1358,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
               for rec, dial in generate.with_dialogue(built)}
     mod, size = overlay.english_file(layout, layer, source)
     shipped = overlay.records(placed, mod, size, overlay.core_keys(maps.parent_files))
-    plugin = plugin_file(name, shipped)
+    plugin = merge.plugin_file(name, shipped)
     files = (maps.english_files + [mod] + maps.parent_files + [plugin])
     orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,

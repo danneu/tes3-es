@@ -1508,9 +1508,9 @@ Rejected: overlay records in place of the built ones (every reader would meet th
 
 Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set. Each end state must equal the declared order's within what the place can change and a file of ours writes (`Scope`, plan/261113-0850/D6). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). Every mod layer's `load-order` waits for the errata build and replays the erratas (TOOL-0617).
 
-Why: plan/261111-1152/I1. The replay found a line written before the line it follows left in a wrong place; no shipped plugin had one.
+Why: Replay caught a misplaced line (plan/261111-1152/I1). Keep shared readers in `tools/mods/merge.py#plugin_file` and `tools/mods/dialogue.py#live_dialogue` so replay edits leave link and text checks current.
 
-Rejected: comparing whole stores (other keys meet the same records in every order, and it is slower); replaying only before and after the parent (between core's plugins, or after another overlay, is a place too).
+Rejected: Comparing unchanged keys wastes work. Testing only before and after the parent misses placements between plugins.
 
 ## TOOL-0615. Player notes take the English mod's version from its pin (2026-11-11, plan/261111-1152)
 

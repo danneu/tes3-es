@@ -425,7 +425,7 @@ def mod_findings(layer: str) -> list[Finding]:
     """A mod layer's findings: the spoken lines its plugin writes, as the
     engine holds them after the plugin loads (plan G6 of
     docs/plans/20261023-pfp-replacement-layer.md,
-    tools/checks/load_order.py#live_dialogue), so a line the parent splits
+    tools/mods/dialogue.py#live_dialogue), so a line the parent splits
     by speaker sex is judged with the mod's filters; and every other live
     line, in any topic, that a woman can say and reach once the mod loads
     but not in the parent (plan/261104-1800/D4): an Npc the mod makes
@@ -438,7 +438,7 @@ def mod_findings(layer: str) -> list[Finding]:
     build's merged dialogue with its own shadowing, and the locals of its
     load order, the English masters included; the parent's English masters
     place the rest."""
-    from tools.checks import load_order  # noqa: E402
+    from tools.mods.dialogue import live_dialogue  # noqa: E402
     from tools.mods import generate, merge, renames, source as mod_source  # noqa: E402
     layout = tree()
     parent = layout.layer(layer).parent
@@ -447,7 +447,7 @@ def mod_findings(layer: str) -> list[Finding]:
         # Not this layer's build below: the check does not read its source.
         maps.parent_plugins  # noqa: B018
         maps.english_files  # noqa: B018
-    live = load_order.live_dialogue(layout, layer, maps)
+    live = live_dialogue(layout, layer, maps)
     built = generate.read_built(layout, layer)
     # The parent's files as `live` read them, not read again: each
     # translation plugin by its folder, a mod ancestor's by its plugin

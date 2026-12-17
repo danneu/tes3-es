@@ -55,7 +55,8 @@ selection. For slow runs, compare elapsed time with the CPU time
 in the loader log (TOOL-0871). The runner now avoids per-job receipt writes and expanding
 cached paths for the race check (TOOL-0871, TOOL-0872). Check cache
 edits and changes to ffprobe or the link oracle leave mod builds
-current (TOOL-0873).
+current (TOOL-0873). Load-order replay edits leave the link and text
+checks current (TOOL-0614).
 Checkouts share snapshot slots. Cached root listings and external tools'
 local inputs follow the active slot (TOOL-0752). Quick runs share the
 unit suite across layers of one checkout and skip parsing trailing

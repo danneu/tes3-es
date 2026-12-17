@@ -613,7 +613,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
 
 def mod_scan(layer: str, topics: set[str]) -> Scan:
     """A mod layer's scan: the spoken lines its plugin writes, as the
-    engine holds them after core (tools/checks/load_order.py#live_dialogue),
+    engine holds them after core (tools/mods/dialogue.py#live_dialogue),
     each sorted as `scan` sorts core's. A line's verdict is the layer's own
     row (its plugin's file name as `plugin`), else a row of the parent's
     table for the same id and topic whose hash is the line's: a line that
@@ -627,7 +627,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     covers the donors' text the line plays. Only the layer's rows can be
     stale. The English is the mod's: the masters with the mod merged over
     them, so a pair the mod makes or keeps counts."""
-    from tools.checks import load_order  # noqa: E402
+    from tools.mods.dialogue import live_dialogue  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
@@ -635,11 +635,11 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     parent = layout.layer(name).parent
     assert parent is not None
     maps = Maps(layout, name, world=False)
-    live = load_order.live_dialogue(layout, name, maps)
+    live = live_dialogue(layout, name, maps)
     # Every ancestor's lists and verdicts, a mod parent's and its own
     # parent's alike (plan/261126-1044/D2). A mod ancestor's rows name its
     # lines by its English mod's file, as this layer's own rows do
-    # (tools/checks/load_order.py#live_dialogue).
+    # (tools/mods/dialogue.py#live_dialogue).
     ancestors = layout.ancestry(parent)
     lists = {item: set().union(*(read_list(layout.place(a.id, item)) for a in ancestors
                                  if layout.has(a.id, item)))
@@ -764,7 +764,7 @@ class ModTables:
     """A mod layer's verdicts: its own table, every ancestor's rows as one
     table (`ancestors`), and the plugin names those rows use (`plugins`):
     a mod ancestor's rows name its English mod's file, as the layer's own
-    rows do (tools/checks/load_order.py#live_dialogue)."""
+    rows do (tools/mods/dialogue.py#live_dialogue)."""
     own: review.Reviewed
     ancestors: review.Reviewed
     plugins: list[str]

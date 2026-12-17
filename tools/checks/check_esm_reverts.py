@@ -78,6 +78,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Iterable
 
+from tools.mods.merge import header_masters
 from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
@@ -1135,19 +1136,6 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
 def load(path: str) -> list[Record]:
     data = shared.parsed(path)  # the loader's parse in a forked check
     return data if isinstance(data, list) else [data]
-
-
-def header_master_sizes(recs: Iterable[Record]) -> list[tuple[str, int]]:
-    """(name, size) of each master the first header of `recs` lists: the
-    size is the master's file size the plugin was saved against."""
-    for rec in recs:
-        if rec.get("type") in ("Header", "TES3"):
-            return [(str(name), int(size)) for name, size in (rec.get("masters") or [])]
-    return []
-
-
-def header_masters(recs: list[Record]) -> list[str]:
-    return [name for name, _size in header_master_sizes(recs)]
 
 
 def load_masters(dumps: list[tuple[str, str]]) -> list[Layer]:

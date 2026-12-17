@@ -48,7 +48,6 @@ import sys
 from typing import Any
 
 from tools.build import record
-from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, store as mod_store
 from tools.mods.overlay import WORLD, Key, show
@@ -102,11 +101,9 @@ def uncovered(shipped: list[Record], name: str, english: merge.File,
     Resolve each reference in its own file before comparing the records.
     An omitted world record must agree with the English mod. A flat
     record may also stay out only if no core plugin writes its key."""
-    plugin = merge.File(name, header_masters(shipped),
-                        [r for r in shipped if r.get('type') not in ('Header', 'TES3')])
+    plugin = merge.plugin_file(name, shipped)
     # The build replays the mod under its name (module doc).
-    build = merge.File(english.name, header_masters(built),
-                       [r for r in built if r.get('type') not in ('Header', 'TES3')])
+    build = merge.plugin_file(english.name, built)
     theirs = store_keys(english)
     ours = store_keys(plugin)
     held = store_keys(build)

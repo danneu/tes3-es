@@ -942,10 +942,9 @@ class LayerErrataTest(LayerFixture):
         core = [merge.File(f'{name}.esp', [f'{m}.esm' for m in ('Morrowind', 'Tribunal')
                                            if m == 'Morrowind' or 'Tribunal' in name],
                            self.spanish[name]) for name in ('Morrowind (es)', 'Tribunal (es)')]
-        overlay = load_order.plugin_file(str(tree.layer('pfp').overlay),
-                                         json.loads(generate.shipped_json(tree, 'pfp')
-                                                    .read_text(encoding='utf-8')))
-        errata, mods = (load_order.plugin_file(f'{tree.errata_plugin(name)}.esp', out[name][0])
+        shipped = json.loads(generate.shipped_json(tree, 'pfp').read_text(encoding='utf-8'))
+        overlay = merge.plugin_file(str(tree.layer('pfp').overlay), shipped)
+        errata, mods = (merge.plugin_file(f'{tree.errata_plugin(name)}.esp', out[name][0])
                         for name in ('core', 'pfp'))
         right = english + core + [errata, overlay, mods]
         moved = english + core + [overlay, errata, mods]

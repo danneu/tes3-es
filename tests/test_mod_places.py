@@ -82,7 +82,7 @@ def gates(records: list[Record], built: list[Record] = BUILT,
           english: merge.File = ENGLISH) -> tuple[list[str], list[str]]:
     """(mod-coverage's problems, the replay's) for the shipped records, the
     build's records `built` and the English mod `english`."""
-    plugin = load_order.plugin_file(OVERLAY, records)
+    plugin = merge.plugin_file(OVERLAY, records)
     orders = load_order.places([MASTER], [*CORE, plugin], [(english, OVERLAY)])
     files = [MASTER, english, *CORE, plugin]
     return (mod_coverage.uncovered(records, OVERLAY, english, built, overlay.core_keys(CORE)),

@@ -1419,7 +1419,7 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     aligned DialogueInfo text rows, and each mod ancestor's built lines over
     them, with each line the plugin writes put in its
     place (the mod's English, the line's Spanish as the engine holds it,
-    tools/checks/load_order.py#live_dialogue) and each line of a topic it
+    tools/mods/dialogue.py#live_dialogue) and each line of a topic it
     writes that is no longer live left out; the files the speakers, factions
     and sexes come from (the parent's, then the plugin's lines); the lower
     ids of the plugin's lines; and the visible script literals of the
@@ -1427,15 +1427,15 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     plugin's replacing the parent's of a record it writes; and the parent's
     race names (`race_slots`). Literals that records quote (`record_pairs`)
     are left to the parent's own check."""
-    from tools.checks import load_order  # noqa: E402
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods.dialogue import live_dialogue  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
     assert parent is not None
     maps = Maps(layout, name, world=False)
-    live = load_order.live_dialogue(layout, name, maps)
+    live = live_dialogue(layout, name, maps)
     source = mod_source.load(layout, name, world=False)
     english = merge.load(maps.english_files + [merge.File(
         str(layout.layer(name).mod), [], [r for r in source.records

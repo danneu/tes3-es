@@ -177,9 +177,8 @@ class English:
     links the lines make, by linkmap's engine model and speaker test."""
 
     def __init__(self, layout: Tree, maps: Maps, records: Sequence[Record]) -> None:
-        from tools.checks.load_order import plugin_file
         state = merge.load(maps.english_files
-                           + [plugin_file(str(layout.layer(maps.layer.id).mod), list(records))])
+                           + [merge.plugin_file(str(layout.layer(maps.layer.id).mod), list(records))])
         game = linkmap.game_records(state)
         self.side = topic_graph.scan_english_files([game], structural=False)[0]
         self.lines: list[Said] = []

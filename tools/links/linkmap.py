@@ -676,16 +676,13 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
 def master_files(en_paths: list[str]) -> list["merge.File"]:
     """The English master dumps at `en_paths` as content files, each named
     as its master (`Morrowind.esm`)."""
-    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import merge  # noqa: E402
     from tools.tree.english import load as load_english  # noqa: E402
     out: list[merge.File] = []
     for path in en_paths:
         data = load_english(path)
         records = data if isinstance(data, list) else [data]
-        out.append(merge.File(os.path.splitext(os.path.basename(path))[0] + ".esm",
-                              header_masters(records),
-                              [r for r in records if r.get("type") not in ("Header", "TES3")]))
+        out.append(merge.plugin_file(os.path.splitext(os.path.basename(path))[0] + ".esm", records))
     return out
 
 
@@ -701,7 +698,6 @@ def world_files(layer: str, items: list[Any] | None = None,
     for this game. Otherwise verify the sources here.
     `held` keeps each file read, by master path or layer, so the worlds
     of one check's two games read each file once (`mod_game`)."""
-    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
     layout = layout_tree()
     held = {} if held is None else held
@@ -733,7 +729,7 @@ def world_files(layer: str, items: list[Any] | None = None,
                         ref.pop("rotation", None)
                     records.append(rec)
                 held["layer:" + item.id] = merge.File(
-                    source.name, header_masters(records),
+                    source.name, merge.header_masters(records),
                     [r for r in records if r.get("type") != "Header"])
             out.append(held["layer:" + item.id])
     return out
@@ -2613,8 +2609,6 @@ def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.F
     still without Spanish, so a topic whose answers all wait for theirs
     has no response in the built game. None when no layer of the ancestry
     is a draft."""
-    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
-    from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, merge  # noqa: E402
     layout = layout_tree()
     if layout.draft_of(layer) is None:
@@ -2627,9 +2621,8 @@ def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.F
         at += count
         if item.overlay is not None and item.draft:
             records = generate.read_placed(layout, item.id, world=False)
-            files[-1] = merge.File(item.overlay, header_masters(records),
-                                   [r for r in records if r.get("type") not in ("Header", "TES3")])
-    return files + [plugin_file(str(layout.layer(layer).mod), placed)]
+            files[-1] = merge.plugin_file(item.overlay, records)
+    return files + [merge.plugin_file(str(layout.layer(layer).mod), placed)]
 
 
 def merged(*orders: list["merge.File"]) -> list["merge.State"]:
@@ -2663,7 +2656,6 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     (`layer_rows`). With `loaded_with`, also the game with what the layer
     loads after (`WithGame`), its merge sharing the masters'. With
     `place`, place the actors of the layer's own game too."""
-    from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
@@ -2675,10 +2667,10 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     maps = Maps(layout, layer, world=False, on_source=remember_topics)
     parent = maps.parent
     source = maps.load_source(layer)
-    mod = plugin_file(source.pin.file, source.records)
+    mod = merge.plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
     placed = generate.read_placed(layout, layer, world=False)
-    built = plugin_file(name, generate.read_built(layout, layer, world=False))
+    built = merge.plugin_file(name, generate.read_built(layout, layer, world=False))
     en_parent = maps.english_files
     es_parent = en_parent + maps.parent_files
     orders = [en_parent, es_parent, en_parent + [mod], es_parent + [built]]
@@ -2781,7 +2773,6 @@ def with_orders(layer: str, maps: "Maps", mod: "merge.File", built: "merge.File"
     each layer's plugin, every list in load order, as `mod_game` orders
     the chain's own game. A layer outside the chain loads as it ships.
     None when the layer loads after no other."""
-    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import generate, merge, overlay  # noqa: E402
     layout = layout_tree()
     chain = layout.loaded_with(layer)
@@ -2805,9 +2796,7 @@ def with_orders(layer: str, maps: "Maps", mod: "merge.File", built: "merge.File"
         else:
             english.append(overlay.english_file(layout, item.id, maps.load_source(item.id))[0])
             shipped = generate.read_shipped(layout, item.id)
-            spanish.append(merge.File(item.overlay, header_masters(shipped),
-                                      [r for r in shipped
-                                       if r.get("type") not in ("Header", "TES3")]))
+            spanish.append(merge.plugin_file(item.overlay, shipped))
     # As in the chain's own game, the layer's English mod is under its
     # plugin in the English game alone.
     return chain, [masters + english, masters + english[:-1] + plugins + spanish]
@@ -2879,12 +2868,11 @@ def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, objec
     (`line_owners`, the twins from `strings`), and that game. Without
     `filters` the spoken lines carry no speaker analysis, `.mrk` rows or
     topic pairs (`Spoken`)."""
-    from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import merge  # noqa: E402
     layout = layout_tree()
     name = str(layout.layer(layer).mod)
     spanish = merge.load(maps.english_files + maps.parent_files
-                         + [plugin_file(name, placed)])
+                         + [merge.plugin_file(name, placed)])
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
     src = [str(d) for item in layout.ancestry(maps.parent) for d in layout.plugin_dirs(item.id)]

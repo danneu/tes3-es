@@ -41,7 +41,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
+from tools.checks.check_esm_reverts import Layer, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, overlay, overrides as overrides_module, source, split_topics
@@ -510,9 +510,7 @@ class Maps:
                                      'run `just align` first')
                 data = load_english(path)
                 records = data if isinstance(data, list) else [data]
-                out.append(merge.File(f'{master}.esm', header_masters(records),
-                                      [r for r in records
-                                       if r.get('type') not in ('Header', 'TES3')]))
+                out.append(merge.plugin_file(f'{master}.esm', records))
             if item.mod is not None:
                 try:
                     loaded = self.load_source(item.id)
@@ -550,7 +548,7 @@ class Maps:
             if not shipped:
                 body = carried_in_place(body)
                 paths = [str(generate.built_json(self.layout, item.id))] * len(body)
-            yield Layer(item.overlay, header_masters(records), body, paths)
+            yield Layer(item.overlay, merge.header_masters(records), body, paths)
 
     @held_property
     def parent_plugins(self) -> list[Layer]:
