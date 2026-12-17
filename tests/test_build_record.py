@@ -911,15 +911,11 @@ class Chain(ModLayer):
 class EntryTests(Chain):
     """Both entries run real Python steps in the fixture (`Chain`): `just
     build ed` from the justfile, and the voice tools' rebuild with its own
-    runner. The fixture's own records are dropped, so the first hand build
-    runs both chains."""
+    runner. Leave the first build to the entry so it runs both chains."""
+    prebuild = False
 
     # The parent's recipes each chain runs.
     BOTH = ('align core', 'build core')
-
-    def setUp(self) -> None:
-        super().setUp()
-        record.record_path(self.tree, 'ed').unlink()
 
     def by_hand(self, steps: tuple[str, ...] | None = BOTH, **extra: str) -> str:
         """Run `just build ed` as the owner would, its own `bsa` aside;

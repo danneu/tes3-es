@@ -61,8 +61,9 @@ Rebuild tests check the lock during existing runs and start cold with
 both dumps missing. The cold run also starts the failure and recovery test.
 The records-only test packs the missing plugin before checking that an
 edit invalidates the cached voice checks.
-Build record tests share the cold build, alignment rebuilds and replacement
-failures within each scenario. The alignment test checks that the build
+Build entry tests start from mod inputs so the entry makes the first
+build. They share alignment rebuilds and replacement failures within
+each scenario. The alignment test checks that the build
 itself reuses the entry a separate process just wrote. The module shadowing
 test checks new names again after the build recovers. Mod fixtures keep
 the strings from the same build.

@@ -37,6 +37,8 @@ SAID = 'Vo\\a\\m\\X8.mp3'
 
 class ModLayer(Fixture):
     """The fixture: a mod layer whose lines play paths core's do not."""
+    prebuild = True
+
     def setUp(self) -> None:
         super().setUp()
         # cp plays tes3conv, in the build and in every check that resolves
@@ -66,7 +68,8 @@ class ModLayer(Fixture):
             fx.own('DialogueInfo', str(rec['id']), {'text': str(rec['text'])},
                    text=f"Es: {rec['text']}", _topic='kept') for rec in added]
         self.make(records, core, store=store, clips=clips)
-        self.built = self.record_build()
+        if self.prebuild:
+            self.built = self.record_build()
 
     def record_build(self, during: Callable[[], None] | None = None,
                      started: int | None = None,
