@@ -3538,3 +3538,12 @@ Rule: `tools/checks/speaker_sex.py#masculine_self` also reads a masculine word a
 Why: the Codex pass of 2026-12-16 found two such lines women say (core 130208973669912037, 1638734833268324166) that the check passed: it read only a copula right after the subject.
 
 Rejected: any verb before the infinitive ("podría" and "debería" are also the third person); bare "verme" ("ven a verme primero").
+
+
+## TOOL-0895. An `own-speaker-split` row splits the mod's own line by speaker sex (2026-12-17, extends TOOL-0497, TOOL-0783)
+
+Rule: an `own-speaker-split` row of a mod layer's `overrides.tsv` names a spoken line the mod writes, pinned to its filters as `split` is. The plugin writes it filtered Male, then a Female copy `<id>W`: the Male record with our own Spanish alone. One spec (`tools/mods/generate.py#own_split_spec`) gives both own-split kinds their axis and copy id for the build, `mapped_keys` and `topic_order`. `esm-reverts` holds each half to its exact sex. A line also split, split by the parent, deleted, voiced, donated or textless is refused.
+
+Why: the owner (2026-12-17): Tamriel_Data's crusader line splits as core's does. The pin leaves out class: the words describe any speaker, and `_english` pins them.
+
+Rejected: widening `speaker-split` (its readers would count a mod line twice); pinning the whole record (a typo fix in a new pin would refuse the row).

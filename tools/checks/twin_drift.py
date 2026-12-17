@@ -1428,7 +1428,7 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     race names (`race_slots`). Literals that records quote (`record_pairs`)
     are left to the parent's own check."""
     from tools.checks import load_order  # noqa: E402
-    from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods import generate, merge, overrides, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
@@ -1453,6 +1453,26 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     def added_english(topic: str, iid: str) -> str:
         return english_of_added(english_text, maps.es_to_en, topic, iid)
 
+    def line_english(topic: str, rec: dict[str, Any],
+                     before: dict[str, Any] | None) -> tuple[str, bool]:
+        """The English a built line says, and whether it is a female
+        twin by player sex. A twin or a speaker-sex copy (align.sex_copy_of)
+        has no English record of its own: it says the English of the line
+        it copies, the parent's or, for a line the mod adds, the mod's
+        (DEC-0388, DEC-0274)."""
+        iid = str(rec.get("id") or "")
+        twin = before is not None and align.player_sex_copy_of(rec, before) is not None
+        copied = str(before.get("id") or "") if before is not None and (
+            twin or align.sex_copy_of(rec, before) is not None) else ""
+        back = maps.english_of(topic, copied if twin else iid)
+        if back is None and copied:
+            back = maps.english_of(topic, copied)
+        en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back
+              else added_english(topic, iid))
+        if not en and copied:
+            en = added_english(topic, copied)
+        return en, twin
+
     # The translation layer's alignment and topic renames, the parent's or
     # a mod parent's own (plan/261126-1044/D2).
     translation = layout.translation(parent)
@@ -1467,8 +1487,10 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         if item.mod is None:
             continue
         before = None
-        for rec, dial in generate.with_dialogue(
-                generate.read_built(layout, item.id, world=False)):
+        built = list(generate.with_dialogue(generate.read_built(layout, item.id, world=False)))
+        lines = {(engine_fold(str(dial.get("id") or "")), engine_fold(str(rec.get("id") or ""))):
+                 rec for rec, dial in built if rec.get("type") == "DialogueInfo" and dial}
+        for rec, dial in built:
             if rec.get("type") != "DialogueInfo" or dial is None:
                 before = None
                 continue
@@ -1476,13 +1498,14 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             if align.deleted(rec) or not isinstance(rec.get("text"), str):
                 continue
             topic, iid = str(dial.get("id") or ""), str(rec.get("id") or "")
-            twin = here is not None and align.player_sex_copy_of(rec, here) is not None
-            back = maps.english_of(topic, str(here.get("id")) if twin and here else iid)
-            en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back
-                  else added_english(topic, iid))
-            if not en and twin and here is not None:
-                # As below: an added line's twin says its male line's English.
-                en = added_english(topic, str(here.get("id") or ""))
+            # A speaker-sex copy `<id>W` of a line the build moves comes
+            # before it in the file, with the line's prev_id
+            # (generate.py#Generator.carry): it copies the line `<id>`,
+            # after which it lands.
+            copied = lines.get((engine_fold(topic), engine_fold(iid[:-1])))
+            if copied is not None and iid[-1:].upper() == overrides.SPEAKER_COPY_SUFFIX:
+                here, rec = copied, dict(rec, prev_id=copied.get("id"))
+            en, twin = line_english(topic, rec, here)
             key = (engine_fold(topic), engine_fold(iid))
             old = rows.get(key)
             row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
@@ -1510,16 +1533,7 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         if id(rec) not in live.ours:
             continue
         ours.add(engine_fold(iid))
-        twin = before is not None and align.player_sex_copy_of(rec, before) is not None
-        back = maps.english_of(topic, str(before.get("id")) if twin and before else iid)
-        if back is None and before is not None and (twin or align.sex_copy_of(rec, before)):
-            back = maps.english_of(topic, str(before.get("id")))
-        en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back else
-              added_english(topic, iid))
-        if not en and twin and before is not None:
-            # The twin of a line the mod adds has no English record of its
-            # own: it says its male line's English (DEC-0388).
-            en = added_english(topic, str(before.get("id") or ""))
+        en, twin = line_english(topic, rec, before)
         old = rows.get(key)
         match = (align.MATCH_PLAYER_SEX_COPY if twin else
                  old["match"] if old is not None else "")

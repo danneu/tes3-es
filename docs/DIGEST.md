@@ -522,6 +522,7 @@ cites.
 - `mod-source` fails a master the pinned plugin's header lists at another size than its file: another mod layer's pin `size`, else the file under MW_DATA, skipped when absent. (TOOL-0876)
 - A mod's Say plays another file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file its Say N plays. (TOOL-0610)
 - A parent line a mod lets a woman reach is split in the mod layer by a `speaker-split` row of `overrides.tsv`, pinned to the parent's line: the line filtered Male, then a Female copy `<id>W` with the layer's own Spanish. (TOOL-0783)
+- A spoken line the mod writes is split by speaker sex by an `own-speaker-split` row of `overrides.tsv`: the line filtered Male, then `<id>W`, the same record filtered Female with the layer's own Spanish; one spec gives `split` and it their copy id, and esm-reverts holds each half to its sex. (TOOL-0895)
 - A missing input of a mod layer's chain (an ancestor's build, an English dump, a pinned mod) stops its generator with one error naming it, not a refusal per record; a failed map load is kept, never retried. (TOOL-0839)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - A twin of a layer's own `split` plays its line's path plus F where a clip is there, saying a Spanish clip's words. (TOOL-0749)

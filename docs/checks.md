@@ -536,6 +536,9 @@ and **Rule** (the log entry that holds the why).
   PathGrid, Landscape or Region record and no `sDefaultCellname` or
   `sStartCell` setting, even one equal to its master; a mod layer's
   equal its source's. No layer renames a cell (DEC-0634, TOOL-0635).
+  A mod layer's line it splits by speaker sex itself, and its copy, are
+  held to the source line with exactly the sex the row gives each
+  (TOOL-0895).
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
@@ -545,7 +548,7 @@ and **Rule** (the log entry that holds the why).
   core's plugins. The Spanish name is the cell's `cell-names` row.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
-- Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633.
+- Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633, TOOL-0895.
 
 ### `dupes`
 
@@ -677,11 +680,14 @@ and **Rule** (the log entry that holds the why).
   `overrides.tsv` (`python3 -m tools.mods.overrides rows --change
   speaker-split <id>@<English topic>`) ships the line filtered Male and a
   Female copy `<id>W`, whose Spanish is the layer's own store entry
-  (TOOL-0783).
+  (TOOL-0783). A line the mod writes takes an `own-speaker-split` row
+  instead (`--change own-speaker-split <id>@<English topic>`): the same
+  split of the mod's own record (TOOL-0895).
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783, TOOL-0892.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783, TOOL-0892,
+  TOOL-0895.
 
 ### `named-sex`
 

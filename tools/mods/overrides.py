@@ -38,7 +38,12 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               splits it by speaker sex as core splits its own (DEC-0274):
               the parent's line, filtered Male, then a Female copy `<id>W`
               with the layer's own Spanish
-              (tools/mods/generate.py#Generator.speaker_splits);
+              (tools/mods/generate.py#Generator.speaker_splits); or
+              `own-speaker-split`: the same split of a spoken line the mod
+              writes, by its pin key: the mod's line filtered Male, then a
+              Female copy `<id>W`, the Male record with the layer's own
+              Spanish (tools/mods/generate.py#Generator.own_split; one
+              line splits by one sex only, `generate.own_split_spec`);
     filters   the fingerprint of the mod's filters the row was written
               against (`filters_fingerprint`), for `say-sound` of the
               sound file the mod's Say plays (`sound_fingerprint`), and
@@ -52,7 +57,7 @@ A row whose DEV entry is not live, whose fingerprint is not the mod's,
 whose slot holds no filter (no Say, for `say-sound`), or that the build never applies stops the build: an
 `own-text` row counts only where its line has donors, whatever other rows
 its record has. Only INFO filters, player-sex splits, a line's own text, a
-Say's sound file and a parent line's speaker-sex split are covered: a layer
+Say's sound file and a line's speaker-sex split are covered: a layer
 needs nothing else yet.
 
 Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
@@ -89,6 +94,7 @@ UNSPLIT = 'unsplit'
 SPLIT = 'split'
 OWN_TEXT = 'own-text'
 SPEAKER_SPLIT = 'speaker-split'
+OWN_SPEAKER_SPLIT = 'own-speaker-split'
 # The suffix of the Female copy of a `speaker-split` row's line: not the
 # player-sex twin's F (tools/tree/align.py#twin_id), so the Male line can
 # still take a twin of its own.
@@ -165,6 +171,11 @@ class Overrides:
     def split(self, key: str) -> Override | None:
         """The row that splits the line of pin key `key` by player sex, if any."""
         return next((row for row in self.of(key) if row.change == SPLIT), None)
+
+    def own_speaker_split(self, key: str) -> Override | None:
+        """The row that splits the mod's line of pin key `key` by speaker
+        sex, if any."""
+        return next((row for row in self.of(key) if row.change == OWN_SPEAKER_SPLIT), None)
 
     def own_text(self, key: str) -> Override | None:
         """The row that keeps the layer's own Spanish for the line of pin key
@@ -261,11 +272,11 @@ def read(layout: Tree, layer: str) -> Overrides:
         record, change, digest = row.values
         where = row.where()
         say = SAY_SOUND.fullmatch(change)
-        if change not in (UNSPLIT, SPLIT, OWN_TEXT, SPEAKER_SPLIT) and not DROP.fullmatch(change) \
-                and not say:
+        if change not in (UNSPLIT, SPLIT, OWN_TEXT, SPEAKER_SPLIT, OWN_SPEAKER_SPLIT) \
+                and not DROP.fullmatch(change) and not say:
             raise OverrideError(f'{where}: change must be `drop-filter <slot>`, `unsplit`, '
-                                f'`split`, `own-text`, `speaker-split` or `say-sound <N> <path>`, '
-                                f'not {change!r}')
+                                f'`split`, `own-text`, `speaker-split`, `own-speaker-split` or '
+                                f'`say-sound <N> <path>`, not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')
@@ -328,6 +339,18 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
     return out
 
 
+def mod_writes(records: list[Record], specs: list[str]) -> None:
+    """Refuse a `speaker-split` spec that names a line the mod writes,
+    whose split is an `own-speaker-split` row on the mod's record."""
+    for spec in specs:
+        try:
+            new_rows(records, OWN_SPEAKER_SPLIT, '', [spec])
+        except OverrideError:
+            continue
+        raise OverrideError(f'{spec}: the mod writes the line, so it takes '
+                            f'`--change {OWN_SPEAKER_SPLIT}`, a row on its own record')
+
+
 def parent_rows(maps: Maps, note: str, specs: list[str]) -> list[str]:
     """One `speaker-split` row per `<id>@<English topic>` of `specs`: a
     live line of the parent under the Spanish topic the English one maps
@@ -374,9 +397,11 @@ def main(argv: list[str]) -> int:
                 return maps.info(topic, str(rec.get('id')), kind)[1]
             except MapError:
                 return ''
+        records = source.load(layout, args.layer).records
+        if args.change == SPEAKER_SPLIT:
+            mod_writes(records, args.ids)
         made = (parent_rows(maps, args.note, args.ids) if args.change == SPEAKER_SPLIT
-                else new_rows(source.load(layout, args.layer).records, args.change, args.note,
-                              args.ids, parent_id))
+                else new_rows(records, args.change, args.note, args.ids, parent_id))
         have = read(layout, args.layer)
     except OverrideError as error:
         print(f'overrides: {error}', file=sys.stderr)

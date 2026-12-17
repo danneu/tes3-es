@@ -19,9 +19,10 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             parent line before it. So a line the parent splits by sex keeps
             its copies right after it, and a DELETED one, or one the layer
             keeps whole (tools/mods/overrides.py), deletes them. A line the
-            layer splits by player sex itself (`Maps.split`), or as the
-            parent splits its donors (tools/mods/generate.py#donor_split),
-            has its female twin right after it, and a parent line it
+            layer splits itself by player or speaker sex
+            (tools/mods/generate.py#own_split_spec), or as the parent
+            splits its donors (tools/mods/generate.py#donor_split), has its
+            twin or Female copy right after it, and a parent line it
             splits by speaker sex (`Maps.speaker_split_lines`) its Female
             copy.
 
@@ -77,18 +78,24 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
                                     for rec, _of in maps.copies(item.topic, item.id)]}
     # A line the layer keeps whole (tools/mods/overrides.py), or its donors
     # keep whole (generate.py#donor_whole), deletes its copies.
-    from tools.mods.generate import donor_split, donor_whole  # noqa: E402
+    from tools.mods.generate import donor_split, donor_whole, own_split_spec  # noqa: E402
     gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
              if maps.unsplit(topic, item.record) is not None
              or donor_whole(maps, item.record, item.topic, item.id)
              for rec, _of in maps.copies(item.topic, item.id)}
-    # A line the layer splits by player sex (tools/mods/overrides.py), or
-    # splits as the parent splits its donors (generate.py#donor_split), takes
-    # its twin right after it.
-    split = {(fold(item.topic), fold(item.id)) for item in placed
-             if not merge.deleted(item.record) and (
-                 maps.split(topic, item.record) is not None
-                 or donor_split(maps, item.record, topic, item.topic, item.id))}
+    # A line the layer splits itself (tools/mods/overrides.py; its copy id
+    # is the spec's, generate.py#own_split_spec), or splits as the parent
+    # splits its donors (generate.py#donor_split), takes its copy right
+    # after it.
+    split: dict[tuple[str, str], str] = {}
+    for item in placed:
+        if merge.deleted(item.record):
+            continue
+        spec = own_split_spec(maps, topic, item.record)
+        if spec is not None:
+            split[(fold(item.topic), fold(item.id))] = spec.copy_id(item.id)
+        elif donor_split(maps, item.record, topic, item.topic, item.id):
+            split[(fold(item.topic), fold(item.id))] = align.twin_id(item.id)
     # A parent line the layer splits by speaker sex (tools/mods/overrides.py
     # `speaker-split`) takes its Female copy right after it.
     splits = set(maps.speaker_split_lines)
@@ -124,7 +131,7 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
         for pid in mine:
             result.append(pid)
             if (name, fold(pid)) in split:
-                result.append(align.twin_id(pid))
+                result.append(split[(name, fold(pid))])
             result += follow.get(fold(pid), [])
         out[name] = [rid for pid in result for rid in [pid] + (
             [overrides.speaker_copy_id(pid)] if (name, fold(pid)) in splits else [])]

@@ -4043,3 +4043,239 @@ class SpeakerSplitRowTests(Fixture):
                              encoding='utf-8').splitlines()[1]])
         with self.assertRaises(overrides.OverrideError):
             overrides.parent_rows(maps, 'DEV-ED-1: a test row', ['k1'])
+
+
+class OwnSpeakerSplitTests(Fixture):
+    """tools/mods/overrides.py `own-speaker-split` (TOOL-0895): a line the
+    mod writes, which a woman says (Tamriel_Data's crusader line), is split
+    by speaker sex as core splits its own: the line filtered Male, then a
+    Female copy `<id>W`, the same record with our own Spanish alone
+    (DEC-0274)."""
+
+    MALE = fx.own('DialogueInfo', 'n1', {'text': 'Kept one.'}, text='Soy un cruzado.',
+                  _topic='kept')
+    FEMALE = fx.own('DialogueInfo', 'n1W', {'text': 'Kept one.'}, text='Soy una cruzada.',
+                    _topic='kept')
+
+    def setup(self, store: list[Record] | None = None, line: str = 'n1',
+              change: str = overrides.OWN_SPEAKER_SPLIT, more: str = '',
+              draft: bool = False, **fields: Any) -> list[Record]:
+        """The mod adds n1 after k2 in "kept" (with `fields`), and the
+        layer declares `change` on `line`, then the rows of `more`."""
+        added = fx.info('n1', 'k2', 'Kept one.')
+        added.update(fields)
+        records = fx.source() + [added]
+        self.make(records=records, draft=draft, store=[fx.header_own(records)] + (
+            [self.MALE, self.FEMALE] if store is None else store))
+        found = {str(r.get('id')): r for r in records if r.get('type') == 'DialogueInfo'}
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((f'DialogueInfo:kept:{line}', change,
+                           overrides.filters_fingerprint(found[line].get('filters')),
+                           'DEV-ED-1: a test row')) + '\n' + more)
+        return records
+
+    def test_the_line_goes_male_and_its_copy_follows_with_our_text(self) -> None:
+        records = self.setup()
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['data']['speaker_sex'])
+                          for r in ('n1', 'n1W')],
+                         [('Soy un cruzado.', 'Male'), ('Soy una cruzada.', 'Female')])
+        self.assertEqual(lines['n1']['next_id'], 'n1W')
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2', 'n1', 'n1W'])
+        maps = Maps(self.tree, 'ed')
+        self.assertEqual(generate.mapped_keys(maps, records[-1], records[7]),
+                         [('DialogueInfo', 'kept', 'n1'), ('DialogueInfo', 'kept', 'n1w')])
+        from tools.tree import align
+        # The copy of a new line is carried before it in the file with its
+        # prev_id (Generator.carry); where the engine places it, it is a
+        # speaker-sex copy of the line.
+        self.assertEqual(align.speaker_sex_copy_of(dict(lines['n1W'], prev_id='n1'),
+                                                   lines['n1']), 'n1')
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual((tally['override DEV-ED-1'], tally['sex-split']), (1, 0))
+        # layer-clash reads the copy as one of the line's keys.
+        emits = layer_clash.change(maps, [(records[-1], records[7])])[0]['emits']
+        self.assertEqual([shown for shown, _gone in emits],
+                         ['DialogueInfo:kept:n1', 'DialogueInfo:kept:n1w'])
+        # No player-sex pair: the split is by the speaker's sex.
+        table, _index = player_sex.mod_pairs('ed')
+        self.assertEqual(table.rows, [])
+
+    def test_esm_reverts_holds_each_half_to_its_sex(self) -> None:
+        self.setup()
+        built = self.passes()
+        cases: list[tuple[str, dict[str, Any], dict[str, Any]]] = [
+            ('Any line', {'n1': 'Any'}, {}),
+            ('Any copy', {'n1W': 'Any'}, {}),
+            ('reversed', {'n1': 'Female', 'n1W': 'Male'}, {}),
+            ('both Male', {'n1W': 'Male'}, {}),
+            ('a PcSex on the copy', {}, {'n1W': [fx.pc_sex(1)]}),
+            ('a filter on the line', {}, {'n1': [fx.not_cell('Hall')]}),
+        ]
+        for name, sexes, filters in cases:
+            with self.subTest(name):
+                broken = copy.deepcopy(built)
+                lines = self.by_id(broken)
+                for rid, sex in sexes.items():
+                    lines[rid]['data'] = dict(lines[rid]['data'], speaker_sex=sex)
+                for rid, added in filters.items():
+                    lines[rid]['filters'] = added
+                self.write_built(broken)
+                found = {f.id for f in check_esm_reverts.mod_findings('ed')}
+                self.assertEqual(found, set(sexes) | set(filters))
+
+    def test_twin_drift_gives_the_copy_its_lines_english(self) -> None:
+        # Regression: twin_drift read the copy n1W's English by its own id,
+        # which no English record holds, and left it out of its groups.
+        from tools.checks import twin_drift
+        self.setup()
+        self.passes()
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        table = twin_drift.mod_rows('ed')[0]
+        self.assertEqual({row['id']: row['en'] for row in table if row['id'] in ('n1', 'n1W')},
+                         {'n1': 'Kept one.', 'n1W': 'Kept one.'})
+
+    def test_twin_drift_gives_an_ancestors_copy_its_lines_english(self) -> None:
+        # The same for a child layer, which reads ed's built lines.
+        from tools.checks import twin_drift
+        records = fx.source() + [fx.info('n1', 'k2', 'Kept one.')]
+        self.make(records=records, store=[fx.header_own(records), self.MALE, self.FEMALE],
+                  extra=[Declared('ch', parent='ed', mod='Child.esp')])
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join(('DialogueInfo:kept:n1', overrides.OWN_SPEAKER_SPLIT,
+                           overrides.filters_fingerprint([]), 'DEV-ED-1: a test row')) + '\n')
+        self.passes()
+        child = [fx.header([[f'{fx.MASTER}.esm', 100], [fx.MOD, 100]], author='C',
+                           description='A child.')]
+        fx.write_source(self.tree, 'ch', child)
+        fx.write_store(self.tree, 'ch', [fx.own('Header', '', {'description': 'A child.'},
+                                                description='Un hijo.')])
+        made = generate.Generator(self.tree, 'ch').run()
+        write(generate.built_json(self.tree, 'ch'), json.dumps(made.records, ensure_ascii=False))
+        fx.write_shipped(self.tree, 'ch', made.records)
+        write(generate.strings_report(self.tree, 'ch'), generate.strings_text(made.strings))
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        table = twin_drift.mod_rows('ch')[0]
+        self.assertEqual({row['id']: row['en'] for row in table if row['id'] in ('n1', 'n1W')},
+                         {'n1': 'Kept one.', 'n1W': 'Kept one.'})
+
+    def test_a_line_over_the_parents_keeps_its_text_and_the_copy_needs_ours(self) -> None:
+        # The mod writes k2 over core's unsplit k2, with its English: the
+        # Male half takes core's "Dos.", and the copy never inherits it.
+        self.setup(store=[self.MALE], line='k2')
+        self.assertIn("DialogueInfo:kept:k2: text: no Spanish of ours for 'Kept two.'",
+                      self.error())
+        self.setup(store=[self.MALE], line='k2', draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([(s.where.id, s.where.twin_of, s.status) for s in made.strings
+                          if s.where.topic == 'kept' and s.where.id.startswith('k2')],
+                         [('k2', '', generate.CORE), ('k2W', 'k2', generate.NEW_STRING)])
+        self.assertEqual(self.order(made.placed, 'kept'), ['k1', 'k2', 'k2W', 'n1'])
+        copy_ = fx.own('DialogueInfo', 'k2W', {'text': 'Kept two.'}, text='Dos, ella.',
+                       _topic='kept')
+        self.setup(store=[self.MALE, copy_], line='k2', speaker_class='')
+        lines = self.by_id(self.passes())
+        self.assertEqual([(lines[r]['text'], lines[r]['data']['speaker_sex'])
+                          for r in ('k2', 'k2W')], [('Dos.', 'Male'), ('Dos, ella.', 'Female')])
+
+    def test_a_result_script_is_the_lines_on_both_halves(self) -> None:
+        script = 'Journal "q" 10\r\nMessageBox "Hello there."'
+        male = fx.own('DialogueInfo', 'n1', {'text': 'Kept one.'}, text='Soy un cruzado.',
+                      literals={'script_text': {'Hello there.': 'Hola.'}}, _topic='kept')
+        self.setup(store=[male, self.FEMALE], script_text=script)
+        lines = self.by_id(self.passes())
+        self.assertEqual(lines['n1W']['script_text'], lines['n1']['script_text'])
+        self.assertIn('Hola.', lines['n1']['script_text'])
+
+    def test_a_line_splits_by_one_sex_only(self) -> None:
+        records = fx.source() + [fx.info('n1', 'k2', 'Kept one.')]
+        digest = overrides.filters_fingerprint([])
+        for other in (overrides.SPLIT, overrides.UNSPLIT):
+            with self.subTest(other):
+                self.setup(more='\t'.join(('DialogueInfo:kept:n1', other, digest,
+                                           'DEV-ED-1: a test row')) + '\n')
+                self.assertIn(f'an `{other}` row too', self.error())
+                with self.assertRaises(overrides.OverrideError):
+                    generate.mapped_keys(Maps(self.tree, 'ed'), records[-1], records[7])
+
+    def test_each_line_it_cannot_split_is_refused(self) -> None:
+        cases: list[tuple[str, dict[str, Any], str]] = [
+            ('voiced', {'sound_path': 'Vo\\a\\m\\X9.mp3'}, 'plays a recording'),
+            ('Male already', {'data': dict(fx.info('x', '', '')['data'], speaker_sex='Male')},
+             "the mod's speaker sex is Male"),
+            ('no text', {'text': ''}, 'has no text'),
+            ('a journal', {'data': dict(fx.info('x', '', '')['data'], dialogue_type='Journal')},
+             'not a spoken line'),
+            ('deleted', {'flags': 'DELETED'}, 'the mod deletes the line'),
+        ]
+        for name, fields, message in cases:
+            with self.subTest(name):
+                self.setup(**fields)
+                self.assertIn(message, self.error())
+
+    def test_a_line_the_parent_splits_or_a_taken_copy_id_is_refused(self) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
+            fx.info('k2', 'k1', 'Dos.', 'k2W', data=dict(fx.info('x', '', '')['data'],
+                                                         speaker_sex='Male')),
+            fx.info('k2W', 'k2', 'Dos, ella.', data=dict(fx.info('x', '', '')['data'],
+                                                        speaker_sex='Female'))]
+        records = fx.source()
+        self.make(records=records, core_files=core, store=[fx.header_own(records)])
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        for line, message in (('k2', 'the parent splits the line by sex already'),):
+            with self.subTest(line):
+                write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS)
+                      + '\n' + '\t'.join((f'DialogueInfo:kept:{line}',
+                                          overrides.OWN_SPEAKER_SPLIT,
+                                          overrides.filters_fingerprint([]),
+                                          'DEV-ED-1: a test row')) + '\n')
+                self.assertIn(message, self.error())
+
+    def test_a_copy_id_the_mod_holds_is_refused(self) -> None:
+        records = fx.source() + [fx.info('n1', 'k2', 'Kept one.', 'n1W'),
+                                 fx.info('n1W', 'n1', 'Kept one, too.')]
+        self.make(records=records, store=[fx.header_own(records), self.MALE, self.FEMALE])
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join(('DialogueInfo:kept:n1', overrides.OWN_SPEAKER_SPLIT,
+                           overrides.filters_fingerprint([]), 'DEV-ED-1: a test row')) + '\n')
+        self.assertIn('the copy id n1W is taken', self.error())
+
+    def test_full_slots_and_a_dropped_filter_reach_both_halves(self) -> None:
+        six = OverrideTests.SIX
+        self.setup(filters=copy.deepcopy(six))
+        lines = self.by_id(self.passes())
+        self.assertEqual((lines['n1']['filters'], lines['n1W']['filters']), (six, six))
+        self.setup(filters=copy.deepcopy(six), more='\t'.join((
+            'DialogueInfo:kept:n1', 'drop-filter 5', overrides.filters_fingerprint(six),
+            'DEV-ED-1: a test row')) + '\n')
+        lines = self.by_id(self.passes())
+        self.assertEqual((lines['n1']['filters'], lines['n1W']['filters']), (six[:5], six[:5]))
+
+    def test_a_changed_filter_refuses_the_row(self) -> None:
+        self.setup()
+        path = self.tree.place('ed', 'overrides')
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text.replace(overrides.filters_fingerprint([]), '0000000000000000'),
+                        encoding='utf-8')
+        self.assertIn('check DEV-ED-1 again', self.error())
+
+    def test_a_speaker_split_row_on_the_mods_line_names_the_kind(self) -> None:
+        records = self.setup()
+        core_k2 = next(r for r in fx.core()['04_Dialogue/0002_kept.json'] if r.get('id') == 'k2')
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join(('DialogueInfo:kept:k2', overrides.SPEAKER_SPLIT,
+                           overrides.line_fingerprint(core_k2), 'DEV-ED-1: a test row')) + '\n')
+        self.assertIn('own-speaker-split', self.error())
+        with self.assertRaisesRegex(overrides.OverrideError, 'own-speaker-split'):
+            overrides.mod_writes(records, ['n1@kept'])

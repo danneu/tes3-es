@@ -1333,7 +1333,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     line it splits by player sex itself are held as a parent's split; a
     parent line it splits by speaker sex and its Female copy are held to
     the English line they copy with the speaker sex the row gives each,
-    Male and Female (generate.speaker_split_keys). Only
+    Male and Female (generate.speaker_split_keys), as are a line of the
+    mod's it splits by speaker sex and its copy (generate.own_split_spec). Only
     the layer's records are read, so the parent's findings and keep rows
     stay the parent's (plan I6). `tally` counts the excuses made (DEVS):
     the header, each half's split excuse, and each override by its entry."""
@@ -1397,6 +1398,15 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
                 count(tally, "own-clip")
             if not merge.deleted(rec):
                 dropped.update(key for key, gone in states if gone)
+            spec = generate.own_split_spec(maps, str(dial.get("id")), rec)
+            if spec is not None and spec.speaker and not merge.deleted(rec):
+                # A line the layer splits by speaker sex itself, and its
+                # copy: the source line with exactly the sex the row gives
+                # each, every other field compared, no half's excuse.
+                for n, key in enumerate(keys):
+                    partners[key] = dict(rec, data=dict(rec.get("data") or {},
+                                                        speaker_sex="Female" if n else "Male"))
+                continue
         partners.update((key, rec) for key in keys)
         if rec.get("type") == "DialogueInfo" and len(keys) > 1:
             halves.update(keys)

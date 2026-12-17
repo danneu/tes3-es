@@ -28,7 +28,9 @@ the mod. The rules, per record class:
               row splits a parent line the mod does not write by speaker
               sex (`Generator.speaker_splits`): the parent's record filtered
               Male, then a Female copy with our own text, in the segment of
-              its topic.
+              its topic. A `split` or `own-speaker-split` row splits a
+              line the mod writes by player or speaker sex
+              (`own_split_spec`, `Generator.own_split`).
   Dialogue    the parent's record for each mapped id (one per master for a
               topic the parent renames per master), each followed by the
               INFOs that land on it; a topic the parent does not carry
@@ -264,11 +266,13 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         # A line the parent splits by sex lands on each half (G6), and one
         # the layer splits by player sex, or splits as the parent splits its
         # donors (`donor_split`), on its twin too.
+        # The copy id of a split the layer declares comes from its spec.
         assert dial is not None
-        own = [('DialogueInfo', key[1], fold(align.twin_id(key[2])))] if (
-            not merge.deleted(rec) and (maps.split(str(dial['id']), rec) is not None
-                                        or donor_split(maps, rec, str(dial['id']), key[1],
-                                                       key[2]))) else []
+        spec = own_split_spec(maps, str(dial['id']), rec)
+        own = [] if merge.deleted(rec) else [
+            ('DialogueInfo', key[1], fold(spec.copy_id(key[2])))] if spec is not None else [
+            ('DialogueInfo', key[1], fold(align.twin_id(key[2])))] if donor_split(
+                maps, rec, str(dial['id']), key[1], key[2]) else []
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
                         for half, _of in maps.copies(key[1], key[2])] + own
     return [key]
@@ -626,6 +630,37 @@ def line_donors(maps: Maps, rec: Record, topic: str, rid: str) -> Inheritance | 
     if fold(rid) in maps.parent_order(topic)[1]:
         return moved_donors(maps, rec, topic, rid)
     return clip_donors(maps, rec)
+
+
+@dataclass(frozen=True)
+class OwnSplit:
+    """A split the layer declares on a line the mod writes
+    (tools/mods/overrides.py): by player sex (`split`, a twin `<id>F` with
+    PcSex) or by speaker sex (`own-speaker-split`, a Female copy `<id>W`)."""
+    row: overrides.Override
+    speaker: bool
+
+    def copy_id(self, rid: str) -> str:
+        """The id of the line the split adds after the line `rid`."""
+        return overrides.speaker_copy_id(rid) if self.speaker else align.twin_id(rid)
+
+
+def own_split_spec(maps: Maps, english_topic: str, rec: Record) -> OwnSplit | None:
+    """The split the layer declares on the mod's INFO `rec` of
+    `english_topic`, if any. The build, `mapped_keys`, topic_order and
+    esm-reverts all read it here, so they agree on the copy. A line splits
+    by one sex only: a `split` row beside an `own-speaker-split` one, or an
+    `unsplit` row beside it, is refused."""
+    key = mod_source.record_key(rec, english_topic)
+    player = maps.overrides.split(key)
+    speaker = maps.overrides.own_speaker_split(key)
+    if speaker is not None:
+        other = player or maps.overrides.unsplit(key)
+        if other is not None:
+            raise overrides.OverrideError(f'{speaker.where}: {key}: an `{other.change}` row too; '
+                                          'a line splits by one sex only')
+        return OwnSplit(speaker, True)
+    return OwnSplit(player, False) if player is not None else None
 
 
 def donor_split(maps: Maps, rec: Record, english_topic: str, topic: str, rid: str) -> bool:
@@ -1582,6 +1617,8 @@ class Generator:
         topic, rid = maps.info(str(dial['id']), str(rec['id']), kind)
         line = self.parent_line(topic, rid)
         chain = maps.copies(topic, rid) if line is not None else []
+        # A split the layer declares on the line, refused beside another.
+        spec = own_split_spec(maps, str(dial['id']), rec)
         if maps.overrides.of(key):
             # The layer's declared changes (tools/mods/overrides.py): the
             # mod's filters less the slots a row drops.
@@ -1618,7 +1655,10 @@ class Generator:
                 and not any(align.pc_sex(half) is not None for half, _ in chain):
             raise overrides.OverrideError(f'{whole.where}: {key}: the parent does not split the '
                                           'line by player sex')
-        own_split = maps.overrides.split(key)
+        if spec is not None and spec.speaker:
+            self.speaker_refusals(rec, spec.row, key, topic, rid, kind, line, chain,
+                                  donated is not None or failed is not None)
+        own_split = spec.row if spec is not None and not spec.speaker else None
         if own_split is not None and (chain or merge.deleted(rec)):
             raise overrides.OverrideError(
                 f'{own_split.where}: {key}: ' + ('the parent splits the line by sex already'
@@ -1663,8 +1703,8 @@ class Generator:
         if chain and en_line is None:
             raise MapError(f'the parent splits its line {rid} by sex, and it has no English '
                            'partner', SPLIT_UNPAIRED)
-        if own_split is not None:
-            return self.own_split(rec, key, topic, rid, kind, line, en_line, own_split.dev)
+        if spec is not None and (spec.speaker or own_split is not None):
+            return self.own_split(rec, key, topic, rid, kind, line, en_line, spec)
         if halved and whole is None and not chain:
             assert donated is not None
             return self.donor_split(rec, key, topic, rid, kind, donated, line, en_line)
@@ -1752,7 +1792,8 @@ class Generator:
                 f'the parent\'s line is now {overrides.line_fingerprint(line.record)}, the '
                 f'row was written against {row.filters}; check {row.dev} again'
                 if overrides.line_fingerprint(line.record) != row.filters else
-                'the mod writes the line, so a row on its own record fits it'
+                f'the mod writes the line, so it takes an `{overrides.OWN_SPEAKER_SPLIT}` row on '
+                'its own record'
                 if (fold(topic), fold(rid)) in self.source_lines else
                 'the parent splits the line by sex already'
                 if self.maps.copies(topic, rid) or str(
@@ -1786,37 +1827,97 @@ class Generator:
         return out
 
     def own_split(self, rec: Record, key: str, topic: str, rid: str, kind: str,
-                  line: merge.Line | None, en_line: merge.Line | None, dev: str) -> list[Line]:
-        """The two halves of a line the layer splits by player sex itself
-        (tools/mods/overrides.py `split`), as `player_sex split` splits one
-        of the parent's (DEC-0388): the line under its id with `PcSex 0` in
-        its highest free slot, then its twin `<id>F` with `PcSex 1`, which
-        plays the line's sound path (DEC-0399) and copies its result script
-        but for the shown literals. Where a clip plays on that path plus F
+                  line: merge.Line | None, en_line: merge.Line | None,
+                  spec: OwnSplit) -> list[Line]:
+        """The two halves of a line the layer splits itself (`spec`,
+        tools/mods/overrides.py): the line under its id, then the copy
+        `spec.copy_id` right after it.
+
+        By player sex (`split`), as `player_sex split` splits one of the
+        parent's (DEC-0388): the line takes `PcSex 0` in its highest free
+        slot and its twin `<id>F` `PcSex 1`; the twin plays the line's sound
+        path (DEC-0399) and copies its result script but for the shown
+        literals. Where a clip plays on that path plus F
         (`published_twin`), the twin plays it, as a donor split's twin
         does (TOOL-0546), so a woman hears no masculine clip; a Spanish
         one of the parent's also gives the twin its text (`half`). Else
         the twin's text and literals are our own; so are the line's once
-        the twin's are (`halves_agree`)."""
+        the twin's are (`halves_agree`).
+
+        By speaker sex (`own-speaker-split`), as core splits its own
+        (DEC-0274): the line is filtered Male, and its Female copy `<id>W`
+        is that very record with only its text our own Spanish, which no
+        parent's line gives it; so its filters, sound and script are the
+        line's (align.speaker_sex_copy_of). The line keeps the text it
+        has, the parent's or ours (`speaker_refusals` holds what it may
+        be)."""
         pending = Pending()
         mark = len(self.texts.strings)
         lines: list[Line] = []
-        for hid, twin_of, value in ((rid, '', 0), (align.twin_id(rid), rid, 1)):
-            parent = line.record if line is not None and not twin_of else None
-            out_rec = self.half(rec, Where(
-                key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
-                twin_of, split=dev), parent, en_line if parent is not None else None, pending)
-            self.split(out_rec, Half(out_rec, twin_of, pc_sex_filter(value), None), None)
-            twin = self.published_twin(str(out_rec.get('sound_path') or '')) if twin_of else None
-            if twin is not None:
-                out_rec['sound_path'] = twin
+        for hid, twin_of in ((rid, ''), (spec.copy_id(rid), rid)):
+            at = Where(key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic,
+                       kind, twin_of, split=spec.row.dev if not spec.speaker else '')
+            if spec.speaker and twin_of:
+                out_rec = json_copy(lines[0].record)
+                out_rec['id'] = hid
+                out_rec['data'] = dict(out_rec.get('data') or {}, speaker_sex='Female')
+                out_rec['text'] = pending.take(lambda: self.texts.spanish(
+                    at, 'text', str(rec['text']), None), '')
+            elif spec.speaker:
+                out_rec = self.half(rec, at, line.record if line is not None else None,
+                                    en_line, pending)
+                self.split(out_rec, Half(out_rec, '', None, 'Male'), None)
+            else:
+                parent = line.record if line is not None and not twin_of else None
+                out_rec = self.half(rec, at, parent, en_line if parent is not None else None,
+                                    pending)
+                self.split(out_rec, Half(out_rec, twin_of, pc_sex_filter(1 if twin_of else 0),
+                                         None), None)
+                twin = self.published_twin(str(out_rec.get('sound_path') or '')) \
+                    if twin_of else None
+                if twin is not None:
+                    out_rec['sound_path'] = twin
             lines.append(Line(rec, topic, out_rec, True, twin_of))
-        self.halves_agree(mark, pending)
+        if not spec.speaker:
+            self.halves_agree(mark, pending)
         if pending.error is not None:
             for item in lines:
                 item.emitted = False
             raise StringRefused(pending.error, lines)
         return lines
+
+    def speaker_refusals(self, rec: Record, row: overrides.Override, key: str, topic: str,
+                         rid: str, kind: str, line: merge.Line | None,
+                         chain: list[tuple[Record, str]], donors: bool) -> None:
+        """Refuse an `own-speaker-split` row (`own_split`) on a line it
+        cannot split: one no speaker says (`speaker_sex.SPOKEN`), with no
+        text, that the mod deletes, that the parent splits by sex or whose
+        parent line is a half of a split, whose speaker sex is set, on a
+        recording, whose text comes from donors (`line_donors`), or whose
+        copy id another line holds."""
+        from tools.checks.speaker_sex import SPOKEN  # noqa: E402
+        cid = overrides.speaker_copy_id(rid)
+        parent = line.record if line is not None else {}
+        sex = str((rec.get('data') or {}).get('speaker_sex') or 'Any')
+        said = kind if kind not in SPOKEN else str(
+            (rec.get('data') or {}).get('dialogue_type') or kind)
+        problem = (
+            f'a {said} line is not a spoken line' if said not in SPOKEN else
+            'the mod deletes the line' if merge.deleted(rec) else
+            'the line has no text' if not rec.get('text') else
+            'the parent splits the line by sex already' if chain else
+            "the parent's line is a half of a split by sex"
+            if align.pc_sex(parent) is not None
+            or str((parent.get('data') or {}).get('speaker_sex') or 'Any') != 'Any' else
+            f"the mod's speaker sex is {sex}" if sex != 'Any' else
+            'the line plays a recording, which the copy would share'
+            if rec.get('sound_path') else
+            "its text is its donors', the parent's lines on its clip" if donors else
+            f'the copy id {cid} is taken under {topic!r}'
+            if self.parent_line(topic, cid) is not None
+            or (fold(topic), fold(cid)) in self.source_lines else '')
+        if problem:
+            raise overrides.OverrideError(f'{row.where}: {key}: {problem}; check {row.dev} again')
 
     def donor_split(self, rec: Record, key: str, topic: str, rid: str, kind: str,
                     donated: Inheritance, line: merge.Line | None = None,
