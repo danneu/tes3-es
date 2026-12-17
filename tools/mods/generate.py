@@ -740,6 +740,18 @@ class Where:
     # (tools/mods/overrides.py), the DEV id of the entry: no clip decides
     # its twin's text, which is our own Spanish or refused.
     split: str = ''
+    # Of a copy (`twin_of`), whether it splits its line by speaker sex
+    # (DEC-0274: `Half.speaker`, a `speaker-split` or `own-speaker-split`
+    # copy) rather than by player sex (DEC-0388). Only a player-sex twin
+    # takes a player-sex verdict.
+    speaker: bool = False
+
+    @property
+    def player_twin_of(self) -> str:
+        """Of a female twin that splits its line by player sex, the id of
+        the line it copies; '' for any other string, a speaker-sex copy
+        included."""
+        return '' if self.speaker else self.twin_of
 
     @property
     def shown(self) -> str:
@@ -779,6 +791,8 @@ class Resolved:
                'field': self.field,
                'english': self.english, 'status': self.status, 'spanish': self.spanish,
                'core_en': self.core_en, 'core_es': self.core_es}
+        if self.where.speaker:
+            out['speaker_copy'] = True
         if self.donors:
             out['donors'] = [list(donor) for donor in self.donors]
             out['donor_files'] = list(self.donor_files)
@@ -1166,6 +1180,12 @@ class Half:
     @property
     def id(self) -> str:
         return str(self.record.get('id'))
+
+    @property
+    def speaker(self) -> bool:
+        """Whether the half is a copy by speaker sex: a copy whose id is not
+        its line's twin id, as renames.py#Maps.copies tells them apart."""
+        return bool(self.twin_of) and fold(self.id) != fold(align.twin_id(self.twin_of))
 
 
 def halves(line: Record, english: Record, chain: list[tuple[Record, str]]) -> list[Half]:
@@ -1727,7 +1747,8 @@ class Generator:
                 if half is not None and halved and donated is not None else None
             out_rec = self.half(rec, Where(
                 key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
-                half.twin_of if half is not None else '', whole.dev if whole else ''),
+                half.twin_of if half is not None else '', whole.dev if whole else '',
+                speaker=half is not None and half.speaker),
                 parent, en_line, pending,
                 self.inherit(key, mine, None) if mine is not None else inherit)
             if half is not None and mine is not None:
@@ -1813,7 +1834,7 @@ class Generator:
             female = dict(json_copy(male), id=cid)
             female['data'] = dict(male['data'], speaker_sex='Female')
             at = Where(row.record, ('DialogueInfo', fold(topic), fold(cid)), 'DialogueInfo', cid,
-                       topic, str(dial.get('dialogue_type')), rid)
+                       topic, str(dial.get('dialogue_type')), rid, speaker=True)
             try:
                 female['text'] = self.texts.spanish(at, 'text', str(en_line.record.get('text')
                                                                      or ''), None)
@@ -1856,7 +1877,8 @@ class Generator:
         lines: list[Line] = []
         for hid, twin_of in ((rid, ''), (spec.copy_id(rid), rid)):
             at = Where(key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic,
-                       kind, twin_of, split=spec.row.dev if not spec.speaker else '')
+                       kind, twin_of, split=spec.row.dev if not spec.speaker else '',
+                       speaker=spec.speaker and bool(twin_of))
             if spec.speaker and twin_of:
                 out_rec = json_copy(lines[0].record)
                 out_rec['id'] = hid

@@ -27,7 +27,9 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          (`copy_only`, `write_batches`). A half of a line core splits by
          sex carries `pair` (the other half's id and current Spanish, as
          core's items do), and a copy `twin_of`, the id of the line it
-         copies: both translate the mod's English of that line. `twins` lists core's records whose
+         copies, with `speaker_copy` when it splits the line by speaker
+         sex rather than player sex (`Where.speaker`): both translate the
+         mod's English of that line. `twins` lists core's records whose
          English of the same field has the same words (`twin_key`), with
          their Spanish, so a name or a line stays consistent with core; a
          twin whose English differs in format shows it as `en`. A script
@@ -378,6 +380,8 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
         item[SHARED] = script_shared(rec)
     if where.twin_of:
         item['twin_of'] = where.twin_of
+    if where.speaker:
+        item['speaker_copy'] = True
     if pair is not None:
         item['pair'] = pair
     if evidence is not None:
@@ -1088,15 +1092,17 @@ def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
 
 def add_verdicts(layout: Tree, layer: str, items: list[dict[str, Any]],
                  made: generate.Generated) -> None:
-    """Give each female twin's item (`twin_of`) its male line's current twin
-    verdict as a flag, `player-sex:verdict:<words> [<shape>] why: <note>`,
-    as core's twins take it from `player_sex_scan --report`
+    """Give each female twin's item (`twin_of`, not a `speaker_copy`, which
+    splits its line by speaker sex and takes no player-sex verdict) its
+    male line's current twin verdict as a flag,
+    `player-sex:verdict:<words> [<shape>] why: <note>`, as core's twins take it from `player_sex_scan --report`
     (tools/checks/player_sex_scan.py#verdict_match), and mark the items
     that need no writer (`copy_only`). The verdict is the one the scan
     reads for the male line as the build places it
     (tools/checks/player_sex_scan.py#ModTables.current); a twin whose male
     line has none is named on stderr and gets no flag."""
-    twins = [item for item in items if item['type'] == 'DialogueInfo' and item.get('twin_of')]
+    twins = [item for item in items if item['type'] == 'DialogueInfo' and item.get('twin_of')
+             and not item.get('speaker_copy')]
     if not twins:
         return
     plugin = layout.layer(layer).mod

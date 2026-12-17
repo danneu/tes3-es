@@ -4104,6 +4104,30 @@ class OwnSpeakerSplitTests(Fixture):
         table, _index = player_sex.mod_pairs('ed')
         self.assertEqual(table.rows, [])
 
+    def test_the_copy_is_a_speaker_copy_and_no_player_twin(self) -> None:
+        """Intent: a reader of `twin_of` that means a player-sex twin reads
+        `Where.player_twin_of`, or `speaker_copy` in a row or item, and so
+        skips a speaker-sex copy. Why it exists: Codex's review of
+        TOOL-0895 found `add_verdicts` taking the copy for a player twin;
+        `donor_twins` and the copy-drift check read `twin_of` the same way.
+        Scenario: the copy's string, its row, and a parent half of each kind."""
+        self.setup()
+        made = generate.Generator(self.tree, 'ed').run()
+        found = {s.where.id: s for s in made.strings if s.where.id in ('n1', 'n1W')}
+        self.assertEqual([(s.where.twin_of, s.where.speaker, s.where.player_twin_of)
+                          for s in (found['n1'], found['n1W'])],
+                         [('', False, ''), ('n1', True, '')])
+        self.assertNotIn('speaker_copy', found['n1'].row())
+        row = dict(found['n1W'].row(), donors=[['kept', 'd1']])
+        self.assertTrue(row['speaker_copy'])
+        self.assertEqual(player_sex.donor_twins([row]), [])
+        del row['speaker_copy']
+        self.assertEqual(player_sex.donor_twins([row]), [('kept', 'n1', 'kept:d1')])
+        # A parent's copy is a speaker copy unless its id is the line's twin id.
+        self.assertEqual([generate.Half({'id': rid}, of, None, None).speaker
+                          for rid, of in (('k1', ''), ('k1F', 'k1'), ('k1W', 'k1'))],
+                         [False, False, True])
+
     def test_esm_reverts_holds_each_half_to_its_sex(self) -> None:
         self.setup()
         built = self.passes()

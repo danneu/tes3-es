@@ -425,7 +425,7 @@ class Copies:
                     files[member] = hit.path
                 continue
             rid = str(where.id)
-            twin = bool(where.twin_of) and rid == align.twin_id(str(where.twin_of))
+            twin = bool(where.player_twin_of)
             rec = source.get(where.record) or {}
             speaker = engine_fold(str(rec.get('speaker_id') or ''))
             voice = where.dialogue_type == 'Voice'

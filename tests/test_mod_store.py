@@ -724,6 +724,70 @@ class BatchTests(Fixture):
         self.assertFalse([i for i in self.extract('line,literal')
                           if any(str(f).startswith('player-sex:') for f in i['flags'])])
 
+    def speaker_copy_items(self, change: str, line: str, fingerprint: str, store: list[Record],
+                           verdict: bool) -> tuple[dict[str, Record], str]:
+        """Extract the line items of a layer that splits `line` by speaker
+        sex with a `change` row and owns `store`, with a current
+        choice-label twin verdict on the line when `verdict`; the items by
+        id, and extract's stderr."""
+        from tools.checks import player_sex_review as review
+        records = fx.source()
+        self.make(records, store=[fx.header_own(records)] + store)
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n'
+              '## DEV-ED-1. A declared change (2026-10-24)\nSource: a.\nOurs: b.\n'
+              f'Records: {line}.\nWhy: c.\n')
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((f'DialogueInfo:kept:{line}', change, fingerprint,
+                           'DEV-ED-1: a row')) + '\n')
+        digest = review.review_hash({'k1': 'Uno.', 'k2': 'Dos.'}[line], [], 'Topic')
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
+              + ('\t'.join((fx.MOD, line, 'kept', 'Topic', digest, 'twin', 'sweep',
+                            'viajero', review.CHOICE_SHAPE, 'she is a traveler')) + '\n'
+                 if verdict else ''))
+        selection = mod_strings.selection_of(argparse.Namespace(
+            kinds='line', types=None, reasons='new,changed,own'))
+        report = self.root / 'strings.tsv'
+        report.write_text(mod_strings.tsv(mod_strings.selected(self.tree, 'ed', selection)))
+        out = self.root / 'batch.json'
+        code, _out, err = self.run_quiet(core_batch.main, [
+            'extract', str(report), str(out), '--layer', 'ed', '--chunk', '40'])
+        self.assertEqual(code, 0, err)
+        return {i['id']: i for i in json.loads(out.read_text())}, err
+
+    def test_a_speaker_sex_copy_takes_no_player_sex_verdict(self) -> None:
+        """Intent: only a player-sex twin takes its line's player-sex verdict.
+        Why it exists: Codex's review of TOOL-0895 found that `add_verdicts`
+        read every item with `twin_of` as a player-sex twin, so a speaker-sex
+        copy `<id>W` was named as missing a verdict it never needs, and a
+        choice-label verdict on its line marked the copy `prewritten` with
+        the Male line's wording. Scenario: the mod's own line k2 split by
+        `own-speaker-split`, and core's line k1 split by `speaker-split`
+        (TOOL-0783), each with and without such a verdict on the line."""
+        core_k1 = fx.core()['04_Dialogue/0002_kept.json'][1]
+        # The `speaker-split` copy needs our Spanish to build at all.
+        una = fx.own('DialogueInfo', 'k1W', {'text': 'Kept one.'}, text='Una.', _topic='kept')
+        cases = (
+            (overrides.OWN_SPEAKER_SPLIT, 'k2',
+             overrides.filters_fingerprint(fx.source()[8].get('filters')), [], ''),
+            (overrides.SPEAKER_SPLIT, 'k1', overrides.line_fingerprint(core_k1), [una], 'Una.'))
+        for change, line, fingerprint, store, es in cases:
+            for verdict in (True, False):
+                with self.subTest(change=change, verdict=verdict):
+                    items, err = self.speaker_copy_items(change, line, fingerprint, store,
+                                                         verdict)
+                    copy_ = items[line + 'W']
+                    self.assertEqual((copy_['twin_of'], copy_.get('speaker_copy'), copy_['es']),
+                                     (line, True, es))
+                    if change == overrides.OWN_SPEAKER_SPLIT:
+                        # The pair `copy_only` reads: the Male line's
+                        # "Dos.", which a player twin would copy.
+                        self.assertEqual(copy_['pair'], {'half': 'female', 'other_id': 'k2',
+                                                         'other_es': 'Dos.'})
+                    self.assertFalse([f for f in copy_['flags']
+                                      if str(f).startswith('player-sex:')])
+                    self.assertNotIn('prewritten', copy_)
+                    self.assertNotIn('no current twin verdict', err)
+
     def test_a_bad_item_fails_and_nothing_is_written(self) -> None:
         self.make(self.records())
         items = {i['field']: i for i in self.extract('name,literal')}

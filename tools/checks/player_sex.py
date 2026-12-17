@@ -1202,10 +1202,11 @@ def donor_twins(strings: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
     """(Spanish topic, male id, donors shown) of each line a mod layer's
     build splits as the parent splits its donors: each twin in its strings
     report (tools/mods/generate.py#strings_report) that takes its text from
-    donors."""
+    donors. A copy by speaker sex (`speaker_copy`) is no player-sex twin."""
     return sorted({(str(row["topic"]), str(row["twin_of"]),
                     ", ".join(f"{t}:{i}" for t, i in row["donors"]))
                    for row in strings if row.get("donors") and row.get("twin_of")
+                   and not row.get("speaker_copy")
                    and row["type"] == "DialogueInfo" and row["field"] == "text"})
 
 
