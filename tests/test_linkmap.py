@@ -1533,6 +1533,21 @@ def topic_graph_info(iid: str, text: str) -> Record:
     return info(iid, "Greeting", text)
 
 
+class MergedTest(unittest.TestCase):
+    def test_parent_and_siblings_keep_their_own_topics(self) -> None:
+        from tools.mods import merge
+
+        parent = merge.File("base.esm", [], [{"type": "Dialogue", "id": "work"}])
+        remove = merge.File("drop.esp", ["base.esm"], [
+            {"type": "Dialogue", "id": "work", "flags": "DELETED"}])
+        change = merge.File("edit.esp", ["base.esm"], [
+            {"type": "Dialogue", "id": "work", "value": "changed"}])
+        orders = [[parent, remove], [parent], [parent, change], [parent, remove, change]]
+        for order, state in zip(orders, L.merged(*orders), strict=True):
+            self.assertEqual({k: t.record for k, t in state.topics.items()},
+                             {k: t.record for k, t in merge.load(order).topics.items()})
+
+
 class PlacementsTest(unittest.TestCase):
     """`placements` names a cell as the engine shows it
     (worldimp.cpp#World::getCellName) and marks an ordinary interior."""

@@ -2592,22 +2592,26 @@ def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.F
 
 
 def merged(*orders: list["merge.File"]) -> list["merge.State"]:
-    """`merge.load` of each content list, their shared first files (the
-    same objects) loaded once and branched (`merge.Merge.copy`)."""
+    """Merge each load order, sharing identical files until orders diverge.
+    A parent can end at any branch. Its state must stay unchanged when
+    a child adds files, so only advance in place if every order continues
+    with the same file."""
     from tools.mods import merge  # noqa: E402
-    shared = 0
-    while all(len(order) > shared and order[shared] is orders[0][shared] for order in orders):
-        shared += 1
-    base = merge.Merge()
-    for content in orders[0][:shared]:
-        base.add(content)
-    out: list[merge.State] = []
-    for order in orders:
-        branch = base.copy()
-        for content in order[shared:]:
-            branch.add(content)
-        out.append(branch.done())
-    return out
+    out: dict[int, merge.State] = {}
+    stack = [(merge.Merge(), list(range(len(orders))), 0)]
+    while stack:
+        base, group, depth = stack.pop()
+        branches: dict[int, list[int]] = {}
+        for i in group:
+            if depth == len(orders[i]):
+                out[i] = base.done()
+            else:
+                branches.setdefault(id(orders[i][depth]), []).append(i)
+        for indices in branches.values():
+            branch = base if len(indices) == len(group) else base.copy()
+            branch.add(orders[indices[0]][depth])
+            stack.append((branch, indices, depth + 1))
+    return [out[i] for i in range(len(orders))]
 
 
 def mod_game(layer: str, answers: bool = False, strict: bool = True,
@@ -2629,16 +2633,19 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     name = str(layout.layer(layer).mod)
     placed = generate.read_placed(layout, layer, world=False)
     built = plugin_file(name, generate.read_built(layout, layer, world=False))
-    orders = [maps.english_files + [mod], maps.english_files + maps.parent_files + [built]]
+    en_parent = maps.english_files
+    es_parent = en_parent + maps.parent_files
+    orders = [en_parent, es_parent, en_parent + [mod], es_parent + [built]]
     waiting = draft_files(layer, maps, placed) if answers else None
     others = with_orders(layer, maps, mod, built) if loaded_with else None
-    states = merged(*orders, *([waiting] if waiting is not None else []),
-                    *(others[1] if others is not None else []))
+    en_base, es_base, *states = merged(
+        *orders, *([waiting] if waiting is not None else []),
+        *(others[1] if others is not None else []))
     english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
     links = GameRows(layer, strings, placed, strict)
     rows = links.rows
-    erased = [maps.english_state.topics[t].record for t in sorted(maps.erased_topics)]
+    erased = [en_base.topics[t].record for t in sorted(en_base.topics.keys() - es_base.topics)]
     es = game_records(spanish, erased)
     with_game = None
     # Maps keeps the masters' cells, but strips the mod files' references.
