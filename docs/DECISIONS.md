@@ -1870,3 +1870,18 @@ Why: The owner, 2026-12-16. A read of all 186 sentence-opening "Ahora," lines fo
 
 Rejected: leaving "Ahora," as a discourse marker (it reads as a calque in most of these lines); a lexicon row (it would flag the temporal lines).
 
+## DEC-0893. "Most" is a majority, not "casi todos" (2026-12-17)
+
+Rule: English "most" in the majority sense ("most people", "most of them") is "la mayoría de" before a countable noun and "la mayor parte de" before a mass noun, or a wording of the same strength ("suelen", "en general"). "Casi" renders only "almost", "nearly" and "most everyone/anyone"; "most of the time" and "for the most part" stay "casi siempre" or "en general". The calque lexicon flags "casi" where the field's English has "most".
+
+Why: The owner, 2026-12-17. "Casi todos" turns "more than half" into about nine in ten, which overstates laws, quest results and lore (DEC-0109). Core already used the majority form for 236 of 328 occurrences; TR split about evenly.
+
+Rejected: keeping "casi todos" as an accepted variant (it states a fact the English does not); a blind regex replace (it would break agreement and the correct "casi todo el mundo").
+
+## DEC-0894. A Choice that gives or keeps something narrates the act (2026-12-17)
+
+Rule: A dialogue Choice that states what the player does with an item or person, rather than what the player says, is in the present indicative, second person: "Le das la poción.", "Te quedas con la poción.". DEC-0888 still governs a Choice that is speech.
+
+Why: The owner, 2026-12-17. The give/keep Choices mixed this form with the infinitive ("Darle la poción"), and two of them read with the meaning reversed. The narrative form keeps the dialogue's second person; the infinitive reads as a menu label.
+
+Rejected: the infinitive (a menu voice inside dialogue); leaving the mix.
