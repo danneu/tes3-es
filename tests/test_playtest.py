@@ -112,9 +112,7 @@ class ProfileTests(unittest.TestCase):
         # pastes nothing else: a renamed font must not leave it behind.
         layout = tree()
         line = f'fallback=Fonts_Font_0,{layout.path(None, "font").stem}'
-        for path in (layout.path(None, 'leeme'), layout.path(None, 'nexus') / 'description.bbcode'):
-            with self.subTest(path=path.name):
-                self.assertIn(line, path.read_text(encoding='utf-8'))
+        self.assertIn(line, layout.path(None, 'leeme').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

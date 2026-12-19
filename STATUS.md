@@ -42,7 +42,10 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 The twins check reads speaker copies from the build for the mod and
 its ancestors (TOOL-0895).
 
-Quick checks defer integration checks on text edits (TOOL-0867).
+Precommit and release check publication text separately from mod builds
+(TOOL-0616).
+Quick checks defer integration checks on text edits and player-sex
+reviews (TOOL-0867).
 Ready rebuild steps get memory before lighter checks so child layers
 can start sooner (TOOL-0582).
 Compare runs with the same tool paths (TOOL-0870) and the same job

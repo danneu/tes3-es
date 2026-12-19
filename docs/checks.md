@@ -957,6 +957,16 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: DEC-0447.
 
+### `publication`
+
+- Guards: the README and Nexus description give the pinned English mod
+  versions. The Nexus instructions match the font and plugin order.
+- Report: none.
+- Fix: update the published text to match the pins and installation.
+  Run `python3 -m tools.checks.publication` to check it without a build.
+- Keep: none.
+- Rule: TOOL-0616.
+
 ### `doc-paths`
 
 - Guards: no live doc cites a path git does not track. Drafts under
@@ -1072,9 +1082,8 @@ has:
 
 - Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`,
   so does each other English file its `[files]` holds, such as a Lua
-  catalog, and the README and the Nexus description name the pinned
-  version wherever they name the mod with one. Each master the pinned
-  plugin's header lists is at the size its header records: another mod
+  catalog. Each master the pinned plugin's header lists
+  is at the size its header records: another mod
   layer's English mod at that layer's pin `size`, a base game file at its
   size under MW_DATA (skipped when MW_DATA does not hold it).
 - Report: none.
@@ -1084,14 +1093,13 @@ has:
   version changes, adds or removes, with the outgoing English and Spanish,
   and keeps that report in `tmp/<layer>/repin/` for the review; `--dry-run`
   only prints. `--with l10n/<Context>/en.yaml` pins a file beside the
-  plugin, and a re-pin hashes each again. A text that names another
-  version: type the pin's. Every reader keeps the checked records in
+  plugin, and a re-pin hashes each again. Every reader keeps the checked records in
   `tmp/<layer>/mod-source-cache/`, named by the pin's, the dump's and the
   code's bytes; deleting the folder only costs the next load its time.
   A master at another size: pin the layers of one release together, or
   re-pin the master's layer to the version the plugin was built against.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791, TOOL-0876.
+- Rule: TOOL-0480, TOOL-0657, TOOL-0774, TOOL-0791, TOOL-0876.
 
 ### `pack`
 

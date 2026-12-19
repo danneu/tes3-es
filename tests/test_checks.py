@@ -1115,8 +1115,12 @@ class SnapshotTests(unittest.TestCase):
         write(layer / layout.PARTS['links'].path, 'changed')
         self.assertIn('script-compile', checks.deferred_checks(self.take()))
         write(layer / layout.PARTS['plugins'].path / 'M/01_Dialogue/01_hi.json', '[]')
+        write(layer / layout.PARTS['player-sex-reviewed'].path, 'reviewed')
         self.assertEqual(checks.deferred_checks(self.take()),
                          {'link-oracle', 'merge-order', 'load-order', 'layer-clash'})
+        pairs = write(layer / layout.PARTS['player-sex-pairs'].path, 'changed')
+        self.assertEqual(checks.deferred_checks(self.take()), set())
+        pairs.unlink()
         write(layer / layout.PARTS['overrides'].path, 'new')
         self.assertEqual(checks.deferred_checks(self.take()), set())
 

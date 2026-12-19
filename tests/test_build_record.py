@@ -1009,7 +1009,11 @@ class EntryTests(Chain):
         # alignment dumps and the converter make both products stale; a
         # changed module only the parent's plugin build imports, the plugin
         # file alone (plan/261105-0615/I3).
+        page = write(self.tree.place('core', 'nexus') / 'description.bbcode', 'Mod 1.0')
+        readme = write(self.root / 'README.md', 'Mod 1.0')
         self.by_hand()
+        page.write_text('Mod 0.9')
+        readme.write_text('Mod 0.9')
         # A comment would leave even a generator module current. Change
         # executable code in the checks that inspect the finished build.
         for check in ('cache', 'mod_coverage'):

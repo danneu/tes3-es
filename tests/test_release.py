@@ -846,21 +846,8 @@ class BundleTests(unittest.TestCase):
 
 
 class RealOrderTests(unittest.TestCase):
-    """The shipped notes and page against the order the real tree's checks
+    """The shipped notes against the order the real tree's checks
     judge (tools/layout.py#Tree.installed)."""
-
-    def test_the_nexus_example_loads_the_bundle_s_layers_in_its_install_s_order(self) -> None:
-        tree = layout.checkout()
-        page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
-        # TOOL-0616: the install of every set, as `just release` judges it
-        # (tools/build/release.py#example) with the builds in place.
-        owner = {str(item.overlay): item.id for item in tree.mods()}
-        listed = [line[len('content='):].removesuffix('[/code]').strip()
-                  for line in page.read_text(encoding='utf-8').splitlines()
-                  if line.startswith('content=')]
-        self.assertEqual([owner[name] for name in listed if name in owner],
-                         [item.id for item in playtest.order(tree)
-                          if not release.unreleased(tree, item.id)])
 
     def test_each_zip_the_riders_go_below_tells_its_player_so(self) -> None:
         # Core's notes name them through @BELOW@; each one's own notes say to
@@ -869,14 +856,6 @@ class RealOrderTests(unittest.TestCase):
         self.assertIn('@BELOW@\n', tree.path(tree.root_id, 'leeme').read_text(encoding='utf-8'))
         below = release.riders_below(tree, tree.root_id)
         self.assertEqual(below, ['Patch for Purists'])
-        # The Nexus page's prose names each of them wherever it says where
-        # the riders go.
-        page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
-        told = [line for line in page.read_text(encoding='utf-8').splitlines()
-                if 'debajo de los' in line]
-        self.assertEqual(len(told), 3)
-        for line in told:
-            self.assertEqual([name for name in below if name not in line], [], line)
         for item in tree.mods():
             if Path(str(item.mod)).stem in below:
                 with self.subTest(layer=item.id):

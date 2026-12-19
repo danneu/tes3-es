@@ -403,6 +403,12 @@ def installed_files(layout: Tree) -> list[str]:
     return files
 
 
+def example_lines(text: str) -> list[str]:
+    """Content lines in the Nexus example, including the player's English files."""
+    return [line.removeprefix('content=').removesuffix('[/code]').strip()
+            for line in text.splitlines() if line.startswith('content=')]
+
+
 def example(layout: Tree) -> None:
     """Refuse a Nexus Mods description whose example load order is not the
     install of every released folder: its `content=` lines that name one
@@ -418,9 +424,7 @@ def example(layout: Tree) -> None:
     if unmarked:
         raise ValueError(f'{", ".join(unmarked)} lack "{OURS}", so the example check '
                          'would take them for English files')
-    listed = [line[len('content='):].removesuffix('[/code]').strip()
-              for line in page.read_text(encoding='utf-8').splitlines()
-              if line.startswith('content=')]
+    listed = example_lines(page.read_text(encoding='utf-8'))
     ours = [name for name in listed if Path(name).stem.endswith(OURS)]
     if ours != loaded:
         lacks = [name for name in loaded if name not in ours]

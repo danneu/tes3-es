@@ -7,9 +7,8 @@ records it adds, removes or changes against the pin's fingerprints; once
 the pin is rewritten, `mod-coverage` names the own strings those changes
 make stale (tools/mods/store.py). Each other English file the pin holds
 (`tools/mods/source.py#pinned_files`), such as a Lua catalog, must be in
-place with its pinned sha256. A text that names the English mod with
-a version (`TEXTS`) names the pinned one (TOOL-0616). Each master the
-plugin's header lists is at the size the file it names has (`master_sizes`,
+place with its pinned sha256. Each master the plugin's header lists is at
+the size the file it names has (`master_sizes`,
 TOOL-0876). Prints one line per problem, then
 `mod-source: N problems, R records`.
 
@@ -20,46 +19,12 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
-import re
 import sys
 
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.mods.merge import header_master_sizes
 from tools.mods.source import Record
-
-
-def texts(layout: Tree) -> list[Path]:
-    """The hand-kept texts that name an English mod's version and that no
-    release fills from the pin (`tools/mods/release.py#fill`): the README,
-    which GitHub shows as it is, and the Nexus Mods description, which the
-    owner pastes as it is."""
-    root = layout.ordered()[0].id
-    return [layout.root / 'README.md', layout.place(root, 'nexus') / 'description.bbcode']
-
-
-def typed(pin: mod_source.Pin, text: str) -> list[tuple[int, str]]:
-    """(line number, version) of each place `text` names the English mod
-    with a version after it; the name may be a Markdown or BBCode link."""
-    named = re.compile(re.escape(Path(pin.file).stem)
-                       + r'(?:\]\([^)\n]*\)|\[/url\])?[ \t]+v?(\d+(?:\.\d+)+)')
-    return [(number, match.group(1))
-            for number, line in enumerate(text.splitlines(), 1)
-            for match in named.finditer(line)]
-
-
-def stale(layout: Tree, pin: mod_source.Pin) -> list[str]:
-    """One line per place a text of `texts` names another version of the
-    English mod than the pin's."""
-    out: list[str] = []
-    for path in texts(layout):
-        if not path.is_file():
-            continue
-        out += [f'{path.relative_to(layout.root)}:{number} names {Path(pin.file).stem} '
-                f'{version}, the pin {pin.version}'
-                for number, version in typed(pin, path.read_text(encoding='utf-8'))
-                if version != pin.version]
-    return out
 
 
 def master_sizes(layout: Tree, layer: str, pin: mod_source.Pin,
@@ -107,7 +72,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
         return diagnose(layout, layer)
     head = next((r for r in source.records if r.get('type') in ('Header', 'TES3')), None)
     pin = source.pin
-    return stale(layout, pin) + master_sizes(layout, layer, pin, head), len(pin.records)
+    return master_sizes(layout, layer, pin, head), len(pin.records)
 
 
 def diagnose(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -115,7 +80,7 @@ def diagnose(layout: Tree, layer: str) -> tuple[list[str], int]:
     pin, including the records of a different plugin."""
     pin = mod_source.pin_of(layout, layer)
     path = layout.source(layer) / pin.file
-    out = stale(layout, pin)
+    out: list[str] = []
     try:
         mod_source.pinned_files(layout, layer, pin)
     except mod_source.SourceError as error:

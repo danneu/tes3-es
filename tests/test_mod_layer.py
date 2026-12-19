@@ -23,7 +23,7 @@ import fixture_esp as esp
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
-from tools.checks import inspector
+from tools.checks import inspector, publication
 from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, mod_coverage,
                           mod_source, player_sex, player_sex_review as review,
                           player_sex_scan as scan, runner, script_compile, speaker_sex)
@@ -2173,10 +2173,12 @@ class SourceTests(Fixture):
         readme.write_text('| [Mod](https://example.org/mod) 1.0 | Mod is a mod |\n',
                           encoding='utf-8')
         self.assertEqual(self.run_check()[0], [])
+        self.assertEqual(publication.versions(self.tree, page, page.read_text()), [])
         page.write_text('uno\npara [url=https://example.org/mod]Mod[/url] 0.9.\n',
                         encoding='utf-8')
         readme.write_text('Mod 1.0 and Mod v1.1\n', encoding='utf-8')
-        self.assertEqual(self.run_check()[0], [
+        self.assertEqual(self.run_check()[0], [])
+        self.assertEqual(publication.versions(self.tree, page, page.read_text()), [
             'README.md:1 names Mod 1.1, the pin 1.0',
             f'{page.relative_to(self.root)}:2 names Mod 0.9, the pin 1.0'])
 
@@ -3242,7 +3244,7 @@ class RunnerTests(Fixture):
         self.assertEqual(every, own + mods)
         self.assertTrue(all(name.startswith('ed' + runner.SEP) for name in mods))
         self.assertEqual(runner.base_name(mods[0]), 'mod-source')
-        self.assertEqual(list(runner.commands_for('ed')), ['align', 'build', *mods])
+        self.assertEqual(list(runner.commands_for('ed')), ['align', 'build', 'publication', *mods])
 
     def test_the_root_run_holds_the_bundles_set_and_a_head_run_its_own(self) -> None:
         # plan/261126-1044/D5, D13: the TR layers are checked as a set of

@@ -1003,7 +1003,6 @@ class UnitKeyTests(unittest.TestCase):
         self.assertIsInstance(found, dict)
         present = {path for path, digest in found.items() if digest is not None}
         for path in (layout.place(core, 'buttons'), layout.place(core, 'leeme'),
-                     layout.place(core, 'nexus') / 'description.bbcode',
                      layout.place(core, 'font').with_suffix('.ttf'),
                      layout.place(core, 'ratchet'), layout.place(core, 'deviations')):
             with self.subTest(path=path):

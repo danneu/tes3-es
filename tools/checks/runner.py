@@ -146,7 +146,8 @@ def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
                for other in layout.ancestry(read) if other.mod is not None
                for name, command in mod_commands(other.id).items()
                if base_name(name) in jobs}
-    return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
+    return {'align': base['align'], 'build': base['build'], 'publication': base['publication'],
+            **ancestors, **earlier,
             **erratas, **mod_commands(item.id)}
 
 
@@ -697,6 +698,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # No live doc cites a repository path git does not track
         # (tools/checks/doc_paths.py, plan/261020-0900/I5).
         'doc-paths': ['just', '_doc-paths'],
+        'publication': ['python3', '-m', 'tools.checks.publication'],
         # Every entry and run cite in a live file is a well-formed token
         # naming a live entry, and no retired spelling is left
         # (tools/checks/cites.py, plan/261022-1259/I1).
@@ -727,7 +729,7 @@ BESIDE_ALIGN: frozenset[str] = frozenset({
     'spell', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
     'voice-pronunciations', 'unscripted', 'videos', 'characters',
     'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
-    'sizes', 'orphans', 'headers', 'script-lines'})
+    'sizes', 'orphans', 'headers', 'script-lines', 'publication'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -1408,8 +1410,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid digest counts')
         return counts, not any(counts.values())
-    if name == 'doc-paths':
-        count = one_count(r'^doc-paths: (\d+) problems$', stdout + '\n' + stderr)
+    if name in ('doc-paths', 'publication'):
+        count = one_count(rf'^{name}: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'cites':
         count = one_count(r'^cites: (\d+) problems$', stdout + '\n' + stderr)
@@ -2514,9 +2516,14 @@ def deferred_checks(root: Path) -> set[str]:
         if path.startswith(('docs/', 'tests/')) or path.endswith('.md'):
             continue
         parts = PurePosixPath(path).parts
-        if len(parts) < 3 or parts[0] != LAYERS_DIR or parts[2] not in text | {KEEP_DIR}:
+        if len(parts) < 3 or parts[0] != LAYERS_DIR:
             return set()
-        if '/'.join(parts[2:]) == PARTS['clash-keep'].path:
+        relative = '/'.join(parts[2:])
+        if relative == PARTS['player-sex-reviewed'].path:
+            continue
+        if parts[2] not in text | {KEEP_DIR}:
+            return set()
+        if relative == PARTS['clash-keep'].path:
             deferred.discard('layer-clash')
         # Dialogue result scripts can include nested translated literals.
         if parts[2] == PARTS['plugins'].path and ('Dialogue' in path or path.endswith('Script.json')):

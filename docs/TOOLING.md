@@ -1520,13 +1520,13 @@ Why: an overlay is built for one exact English version, and OpenMW loads another
 
 Rejected: typing the version in each note (two places to update on a new pin); a check that compares the notes' typed versions with the pin (it only finds the drift the fill prevents; TOOL-0616 covers the texts no release fills).
 
-## TOOL-0616. `mod-source` fails a text that names another version of the English mod than the pin (2026-11-11, extends TOOL-0615)
+## TOOL-0616. Check publication text separately from mod builds (2026-11-11, extends TOOL-0615)
 
-Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link. `just release` refuses a description whose example load order is not the install of every released folder (`tools/build/release.py#example`): its `content=` lines that carry ` (es)`, the mark every file our folders load carries, must be `tools/build/release.py#installed_files` in order, the bundle's set and every other set as their player loads them (`tools/build/playtest.py#order`). Every other line is the player's English.
+Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/publication.py#versions`). Precommit and release check the page against the install instructions before packaging (`tools/checks/publication.py#instructions`). The name may be a Markdown or BBCode link. `just release` refuses a description whose example load order is not the install of every released folder (`tools/build/release.py#example`): its `content=` lines that carry ` (es)`, the mark every file our folders load carries, must be `tools/build/release.py#installed_files` in order, the bundle's set and every other set as their player loads them (`tools/build/playtest.py#order`). Every other line is the player's English.
 
 Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7). The page shows one complete install, Tamriel Rebuilt included (owner, 2026-12-19); the bundle's block holds no Tamriel layer, so it cannot be the yardstick. The mark decides which lines are ours, since no layer's data names a mod's own files beyond its plugin, such as `tamrielrebuilt.omwscripts`.
 
-Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); a check of its own (the pin's check already runs per mod layer and reads the pin); a hand-kept list of English files besides the masters and mods; accepting each set's block wherever it appears (judges less than one fixed order).
+Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); checking publication text inside the build (a page edit invalidated every mod build) or in the unit suite (the same edit reran unrelated tests); a hand-kept list of English files besides the masters and mods; accepting each set's block wherever it appears (judges less than one fixed order).
 
 ## TOOL-0617. Each layer's errata is built, checked and shipped on its chain (2026-11-11, plan/261111-1730, extends TOOL-0535, TOOL-0614)
 
@@ -3290,7 +3290,11 @@ Rule: A quick run defers integration checks for text edits as
 in the receipt. Full runs keep every job. Size budgets warn. Draft plans
 may name paths that do not exist yet.
 
-Why: Replaying installation and engine comparisons for wording changes
+Why: A review verdict records a judgment about a translated line. It
+does not change the game. Treating its table like a change to the
+player-sex pairs made routine dialogue edits run every integration
+check. The player-sex checks still verify the verdicts.
+Replaying installation and engine comparisons for wording changes
 costs time across layers. We accept finding an interaction at release.
 A draft can describe future files, and shortening a log entry can wait.
 

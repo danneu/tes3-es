@@ -642,8 +642,6 @@ def layer_files(root: Path) -> list[str]:
     textures = layout.place(core, 'assets') / 'Textures'
     found += [layout.place(core, 'buttons'),
               *(textures / name for name in buttons.unlisted(textures, []))]
-    # tests/test_playtest.py and tests/test_release.py: the Nexus page.
-    found.append(layout.place(core, 'nexus') / 'description.bbcode')
     return sorted({relative(root, str(path)) for path in found})
 
 
