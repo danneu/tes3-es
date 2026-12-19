@@ -59,10 +59,10 @@ import subprocess
 import sys
 import zipfile
 
-from tools.build import companions, fallback
+from tools.build import companions, fallback, playtest
 from tools.layout import Layer, Tree, tree
 from tools.links import markup
-from tools.mods import release as mod_release
+from tools.mods import guard, release as mod_release
 from tools.tree import cel_files, cell_table, keeps
 from tools.video import build as video_build
 
@@ -372,33 +372,60 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
         mod_release.copy_audio(layout, item.id, folder)
         mod_release.copy_l10n(layout, item.id, folder)
     riders = copy_riders(layout, root.id, folder)
-    example(layout, content + [plugin for _, plugins in riders for plugin in plugins])
+    example(layout)
     write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders)
 
 
-def example(layout: Tree, loaded: list[str]) -> None:
+# The mark every file our folders load carries before its extension
+# (tools/layout.py#overlay_name, tools/layout.py#Tree.errata_plugin,
+# tools/mods/guard.py#omwscripts); no English file carries it.
+OURS = ' (es)'
+
+
+def installed_files(layout: Tree) -> list[str]:
+    """What a player who installs every released folder loads from them,
+    in order: the root's zip, then each mod layer's files in the order its
+    player loads it (tools/build/playtest.py#order, which follows
+    tools/layout.py#Tree.installed), as each folder's block lists them: its
+    plugins (tools/mods/release.py#shipped), then its warning's
+    `.omwscripts` (tools/mods/release.py#assemble). A draft, a layer on one
+    (`unreleased`) and a layer that ships nothing load nothing."""
+    files = layout.shipped(layout.root_id)
+    for item in playtest.order(layout):
+        plugins = [] if unreleased(layout, item.id) else mod_release.shipped(layout, item.id)
+        files += plugins
+        if plugins and guard.ships(layout, item.id):
+            files.append(guard.omwscripts(layout, item.id))
+    return files
+
+
+def example(layout: Tree) -> None:
     """Refuse a Nexus Mods description whose example load order is not the
-    bundle's: its `content=` lines, less the English masters' and mods',
-    are `loaded`, what the bundle's block loads and offers, in order
-    (TOOL-0616). The owner pastes the page as it is, so no release fills
-    it. A tree with no description has no example."""
+    install of every released folder: its `content=` lines that name one
+    of our files, those that carry `OURS`, are `installed_files`, in order
+    (TOOL-0616). Every other line is the player's English. The owner
+    pastes the page as it is, so no release fills it. A tree with no
+    description has no example."""
     page = layout.place(layout.root_id, 'nexus') / 'description.bbcode'
     if not page.is_file():
         return
-    english = {f'{master}.esm' for master in layout.masters_everywhere()}
-    english |= {str(item.mod) for item in layout.mods()}
+    loaded = installed_files(layout)
+    unmarked = [name for name in loaded if not Path(name).stem.endswith(OURS)]
+    if unmarked:
+        raise ValueError(f'{", ".join(unmarked)} lack "{OURS}", so the example check '
+                         'would take them for English files')
     listed = [line[len('content='):].removesuffix('[/code]').strip()
               for line in page.read_text(encoding='utf-8').splitlines()
               if line.startswith('content=')]
-    ours = [plugin for plugin in listed if plugin not in english]
+    ours = [name for name in listed if Path(name).stem.endswith(OURS)]
     if ours != loaded:
-        lacks = [plugin for plugin in loaded if plugin not in ours]
-        extra = [plugin for plugin in ours if plugin not in loaded]
+        lacks = [name for name in loaded if name not in ours]
+        extra = [name for name in ours if name not in loaded]
         why = '; '.join(filter(None, [
             lacks and f'it lacks {", ".join(lacks)}',
             extra and f'no layer ships {", ".join(extra)}'])) or 'the order differs'
         raise ValueError(f'{page.relative_to(layout.root)}: the example load order is not the '
-                         f'bundle\'s ({why}); it loads {", ".join(loaded)}')
+                         f'install\'s ({why}); it loads {", ".join(loaded)}')
 
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:

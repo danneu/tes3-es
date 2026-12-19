@@ -764,6 +764,61 @@ class BundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'the order differs'):
             stage(ours[::-1])
 
+    def test_the_example_is_the_install_of_every_set(self) -> None:
+        # TOOL-0616: the page shows a player of every set, as Tamriel
+        # Rebuilt's beside the bundle's: that set loads after the bundle's
+        # riders and before the layer its head loads before
+        # (tools/layout.py#Tree.installed), its head's warning after the
+        # head's plugins, and an English file no layer translates, such as
+        # a mod's own `.omwscripts`, is the player's.
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
+                           in_parent=True)
+        layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', after=['pfp'],
+                           bundle=False, before=['ed'])
+        layout.write_layer(self.root, 'tr', 'td', [], [], mod='R.esm')
+        layout.write_layer(self.root, 'trf', 'tr', [], [], mod='F.esp', in_parent=True)
+        tree = layout.Tree(self.root)
+        for layer in ('off', 'td', 'tr', 'trf'):
+            english_mod(tree, layer)
+            write(tree.out(layer) / str(tree.layer(layer).overlay), 'x')
+        write(tree.place('td', 'assets') / guard.MENU, '')
+        write(tree.place('core', 'leeme'), 'core @VERSION@\n@OPTIONAL@\n@BELOW@\n')
+        page = tree.place('core', 'nexus') / 'description.bbcode'
+        english = ['M.esm', 'O.esp', 'P.esm', 'T.esm', 'R.esm', 'F.esp', 'T.omwscripts',
+                   'E.ESP']
+        ours = ['M (es).esp', CORE_ERRATA, 'P (es).esp', PFP_ERRATA, 'O (es).esp',
+                'T (es).esp', 'T (es).omwscripts', 'R (es).esp', 'F (es).esp', 'E (es).esp']
+        self.assertEqual(release.installed_files(tree), ours)
+
+        def stage(plugins: list[str]) -> None:
+            write(page, '\n'.join(f'content={name}' for name in english + plugins) + '\n')
+            release.stage_bundle(tree, 'core-completo')
+
+        stage(ours)
+        # The bundle's own block, which loads E before the riders, is not it.
+        bundle = ['M (es).esp', CORE_ERRATA, 'P (es).esp', PFP_ERRATA, 'E (es).esp',
+                  'O (es).esp']
+        with self.assertRaisesRegex(ValueError, re.escape(
+                'it lacks T (es).esp, T (es).omwscripts, R (es).esp, F (es).esp')):
+            stage(bundle)
+        with self.assertRaisesRegex(ValueError, 'the order differs'):
+            stage([name for name in ours if name != 'E (es).esp'][:4] + ['E (es).esp']
+                  + [name for name in ours if name != 'E (es).esp'][4:])
+        # A set that loads on a draft ships nothing, so the page may not list it.
+        layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', after=['pfp'],
+                           bundle=False, before=['ed'], draft=True)
+        tree = layout.Tree(self.root)
+        with self.assertRaisesRegex(ValueError, re.escape(
+                'no layer ships T (es).esp, T (es).omwscripts, R (es).esp, F (es).esp')):
+            stage(ours)
+
+    def test_a_file_of_ours_must_carry_the_mark_the_example_reads(self) -> None:
+        # Else the check would take it for the player's English line.
+        write(self.tree.place('core', 'nexus') / 'description.bbcode', 'content=M.esm\n')
+        with patch.object(release, 'installed_files', return_value=['M.esp']), \
+                self.assertRaisesRegex(ValueError, r'M\.esp lack " \(es\)"'):
+            release.example(self.tree)
+
     def test_the_bare_form_releases_the_bundle_with_its_own_row(self) -> None:
         with layout.override(self.tree), patch.object(release, 'tree_is_clean',
                                                       return_value=True), \
@@ -794,12 +849,14 @@ class RealOrderTests(unittest.TestCase):
     def test_the_nexus_example_loads_the_bundle_s_layers_in_its_install_s_order(self) -> None:
         tree = layout.checkout()
         page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
+        # TOOL-0616: the install of every set, as `just release` judges it
+        # (tools/build/release.py#example) with the builds in place.
         owner = {str(item.overlay): item.id for item in tree.mods()}
         listed = [line[len('content='):].removesuffix('[/code]').strip()
                   for line in page.read_text(encoding='utf-8').splitlines()
                   if line.startswith('content=')]
         self.assertEqual([owner[name] for name in listed if name in owner],
-                         [item.id for item in tree.installed(tree.root_id)
+                         [item.id for item in playtest.order(tree)
                           if not release.unreleased(tree, item.id)])
 
     def test_each_zip_the_riders_go_below_tells_its_player_so(self) -> None:
