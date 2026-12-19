@@ -232,7 +232,7 @@ Only when the owner asks. Every layer shares core's version.
    every layer and the `tes3-es-completo` bundle must
    come out `clean`. A draft mod layer, and one on a draft, is
    `skipped` and named instead (TOOL-0648). It stops if the Nexus description's example load
-   order is not the bundle's block (TOOL-0616). Commit the `releases.tsv` rows it writes, and push.
+   order is not the install of every set (TOOL-0616). Commit the `releases.tsv` rows it writes, and push.
 3. Write the notes from `git log v<previous>..`: what a player would
    notice, a section per layer, Spanish first and the English under a
    `---`. Name in-game things as the game does (`just term`). A mod
@@ -241,7 +241,9 @@ Only when the owner asks. Every layer shares core's version.
    reads and publishes it; that creates the `v<version>` tag.
 5. The owner uploads the `tes3-es` zip to its Nexus Mods page as the main
    file, with the Spanish notes as the changelog, and updates the page
-   from `layers/core/nexus/` when that changed. The Nexus Mods changelog
+   from `layers/core/nexus/` when that changed. Before that, add the
+   version's line at the top of the description's "Cambios principales"
+   list: one short sentence of what a player notices most. The Nexus Mods changelog
    is plain text and shows Markdown as typed: hand the owner one line
    per entry, each starting with its layer's name ("tes3-es: ..."), with
    no heading, bullet or bold marks. Each mod zip goes up as
