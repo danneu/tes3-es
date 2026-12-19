@@ -614,6 +614,12 @@ class Tree:
                 if found is None or found.mod is None or self.head(other) != self.root_id:
                     raise LayoutError(f'layer {name}: before names {other!r}, no mod layer of '
                                       'the bundle\'s set')
+                # A rider moved below a set would reverse it against the
+                # riders the bundle lists after it (`installed`).
+                if found.in_parent:
+                    raise LayoutError(f'layer {name}: before names {other!r}, which ships '
+                                      'inside its parent\'s folder; a set cannot load before '
+                                      'one of those')
         late = self.later_than({other for item in self.layers.values() for other in item.before})
         for name in self.order:
             layer = self.layers[name]

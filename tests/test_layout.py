@@ -239,6 +239,12 @@ class LayoutTest(unittest.TestCase):
               Declared('tr', 'td', mod='R.esm')], "before names 'tr', no mod layer of the bundle"),
             ([core, pfp, Declared('td', 'core', mod='T.esm', bundle=False, before=['core'])],
              "before names 'core'"),
+            # A rider moved below the set would load after a rider the
+            # bundle lists after it: the bundle loads ab, zz; the set zz, ab.
+            ([core, pfp, Declared('ab', 'core', mod='A.esp', in_parent=True),
+              Declared('zz', 'core', mod='Z.esp', in_parent=True),
+              Declared('td', 'core', mod='T.esm', bundle=False, before=['ab'])],
+             "before names 'ab', which ships inside its parent's folder"),
             # Loading after a layer that loads after the set is a cycle, an
             # ancestor's `after` and a later layer's own included.
             ([core, pfp, ed, Declared('td', 'core', mod='T.esm', bundle=False, after=['ed'],
