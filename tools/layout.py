@@ -614,18 +614,30 @@ class Tree:
                 if found is None or found.mod is None or self.head(other) != self.root_id:
                     raise LayoutError(f'layer {name}: before names {other!r}, no mod layer of '
                                       'the bundle\'s set')
+        late = self.later_than({other for item in self.layers.values() for other in item.before})
         for name in self.order:
             layer = self.layers[name]
-            if layer.mod is None or layer.in_parent or self.head(name) != self.root_id:
+            if layer.mod is None or self.head(name) != self.root_id:
                 continue
-            # The bundle's block lists the riders last (`installed`), so a
-            # layer it lists earlier cannot need one before it.
+            # The bundle's block lists the riders after every other layer but
+            # those a set loads before (`installed`), so a layer it lists
+            # earlier cannot need one before it, nor a rider a later one.
+            if layer.in_parent:
+                needs = [item.id for item in self.loads_after(name) if item.id in late]
+                if needs:
+                    raise LayoutError(f'layer {name}: it ships inside its parent\'s folder and '
+                                      f'loads after {", ".join(needs)}, which the bundle\'s '
+                                      'block lists after those, as a set loads before it')
+                continue
+            if name in late:
+                continue
             riders = [item.id for item in self.loads_after(name) + self.ancestry(name)[:-1]
                       if item.in_parent]
             if riders:
                 raise LayoutError(f'layer {name}: it loads after {", ".join(riders)}, which '
                                   'ships inside its parent\'s folder, and the bundle\'s block '
-                                  'lists those after every other layer')
+                                  'lists those after every other layer but those a set loads '
+                                  'before')
         for name in self.order:
             late = {item.id for item in self.late(name)}
             looped = [item.id for item in self.loads_after(name) + self.ancestry(name)
@@ -803,17 +815,20 @@ class Tree:
         """The mod layers of the install `name`'s set makes, in the order its
         player loads them: the one order the release blocks are written in
         and every order-dependent check judges. The bundle's: its set in
-        tree order, the layers that ship inside their parent's folder
-        (`Layer.in_parent`) last, as its paste block lists their lines after
-        the others' (tools/build/release.py#assemble_bundle). Another set's:
-        the bundle's, then that set in tree order, as its paste block follows
-        the bundle's (plan/261126-1044/D5, Q7), with the bundle's layers that
-        load after it (`late`) moved below it, as its notes tell the player
-        (plan/261126-1044/D14, Q7). No layer of the bundle's set sees one
-        outside it."""
+        tree order, then the layers that ship inside their parent's folder
+        (`Layer.in_parent`), then the layers any set loads before (`late`),
+        as its paste block lists them (tools/build/release.py#assemble_bundle).
+        So another set's install keeps the bundle's order and only adds its
+        set: the bundle's, then that set in tree order, as its paste block
+        follows the bundle's (plan/261126-1044/D5, Q7), with the bundle's
+        layers that load after it (`late`) moved below it, as its notes tell
+        the player (plan/261126-1044/D14, Q7). No layer of the bundle's set
+        sees one outside it."""
         members = self.members(self.root_id)
-        bundle = [item for item in members if not item.in_parent] \
-            + [item for item in members if item.in_parent]
+        late = self.later_than({other for item in self.layers.values() for other in item.before})
+        bundle = [item for item in members if not item.in_parent and item.id not in late] \
+            + [item for item in members if item.in_parent] \
+            + [item for item in members if not item.in_parent and item.id in late]
         if self.head(name) == self.root_id:
             return bundle
         late = {item.id for item in self.late(name)}
@@ -828,13 +843,18 @@ class Tree:
         top = self.head(name)
         if top == self.root_id:
             return []
-        wanted = set(self.layers[top].before)
-        bundle = self.installed(self.root_id)
-        for item in bundle:  # that order puts a parent and what a layer loads after first
+        wanted = self.later_than(set(self.layers[top].before))
+        return [item for item in self.installed(self.root_id) if item.id in wanted]
+
+    def later_than(self, names: set[str]) -> set[str]:
+        """`names` and every layer of the bundle's set that loads after one
+        of them or sits on one."""
+        wanted = set(names)
+        for item in self.members(self.root_id):  # tree order puts a parent and what a layer loads after first
             if any(other.id in wanted
                    for other in self.loads_after(item.id) + self.ancestry(item.id)[:-1]):
                 wanted.add(item.id)
-        return [item for item in bundle if item.id in wanted]
+        return wanted
 
     def below(self, name: str | None = None) -> list[Layer]:
         """The mod layers of `name`'s set below it, in its install's order

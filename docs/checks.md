@@ -1208,8 +1208,9 @@ has:
   is judged against each layer before it in its installed order, of any
   parent, and each bundle layer after its set, which never sees it. The
   installed order is the player's (`tools/layout.py#Tree.installed`): the
-  bundle loads its riders last. A set's head also judges each two bundle
-  layers its install loads the other way round, once.
+  bundle loads its riders last but for the layers a set loads before. A
+  set's head also judges each two bundle layers its install loads the
+  other way round, once.
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.

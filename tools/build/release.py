@@ -349,18 +349,22 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     draft's and those on one (`unreleased`), with
     the bundle's own LEEME.txt and
     a paste block whose content= lines keep the zips' blocks' order. The
-    root's riders (`copy_riders`) come last, commented out, so one a player
-    enables loads after every mod layer it is declared `after`: the order
-    the bundle's checks judge (tools/layout.py#Tree.installed). A mod layer
-    that ships nothing (tools/mods/release.py#shipped) is left out, so the
-    description's example must not list it (`example`)."""
+    root's riders (`copy_riders`) come commented out where the order the
+    bundle's checks judge puts them (tools/layout.py#Tree.installed): after
+    every mod layer they are declared `after`, before the layers a set
+    loads before, so one a player enables loads where every install loads
+    it. A mod layer that ships nothing (tools/mods/release.py#shipped) is
+    left out, so the description's example must not list it (`example`)."""
     root = layout.layer()
     name = layout.bundle()
     if name is None:
         raise ValueError(f'layer {root.id} keeps no errata log, so there is no bundle')
     copy_translation(layout, root.id, folder)
     content = layout.shipped(root.id)
-    for item in layout.below(root.id):
+    tail: list[str] = []  # the lines after the riders'
+    order = layout.below(root.id)
+    last = max((at for at, item in enumerate(order) if item.in_parent), default=-1)
+    for at, item in enumerate(order):
         plugins = [] if item.in_parent or unreleased(layout, item.id) \
             else mod_release.shipped(layout, item.id)
         if not plugins:
@@ -368,12 +372,12 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
         for plugin in plugins:
             copy_built(layout, layout.out(item.id) / plugin, folder)
             copy_companions(layout, item.id, plugin, folder)
-            content.append(plugin)
+            (tail if at > last else content).append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
         mod_release.copy_l10n(layout, item.id, folder)
     riders = copy_riders(layout, root.id, folder)
     example(layout)
-    write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders)
+    write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders, after=tail)
 
 
 # The mark every file our folders load carries before its extension
@@ -460,13 +464,13 @@ TEXTS_FILE = 'pegar-textos-y-fuente.cfg'
 
 def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: str,
                 content: list[str], riders: list[tuple[str, list[str]]],
-                below: list[str] | None = None) -> None:
+                below: list[str] | None = None, after: list[str] | None = None) -> None:
     """Write LEEME.txt from the layer's `notes_part`, VERSION and
-    pegar-en-openmw.cfg for the folder `name`, loading `content` in order.
-    Each file of `riders` (`copy_riders`) gets a commented-out content=
-    line after them: pasted as it is, the block loads none of them, so it
-    starts the game whether or not the player has their English plugins
-    (plan/261112-1236/D3, I1). `below` names the zips a player who
+    pegar-en-openmw.cfg for the folder `name`, loading `content` in order,
+    then `after`. Each file of `riders` (`copy_riders`) gets a commented-out
+    content= line between the two: pasted as it is, the block loads none of
+    them, so it starts the game whether or not the player has their English
+    plugins (plan/261112-1236/D3, I1). `below` names the zips a player who
     installs zip by zip puts those lines below (`riders_below`): the notes
     must hold the line `@BELOW@`, which says so, and the block says it too."""
     item = layout.layer(layer)
@@ -480,7 +484,8 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
     # The font lines are listed; the notes describe the translated ones.
     fonts = [line for line in fallbacks if line.startswith('fallback=Fonts_')]
     (folder / 'LEEME.txt').write_text(
-        mod_release.fill(layout, notes, item.version, mod_release.pasted(name, content, fonts),
+        mod_release.fill(layout, notes, item.version,
+                         mod_release.pasted(name, content + (after or []), fonts),
                          mod_release.optional(riders), below if shown else []),
         encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
@@ -492,6 +497,7 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
         f'data="/ruta/completa/a/{name}"',
         *(f'content={plugin}' for plugin in content),
         *mod_release.commented(riders, below),
+        *(f'content={plugin}' for plugin in after or []),
         *fallbacks,
         f'# --- {name}: fin ---',
     ]

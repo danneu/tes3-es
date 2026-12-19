@@ -138,9 +138,10 @@ class LayoutTest(unittest.TestCase):
             self.assertEqual([item.id for item in tree.installed(name)],
                              ['pfp', 'zz', 'td', 'tr', 'fac', 'ed', 'ee', 'eon'])
         self.assertEqual([item.id for item in tree.late('fac')], ['ed', 'ee', 'eon'])
-        # The bundle's set never sees the TR set, nor moves for it.
+        # The bundle's set never sees the TR set, and lists the layers it
+        # loads before last, so both installs keep one order.
         self.assertEqual([item.id for item in tree.installed('ed')],
-                         ['pfp', 'ed', 'ee', 'eon', 'zz'])
+                         ['pfp', 'zz', 'ed', 'ee', 'eon'])
         self.assertEqual(tree.late('ed'), [])
         # D2: a layer loads after what an ancestor loads after.
         self.assertEqual([item.id for item in tree.loads_after('fac')], ['pfp'])
@@ -153,10 +154,13 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(tree.loaded_with('pfp'), [])
         self.assertEqual(tree.loaded_with('zz'), [])
 
-    def test_the_bundle_loads_the_layers_in_its_parents_folder_last(self) -> None:
+    def test_the_bundle_loads_its_riders_last_but_for_the_layers_a_set_loads_before(
+            self) -> None:
         # The bundle's block lists a rider's line after every other layer's
+        # but `ed`'s, which the TR set loads before
         # (tools/build/release.py#assemble_bundle), whatever the tree order:
-        # `ab` sorts before `ed`. The TR install moves `ed` below the set.
+        # `ed` sorts before `zz`. The TR install adds the set before `ed`
+        # and keeps the bundle's order.
         tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esm'),
                          Declared('ab', 'core', mod='A.esp', after=['pfp'], in_parent=True),
                          Declared('ed', 'core', mod='E.esp', after=['pfp']),
@@ -166,8 +170,8 @@ class LayoutTest(unittest.TestCase):
                          Declared('tr', 'td', mod='R.esm'))
         self.assertEqual([item.id for item in tree.mods()], ['pfp', 'ab', 'ed', 'td', 'tr', 'zz'])
         for name in ('core', 'pfp', 'ab', 'ed', 'zz'):
-            self.assertEqual([item.id for item in tree.installed(name)], ['pfp', 'ed', 'ab', 'zz'])
-        self.assertEqual([item.id for item in tree.below('core')], ['pfp', 'ed', 'ab', 'zz'])
+            self.assertEqual([item.id for item in tree.installed(name)], ['pfp', 'ab', 'zz', 'ed'])
+        self.assertEqual([item.id for item in tree.below('core')], ['pfp', 'ab', 'zz', 'ed'])
         self.assertEqual([item.id for item in tree.riders('core')], ['ab', 'zz'])
         for name in ('td', 'tr'):
             self.assertEqual([item.id for item in tree.installed(name)],
@@ -215,6 +219,15 @@ class LayoutTest(unittest.TestCase):
                     layout.LayoutError, "layer ed: it loads after ab, which ships inside its "
                     "parent's folder"):
                 self.tree(core, pfp, ab, later)
+        # A layer a set loads before comes after the riders, so it may load
+        # after one; a rider may not load after it.
+        td = Declared('td', 'core', mod='T.esm', bundle=False, before=['ed'])
+        tree = self.tree(core, pfp, ab, td, Declared('ed', 'core', mod='E.esp', after=['ab']))
+        self.assertEqual([item.id for item in tree.installed('core')], ['pfp', 'ab', 'ed'])
+        with self.assertRaisesRegex(layout.LayoutError, "layer zz: it ships inside its "
+                                    "parent's folder and loads after ed"):
+            self.tree(core, pfp, td, Declared('ed', 'core', mod='E.esp'),
+                      Declared('zz', 'core', mod='Z.esp', after=['ed'], in_parent=True))
 
     def test_before_is_a_heads_and_names_a_bundle_layer_that_does_not_come_first(self) -> None:
         core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')

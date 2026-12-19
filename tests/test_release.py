@@ -385,9 +385,9 @@ class BundleTests(unittest.TestCase):
 
     def test_each_install_loads_the_layers_in_the_order_its_checks_judge(self) -> None:
         # The block the bundle writes is the order the bundle's checks judge
-        # (tools/layout.py#Tree.installed), though the rider `ab` sorts
-        # before `ed`; the TR install is that block, the set's, then the line
-        # of each layer its head names `before` moved below (plan/261126-1044/Q7).
+        # (tools/layout.py#Tree.installed): the rider `ab` before `ed`, which
+        # a set loads before; the TR install is that block with the set's
+        # lines before `ed`'s (plan/261126-1044/Q7), so both keep one order.
         layout.write_layer(self.root, 'ab', 'core', [], [], mod='A.esp', after=['pfp'],
                            in_parent=True)
         layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', bundle=False,
@@ -401,12 +401,15 @@ class BundleTests(unittest.TestCase):
         pasted = [owner[line.split('=', 1)[1]]
                   for line in (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
                   if line.lstrip('#').startswith('content=') and line.split('=', 1)[1] in owner]
-        self.assertEqual(pasted, ['pfp', 'ed', 'ab'])
+        self.assertEqual(pasted, ['pfp', 'ab', 'ed'])
         self.assertEqual([item.id for item in tree.installed('core')], pasted)
         late = {item.id for item in tree.late('td')}
         self.assertEqual([item.id for item in tree.installed('td')],
                          [n for n in pasted if n not in late] + ['td']
                          + [n for n in pasted if n in late])
+        # A zip player pastes `ed`'s block after core's, so the riders go
+        # below PfP's alone.
+        self.assertEqual(release.riders_below(tree, 'core'), ['P'])
 
     def test_core_s_notes_must_say_where_a_zip_player_puts_its_riders(self) -> None:
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
@@ -865,7 +868,7 @@ class RealOrderTests(unittest.TestCase):
         tree = layout.checkout()
         self.assertIn('@BELOW@\n', tree.path(tree.root_id, 'leeme').read_text(encoding='utf-8'))
         below = release.riders_below(tree, tree.root_id)
-        self.assertEqual(below, ['Patch for Purists', 'Expansion Delay'])
+        self.assertEqual(below, ['Patch for Purists'])
         # The Nexus page's prose names each of them wherever it says where
         # the riders go.
         page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
