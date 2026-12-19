@@ -1812,13 +1812,13 @@ Why: a fingerprint cannot give back the words a stale string translated (plan/26
 
 Rejected: carrying a unique move automatically; a committed report, which would commit the mod's English.
 
-## TOOL-0658. Each install is judged in the order its player loads it (2026-11-26, plan/261126-1044/FU23, amends TOOL-0655)
+## TOOL-0658. Each install is judged in the order its player loads it (2026-11-26, amended 2026-12-19, plan/261126-1044/FU23, amends TOOL-0655)
 
-Rule: `tools/layout.py#Tree.installed` is an install's one load order: the bundle's set in tree order, riders last, and no earlier layer loads after a rider; another set's is that order, then the set, its head's late layers below it. The bundle's block, its Nexus example, `just play`, `tools/layout.py#Tree.below`, `tools/layout.py#Tree.riders` and every order-dependent check read it. Core's zip notes and block name the zips its riders go below (`tools/build/release.py#riders_below`, `@BELOW@`). A set's head's `layer-clash` judges each two bundle layers its install loads the other way (`tools/checks/layer_clash.py#reversed_pairs`), its row's layer `<earlier>><later>`.
+Rule: `tools/layout.py#Tree.installed` is an install's one load order: the bundle's set in tree order, then its riders, then the layers any set's head names in `before` and those that load after them (`tools/layout.py#Tree.later_than`). No earlier layer loads after a rider, and no rider after such a layer. Another set's install is the bundle's order with the set added before its head's late layers. The bundle's block, its Nexus example, `just play`, `tools/layout.py#Tree.below`, `tools/layout.py#Tree.riders` and every order-dependent check read it. Core's zip notes and block name the zips its riders go below (`tools/build/release.py#riders_below`, `@BELOW@`). A set's head's `layer-clash` judges each two bundle layers its install loads the other way (`tools/checks/layer_clash.py#reversed_pairs`), its row's layer `<earlier>><later>`.
 
-Why: tree order put Expansion Delay among the riders, while the bundle's block loads it before all eight and a TR install after them; zip notes moved riders below PfP alone.
+Why: tree order put Expansion Delay among the riders; then the bundle loaded it before the riders and a TR install after them, so the notes gave two orders. The owner chose one order for every player (2026-12-19); no record both a rider and Expansion Delay emit.
 
-Rejected: changing Q7's order; judging only FU23's three pairs; judging the zip order as a third install.
+Rejected: changing Q7's order; judging only FU23's three pairs; judging the zip order as a third install; Expansion Delay declaring `after` on the riders, which would tie its checks and links to them.
 
 ## TOOL-0659. A mod layer's batch translates a shared name once, as its row (2026-11-27, plan/261126-1044/FU12, D6)
 
