@@ -217,4 +217,4 @@ tracked, and how each closed:
 - [x] C9. fix(core): un-bend the verb-phrase id lines (PO6).
 - [x] C10. fix(core, mods): Opus judge-only sweep, then rewrite the
   flagged lines (PO6).
-- [ ] C11. Release with notes (AR1, AR2, AR4) and LEEME updates; PO5.
+- [x] C11. Release with notes (AR1, AR2, AR4) and LEEME updates; PO5.
