@@ -1522,11 +1522,11 @@ Rejected: typing the version in each note (two places to update on a new pin); a
 
 ## TOOL-0616. `mod-source` fails a text that names another version of the English mod than the pin (2026-11-11, extends TOOL-0615)
 
-Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link. `just release` refuses a description whose example load order is not the bundle's block (`tools/build/release.py#example`).
+Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link. `just release` refuses a description whose example load order is not the install of every released folder (`tools/build/release.py#example`): its `content=` lines that carry ` (es)`, the mark every file our folders load carries, must be `tools/build/release.py#installed_files` in order, the bundle's set and every other set as their player loads them (`tools/build/playtest.py#order`). Every other line is the player's English.
 
-Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7).
+Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7). The page shows one complete install, Tamriel Rebuilt included (owner, 2026-12-19); the bundle's block holds no Tamriel layer, so it cannot be the yardstick. The mark decides which lines are ours, since no layer's data names a mod's own files beyond its plugin, such as `tamrielrebuilt.omwscripts`.
 
-Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); a check of its own (the pin's check already runs per mod layer and reads the pin).
+Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); a check of its own (the pin's check already runs per mod layer and reads the pin); a hand-kept list of English files besides the masters and mods; accepting each set's block wherever it appears (judges less than one fixed order).
 
 ## TOOL-0617. Each layer's errata is built, checked and shipped on its chain (2026-11-11, plan/261111-1730, extends TOOL-0535, TOOL-0614)
 
