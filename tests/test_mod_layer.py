@@ -978,6 +978,21 @@ class SexSplitTests(Fixture):
                          [('Dos.', 'Male', 'Scout'), ('Dos, ella.', 'Female', 'Scout')])
         self.assertEqual(lines['k2c']['prev_id'], 'k2')
 
+    def test_esm_reverts_holds_each_half_to_the_parents_speaker_sex(self) -> None:
+        self.make(core_files=self.core(speaker=True))
+        built = self.passes()
+        swapped = copy.deepcopy(built)
+        for rec in swapped:
+            if rec.get('id') in ('k2', 'k2c'):
+                sex = rec['data']['speaker_sex']
+                rec['data']['speaker_sex'] = 'Female' if sex == 'Male' else 'Male'
+        write(generate.built_json(self.tree, 'ed'), json.dumps(swapped, indent=2))
+        with mod_source_lib.held():
+            found = check_esm_reverts.mod_findings('ed')
+        self.assertEqual(sorted((f.id, f.field, f.ours, f.master) for f in found),
+                         [('k2', '.data.speaker_sex', '"Female"', '"Male"'),
+                          ('k2c', '.data.speaker_sex', '"Male"', '"Female"')])
+
     def test_two_english_lines_that_differ_only_in_sex_are_no_split(self) -> None:
         english = fx.english()
         female = fx.info('k3', 'k2', 'Kept two.')

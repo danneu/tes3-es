@@ -1205,6 +1205,23 @@ def halves(line: Record, english: Record, chain: list[tuple[Record, str]]) -> li
     return out
 
 
+def parent_halves(maps: Maps, topic: str, rid: str) -> list[Half]:
+    """The halves of the parent's line `rid` under the Spanish `topic`, as
+    the build reads them (`Generator.info`): none for a line the parent
+    lacks, does not split, or has no English partner for."""
+    chain = maps.copies(topic, rid)
+    if not chain:
+        return []
+    order, places = maps.parent_order(topic)
+    at = places.get(fold(rid))
+    english = maps.english_of(topic, rid) if at is not None else None
+    en_topic = maps.english_state.topics.get(fold(english[0])) if english is not None else None
+    en_line = en_topic.order.lines.get(fold(english[1])) if en_topic is not None else None
+    if at is None or en_line is None:
+        return []
+    return halves(order[at].record, en_line.record, chain)
+
+
 @dataclass
 class Segment:
     """One source Dialogue and its INFOs: the parent's dialogue record for

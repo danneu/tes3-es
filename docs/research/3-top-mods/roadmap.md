@@ -31,10 +31,10 @@ first (owner, 2026-11-26), then Morrowind Rebirth; the rest wait for D1.
 - [x] B1. Size both from their files, as F9 does for Rebirth (T10)
   (F16).
   Observable: a finding with the counts.
-- [ ] B2. A plan for the Tamriel_Data and Tamriel Rebuilt layers: which
+- [x] B2. A plan for the Tamriel_Data and Tamriel Rebuilt layers: which
   layers, their masters, the add-ons, the tools TODO.md names as needed
   first, and the done test. Observable: a plan under `docs/plans/`.
-  Waits on B1.
+  Waits on B1. Done: `docs/plans/impl/261126-1044-tamriel-rebuilt-layers.md`.
 
 ## A. Morrowind Rebirth (D1, D5, F7, F9)
 

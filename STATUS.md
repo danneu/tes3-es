@@ -279,13 +279,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **esm-reverts excuses any speaker sex on a split half** (2026-12-17;
-  TOOL-0895, Codex review). For the halves of a line the parent splits
-  (`halves` in `tools/checks/check_esm_reverts.py#mod_findings`), a source
-  line whose speaker sex is Any lets either half take any sex, so two Male
-  halves would pass. TOOL-0895 holds the layer's own speaker splits to
-  their exact sex; the parent's splits still take the loose excuse.
-
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
   Caius never offers his orders. Fixed in the tree: the id is "órdenes",

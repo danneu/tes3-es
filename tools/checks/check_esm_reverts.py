@@ -1313,7 +1313,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     topic and INFO ids, prev_id and next_id (the `load-order` check's) and
     hidden script ids by a mapped rename; every cell value and each cell
     and path grid (`world_diff`) is the source's. Each half of a line the parent splits by sex (generate.mapped_keys) may also
-    add the split's `PcSex` filter and speaker sex, and a twin on its own
+    add the split's `PcSex` filter and the speaker sex the parent's half has
+    (generate.parent_halves), and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
     are the source's logic for it: its dropped filter slots, a Say's sound
     file it changes, and the copies
@@ -1365,6 +1366,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     # The halves of the lines the layer splits by player sex itself: their
     # excuse is the override row's entry, counted once per row below.
     own_split: set[tuple[str, ...]] = set()
+    # The speaker sex the parent's split gives each half (generate.Half):
+    # the build sets exactly that sex on the half, so no other passes.
+    half_sex: dict[tuple[str, ...], str] = {}
     for rec, dial in generate.emitted_source(layout, layer, src.records):
         states = generate.mapped_states(maps, rec, dial)
         keys = [key for key, _gone in states]
@@ -1398,6 +1402,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
         partners.update((key, rec) for key in keys)
         if rec.get("type") == "DialogueInfo" and len(keys) > 1:
             halves.update(keys)
+            for half in generate.parent_halves(maps, keys[0][1], keys[0][2]):
+                if half.speaker_sex is not None:
+                    half_sex[("DialogueInfo", keys[0][1], generate.fold(half.id))] = half.speaker_sex
     # A parent line the layer splits by speaker sex, and its Female copy:
     # the English line they copy with the speaker sex the row gives each
     # (Male, then Female), every other field compared.
@@ -1424,20 +1431,24 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
         elif kind == "DialogueInfo" and key in dropped:
             continue
         elif kind == "DialogueInfo":
-            player = speaker = False
+            player = False
             if key in halves:
                 player = align.pc_sex(rec) is not None and align.pc_sex(partner) is None
-                speaker = str(partner.get("data", {}).get("speaker_sex") or "Any") == "Any"
+                # The half is held to the speaker sex the parent's split
+                # gives it, not excused any sex.
+                want = half_sex.get(key)
+                speaker = want is not None and rec.get("data", {}).get("speaker_sex") == want \
+                    != partner.get("data", {}).get("speaker_sex")
+                if want is not None:
+                    partner = dict(partner, data=dict(partner.get("data") or {}, speaker_sex=want))
                 # A twin on its own clip plays the male path plus F (DEC-0399(3)).
                 sound = str(partner.get("sound_path") or "")
                 clip = bool(sound) and str(rec.get("sound_path") or "") == align.twin_sound_path(sound)
                 if clip:
                     rec = dict(rec, sound_path=partner.get("sound_path"))
-                ours_sex = rec.get("data", {}).get("speaker_sex")
                 if key not in own_split:
-                    count(tally, "sex-split", player + clip
-                          + (speaker and ours_sex != partner.get("data", {}).get("speaker_sex")))
-            for path, ours, theirs in info_diff(rec, partner, speaker, player, renames, tally):
+                    count(tally, "sex-split", player + clip + speaker)
+            for path, ours, theirs in info_diff(rec, partner, False, player, renames, tally):
                 out.append(Finding(kind, str(rec.get("id")), path, show(ours), show(theirs)))
     return out
 
