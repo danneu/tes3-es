@@ -248,9 +248,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **Expansion Delay's header names no page** (2026-11-12). Every other
-  shipped plugin's description ends with the Nexus address. ED's takes
-  230 of the header's 256 bytes, so the address fits only if it shrinks.
 - **Errata rows for Patch for Purists** (owner; a later idea). Send the
   errata's rows to Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
