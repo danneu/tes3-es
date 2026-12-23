@@ -1,0 +1,249 @@
+# Format-only strings of the Morrowind Rebirth layer that take core's Spanish:
+# Rebirth's English differs from core's only in spacing, punctuation or case
+# (tools/mods/store.py#format_only), and a review found that core's Spanish
+# still renders Rebirth's English (TOOL-0482). record is the emitted key,
+# english the fingerprint of Rebirth's English. A row on a male line clears
+# its female twin too. Columns:
+# record	field	english	note
+MagicEffect:SummonGhost	description	aa54fe01a12f9b41	spacing
+Script:DoorBarricaded	text:literal	3607851749d7f523	spacing
+Spell:Ogrul's_Strong_Again	name	76e6c08662ad6f33	punctuation style
+Spell:ash-chancre	name	1c1bc1ac3319aea9	case style
+Spell:bound battle-axe	name	136a0fe5f93b7c98	punctuation style
+Spell:rilm's cure	name	7382c70bdf51c328	punctuation style
+Spell:rilm's gift	name	3421fdea24054989	punctuation style
+Spell:rilm's grace	name	2d2d0043cca2ea11	punctuation style
+Spell:serpiginous dementia	name	08919580430260ab	case style
+Spell:water_walk_UNIQUE	name	a0fe3b9abb7af429	case style
+Door:BM_IC_door_pelt	name	e5bd4a852ab917e1	punctuation style
+Door:BM_IC_door_pelt_dark	name	3b12c2db8a7a0bca	punctuation style
+Door:BM_IC_door_pelt_wolf	name	e5bd4a852ab917e1	punctuation style
+Door:Ex_Dae_door_static	name	612fc83c0fc01481	case style
+Door:door_load_darkness00	name	9dfc0298cf4a1b25	case style
+Door:door_sotha_imp_door	name	7bee5f537e1230f9	case style
+Door:door_sotha_load	name	7bee5f537e1230f9	case style
+MiscItem:Key_Dralas_tomb	name	5b0ea4c92460294d	case style
+MiscItem:Misc_flask_grease	name	6f986f408f275b76	case style
+MiscItem:ashes_Dwemer	name	a45a0d6da386a5a5	case style
+MiscItem:key_Aleft_chest	name	0dc24d85d4872693	case style
+MiscItem:key_Andrethi_chest	name	a4193e26a9203b96	case style
+MiscItem:key_Arkngthunch_chest	name	930950f9f0ada727	case style
+MiscItem:key_Brinne_chest	name	5d250e6e5bf1234d	case style
+MiscItem:key_Bthanchend_chest	name	98bdfd2af242d3ff	case style
+MiscItem:key_Falas_chest	name	5668296de7da2918	case style
+MiscItem:key_Gimothran	name	c3d214a005a6b861	case style
+MiscItem:key_Heran	name	6aeab035f8796734	case style
+MiscItem:key_Mzanchend_chest	name	3df3c943cf6f032a	case style
+MiscItem:key_Nchardahrk_chest	name	cb4f214d82d3a850	case style
+MiscItem:key_Nchuleftingth_chest	name	989f5aa416ec244c	case style
+MiscItem:key_Othrelas_door	name	f3b3ce309a52a628	case style
+MiscItem:key_WormLord_tomb	name	494a5bb831b01086	case style
+MiscItem:key_gustav_chest	name	44f513580ffd8179	case style
+MiscItem:misc_Beluelle_silver_bowl	name	7f459d0137d1ddba	case style
+MiscItem:misc_argonianhead_01	name	fa2369868ad9cbb9	case style
+MiscItem:misc_de_goblet_04_dagoth	name	05537967b27249ad	case style
+MiscItem:misc_dwrv_ark_cube00	name	3b45384a8985957f	case style
+MiscItem:misc_goblet_dagoth	name	05537967b27249ad	case style
+Weapon:Bipolar Blade	name	bf7dfedd85e2bd98	case style
+Weapon:Bipolar Blade_x	name	bf7dfedd85e2bd98	case style
+Weapon:banhammer_unique	name	ddeb254c33e93d25	case style
+Container:Contain_BM_fakerock	name	ee0ffb8ed573c4d6	case style
+Container:Contain_BM_fakerock_2	name	8d8302de9076de74	case style
+Container:chest_Goris	name	9dd76101dcaa670f	case style
+Container:com_chest_02_mg_supply	name	e7b9e93155dec96c	punctuation style
+Container:contain_corpse_Indie	name	40bbaa1d2f5abcdd	case style
+Container:contain_corpse_Saloth00	name	0bf8f73e2eff1a97	case style
+Container:contain_corpse_Saloth10	name	dec0ad93712a8bc8	case style
+Container:contain_corpse_Teran	name	3c77676a8be36a01	case style
+Container:contain_releth_corpse00	name	403c08e5511ac30c	case style
+Container:de_p_desk_ministry	name	a6df5916a84ac161	case style
+Container:duke_wardrobe	name	627c408fcb5f89a5	case style
+Container:flora_hackle-lo_01	name	17d6ebf28ad209cb	case style
+Container:flora_hackle-lo_02	name	17d6ebf28ad209cb	case style
+Container:flora_plant_03	name	ac639dd29ccfbdcb	case style
+Container:sack_small_(scale)00	name	c7ebf001e59192b4	case style
+Container:test_crate_all_armor	name	6606834de07079bd	case style
+Container:test_crate_all_books	name	09c193b7f18bb89d	case style
+Container:test_crate_all_weapons	name	85e3772d65eebeab	case style
+Creature:atronach_frost	name	3a25484215a64970	spacing
+Creature:atronach_frost_ttmk	name	3a25484215a64970	spacing
+Creature:corprus_lame	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr01	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr02	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr03	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr04	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_morvayn	name	a4982f8daa193af6	spacing
+Creature:draugr_aesliip	name	c06ddcc28124d37f	punctuation style
+Creature:draugr_valbrandr	name	8f2da696bfc7c3d2	case style
+Npc:Dro'zharim	name	8c69b4a3514d7caf	case style
+Npc:Hamlof Red-tooth	name	0d9eb417167a9ae4	case style
+Npc:drofarahn	name	82714e844c8c8ec6	case style
+Npc:fryssa	name	a5cf29b4d7a794cd	spacing
+Npc:ghost_npc_hort_ledd	name	40c86d3edb42a810	punctuation style
+Npc:hides_his_eyes	name	14888e9569b65390	punctuation style
+Npc:m'nashi	name	f4dfec1d3d91adf3	case style
+Npc:s'virr	name	1d928023d506f7bb	case style
+Npc:skinkintreesshade	name	e250864e6cbe558b	case style
+Armor:bound_helm	name	da22966c5a5c66e5	punctuation style
+Armor:dragonbone_cuirass_unique	name	def7d6e2d78db160	case style
+Armor:dragonbone_cuirass_unique_x	name	def7d6e2d78db160	case style
+Clothing:Daedric_special01	name	632897c559a0eb0e	case style
+Clothing:amulet_gem_feeding	name	90c5e2da71e5e5e2	punctuation style
+Clothing:common_pants_02_hentus	name	217e0d029d1f7c02	punctuation style
+Clothing:expensive_glove_left_ilmeni	name	6958a5c0e07aa2ca	case style
+Clothing:malipu_ataman's_belt	name	648d8075204c53c3	spacing
+Clothing:moon_and_star	name	f468e66eaf68b125	case style
+Clothing:robe of st roris	name	5bff0bcff0a43b31	punctuation style
+Clothing:st. felm's fire	name	b1dab4ddaab4f25a	punctuation style
+Activator:Furn_imp_altar_cure_01	name	909d17f4cd24bd74	case style
+Activator:act_sotha_mach_door	name	80a3295baa6230b8	case style
+Activator:active_sign_buckmothB_01	name	6b08e3c18cf48d67	punctuation style
+Activator:active_sign_buckmothM_01	name	d9b25f74f11ad415	punctuation style
+Activator:active_sign_c_guildm_caldera	name	6ed3e97e723ac0e4	punctuation style
+Activator:active_sign_maar_ganB_02	name	6d02abb4cf5aede0	punctuation style
+Activator:active_sign_maar_ganM_02	name	269cdc6e358648f1	punctuation style
+Activator:active_sign_pelagiadB_01	name	2f88139d3698c174	punctuation style
+Activator:active_sign_pelagiadM_01	name	7d6e2f822edf6c92	punctuation style
+Activator:furn_banner_tavern_a4_01	name	7b48674da04629bf	punctuation style
+Activator:furn_bannerd_goods_aldruhntrade	name	a32a2e0b821975b5	punctuation style
+Activator:furn_bannerd_wa_shop_01	name	591ffad0b6eecfac	punctuation style
+Activator:talker_dae_malacath	name	7431b52fbc33d2e4	spacing
+Ingredient:Ingred_timsa-come-by_01	name	ac639dd29ccfbdcb	case style
+Ingredient:ingred_corprus_weepings_01	name	0f14c75acda69daa	case style
+Book:bk_BiographyBarenziah1	name	bf4a75f30b38e0b6	punctuation style
+Book:bk_BiographyBarenziah2	name	808c310111feb49b	punctuation style
+Book:bk_BiographyBarenziah3	name	5808b00591a41786	punctuation style
+Book:bk_Dren_shipping_log	name	631fa47f161c03a7	case style
+Book:bk_Irano_note	name	7a8c3bfbe83ea5b4	case style
+Book:bk_NerevarineNotice	name	8ef9b2fade915df2	case style
+Book:bk_Warehouse_log	name	e7aa70f23379d7aa	case style
+Book:bk_a1_1_packagedecoded	name	1c0b8ab4eb152e84	case style
+Book:bk_a1_2_antabolistocosades	name	55c1efa203bbb598	case style
+Book:bk_a1_4_sharnsnotes	name	a2960cdaa57a3e92	case style
+Book:bk_arrilles_tradehouse	name	4e71e065c15ebc40	case style
+Book:bk_fellowshiptemple	text	31cd21bae307c883	case style
+Book:bk_joldanote	name	8756e328a71cc923	case style
+Book:bk_letterfromjzhirr	name	bbc33d7b197c411d	case style
+Book:bk_letterfromllaalam	name	6fdffed522db7ce4	case style
+Book:bk_letterfromllaalam2	name	6fdffed522db7ce4	case style
+Book:bk_notefrombildren	name	c943db957d173f73	case style
+Book:bk_notefromernil	name	91c3246f78f2e840	case style
+Book:bk_notefromradras	name	a50cf9181f39a8f9	case style
+Book:bk_orderfrommollismo	name	0339600dae360377	case style
+Book:bk_saryoni_note	name	851098ee479a733b	case style
+Book:bk_suicidenote	name	71a5a00071e64837	case style
+Book:sc_Indie	name	bae35c824a9af693	case style
+Book:sc_Malaki	name	05e17e0b8a667a5a	case style
+Book:sc_Vulpriss	name	4046e124acd2b93e	case style
+Book:sc_argentglow	name	f955de460a55db93	case style
+Book:sc_blackstorm	name	f035d3066a3e3a6b	case style
+Book:sc_bloodthief	name	41926d1f2edf3bcb	case style
+Book:sc_dawnsprite	name	7777f246fb58260c	case style
+Book:sc_fifthbarrier	name	80b496220bccb17a	case style
+Book:sc_firstbarrier	name	9bb07d24bc15e1f8	case style
+Book:sc_fourthbarrier	name	756173454c0a66d5	case style
+Book:sc_gamblersprayer	name	e47fdd7d065d6545	case style
+Book:sc_mageseye	name	192d0bed3c694668	case style
+Book:sc_mindfeeder	name	a82ea0f498ab9b0b	case style
+Book:sc_ninthbarrier	name	3d263a8f9fc0bf8b	case style
+Book:sc_oathfast	name	482cfd7de9b23112	case style
+Book:sc_secondbarrier	name	691c31dff29de7b7	case style
+Book:sc_sixthbarrier	name	147926636edc187b	case style
+Book:sc_thirdbarrier	name	754457a39b761408	case style
+Alchemy:p_drain_agility_q	name	cdbec74817e18572	case style
+Alchemy:p_drain_endurance_q	name	cdbec74817e18572	case style
+DialogueInfo:Coraza de la piel del salvador:93161389219177484	text	4672b6cd8d1e4734	spacing
+DialogueInfo:Coraza de la piel del salvador:217082023239732192	text	fd6115038c1321ca	spacing
+DialogueInfo:Espada de hielo del monarca:7072316452306422316	text	87eb498d13387e12	spacing
+DialogueInfo:Espada de hielo del monarca:478610814206447492	text	eaaf8d1da5b0d50f	spacing
+DialogueInfo:Espada de hielo del monarca:2867330323207527168	text	eaaf8d1da5b0d50f	spacing
+DialogueInfo:Espada de hielo del monarca:4962145891898924872	text	c2ee90897c6d9084	spacing
+DialogueInfo:Casco de Oreyn Garra-de-Oso:11188308281782522820	text	87eb498d13387e12	spacing
+DialogueInfo:Casco de Oreyn Garra-de-Oso:693418392327322338	text	519010652c48c0d8	spacing
+DialogueInfo:Casco de Oreyn Garra-de-Oso:157119113197758523	text	519010652c48c0d8	spacing
+DialogueInfo:Casco de Oreyn Garra-de-Oso:22797216421192210724	text	0808af45e6c573dc	spacing
+DialogueInfo:Lanza de la amarga piedad:13813191112050213029	text	87eb498d13387e12	spacing
+DialogueInfo:Colmillo de Haynekhtnamet:730823675258822381	text	87eb498d13387e12	spacing
+DialogueInfo:Colmillo de Haynekhtnamet:2424945672139410530	text	c0ee62d8ecef8c34	spacing
+DialogueInfo:Colmillo de Haynekhtnamet:61982505850111334	text	c0ee62d8ecef8c34	spacing
+DialogueInfo:importante asunto de Culto:1008646042485297	text	3e706e154d23564e	spacing
+DialogueInfo:Juicio de Veloth:2757548503075611873	text	87eb498d13387e12	spacing
+DialogueInfo:Juicio de Veloth:11269126685205227	text	7846857adf7633f3	spacing
+DialogueInfo:Juicio de Veloth:21792097423204321	text	7846857adf7633f3	spacing
+DialogueInfo:Coraza de hueso de dragón:14102123132260618035	text	87eb498d13387e12	spacing
+DialogueInfo:Coraza de hueso de dragón:1812317778826125554	text	047a00412c449c8e	spacing
+DialogueInfo:Coraza de hueso de dragón:1812317778826125554F	text	047a00412c449c8e	spacing
+DialogueInfo:Maza de Molag Bal:23711238492898712307	text	87eb498d13387e12	spacing
+DialogueInfo:Maza de Molag Bal:4924260721108214390	text	a116c6b9088334a1	spacing
+DialogueInfo:Maza de Molag Bal:61932173191421103	text	a116c6b9088334a1	spacing
+DialogueInfo:Anillo de Phynaster:1598018667249886184	text	2c52ce2f32673b8a	spacing
+DialogueInfo:Anillo de Phynaster:4516105631776914101	text	4b6fca3bb03c4932	spacing
+DialogueInfo:Anillo de Phynaster:240032655947024823	text	4b6fca3bb03c4932	spacing
+DialogueInfo:Anillo de Phynaster:296945385474110931	text	dd12d3ec49193258	spacing
+DialogueInfo:Anillo de Phynaster:889011926752112810	text	e7ffec1cb0d2804f	spacing
+DialogueInfo:Anillo de Phynaster:167659390736312309	text	2f10a43d4f83952e	spacing
+DialogueInfo:Bastón de Hasedoki:30764295461654025021	text	87eb498d13387e12	spacing
+DialogueInfo:Bastón de Hasedoki:13782284722641110069	text	c69ad945e58fb6d7	spacing
+DialogueInfo:Bastón de Hasedoki:167419840311713780	text	c64f760bad0f2735	spacing
+DialogueInfo:Bastón de Hasedoki:176197029243365799	text	c64f760bad0f2735	spacing
+DialogueInfo:Bastón de Magnus:6623300232556127658	text	87eb498d13387e12	spacing
+DialogueInfo:Bastón de Magnus:14691423032743861	text	1950a9cafb5d3dc8	spacing
+DialogueInfo:Bastón de Magnus:278746185852119089	text	c7a607e05ae3c373	spacing
+DialogueInfo:Bastón de Magnus:11580221551429819515	text	c7a607e05ae3c373	spacing
+DialogueInfo:Escudo de Auriel:505218673177012258	text	d9426db9636f076e	spacing
+DialogueInfo:Escudo de Auriel:1372132252184524267	text	5a599d22f5b14b8c	spacing
+DialogueInfo:Escudo de Auriel:1570692072581413376	text	c2678e89be1cc9fe	spacing
+DialogueInfo:Escudo de Auriel:174855377281051372	text	c2678e89be1cc9fe	spacing
+DialogueInfo:Anillo del brujo:29443528122252649	text	87eb498d13387e12	spacing
+DialogueInfo:Anillo del brujo:2711200711351614039	text	bcc7c107950843e1	spacing
+DialogueInfo:Amparo de Eleidon:1198798293234727404	text	87eb498d13387e12	spacing
+DialogueInfo:Amparo de Eleidon:2598547833206514286	text	334fb39e7386b00f	spacing
+DialogueInfo:Arco de las sombras:25506602952810386	text	4672b6cd8d1e4734	spacing
+DialogueInfo:Arco de las sombras:313513673233945063	text	38585ea9978191a6	spacing
+DialogueInfo:Arco de las sombras:22797498239532154	text	065dda6b045bbdd4	spacing
+DialogueInfo:Arco de las sombras:25040288391356618734	text	065dda6b045bbdd4	spacing
+DialogueInfo:Casco del gusano de sangre:10537220731868523689	text	4672b6cd8d1e4734	spacing
+DialogueInfo:Casco del gusano de sangre:664457622731112149	text	eb2e0ba893ebafa3	spacing
+DialogueInfo:Casco del gusano de sangre:3169026721207228260	text	250a143d2f656ae5	spacing
+DialogueInfo:Casco del gusano de sangre:2807021051471125218	text	66cfeda02bbab42f	spacing
+DialogueInfo:Casco del gusano de sangre:374323235277396004	text	66cfeda02bbab42f	spacing
+DialogueInfo:pez carnicero:1645820915444532027	text	4b27d10a7e9684a1	punctuation style
+DialogueInfo:pez carnicero:16445179822972022294	text	4b27d10a7e9684a1	punctuation style
+DialogueInfo:Rompecráneos:14278153283070221063	text	87eb498d13387e12	spacing
+DialogueInfo:Rompecráneos:4192162691730110252	text	f58b4a9c3031f8bf	spacing
+DialogueInfo:Rompecráneos:292532530755834680	text	55e677c053cd3f68	spacing
+DialogueInfo:Rompecráneos:286878745797516324	text	55e677c053cd3f68	spacing
+DialogueInfo:Rompehechizos:10759292952041024403	text	87eb498d13387e12	spacing
+DialogueInfo:Rompehechizos:2497830225218363936	text	7833b04fd956a941	spacing
+DialogueInfo:Anillo vampírico:10104200772057611557	text	13775d186a53a545	spacing
+DialogueInfo:Anillo vampírico:2550266561694017883	text	c77bb6a75fa2ff83	spacing
+DialogueInfo:Anillo vampírico:13603129402288332131	text	c77bb6a75fa2ff83	spacing
+DialogueInfo:Arco de Auriel:34841499984489845	text	87eb498d13387e12	spacing
+DialogueInfo:Daga Droth:2235245702897231081	text	a34b4cbd2b504f19	spacing
+DialogueInfo:Daga Droth:66531383122606814	text	fe03cd5b776f4a29	spacing
+DialogueInfo:Daga Droth:2366359321624721312	text	210a5d42f7bf7203	spacing
+DialogueInfo:Daga Droth:27422186351002815876	text	23ff9ffc7ef76ff8	spacing
+DialogueInfo:Daga Droth:897427162137420228	text	4b78ae7b5df1bff6	spacing
+DialogueInfo:Daga Droth:172072902121291316	text	4b678af90c138e49	spacing
+DialogueInfo:Daga Droth:1068714269254519366	text	3fe27866fae030fd	spacing
+DialogueInfo:Daga Droth:19064208683128428166	text	c6006975bf08baf0	spacing
+DialogueInfo:Daga Droth:19064208683128428166F	text	c6006975bf08baf0	spacing
+DialogueInfo:Daga Droth:28099201681594221562	text	589e463d9571043d	spacing
+DialogueInfo:Daga Droth:10803920753596098	text	fcdc9f6ab26a2c8e	spacing
+DialogueInfo:Daga Droth:10385675263269836	text	c379778c76ec9c1b	spacing
+DialogueInfo:Daga Droth:15101259122063220293	text	2c3ecbcdf4c6fcea	spacing
+DialogueInfo:Cota de malla del señor:2567158851654214840	text	2c52ce2f32673b8a	spacing
+DialogueInfo:Cota de malla del señor:275663570489417531	text	74f137acf3280d7a	spacing
+DialogueInfo:Cota de malla del señor:716218731107579797	text	ebfe5d1d258cbbd9	spacing
+DialogueInfo:armadura de vidrio:454827714170231732	text	cdef097bd296836e	spacing
+DialogueInfo:armadura de vidrio:7127131922558230801	text	c91f21f8392ea2a3	spacing
+DialogueInfo:Greeting 0:875317795149451008	text	9cc42ae367319d6e	spacing
+DialogueInfo:Greeting 0:875317795149451008F	text	9cc42ae367319d6e	spacing
+DialogueInfo:Greeting 4:309246435315996737	text	a87e6eb90c8ab352	case style
+DialogueInfo:Cota de malla de ébano:28925121441937929265	text	87eb498d13387e12	spacing
+DialogueInfo:Cota de malla de ébano:20230162351965126737	text	c16c135825271fe1	spacing
+DialogueInfo:Cota de malla de ébano:8345212143181129135	text	c16c135825271fe1	spacing
+DialogueInfo:Chrysamere:2231822277112262123	text	a960753f9e236263	spacing
+DialogueInfo:Chrysamere:492121693103813757	text	a960753f9e236263	spacing
+DialogueInfo:Tizona Dorada:2162820130855810994	text	87eb498d13387e12	spacing
+DialogueInfo:Tizona Dorada:183893608760228500	text	dfd2a9dd4c37c5df	spacing

@@ -241,22 +241,42 @@ about 31 s, against 277 on master (the plan's PO9 result).
 Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
 tooling changed). `layers/rebirth/` is a draft for the main plugin alone;
 the patch plugin, the add-ons and Rebirth's Firemoth have no layer yet.
-Order of work: cells, object names, topic ids, then dialogue and books.
+Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
+cells, names, topic ids, quests, topic dialogue, books, then effects,
+settings and script messages.
 The names passes take `docs/briefs/20261222-rebirth-names-brief.md`,
 topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`. A
 fresh clone needs `just mod-fetch rebirth` with the plugin of the
 download's `Data Files`: the whole download holds two files of that name.
+Before the layer leaves draft:
+
+- Look at it in the game; nothing here has been played.
+- Judge what its draft checks still count: `lint` (names core and Rebirth
+  spell apart in English with one Spanish, and term forms the glossary
+  lacks), `load-order`, `layer-clash` with the small armor and arrow mods,
+  `phrase-forms` rows of core whose topics only a Tamriel layer has, the
+  one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
+  twins of `player-sex-scan`.
+- Sign names need `proper-nouns` rows for Ramine and Angus and a
+  `case-exceptions` row for "Sevisa Thindo: Prestamista", if
+  `sentence_case.py` ever runs on the layer.
+
 Open:
 
+- `BookSkill_Mysticism5`, Charwich's garbled letter, needs the
+  `spell-nofix` row core and pfp give their garbled texts (owner: a
+  protected list).
+- Core fixes the runs met (owner): "resistencia magicka" lacks its
+  preposition in five potions; `bk_vivecs_plan` says "Los parientes ...
+  mantenido estable" in core, pfp and rebirth.
 - danmw-inspect (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until it is fixed and
   `flake.nix` pins the fix.
 - `just play` cannot start the Rebirth set.
 - When the layer leaves draft, its speakers judge 11 core link rows no
   vanilla actor can say (TOOL-0899): prune or keep each then.
-- Rebirth changes one word of journal MS_Nuccius
-  (`26386197632853930402`, "Vvardenfell" for "Morrowind"), whose link
-  `linkmap` counts as undeclared until its Spanish is written.
+- `tools/links/linkmap.py#EnglishLinks.owed` finds spoken lines only, so
+  the exception of TOOL-0832 never reaches a journal entry.
 
 ## Open owner calls
 

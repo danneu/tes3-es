@@ -1,0 +1,202 @@
+[
+  {
+    "type": "MagicEffect",
+    "effect_id": "AbsorbFatigue",
+    "description": "Este efecto extrae de forma permanente energía física de la víctima y se la pasa al lanzador, cansando a la víctima y vigorizando al lanzador. El lanzador no puede exceder su máximo natural, pero la víctima pierde esa energía de todos modos.",
+    "_english": {
+      "description": "cd6972f1b02bcec4"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "AbsorbHealth",
+    "description": "Este efecto extrae de forma permanente energía vital de la víctima y se la pasa al lanzador, consumiendo a la víctima y revitalizando al lanzador. El lanzador no puede exceder su máximo natural, pero la víctima pierde esa energía de todos modos.",
+    "_english": {
+      "description": "dfd7e111c5c2c98b"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "AbsorbMagicka",
+    "description": "Este efecto extrae de forma permanente energía arcana de la víctima y se la pasa al lanzador, agotando a la víctima y recargando al lanzador. El lanzador no puede exceder su máximo natural, pero la víctima pierde esa energía de todos modos.",
+    "_english": {
+      "description": "51d5eacdda5e6080"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "CureParalyzation",
+    "description": "Este efecto cura al sujeto de la parálisis.",
+    "_english": {
+      "description": "6f3cf1ed7e906a41"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "DrainAttribute",
+    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Se recalculan los atributos derivados. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el número fijo de puntos de atributo que le faltan a la víctima hasta que el efecto acaba.",
+    "_english": {
+      "description": "31bd2f7302c9aca7"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "DrainFatigue",
+    "description": "Este efecto baja temporalmente el valor de fatiga de una víctima. Se recalculan los atributos derivados. La fatiga recupera su valor original cuando el hechizo acaba. La magnitud es el número fijo de puntos de fatiga que le faltan a la víctima hasta que el efecto acaba.",
+    "_english": {
+      "description": "3e048fb0727faf47"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "DrainHealth",
+    "description": "Este efecto baja temporalmente el valor de salud de una víctima. Se recalculan los atributos derivados. La salud recupera su valor original cuando el hechizo acaba. La magnitud es el número fijo de puntos de salud que le faltan a la víctima hasta que el efecto acaba.",
+    "_english": {
+      "description": "345b1ac268ee1f8a"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "DrainMagicka",
+    "description": "Este efecto baja temporalmente el valor de magicka de una víctima. Se recalculan los atributos derivados. La magicka recupera su valor original cuando el hechizo acaba. La magnitud es el número fijo de puntos de magicka que le faltan a la víctima hasta que el efecto acaba.",
+    "_english": {
+      "description": "23099a8628215cde"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "DrainSkill",
+    "description": "Este efecto baja temporalmente el valor de una habilidad de la víctima. La habilidad recupera su valor original cuando el hechizo acaba. La magnitud es el número fijo de puntos de habilidad que le faltan a la víctima hasta que el efecto acaba.",
+    "_english": {
+      "description": "81df994456d69462"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "FireShield",
+    "description": "Este efecto teje una barrera de llamas elementales alrededor del sujeto, que lo protege de la incineración y a la vez quema a cualquier entidad hostil que esté a distancia de combate cuerpo a cuerpo.",
+    "_english": {
+      "description": "30441b4080d2e21a"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "FrostShield",
+    "description": "Este efecto teje una barrera de hielo elemental alrededor del sujeto, que lo protege de la congelación y a la vez congela a cualquier entidad hostil que esté a distancia de combate cuerpo a cuerpo.",
+    "_english": {
+      "description": "cdb163e3c6a1aa8c"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "LightningShield",
+    "description": "Este efecto teje una barrera de electricidad elemental alrededor del sujeto, que lo protege de la electrocución y a la vez da descargas a cualquier entidad hostil que esté a distancia de combate cuerpo a cuerpo.",
+    "_english": {
+      "description": "a45e098a6326d2f1"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "ResistBlightDisease",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad de plaga, lo que reduce la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "f9a4713feec6c98f"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "ResistCommonDisease",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad común, lo que reduce la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "0f0bb3f8883e1505"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "ResistCorprus",
+    "description": "Este efecto aumenta la resistencia del sujeto a la enfermedad de corprus, lo que reduce la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "62a15df02d14a461"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "Sanctuary",
+    "description": "Este efecto hace que el objetivo sea más difícil de golpear. La magnitud es el valor que se añade a la probabilidad de que el objetivo esquive los ataques.",
+    "_english": {
+      "description": "95bb7bce3689b89a"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonBear",
+    "description": "Este efecto invoca un oso grizzly. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "3f28a7b8afbd4ce5"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonBoneWolf",
+    "description": "Este efecto invoca un lobo de hueso. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "335ed47bff0b4f36"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonCenturionSphere",
+    "description": "Este efecto invoca un centurión esfera. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "59e053f5d614e206"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonGreaterBonewalker",
+    "description": "Este efecto invoca un andahuesos mayor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "e4e1f929a489a0cf"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonSkeleton",
+    "description": "Este efecto invoca un siervo esqueleto de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "314f095ffb647f56"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "SummonWolf",
+    "description": "Este efecto invoca un lobo. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "_english": {
+      "description": "d6e253c58e7f061a"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "WeaknessToBlightDisease",
+    "description": "Este efecto disminuye la resistencia de la víctima a la enfermedad de plaga, lo que aumenta la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "c28a9ffa989642c0"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "WeaknessToCommonDisease",
+    "description": "Este efecto disminuye la resistencia de la víctima a la enfermedad común, lo que aumenta la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "fafd9d1fc5c7c31e"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "effect_id": "WeaknessToCorprus",
+    "description": "Este efecto disminuye la resistencia de la víctima a la enfermedad de corprus, lo que aumenta la probabilidad de que un portador infectado se la contagie.",
+    "_english": {
+      "description": "c7e3412850322703"
+    }
+  }
+]
