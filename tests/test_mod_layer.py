@@ -30,7 +30,7 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, link_oracle,
                           script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
-from tools.mods import (batch, catalogs, cells, generate, merge, overrides, pack,
+from tools.mods import (batch, catalogs, cells, dialogue, generate, merge, overrides, pack,
                         renames, source as mod_source_lib, source_cache, store as mod_store)
 from tools.mods.renames import Maps
 from tools.terms import glossary
@@ -794,6 +794,26 @@ class DialogueOrderTests(Fixture):
         self.assertEqual(len(found), 1, found)
         self.assertIn("the topic 'rumores' is not in its target order (the mod's English "
                       'order mapped to the parent)', found[0])
+
+    def test_a_line_moves_though_core_stores_the_prev_id_the_mod_gives_it(self) -> None:
+        # Regression: core's file gives c the prev_id A2 and then puts b
+        # between them, so an INFO with that prev_id leaves c where it is.
+        # Rebirth's patch moves a line of "work" so; the shipped plugin
+        # writes each line twice and moves it, the build's proof did not.
+        core = fx.core()
+        core['04_Dialogue/0001_rumores.json'] = [
+            fx.topic('rumores'), fx.info('A2', '', 'Rumor A es.', 'b'),
+            fx.info('c', 'A2', 'Rumor C es.'), fx.info('b', 'A2', 'Rumor B es.', 'c')]
+        # The mod leaves b, which stands in the way, to core.
+        records = [fx.source()[0], fx.topic('rumors'), fx.info('c', 'a', 'Rumor C.', 'b')]
+        self.make(records=records, core_files=core, store=[fx.header_own(records)])
+        maps = Maps(self.tree, 'ed')
+        self.assertEqual([line.record['id'] for line in maps.parent_order('rumores')[0]],
+                         ['A2', 'b', 'c'])
+        self.passes()
+        live = dialogue.live_dialogue(self.tree, 'ed').records
+        self.assertEqual([r['id'] for r in live if r['type'] == 'DialogueInfo'],
+                         ['A2', 'c', 'b'])
 
     def test_a_new_line_goes_after_the_sex_twin_core_added(self) -> None:
         core = fx.core()

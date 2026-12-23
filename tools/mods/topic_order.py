@@ -40,7 +40,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from tools.mods import merge, overrides
+from tools.mods import merge, overlay, overrides
 from tools.mods.renames import Maps, fold
 from tools.tree import align
 
@@ -165,9 +165,10 @@ def neighbours(order: list[str]) -> dict[str, tuple[str, str]]:
 
 def replay(maps: Maps, topic: str, records: list[Record]) -> list[str]:
     """The ids, folded, the engine leaves in the parent's Spanish `topic`
-    after the plugin's INFOs `records` (in plugin order) load onto it."""
+    after the plugin's INFOs `records` (in plugin order) load onto it, each
+    written as the shipped plugin writes it (tools/mods/overlay.py#restated)."""
     known = maps.parent_state.topics.get(fold(topic))
     order = known.order.copy() if known is not None else merge.InfoOrder()
-    for rec in records:
+    for rec in overlay.restated(records):
         order.insert(rec, 'plugin')
     return [fold(line.record.get('id')) for line in order.final()]

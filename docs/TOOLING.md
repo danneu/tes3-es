@@ -3685,3 +3685,11 @@ Rule: Where the masters ship one INFO id under two English topics the parent fol
 Why: Rebirth's patch turns off 389879302635925829 under the typo "pligrimage" and leaves "pilgrimage" on. Both landed on core's one line of "peregrinaje", so nobody answered the topic. The dropped copy is no line of the Spanish game, so an edit of it has nothing to change there.
 
 Rejected: a `keep-parent` override row, which someone must think of for each such line; skipping whenever the mod leaves the partner alone, which would lose an edit of the held copy.
+
+## TOOL-0912. The build's lines are replayed as they ship (2026-12-23, plan/261111-1152)
+
+Rule: whoever merges a mod layer's built or placed records in its mod's place takes them from `tools/mods/overlay.py#build_file`, which writes each INFO twice in its topic's chain order, as the shipped plugin does (`restated`). The generator's own order proof does too (`tools/mods/topic_order.py#replay`).
+
+Why: OpenMW keeps a known INFO in place when its `prev_id` is unchanged, even where another line has since come between. Core stores 22736241442127721775 of "work" so. Rebirth's patch moves it back beside that line: the shipped plugin did, but the build called the order impossible, and `linkmap` and the text checks read the topic in an order no player sees.
+
+Rejected: a keep row, or a rule that the order cannot matter (Larrius Varro can match two of the lines in one state); mending core's `prev_id`, which leaves the next such line; writing the copies into the built records, which every reader would have to skip.

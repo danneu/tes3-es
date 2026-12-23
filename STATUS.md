@@ -267,8 +267,7 @@ Before the layer leaves draft:
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
-- `rebirth-patch`: the order of the topic "work", which the generator
-  cannot reproduce; the `linkmap` rows and markers of the lines that take a
+- `rebirth-patch`: the `linkmap` rows and markers of the lines that take a
   parent's Spanish under the patch's own speakers; the unreviewed lines of
   `player-sex-scan`; the 'Greeting 1' of Korst Wind-Eye (1475766503070330006),
   which wants a "reworded:" note and a `twins-keep` row as pfp has; and what

@@ -2610,7 +2610,7 @@ def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.F
     still without Spanish, so a topic whose answers all wait for theirs
     has no response in the built game. None when no layer of the ancestry
     is a draft."""
-    from tools.mods import generate, merge  # noqa: E402
+    from tools.mods import generate, overlay  # noqa: E402
     layout = layout_tree()
     if layout.draft_of(layer) is None:
         return None
@@ -2622,8 +2622,8 @@ def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.F
         at += count
         if item.overlay is not None and item.draft:
             records = generate.read_placed(layout, item.id, world=False)
-            files[-1] = merge.plugin_file(item.overlay, records)
-    return files + [merge.plugin_file(str(layout.layer(layer).mod), placed)]
+            files[-1] = overlay.build_file(item.overlay, records)
+    return files + [overlay.build_file(str(layout.layer(layer).mod), placed)]
 
 
 def merged(*orders: list["merge.File"]) -> list["merge.State"]:
@@ -2657,7 +2657,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     (`layer_rows`). With `loaded_with`, also the game with what the layer
     loads after (`WithGame`), its merge sharing the masters'. With
     `place`, place the actors of the layer's own game too."""
-    from tools.mods import generate, merge  # noqa: E402
+    from tools.mods import generate, merge, overlay  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
     topics: dict[str, tuple[str, ...]] = {}
@@ -2671,7 +2671,7 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True,
     mod = merge.plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
     placed = generate.read_placed(layout, layer, world=False)
-    built = merge.plugin_file(name, generate.read_built(layout, layer, world=False))
+    built = overlay.build_file(name, generate.read_built(layout, layer, world=False))
     en_parent = maps.english_files
     es_parent = en_parent + maps.parent_files
     orders = [en_parent, es_parent, en_parent + [mod], es_parent + [built]]
@@ -2869,11 +2869,11 @@ def mod_side(layer: str, placed: list[Record], strings: Iterable[dict[str, objec
     (`line_owners`, the twins from `strings`), and that game. Without
     `filters` the spoken lines carry no speaker analysis, `.mrk` rows or
     topic pairs (`Spoken`)."""
-    from tools.mods import merge  # noqa: E402
+    from tools.mods import merge, overlay  # noqa: E402
     layout = layout_tree()
     name = str(layout.layer(layer).mod)
     spanish = merge.load(maps.english_files + maps.parent_files
-                         + [merge.plugin_file(name, placed)])
+                         + [overlay.build_file(name, placed)])
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
     src = [str(d) for item in layout.ancestry(maps.parent) for d in layout.plugin_dirs(item.id)]

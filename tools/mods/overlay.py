@@ -37,7 +37,9 @@ shipped records from the build's:
            the first copy moves it, and the second puts it in its place
            (plan/261111-1152/E7). Each topic's lines go in the order of
            their prev_id chain (`chained`), so each second copy follows a
-           line already in its place.
+           line already in its place. Whoever replays the build's lines
+           replays them so (`restated`, `build_file`), or a line whose
+           prev_id the parent's own record already has would stay behind.
 
 Dialogue is outside the flat rule: every topic and line ships, each line
 twice (plan/261113-0850/F7).
@@ -183,16 +185,28 @@ def records(built: list[Record], english: merge.File, size: int,
             out.append({'type': 'Dialogue', 'flags': 'DELETED', 'id': rec.get('id'),
                         'dialogue_type': rec.get('dialogue_type')})
     theirs = flat_records(english)
-    for rec in chained(body):
+    for rec in restated(body):
         kind = rec.get('type')
-        if kind in WORLD:
-            continue
-        if kind == 'DialogueInfo':
-            out.append(dict(rec, prev_id=NOWHERE))
-        elif kind != 'Dialogue' and restates(rec, theirs, core):
+        if kind in WORLD or kind not in ('Dialogue', 'DialogueInfo') and restates(
+                rec, theirs, core):
             continue
         out.append(rec)
     return [dict(head, masters=masters, num_objects=len(out))] + out
+
+
+def restated(records: list[Record]) -> list[Record]:
+    """The build's records with each INFO as the shipped plugin writes it:
+    in its topic's chain order, first from `NOWHERE`, then as built."""
+    return [copy for rec in chained(records)
+            for copy in ([dict(rec, prev_id=NOWHERE), rec]
+                         if rec.get('type') == 'DialogueInfo' else [rec])]
+
+
+def build_file(name: str, built: list[Record]) -> merge.File:
+    """The build's records as a content file in the English mod's place,
+    its lines written as they ship (`restated`), so a merge of it leaves
+    each topic in the order the shipped plugin does."""
+    return merge.plugin_file(name, restated(built))
 
 
 def on_english(shipped: list[Record], english: merge.File) -> list[Record]:
