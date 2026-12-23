@@ -276,8 +276,8 @@ Before the layer leaves draft:
 - `rebirth-mercenaries`: that replay finds its lines at the head of
   'Greeting 5' before or after Rebirth's, as the English file's place goes;
   judge whether any speaker can say both. Its `linkmap` also counts, as
-  `with-spoken`, links that core's, the main plugin's and the patch's lines
-  do not carry in the whole set; none is a line of its own.
+  `with-spoken`, links that core's lines do not carry in the whole set;
+  their markers belong in core (DEC-0814), as the patch's do.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
