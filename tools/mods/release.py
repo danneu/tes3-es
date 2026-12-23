@@ -106,6 +106,27 @@ def below_note(below: list[str]) -> list[str]:
     return textwrap.wrap(text, width=72, initial_indent='- ', subsequent_indent='  ')
 
 
+def late_riders(layout: Tree, layer: str) -> list[str]:
+    """The English plugins, by stem, of the layers that ship switched off in
+    another folder and load after this layer's set
+    (tools/layout.py#Tree.late, TOOL-0915): that folder's block lists their
+    lines above this one's, so the player moves them below."""
+    return [Path(str(item.mod)).stem for item in layout.late(layer)
+            if item.in_parent and layout.draft_of(item.id) is None
+            and shipped(layout, item.id)]
+
+
+def late_note(late: list[str]) -> list[str]:
+    """The notes' bullet that says so, wrapped as the notes are; none for
+    no such plugin."""
+    if not late:
+        return []
+    text = (f'¿Usas {either(late)} en español? Esos archivos van debajo de los de esta '
+            'carpeta: arrástralos en el lanzador, o mueve sus líneas en tu openmw.cfg. Si '
+            'quedan encima, pierden sus cambios.')
+    return textwrap.wrap(text, width=72, initial_indent='- ', subsequent_indent='  ')
+
+
 def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
     """The notes' list of those plugins: each English plugin and the lines
     a player who has it enabled uncomments. A plugin with an errata has
@@ -120,12 +141,14 @@ def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
 
 
 def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
-         riders: list[str] | None = None, below: list[str] | None = None) -> str:
+         riders: list[str] | None = None, below: list[str] | None = None,
+         late: list[str] | None = None) -> str:
     """Player notes with `@VERSION@` set to `version`, each
     `@MOD_VERSION:<layer>@` to the version of the English mod that mod layer
     pins, `@OPTIONAL@` to `riders` (`optional`) and `@LINES@` to `lines`
     (`pasted`), each indented, and the line `@BELOW@` to `below`'s bullet
-    (`below_note`), or to nothing when it has none. The plugin is built
+    (`below_note`), or to nothing when it has none, as `@LATE@` to
+    `late`'s (`late_note`). The plugin is built
     for that exact version, so the notes name it (plan/261111-1152/AR7),
     from the pin rather than typed twice. A placeholder left over is a
     ValueError."""
@@ -137,6 +160,8 @@ def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
     if below is not None:
         bullet = below_note(below)
         notes = notes.replace('@BELOW@\n', ''.join(f'{line}\n' for line in bullet))
+    if late is not None:
+        notes = notes.replace('@LATE@\n', ''.join(f'{line}\n' for line in late_note(late)))
 
     def mod_version(match: re.Match[str]) -> str:
         layer = match.group(1)
@@ -153,16 +178,21 @@ def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
 
 def block(name: str, version: str, plugins: list[str], parent: str, mod: str,
           riders: list[tuple[str, list[str]]] | None = None,
-          ahead: list[tuple[str, list[str]]] | None = None) -> str:
+          ahead: list[tuple[str, list[str]]] | None = None,
+          late: list[str] | None = None) -> str:
     """The lines a player pastes at the end of openmw.cfg, loading `plugins`
     in order, then each file of `riders` commented out (`commented`); those
     of `ahead` load before `plugins`, so their lines come first; `mod`
-    is the English mod they are built for, with its version (`english`)."""
+    is the English mod they are built for, with its version (`english`).
+    `late` names the plugins whose lines go below the block (`late_riders`)."""
+    moved = [f'# Si usas {either(late)} en español, mueve sus líneas debajo de este bloque.'] \
+        if late else []
     return '\n'.join([
         f'# --- {name}: inicio ---',
         f'# {name} {version}: {mod} en español, para {parent}. Instrucciones en LEEME.txt.',
         f'# Pega todo este bloque al final de tu openmw.cfg, después del bloque de {parent},',
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
+        *moved,
         f'data="/ruta/completa/a/{name}"',
         *commented(ahead or [], note=MODULE_NOTE),
         *(f'content={plugin}' for plugin in plugins),
@@ -240,13 +270,19 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     if riders and '@OPTIONAL@' not in notes:
         raise ValueError(f'{layout.place(item.id, "leeme").relative_to(layout.root)}: the notes '
                          'need @OPTIONAL@, which lists the plugins the folder ships switched off')
+    late = late_riders(layout, item.id)
+    if late and '@LATE@\n' not in notes:
+        raise ValueError(f'{layout.place(item.id, "leeme").relative_to(layout.root)}: the notes '
+                         'need a line @LATE@, which tells a player to put '
+                         f'{", ".join(late)} below this folder\'s files')
     (folder / 'LEEME.txt').write_text(
-        fill(layout, notes, item.version, pasted(item.release, content), optional(riders)),
+        fill(layout, notes, item.version, pasted(item.release, content), optional(riders),
+             late=late),
         encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
         block(item.release, item.version, content, layout.layer(item.parent).release,
-              english(layout, item.id), [r for r in riders if r not in ahead], ahead),
+              english(layout, item.id), [r for r in riders if r not in ahead], ahead, late),
         encoding='utf-8')
     if guard.ships(layout, item.id):
         guard.write(layout, item.id, folder)

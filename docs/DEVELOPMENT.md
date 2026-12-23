@@ -317,7 +317,10 @@ and judges their erratas (TOOL-0776). Its
 `[mod] before` names the bundle's layers that load after the set, as
 Expansion Delay loads after the Tamriel Rebuilt set (TOOL-0655). The
 bundle lists those layers last, after its riders, so every install keeps
-the bundle's order and only adds its set (TOOL-0658). Such a
+the bundle's order and only adds its set (TOOL-0658). `before` may also
+name `in_parent` layers, as Rebirth's head names the official add-ons:
+the set's paste block then says to move their lines below it, and its
+`LEEME.txt` needs a line `@LATE@` for that bullet (TOOL-0915). Such a
 head whose `assets/scripts/` holds the warning's Lua also ships its set's
 in-game warning: the scripts, the pins they read, written from the pinned
 files when the folder is, and a `.omwscripts` file its block loads after

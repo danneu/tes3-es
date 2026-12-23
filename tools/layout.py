@@ -707,12 +707,6 @@ class Tree:
                 if found is None or found.mod is None or self.head(other) != self.root_id:
                     raise LayoutError(f'layer {name}: before names {other!r}, no mod layer of '
                                       'the bundle\'s set')
-                # A rider moved below a set would reverse it against the
-                # riders the bundle lists after it (`installed`).
-                if found.in_parent:
-                    raise LayoutError(f'layer {name}: before names {other!r}, which ships '
-                                      'inside its parent\'s folder; a set cannot load before '
-                                      'one of those')
             for other in layer.without:
                 found = self.layers.get(other)
                 if found is None or found.mod is None or self.head(other) != self.root_id:
@@ -725,6 +719,20 @@ class Tree:
                 if both:
                     raise LayoutError(f'layer {name}: it {relation} {", ".join(both)}, which its '
                                       'without leaves out of its install')
+        for name in self.order:
+            # A rider that loads after a set keeps its place among the
+            # bundle's other layers: every one the bundle loads after it and
+            # the set's players have loads after the set too, or the one
+            # install would hold them in the other order (TOOL-0915).
+            late, gone = {item.id for item in self.late(name)}, self.left_out(name)
+            rider = ''
+            for item in self.installed(self.root_id) if late else []:
+                if item.id in late:
+                    rider = rider or (item.id if item.in_parent else '')
+                elif rider and item.id not in gone:
+                    raise LayoutError(f'layer {name}: its set loads before {rider}, which '
+                                      'ships inside its parent\'s folder, so its before must '
+                                      f'name {item.id} too, which the bundle loads after it')
         late = self.later_than({other for item in self.layers.values() for other in item.before})
         for name in self.order:
             layer = self.layers[name]
@@ -734,7 +742,8 @@ class Tree:
             # those a set loads before (`installed`), so a layer it lists
             # earlier cannot need one before it, nor a rider a later one.
             if layer.in_parent:
-                needs = [item.id for item in self.loads_after(name) if item.id in late]
+                needs = [item.id for item in self.loads_after(name)
+                         if item.id in late and not item.in_parent]
                 if needs:
                     raise LayoutError(f'layer {name}: it ships inside its parent\'s folder and '
                                       f'loads after {", ".join(needs)}, which the bundle\'s '
@@ -939,8 +948,8 @@ class Tree:
         So another set's install keeps the bundle's order and only adds its
         set: the bundle's, then that set in tree order, as its paste block
         follows the bundle's (plan/261126-1044/D5, Q7), with the bundle's
-        layers that load after it (`late`) moved below it, as its notes tell
-        the player (plan/261126-1044/D14, Q7), and less the layers its
+        layers that load after it (`late`), riders among them (TOOL-0915),
+        moved below it, as its notes tell the player (plan/261126-1044/D14, Q7), and less the layers its
         players cannot load (`left_out`). No layer of the bundle's set sees
         one outside it."""
         members = self.members(self.root_id)

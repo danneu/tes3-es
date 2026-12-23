@@ -533,6 +533,7 @@ cites.
 - A twin of a layer's own `split` plays its line's path plus F where a clip is there, saying a Spanish clip's words. (TOOL-0749)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s or core's. (TOOL-0486, TOOL-0491, TOOL-0492, TOOL-0619)
 - A set's head names in `before` the bundle's layers that load after its set; a layer loads after what its mod ancestors load after. `layer-clash` judges a layer against each installed layer before it outside its chain, of any parent, and each bundle layer after its set; a run builds what its replays and clash check read. (TOOL-0655)
+- `before` may name riders of the parent's folder with every layer the bundle loads after them, as Rebirth's names the official add-ons; that set's block and `@LATE@` bullet tell the player to move their lines below it. (TOOL-0915)
 - A set's head names in `without` the bundle layers its players cannot load; they and what sits on them leave its installs and checks, and the Nexus example and a plain `just play` omit the set, which `just game=<layer> play` plays. (TOOL-0896, TOOL-0902)
 - A mod layer whose English mod masters no mod of a set joins that set by name with `set`, loads after its head, and with `in_parent` ships in the head's folder. (TOOL-0903)
 - A mod layer names `donors`, layers of the same parent whose own Spanish it takes for the same record, field and English when it and the parent have none; a donor joins no set or load order, and an own string that repeats a donor's is pruned. (TOOL-0904)

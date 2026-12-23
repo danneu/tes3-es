@@ -3709,3 +3709,11 @@ Rule: on a mod layer, `phrase-forms` reports a dead or bad `.top` row only of th
 Why: core marks topics only Tamriel Rebuilt has (DEC-0814). Patch for Purists loads with it, so its check passed. No order holds Rebirth and Tamriel Rebuilt, so the Rebirth layers failed on core's own lines and rows.
 
 Rejected: skipping every text that is not the layer's own, which hides a link that breaks when a mod deletes its topic; declaring core's links again in each Rebirth layer.
+
+## TOOL-0915. A set may load before riders of its parent's folder (2026-12-23, plan/261113-1846/D11, amends TOOL-0655, TOOL-0658)
+
+Rule: a head's `[mod] before` may name a rider (`in_parent`). Every layer the bundle loads after that rider, unless the set leaves it out, must be late too, or `tools/layout.py#Tree` refuses the head: so no pair of the bundle's changes order. The bundle and every other set keep their order. A set's folder says so where a player pastes: its block and its `@LATE@` bullet tell them to move the riders' lines below it (`tools/mods/release.py#late_riders`), and a `LEEME.txt` without `@LATE@` stops the release. Rebirth names Bethesda's official add-ons. Its layers' own runs judge the clashes, since the add-ons' never see the set, and each row says what Rebirth loses.
+
+Why: Rebirth's readme (5.7) loads those plugins after its own files. Loaded before them, `rebirth-patch` hid the sentence and the topic link that Entertainers adds to Dulnea Ralaal's Greeting 7 (171343168140283456).
+
+Rejected: leaving that one line out of `rebirth-patch`, or keeping the order: the owner chose the readme's order for all of them (2026-12-23), since both alternatives leave every other shared record in an order the English game does not have; a new load position for the add-ons in every install, which would change the bundle's order.

@@ -430,6 +430,28 @@ class BundleTests(unittest.TestCase):
         self.assertEqual([line for line in block if 'content=' in line],
                          ['#content=Z (es).esp', 'content=B (es).esp', '#content=A (es).esp'])
 
+    def test_a_set_s_folder_says_which_of_core_s_riders_go_below_it(self) -> None:
+        # TOOL-0915: core's block, pasted first, lists the official plugins'
+        # lines above Rebirth's block, but its set loads before them.
+        for name, draft in (('off', False), ('raw', True)):
+            layout.write_layer(self.root, name, 'core', [], [], mod=f'{name}.esp', draft=draft,
+                               in_parent=True)
+        layout.write_layer(self.root, 'rb', 'core', [], [], mod='B.esp', bundle=False,
+                           before=['off', 'raw'], without=['pfp', 'ed'])
+        tree = layout.Tree(self.root)
+        for name in ('off', 'raw', 'rb'):
+            english_mod(tree, name)
+            write(tree.out(name) / str(tree.layer(name).overlay), name)
+        write(tree.place('rb', 'leeme'), 'rb\n')
+        with self.assertRaisesRegex(ValueError, "need a line @LATE@.*put off below this folder's"):
+            release.stage(tree, 'rb')
+        write(tree.place('rb', 'leeme'), 'rb\n@LATE@\n')
+        folder = release.stage(tree, 'rb').folder
+        self.assertIn('- ¿Usas off en español? Esos archivos van debajo de los de esta',
+                      (folder / 'LEEME.txt').read_text())
+        self.assertIn('# Si usas off en español, mueve sus líneas debajo de este bloque.',
+                      (folder / 'pegar-en-openmw.cfg').read_text().splitlines())
+
     def test_core_s_notes_must_say_where_a_zip_player_puts_its_riders(self) -> None:
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)

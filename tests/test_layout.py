@@ -239,12 +239,17 @@ class LayoutTest(unittest.TestCase):
               Declared('tr', 'td', mod='R.esm')], "before names 'tr', no mod layer of the bundle"),
             ([core, pfp, Declared('td', 'core', mod='T.esm', bundle=False, before=['core'])],
              "before names 'core'"),
-            # A rider moved below the set would load after a rider the
+            # A rider moved below the set alone would load after a rider the
             # bundle lists after it: the bundle loads ab, zz; the set zz, ab.
             ([core, pfp, Declared('ab', 'core', mod='A.esp', in_parent=True),
               Declared('zz', 'core', mod='Z.esp', in_parent=True),
               Declared('td', 'core', mod='T.esm', bundle=False, before=['ab'])],
-             "before names 'ab', which ships inside its parent's folder"),
+             'its set loads before ab, .* so its before must name zz too'),
+            # So would a layer another set loads before, after the riders.
+            ([core, pfp, ed, Declared('ab', 'core', mod='A.esp', in_parent=True),
+              Declared('td', 'core', mod='T.esm', bundle=False, before=['ed']),
+              Declared('rb', 'core', mod='R.esm', bundle=False, before=['ab'])],
+             'layer rb: its set loads before ab, .* so its before must name ed too'),
             # Loading after a layer that loads after the set is a cycle, an
             # ancestor's `after` and a later layer's own included.
             ([core, pfp, ed, Declared('td', 'core', mod='T.esm', bundle=False, after=['ed'],
@@ -258,6 +263,38 @@ class LayoutTest(unittest.TestCase):
             with self.subTest(message=message), \
                     self.assertRaisesRegex(layout.LayoutError, message):
                 self.tree(*declared)
+
+    def test_a_set_loads_before_the_riders_its_head_names(self) -> None:
+        # TOOL-0915: Rebirth's readme loads the official plugins after its
+        # files. They ship switched off in core's folder, and only this
+        # set's install moves them; `ed`, which another set loads before,
+        # is not in it, so it need not be named.
+        riders = [Declared('ab', 'core', mod='A.esp', after=['pfp'], in_parent=True),
+                  Declared('zz', 'core', mod='Z.esp', after=['ab'], in_parent=True)]
+        declared = [Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                    Declared('ed', 'core', mod='E.esp', after=['pfp']), *riders,
+                    Declared('td', 'core', mod='T.esm', bundle=False, before=['ed'])]
+        rebirth = [Declared('zp', 'core', mod='Z.esm', in_parent=True, joins='rb'),
+                   Declared('ad', 'core', mod='AD.esp', after=['rb'], in_parent=True, joins='rb')]
+
+        def head(before: list[str]) -> list[Declared]:
+            return [Declared('rb', 'core', mod='R.esp', bundle=False, after=['zp'],
+                             without=['pfp', 'ed'], before=before), *rebirth]
+        was, tree = self.tree(*declared, *head([])), self.tree(*declared, *head(['ab', 'zz']))
+        for name in ('rb', 'zp', 'ad'):
+            self.assertEqual([item.id for item in was.installed(name)],
+                             ['ab', 'zz', 'zp', 'rb', 'ad'])
+            self.assertEqual([item.id for item in tree.installed(name)],
+                             ['zp', 'rb', 'ad', 'ab', 'zz'])
+        # A layer that loads after a named one is late with it.
+        self.assertEqual([item.id for item in self.tree(*declared, *head(['ab'])).late('rb')],
+                         ['ab', 'zz'])
+        for item in was.ordered():
+            if was.head(item.id) != 'rb':
+                self.assertEqual([other.id for other in tree.installed(item.id)],
+                                 [other.id for other in was.installed(item.id)])
+        self.assertEqual([item.id for item in tree.riders('core')], ['ab', 'zz'])
+        self.assertEqual([item.id for item in tree.riders('rb')], ['zp', 'ad'])
 
     def test_a_set_loads_without_the_bundle_layers_its_head_names(self) -> None:
         # Rebirth replaces PfP: `mi`, which loads after PfP in the bundle,
