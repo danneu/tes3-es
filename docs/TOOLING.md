@@ -3653,3 +3653,19 @@ Rule: a replay prints a difference under the first order that shows it, with the
 Why: a set has tens of thousands of orders, and one fault shows in most, so the count grew with each layer added and said nothing.
 
 Rejected: a cap on the whole log, which could hide a distinct finding.
+
+## TOOL-0908. A donor's format review clears the same string (2026-12-23)
+
+Rule: A donor layer's `format-reviewed` row lets the taker's string of the same record, field and English take the parent's Spanish, where both layers have the same sex change on the line (`tools/mods/generate.py#Donors.review`). A donor's own entry comes first. An own row whose every string a donor clears is refused, and `prune` deletes it.
+
+Why: both layers have one parent, so the review read this very pair of texts.
+
+Rejected: copying the rows, which states one ruling twice and can drift.
+
+## TOOL-0909. `load-order` keeps a layer's mod before the one it leaves records to (2026-12-23)
+
+Rule: where a layer declares `leaves_to`, no order tried loads its English mod after the English mod it leaves records to (`tools/checks/load_order.py#left_ahead`). Each may still stand anywhere else before its overlay.
+
+Why: the layer has no Spanish for the records it leaves, so the other order is not supported (TOOL-0905).
+
+Rejected: fixing both mods in place, which would not prove where a player may put them among our plugins.

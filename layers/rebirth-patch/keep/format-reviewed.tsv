@@ -1,0 +1,661 @@
+# Format-only strings of the Morrowind Patch Project for Rebirth layer that
+# take core's Spanish: the patch's English differs from vanilla's only in
+# spacing, punctuation or case (tools/mods/store.py#format_only), and an Opus
+# review found that core's Spanish still renders the patch's English
+# (TOOL-0482). record is the emitted key, english the fingerprint of the
+# patch's English. A row on a male line clears its female twin too, and a
+# string that a donor layer's row clears has none here (TOOL-0908). Columns:
+# record	field	english	note
+GameSetting:sDeleteSpellError	value	195d42c96a0b1395	punctuation style
+GameSetting:sEffectSlowFall	value	d9346378d3947805	case style
+GameSetting:sEnchantmentHelp7	value	630df146d4c040d9	punctuation style
+GameSetting:sEnchantmentHelp8	value	b794a81ccdba8169	punctuation style
+GameSetting:sInventorySelectNoSoul	value	ae173c5f1536f9ce	punctuation and case style
+GameSetting:sMagicContractDisease	value	cf664ebdc4c9b03a	punctuation style
+GameSetting:sNotifyMessage2	value	2a6f991a906dad85	punctuation style
+GameSetting:sPotionSuccess	value	fe6fb7f768969134	punctuation style
+GameSetting:sSpellmakingHelp1	value	b794a81ccdba8169	punctuation style
+Book:bk_AncestorsAndTheDunmer	text	2d3cecb77fa0c787	apostrophe fix; core reads it right
+DialogueInfo:A1_11_ZainsubaniInformant:9176121650025620	text	2283f156bfdc31a9	punctuation style
+DialogueInfo:A1_11_ZainsubaniInformant:1393335972598013325	text	ecbbaad3d0edc992	punctuation style
+DialogueInfo:A1_11_ZainsubaniInformant:50623673144353328	text	421b569e699d025f	punctuation style
+DialogueInfo:A1_2_AntabolisInformant:1670922031057613313	text	0a24b9e97032d506	punctuation style
+DialogueInfo:HT_ChroniclesNchuleft:10605183823084527320	text	2639ad3115febb19	punctuation style
+DialogueInfo:MV_ParalyzedBarbarian:97711402296384485	text	b0a0415f2738fd0c	punctuation style
+DialogueInfo:A1_V_VivecInformants:7514278082367630855	text	75afb7748422adf5	punctuation style
+DialogueInfo:A1_1_FindSpymaster:129425726576717527	text	6463f97f148f0201	punctuation style
+DialogueInfo:TG_RedoranCookbook:18842215501711883	text	9836eaa2acd966d2	punctuation style
+DialogueInfo:TG_RedoranCookbook:1082814960229814156	text	e4f9c875eb687a34	punctuation style
+DialogueInfo:A2_4_MiloCaiusGone:953132658225056062	text	0182008756b3060f	punctuation style
+DialogueInfo:HH_DisguisedArmor:137011923788329561	text	8137f3e230434d9e	punctuation style
+DialogueInfo:HH_DisguisedArmor:19193300232740227172	text	562d03cc5516a924	punctuation style
+DialogueInfo:A1_SleepersAwake:1708991852988121401	text	27ac8c94cb0627a5	punctuation style
+DialogueInfo:A1_SleepersAwake:28779288811307621499	text	bb65946d4a3e1f84	punctuation style
+DialogueInfo:TG_SS_Plutocrats:147961001834157624	text	6acb496726f6af1d	punctuation style
+DialogueInfo:TG_SS_Plutocrats:26881309942786121857	text	ade2a720fc6b4279	punctuation style
+DialogueInfo:HR_FindGiladren:2113616061236715525	text	bcece1f1f04915df	punctuation style
+DialogueInfo:HT_FireAndFaith:591120998134928205	text	41ca866e717c92a1	punctuation style
+DialogueInfo:HT_FireAndFaith:24588814679910587	text	147dcbbb57198c6a	punctuation style
+DialogueInfo:Romance_Ahnassi:198469035952426536	text	f56172b386a96fb6	punctuation style
+DialogueInfo:B2_AhemmusaSafe:26958312192360324824	text	d0bd00e9748b05bd	punctuation style
+DialogueInfo:MV_BanditVictim:6353246951191427920	text	0166f1b7bea8f763	core already has the capital
+DialogueInfo:IL_TalosTreason:20013279961011911118	text	ee32b98cd02de249	punctuation style
+DialogueInfo:VA_VampCountess:2338758632810511308	text	fa900ed5f0626456	punctuation style
+DialogueInfo:BM_WomanScorned:366863112384745	text	31f0b91fa9149a2e	spacing
+DialogueInfo:B5_RedoranHort:20621853163211746	text	93b82f8775730d78	punctuation style
+DialogueInfo:B7_TheranaHort:2656722572556621000	text	0e2572d87e135273	punctuation style
+DialogueInfo:A2_6_Incarnate:36104382652719067	text	306e8302c9520d48	punctuation style
+DialogueInfo:TG_Withershins:604447982280926096	text	0c3857bc65392475	punctuation style
+DialogueInfo:TG_Withershins:2585211742772929196	text	1678e7e05f22acd1	punctuation style
+DialogueInfo:IC25_JonHawker:1248419214211093335	text	6a28e06231f42f49	punctuation style
+DialogueInfo:IC25_JonHawker:9711234452870121134	text	1ce554cbe503ebe1	punctuation style
+DialogueInfo:BM_BrodirGrove:4259153062611329672	text	66639e6609687e7f	punctuation style
+DialogueInfo:MG_Excavation:23267151031431824447	text	2b90988d70fdd315	punctuation style
+DialogueInfo:HH_TwinLamps1:13728111421791727983	text	f9e0af3d5e6a31b2	punctuation style
+DialogueInfo:HT_Stronghold:151039695192415245	text	ef12ffbe9834932f	punctuation style
+DialogueInfo:A2_4_MiloGone:32585308482945278	text	9275d874c91e6a80	punctuation style
+DialogueInfo:A2_4_MiloGone:29701810788816995	text	d6eaa10f1f0e6e54	punctuation style
+DialogueInfo:MS_EstateSale:1965716171238066241	text	f52475b2ac6f41c3	spacing
+DialogueInfo:MS_EstateSale:2927931838216435252	text	298f6586623e70ff	spacing
+DialogueInfo:MS_EstateSale:139011134126268689	text	6f9d53859cdb4882	spacing
+DialogueInfo:MS_EstateSale:18848232472390715947	text	1bd4467440e440dc	spacing
+DialogueInfo:MS_Performers:3168128800250410145	text	a811df16419b9072	punctuation style
+DialogueInfo:MS_Performers:1042385971277019537	text	0888cb58672b5b95	apostrophe fix; core reads it right
+DialogueInfo:Colony_update:54617560231714135	text	2541447dd13315a2	spacing
+DialogueInfo:HT_DwemerLaw:6482122072991612256	text	8bc03af07ffa5656	punctuation style
+DialogueInfo:HT_DwemerLaw:287754530338010185	text	b6d10b2557d98d7f	punctuation style
+DialogueInfo:HT_DwemerLaw:20266152462883218492	text	563347648b696c6e	punctuation style
+DialogueInfo:HT_DwemerLaw:2014617814293374998	text	85e7e369c36dfb18	punctuation style
+DialogueInfo:HT_DwemerLaw:20873262981484112392	text	e69fa192557339b3	punctuation style
+DialogueInfo:HT_DwemerLaw:21434238772025615652	text	f54acad429b8eb1a	punctuation style
+DialogueInfo:HT_DwemerLaw:6729144310981569	text	f54acad429b8eb1a	punctuation style
+DialogueInfo:HT_DwemerLaw:3047510646238846391	text	f54acad429b8eb1a	punctuation style
+DialogueInfo:B8_MeetVivec:320125506136317824	text	9850ffa6825447e8	punctuation style
+DialogueInfo:MV_SlaveMule:1926731420284731967	text	268cfe7e4122b6db	punctuation style
+DialogueInfo:MV_SlaveMule:29334292531344426447	text	f0e3d3a50cf5dce6	punctuation style
+DialogueInfo:town_balmora:12056196362966516499	text	1048ef84e6b3b186	punctuation style
+DialogueInfo:town_balmora:601623550817812633	text	11f04cabca0609e3	punctuation style
+DialogueInfo:town_balmora:3550111103007924097	text	1e65103bfa5d48ca	punctuation style
+DialogueInfo:MS_WhiteGuar:1626023467229017873	text	48a038eb17fb703a	punctuation style
+DialogueInfo:MS_Piernette:3798115811849424592	text	1621ea73fbe865a8	punctuation style
+DialogueInfo:VA_VampChild:20533129591663013241	text	5ee21cad38ba1763	punctuation style
+DialogueInfo:BM_MoonSugar:6305191315298950	text	5d9a4ee335d5b082	spacing
+DialogueInfo:BM_WolfGiver:53312936108712758	text	e2c54b917a0b9c88	punctuation style
+DialogueInfo:BM_WolfGiver:100737667221632578	text	7bd97e599c76f1cf	spacing
+DialogueInfo:MG_VampVol2:4228194381760512531	text	e47879c9d0ef42cd	punctuation style
+DialogueInfo:MG_SpyCatch:5889205362497916260	text	c84013a29ca79340	punctuation style
+DialogueInfo:MG_SpyCatch:2709428963135705869	text	bac5a7db70e8674f	punctuation style
+DialogueInfo:TT_DagonFel:228357292870912744	text	559baed859a2b21a	punctuation style
+DialogueInfo:TT_AldSotha:1845621926172309730	text	639a7d4d6934965d	punctuation style
+DialogueInfo:TG_ManorKey:814890472908015904	text	baf503417088d336	punctuation style
+DialogueInfo:DA_Malacath:2754610810121767836	text	8da789cadee39923	punctuation style
+DialogueInfo:VA_VampCult:11965181037321119	text	869aaa4330aadc99	punctuation style
+DialogueInfo:VA_VampCult:21402184161265423862	text	0f6114661a2e81a4	punctuation style
+DialogueInfo:VA_VampCult:10565207852121112490	text	873f3bc97bb79407	punctuation style
+DialogueInfo:TR05_People:16724327111460330063	text	4e1d580cb98a75fd	spacing
+DialogueInfo:BM_MeadHall:2213950292322026833	text	a6d7e99a86a41279	core already joins the name
+DialogueInfo:BM_WildHunt:23438103901833112896	text	58e67a1cc43da35f	punctuation style
+DialogueInfo:BM_WildHunt:28508225771506928899	text	a5ea6e92e8e205b2	punctuation style
+DialogueInfo:IC11_shirt:4198763418013260	text	04e4e4765412d145	punctuation style
+DialogueInfo:BM_Airship:11803288292247720633	text	3612e060bd84865c	spacing
+DialogueInfo:BM_Airship:25003594325061762	text	f20fb8dc77eb2d88	punctuation style
+DialogueInfo:BM_Airship:1756412821777132573	text	17f5c8768f4884ea	punctuation style
+DialogueInfo:BM_SadSeer:23037170781024130908	text	83f310dd1cbf9e01	spacing
+DialogueInfo:MV_Bugrol:9155322791675011351	text	d42e81e499b4a79c	punctuation style
+DialogueInfo:A1_Dreams:246182292946328748	text	eabe1ca561103919	punctuation style
+DialogueInfo:TR_DBHunt:12631170692358815522	text	d97fa62b5e30f9c4	punctuation style
+DialogueInfo:BM_Ingmar:93384102710232246	text	1123fa3fa7ad9841	spacing
+DialogueInfo:BM_Falmer:2744612169484732313	text	cca7683bafc6ad41	spacing
+DialogueInfo:BM_Falmer:51002920850123312	text	bfc8ec321502fe85	spacing
+DialogueInfo:BM_Falmer:19810142141839813509	text	60e9114efc1de08d	punctuation style
+DialogueInfo:BM_Falmer:30751120132903932323	text	ec55622b92808115	punctuation style
+DialogueInfo:TT_BalUr:9922187322699931682	text	1ac816aa86480d62	punctuation style
+DialogueInfo:EB_Actor:20651132521726118577	text	aece613ccc6ab669	punctuation style
+DialogueInfo:IC_guide:129731689213005089	text	4c7b86878311f1dc	punctuation style
+DialogueInfo:IC_guide:274324188341227307	text	0ea825ae3f233870	punctuation style
+DialogueInfo:averiguar más sobre los ataques:12902115162528321736	text	4491eb552dc086b8	punctuation style
+DialogueInfo:pergaminos de intervención divina:133612291843529903	text	b315f9cf9a2e177d	punctuation style
+DialogueInfo:Antecedentes de la ley dwemer:19011276133174121216	text	4ff7b5ce03468581	punctuation style
+DialogueInfo:Antecedentes de la ley dwemer:4170183931997422042	text	f45fc116db3225c6	punctuation style
+DialogueInfo:Secretos de cocina Redoran:32273253841382532709	text	5028531b5a09571e	punctuation style
+DialogueInfo:encantamientos creadores de mitos:724727630200344225	text	20f3af8c68fbab7a	punctuation style
+DialogueInfo:evidencia de conspiración:199449792064116824	text	57c2f67a02a18716	spacing
+DialogueInfo:vuelves por otra ronda:17132252272294027848	text	4c90a8ac1b10ef5d	spacing
+DialogueInfo:profecías Nerevarine:13745379721786468	text	ed89b14ba79c78c7	punctuation style
+DialogueInfo:profecías Nerevarine:75526499859125128	text	e59af0d10ffe8a0f	punctuation style
+DialogueInfo:profecías Nerevarine:31349121562668227936	text	88a56d1f91145611	core already carries the question
+DialogueInfo:vigilada por ordenanzas:186031325674083625	text	42c2d83814228084	punctuation style
+DialogueInfo:consejo de Sul-Matuul:63316775338521185	text	02e92a104fb12bce	punctuation style
+DialogueInfo:asesino podía atacar:1475110129770527571	text	1c6cf227e23d5edf	punctuation style
+DialogueInfo:Mirisa nunca volvió:200939621351318223	text	5028ac9c69d6627d	spacing
+DialogueInfo:Nerevarine Urshilaku:1973532583132638276	text	b7a11f471ba2e867	punctuation style
+DialogueInfo:Retorta de gran maestro:27370208421296421915	text	b0a3da486543fe3c	punctuation style
+DialogueInfo:la Maldición de los elfos oscuros:2260866072990226889	text	0fc4c6c3590a8a69	punctuation style
+DialogueInfo:lo que deberías saber:965928493201637967	text	483fd08c387eddf0	punctuation style
+DialogueInfo:cuento triste del Bárbaro:22205205841615211722	text	ca35e03ca10a598d	spacing
+DialogueInfo:poción de curar enfermedad:8586833261469326	text	3a43a0140deb4f50	spacing
+DialogueInfo:esposa de Divayth Fyr:84881685219100211	text	8b7b678724c4d377	punctuation style
+DialogueInfo:mujer dunmer con una daga:14084282822740328547	text	160dd3727f43f827	spacing
+DialogueInfo:fracasado en nuestra búsqueda:20868108045202750	text	4224adf90c1a320b	punctuation style
+DialogueInfo:fracasado en nuestra búsqueda:2434617812616729741	text	ed39a3ee998a7a35	spacing
+DialogueInfo:fracasado en nuestra búsqueda:316813178805120570	text	70d38b169cb7350c	punctuation style
+DialogueInfo:fracasado en nuestra búsqueda:112102204884053612	text	70d38b169cb7350c	punctuation style
+DialogueInfo:desvelo eterno:3077212374232484619	text	e9e05a8bb6b73b42	spacing
+DialogueInfo:desvelo eterno:19431288741906912213	text	3f5cd7b3503a3fa0	spacing
+DialogueInfo:unirte a la Casa Redoran:9950264823186126056	text	e06c47470d4ed1ec	punctuation style
+DialogueInfo:Metafísica divina:208841563915171444	text	db905dd09140e102	punctuation style
+DialogueInfo:Hassour Zainsubani:26688294651470628854	text	be6e2236ab2b73dc	punctuation style
+DialogueInfo:gente no sabe leer:170692844684458	text	94c51b4a38ab2ccc	punctuation style
+DialogueInfo:Jugador del Juego:11989208482831924119	text	5f652b0d00a780e3	punctuation style
+DialogueInfo:Jugador del Juego:2368029490148805117	text	a423a8e5fcc46d7e	punctuation style
+DialogueInfo:robaron todas mis mercancías:247051467517838384	text	79f2309009d7da09	punctuation style
+DialogueInfo:curar al adicto al skooma:1521828130478729327	text	0538fb9f8c209a68	punctuation style
+DialogueInfo:curar al adicto al skooma:898122883298037504	text	0538fb9f8c209a68	punctuation style
+DialogueInfo:curar al adicto al skooma:1299523011235659910	text	0538fb9f8c209a68	punctuation style
+DialogueInfo:curar al adicto al skooma:2726528952606222692	text	0538fb9f8c209a68	punctuation style
+DialogueInfo:curar al adicto al skooma:25972850394551336	text	a1a404d3a862acbc	punctuation style
+DialogueInfo:Túmulo de Hrothmund:1239821639600029168	text	4a867cd3ba73c685	spacing
+DialogueInfo:Túmulo de Hrothmund:2482780682116930199	text	f7e8dc2f2ee9e6d5	spacing
+DialogueInfo:recuperar el amuleto:27738127472033517228	text	5897ccf62fdb904c	spacing
+DialogueInfo:recuperar el amuleto:10473270851587417550	text	0399b77e2fd5fd11	spacing
+DialogueInfo:tripulación me ha fallado:2809824082287683791	text	ea437ee799137544	spacing
+DialogueInfo:tripulación me ha fallado:10970149772467328546	text	1abfbf7606a99128	spacing
+DialogueInfo:tripulación me ha fallado:1340425075799211430	text	d0763b9690dd5a3f	spacing
+DialogueInfo:tripulación me ha fallado:32065163782607818	text	2e8029fc3aff1638	spacing
+DialogueInfo:Erich el Indigno:3110596092400915690	text	05c7c5df34967e8c	punctuation style
+DialogueInfo:Erich el Indigno:3104415658764631253	text	a3f5c1a00cd70955	spacing
+DialogueInfo:adalid Telvanni:97061008048819821	text	79c771d43e094712	punctuation style
+DialogueInfo:adalid Telvanni:3143321756286653938	text	9d887b1798c66fe8	punctuation style
+DialogueInfo:adalid Telvanni:2247352503238118193	text	9d887b1798c66fe8	punctuation style
+DialogueInfo:ojo de la aguja:514147192365320330	text	082a16d1817a66a9	spacing
+DialogueInfo:ojo de la aguja:1092131472382624301	text	082a16d1817a66a9	spacing
+DialogueInfo:ojo de la aguja:159012171483981129	text	082a16d1817a66a9	spacing
+DialogueInfo:ojo de la aguja:21640811704831032	text	082a16d1817a66a9	spacing
+DialogueInfo:planes de Dagoth Ur:18113235732202214110	text	b9c26c1167a450f2	punctuation style
+DialogueInfo:flor de kanet dorada:932425122266223858	text	1f40ae92d88271b2	spacing
+DialogueInfo:Animunculi dwemer:26563136502914214839	text	74c384e920d5d898	punctuation style
+DialogueInfo:se parece a Tarvus:2668028207172975444	text	d119aeec8bc1aba5	spacing
+DialogueInfo:angustia de un viejo:2333872501180215620	text	0e4984581954e905	spacing
+DialogueInfo:angustia de un viejo:25493254482820312492	script_text:literal	9fb5b40da5858bae	spacing
+DialogueInfo:esa noche en el mar:31268104452642012994	text	76d50e4a8f60180a	spacing
+DialogueInfo:base de la Sexta Casa:9240151851750911432	text	0104cd933e122343	punctuation style
+DialogueInfo:base de la Sexta Casa:14693212602900226839	text	a8ef6fa236d23c86	punctuation style
+DialogueInfo:dejar la Ciudad de Vivec:1898827038256910530	text	83bd43eb6c1f1615	punctuation style
+DialogueInfo:dejar la Ciudad de Vivec:9821130301886527157	text	7ca64e973b8a0f77	punctuation style
+DialogueInfo:ley en Morrowind:6783262172341916499	text	fed0acb6e8a3f093	core already has the capital
+DialogueInfo:Anillo del viento:19995174332597810918	text	a2a3f6c4d9ec179f	punctuation style
+DialogueInfo:Anillo del viento:10182158002968612972	text	a2a3f6c4d9ec179f	punctuation style
+DialogueInfo:Anillo del viento:1776920257330710884	text	a2a3f6c4d9ec179f	punctuation style
+DialogueInfo:Anillo del viento:319989461179123701	text	a2a3f6c4d9ec179f	punctuation style
+DialogueInfo:Herramientas de Kagrenac:568820157669732248	text	e786e0c8a0ec2dbe	punctuation style
+DialogueInfo:conocer a alguien nuevo:14720144833263913324	text	ed3b4333a0248e08	spacing
+DialogueInfo:contratar un explorador:39182989713099575	text	f669c4645361c1a9	spacing
+DialogueInfo:contarte tu futuro:208979040747414588	text	b799f06230a5375c	spacing
+DialogueInfo:contarte tu futuro:2117912881112013583	text	bd3e34e5adf01a55	core already runs on without the break
+DialogueInfo:contarte tu futuro:2294628675176529453	text	20dab287d6d655a2	spacing
+DialogueInfo:Tío Repartedulces:30548278952612312355	text	0fa223c51d4eb3b1	spacing
+DialogueInfo:Tío Repartedulces:43602611286014910	text	6ce48a96f08534bd	spacing
+DialogueInfo:Tío Repartedulces:32138812846366391	text	0d6ea505a5285af4	spacing
+DialogueInfo:Falso Encarnado:13928406931728625	text	9f8cc3d2fd3f8aa7	punctuation style
+DialogueInfo:Falso Encarnado:3147028438808011979	text	1b45ca85cb23ea1c	spacing
+DialogueInfo:regalo adecuado:2572695032553211367	text	709dfa575be7b98f	punctuation style
+DialogueInfo:enfermedad de corprus:23639108742988324234	text	3253d27bb800be10	punctuation style
+DialogueInfo:monstruos de plaga:10293277881643519189	text	c12fc68a47691080	punctuation style
+DialogueInfo:unirte al Templo:27979233641117932546	text	8edce75552ff3b96	punctuation style
+DialogueInfo:conocías a mi marido:3204924222912420814	text	f66aa63df20443ab	spacing
+DialogueInfo:conocías a mi marido:291730220420217534	text	ea1cec3ef0cba20e	spacing
+DialogueInfo:conocías a mi marido:2665831041211816564	text	a4853591d6f414a8	spacing
+DialogueInfo:conocías a mi marido:130202385011002347	text	5ac8a2a1a1413329	spacing
+DialogueInfo:conocías a mi marido:1063618331214026914	text	7a53d0a3082ce1fb	spacing
+DialogueInfo:objeto en particular:60904987147624345	text	e287c07b6dbed4fd	spacing
+DialogueInfo:objeto en particular:3656299073157832712	text	55c21d57672f7bed	spacing
+DialogueInfo:objeto en particular:1529280242219727022	text	4b3bbc7e9191e342	spacing
+DialogueInfo:objeto en particular:27406250231192927623	text	b201b6a7658e079e	spacing
+DialogueInfo:objeto en particular:2425234843148230141	text	5a204846143ea35e	spacing
+DialogueInfo:objeto en particular:2621532112754915121	text	91c8f357506cc7a4	spacing
+DialogueInfo:objeto en particular:16125440533925872	text	e8be225c4d35cd7f	spacing
+DialogueInfo:objeto en particular:1851311281698627220	text	1193c93187ec46f1	spacing
+DialogueInfo:objeto en particular:3241226142238515224	text	afa34bedcfadf7fc	spacing
+DialogueInfo:armadura de lobo de las nieves:2329910242873615327	text	656317477a42e84c	spacing
+DialogueInfo:armadura de oso de las nieves:14142419785319565	text	04ed1046a185f7a2	spacing
+DialogueInfo:Chimarvamidium:1856324162712123337	text	fe0d8d1849732d9f	punctuation style
+DialogueInfo:Arethan Mandas:2852529902886128917	text	2a1c6c5ff9a16396	punctuation style
+DialogueInfo:El fuego y la fe:875533041115632079	text	7bef22079c1dd93e	punctuation style
+DialogueInfo:El fuego y la fe:156751750879794779	text	2ad3c6bbfd5871bb	punctuation style
+DialogueInfo:El fuego y la fe:12285723197411650	text	ed2ea0b955758548	punctuation style
+DialogueInfo:corazón de madre:30982100261443816024	text	a2d4256da91947ec	spacing
+DialogueInfo:tradiciones de Morrowind:2803529760326468338	text	a2859ae369ba229d	punctuation style
+DialogueInfo:tradiciones de Morrowind:25542222582866522193	text	9dda997fcfb329e7	punctuation style
+DialogueInfo:corazón de daedra:23449314121640910844	text	5969dc05663c1ff6	core already has the lower case
+DialogueInfo:cura del vampirismo:7892176062394826081	text	bdba0e5ad419b196	punctuation style
+DialogueInfo:cura del vampirismo:2169812524305609729	text	bdba0e5ad419b196	punctuation style
+DialogueInfo:cura del vampirismo:873163244797162	text	bdba0e5ad419b196	punctuation style
+DialogueInfo:Casa Telvanni:20296190472462631138	text	0385c98d842d57b2	punctuation style
+DialogueInfo:Razas Humanoides:1763323927231112605	text	ecd9743c02f25906	punctuation style
+DialogueInfo:Razas Humanoides:1647531923350923226	text	bbc36ecfd9aa9e36	punctuation style
+DialogueInfo:Razas Humanoides:7027327552545817126	text	ecd9743c02f25906	punctuation style
+DialogueInfo:Razas Humanoides:22690122851932313727	text	bbc36ecfd9aa9e36	punctuation style
+DialogueInfo:sueño en verso:1020529956883332747	text	51da7ff895afa789	punctuation style
+DialogueInfo:camisa y chaleco:18557192452556022314	text	dd214ffab253190d	punctuation style
+DialogueInfo:compañía teatral:151601225587425179	text	729cb50b307ed3a2	spacing
+DialogueInfo:Plaga carmesí:3025411671737931664	text	5e14df4556cc2d11	spacing
+DialogueInfo:Plaga carmesí:218917672691322142	text	0f58f42392a60c4d	spacing
+DialogueInfo:Plaga carmesí:183733121434511933	text	2c3376936fcc7f6e	spacing
+DialogueInfo:Marena Gilnith:20167896212788832	text	a486679ef8da6717	spacing
+DialogueInfo:juego de conchas:4032322352203425689	text	3421ab839421abf9	punctuation style
+DialogueInfo:juego de conchas:395829840473829223	script_text:literal	4abab95db8d3b6a2	spacing
+DialogueInfo:el Udyrfrykte:245812408308128337	text	becdf17020c3da20	spacing
+DialogueInfo:Casa Redoran:1799429480260485692	text	deb58f8e21ea1697	punctuation style
+DialogueInfo:Abolicionistas:184722846711832269	text	461d94471cd65901	punctuation style
+DialogueInfo:Gremio de Ladrones:1360325103014126085	text	13bd842dd6516b28	punctuation style
+DialogueInfo:Gremio de Ladrones:13731163488516640	text	52ed4b09a3623796	punctuation style
+DialogueInfo:Gremio de Ladrones:155295806318489695	text	95852f9fa2076058	punctuation style
+DialogueInfo:Gremio de Ladrones:1078430072942122995	text	2a6b771b1804b875	punctuation style
+DialogueInfo:campamento Ahemmusa:16591120921549028773	text	1fdff12dfaaf9341	punctuation style
+DialogueInfo:pequeño consejo:16828113161949615915	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:10298161991897813833	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:31790184793267027713	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:47672746471018226	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:18087333361045222	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:5120133021792918467	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño consejo:1086921438100814259	text	6b85ff6622df85d4	punctuation style
+DialogueInfo:pequeño secreto:3254017207178815906	text	6bfc137ec448c43c	punctuation style
+DialogueInfo:pequeño secreto:130163195829191694	text	fd522c99134d129f	punctuation style
+DialogueInfo:pequeño secreto:22696183362373513973	text	ca93a97439130f63	punctuation style
+DialogueInfo:libros de historia:2551120131278414428	text	92bf03b47ff21012	punctuation style
+DialogueInfo:libros de historia:1626491201979523650	text	b02bae3b2004ceda	punctuation style
+DialogueInfo:libros de historia:49929529575306	text	aeed7eaf83c07142	punctuation style
+DialogueInfo:últimos rumores:303681349459913313	text	44a3c6a925ed7e60	spacing
+DialogueInfo:últimos rumores:2909914043309362504	text	2fc86c01e745304f	punctuation style
+DialogueInfo:últimos rumores:3909221290721675	text	e441dee52b8649c7	apostrophe fix; core reads it right
+DialogueInfo:últimos rumores:12688252452795913279	text	57f59caa75f49a84	punctuation style
+DialogueInfo:últimos rumores:29464191702272012639	text	10fcf5ddf3c01958	punctuation style
+DialogueInfo:últimos rumores:22884317941981716432	text	a278ffc57a286a48	punctuation style
+DialogueInfo:últimos rumores:2610126034286992676	text	86ede1341eedf148	punctuation style
+DialogueInfo:últimos rumores:479020780242431784	text	1b1b25788cd7b47a	punctuation style
+DialogueInfo:últimos rumores:193911146412092723	text	bdea6d7f2acf507f	punctuation style
+DialogueInfo:Arnsa Thendas:28976202792423422302	text	7e848c8ba6505123	spacing
+DialogueInfo:Arnsa Thendas:32340282612845922574	text	b714b04e2196f8b5	spacing
+DialogueInfo:Manto de la tragedia:240884320256202752	script_text:literal	cd2eb66109862833	spacing
+DialogueInfo:Manto de la tragedia:24713223292855624131	script_text:literal	e1f8c07d11beca7b	spacing
+DialogueInfo:Manto de la tragedia:24713223292855624131	script_text:literal	24afcef33a79eba0	spacing
+DialogueInfo:Manto de la tragedia:24713223292855624131	script_text:literal	5b6182ae40360710	spacing
+DialogueInfo:Manto de la tragedia:24713223292855624131	script_text:literal	cd2eb66109862833	spacing
+DialogueInfo:algo de investigación:310417952296614819	text	629f89cc00c75f63	spacing
+DialogueInfo:noción absurda:213852117776612378	text	0663d90b07d7850f	spacing
+DialogueInfo:ladrón maestro:18779117464824373	text	a9043bb9cf0d4d16	punctuation style
+DialogueInfo:siete maldiciones:19585277631266715339	text	7f77e4221e61d2c8	punctuation style
+DialogueInfo:Siete pruebas:23281297942238528473	text	bee52675077514b0	punctuation style
+DialogueInfo:Siete pruebas:1049218872541013736	text	160191eb6e78c09f	punctuation style
+DialogueInfo:Casa Hlaalu:1249730581815419782	text	81977cf8c1cf7edf	punctuation style
+DialogueInfo:Dahrk Mezalf:12988184232230918156	text	590d347714b49a26	punctuation style
+DialogueInfo:hacerlo seguro:361921234262745713	text	b1f2f32ef6c2e3ed	punctuation style
+DialogueInfo:explicaciones:2742915733166610034	text	9223dc6e30d21294	spacing
+DialogueInfo:Siete Gracias:1488680881899826057	text	92657e60c955184b	punctuation style
+DialogueInfo:Siete Gracias:1864757021296724248	text	308d7d39e4d9a1fa	punctuation style
+DialogueInfo:Cuatro Esquinas:85761739158131290	text	8a82f45654ed345a	punctuation style
+DialogueInfo:Cuatro Esquinas:17387101471785030673	text	16a4361fd22fae61	punctuation style
+DialogueInfo:Bal Molagmer:171812307104124617	text	088d8e3908021f32	punctuation style
+DialogueInfo:Bal Molagmer:1888018521793830868	text	8a1be457c0e91a88	punctuation style
+DialogueInfo:Camonna Tong:1385713072441928090	text	e656bf270b7efe10	punctuation style
+DialogueInfo:Camonna Tong:14312423936408737	text	e656bf270b7efe10	punctuation style
+DialogueInfo:compartir un regalo:7985093320464820	text	5474aaf200ea3571	punctuation style
+DialogueInfo:compartir una preocupación:36152103399286957	text	2d44e5e8914d8461	punctuation style
+DialogueInfo:pequeña historia:28956259792824512752	text	adb0fa3958805b5f	punctuation style
+DialogueInfo:Tiber Septim:32733215011345421007	text	80efd0f3be607af1	punctuation style
+DialogueInfo:Tiber Septim:2444119394236235779	text	80efd0f3be607af1	punctuation style
+DialogueInfo:Tiber Septim:21794194593228717824	text	80efd0f3be607af1	punctuation style
+DialogueInfo:Tiber Septim:791106401125231654	text	80efd0f3be607af1	punctuation style
+DialogueInfo:Gedna Relvel:22085548745848909	text	664f20afe0e94c0c	spacing
+DialogueInfo:Gedna Relvel:1352109022775416257	text	3217ef97b9993e98	spacing
+DialogueInfo:Gedna Relvel:1286566482956031220	text	e8282593be1cf57b	spacing
+DialogueInfo:me debe dinero:1974421069140014268	text	58b1e0442601ac6e	spacing
+DialogueInfo:delicias de caramelo:136721478222716412	text	6b248f80b1b3466e	spacing
+DialogueInfo:ataque skaal:19209184901877014768	text	2dc2cdb6fb3fd395	spacing
+DialogueInfo:Ascenso:286572939837899986	script_text:literal	1b92aafa683a6c76	case style
+DialogueInfo:Ascenso:286572939837899986	script_text:literal	d9eaa4d7c8f6f972	case style
+DialogueInfo:Huevo del tiempo:9153137331391219764	text	a29e901a7ddf9116	punctuation style
+DialogueInfo:Ouada Samsi:2663022794117481876	text	27284c387242aaea	punctuation style
+DialogueInfo:Quinta prueba:28489239331556417029	text	f26a5da05bfe2862	punctuation style
+DialogueInfo:reina kwama:638616757193725372	text	8c4a9f403ceeadbf	spacing
+DialogueInfo:reina kwama:3137265802425626151	text	8c4a9f403ceeadbf	spacing
+DialogueInfo:A contrapelo:973010327749529116	text	8a3e2907a993c9fa	punctuation style
+DialogueInfo:A contrapelo:14871243791130115580	text	b9500f20cc31171e	punctuation style
+DialogueInfo:destino:342282981562431605	text	2010f35032a4265b	punctuation style
+DialogueInfo:destino:30740206681129418664	text	8a1114ae5ec64d8c	punctuation style
+DialogueInfo:destino:61732174167695615	text	8d0fd6bdbc64d837	punctuation style
+DialogueInfo:Batiburrillo:7845286491425821777	text	f62252fa855b6d23	punctuation style
+DialogueInfo:libro de estatuas:23534222352549619984	text	5a22ce6477a4d65e	punctuation style
+DialogueInfo:reclutar guardias:587812727841412976	text	255cd5010330f158	stray exclamation mark dropped; core reads it right
+DialogueInfo:reclutar guardias:49526785196576955	text	255cd5010330f158	stray exclamation mark dropped; core reads it right
+DialogueInfo:reclutar guardias:30162132731136730786	text	255cd5010330f158	stray exclamation mark dropped; core reads it right
+DialogueInfo:Venta de la propiedad:20092298123074020837	text	f798e0bb5c2e932b	spacing
+DialogueInfo:Venta de la propiedad:22182198562513415120	text	9577c25e682957ac	spacing
+DialogueInfo:Venta de la propiedad:194651134875927686	text	c9ffe3482304ba6d	spacing
+DialogueInfo:Venta de la propiedad:9676275962718818232	text	de3c62835f24bc35	spacing
+DialogueInfo:Venta de la propiedad:663516984415712144	text	e6fbf1f04ffe0d98	spacing
+DialogueInfo:imprudencia:3603266262659714517	text	885d31c90ebb269f	spacing
+DialogueInfo:Greeting 1:188192166558639640	text	ed39a3ee998a7a35	spacing
+DialogueInfo:Greeting 1:1527335051386222389	script_text:literal	cb98da64807e4844	spacing
+DialogueInfo:Greeting 1:344221785967817277	text	e98adcd30fb2f224	spacing
+DialogueInfo:Greeting 1:150548772286511012	text	e98adcd30fb2f224	spacing
+DialogueInfo:Greeting 1:135928321753918528	text	f85a738495a37fa7	spacing
+DialogueInfo:Greeting 1:22365238581846021667	text	e98adcd30fb2f224	spacing
+DialogueInfo:Greeting 1:2259126300285733451	text	67a59b3d1475dcf3	spacing
+DialogueInfo:Greeting 1:26665154423101328751	text	e8e4da49f9f5e5c3	spacing
+DialogueInfo:Greeting 1:18734306931781631090	text	f85a738495a37fa7	spacing
+DialogueInfo:Greeting 1:658515013115730357	text	859cfb22cb9002e3	spacing
+DialogueInfo:Greeting 1:3276191812384925826	text	ef0dbb6e0ed74518	spacing
+DialogueInfo:Greeting 1:598329492382618646	text	bb5a81d95941dce1	spacing
+DialogueInfo:Greeting 1:507621247194488840	text	b83d9550f516a3a4	spacing
+DialogueInfo:Greeting 1:2917293572459128614	text	33ae374fe7d147fd	spacing
+DialogueInfo:Greeting 1:329037752319230405	text	bd4be8eb93b9c4d2	spacing
+DialogueInfo:Greeting 1:1025816887259352400	text	51d513d20afaa765	spacing
+DialogueInfo:Greeting 1:1091322887126638188	text	356d46fa043d3bf6	spacing
+DialogueInfo:Greeting 1:955897542081531163	text	02bdeb3d5beeba5f	spacing
+DialogueInfo:Greeting 1:2657956771005824445	text	8ca340d7b2bccea4	spacing
+DialogueInfo:Greeting 1:878012961581219033	text	f09b52249f2c2d26	spacing
+DialogueInfo:Greeting 1:2832523848372830114	text	3dbe0c478c836805	spacing
+DialogueInfo:Greeting 1:1982823872207639745	text	bcf165b360113707	spacing
+DialogueInfo:Greeting 1:2928142442266112825	text	54b4d6bb7e3fb241	spacing
+DialogueInfo:Greeting 1:1893132216245345653	text	44bb33b55e09c589	spacing
+DialogueInfo:Greeting 1:3085020120919420943	text	fb4208112120bd0b	spacing
+DialogueInfo:Greeting 1:12047271161461222385	text	bde57e8bfa03e1d6	spacing
+DialogueInfo:Greeting 1:157722948085823215	text	477ead8592f925cc	spacing
+DialogueInfo:Greeting 1:895040931970927504	text	c54679f8af28b011	spacing
+DialogueInfo:Greeting 1:267223209468811046	text	35e042666dcbef27	spacing
+DialogueInfo:Greeting 1:2153163711741830996	text	9298dcfa7dace8e0	spacing
+DialogueInfo:Greeting 1:12477278821875413117	text	9298dcfa7dace8e0	spacing
+DialogueInfo:Greeting 1:11607278131111020816	text	9298dcfa7dace8e0	spacing
+DialogueInfo:Greeting 1:349314651485622512	text	9298dcfa7dace8e0	spacing
+DialogueInfo:Greeting 1:438109831262019262	text	4a7278afe943e27b	spacing
+DialogueInfo:Greeting 1:297691421819063538	text	4a7278afe943e27b	spacing
+DialogueInfo:Greeting 1:19405232222540710188	text	76c6288cc702ea6b	spacing
+DialogueInfo:Greeting 1:2535126652162589477	text	09ad3fc19940492d	spacing
+DialogueInfo:Greeting 1:2343294341535712731	text	a69ea44f96e7741e	spacing
+DialogueInfo:Greeting 1:7922285691167828021	text	31d7a2c7ee0fe1c1	spacing
+DialogueInfo:Greeting 1:30870317042443828537	text	7dab7c94ab7e2fea	spacing
+DialogueInfo:Greeting 1:580727395628519320	text	be91017ebfbb9b53	spacing
+DialogueInfo:Greeting 1:25638323432841031220	text	4fede16d8bb3c543	punctuation style
+DialogueInfo:Greeting 1:1649411669618922441	text	15f5677e4439cdca	spacing
+DialogueInfo:Greeting 1:1122911765647629599	text	e3f33c2af01dd2af	spacing
+DialogueInfo:Greeting 1:25691304231661331518	text	5c481f63de973aac	spacing
+DialogueInfo:Greeting 1:12692233882245831534	text	a5d9e9674dce4cd6	punctuation style
+DialogueInfo:Greeting 1:2646028729211589912	text	2b519f780528da8b	spacing
+DialogueInfo:Greeting 1:1004323637108075578	text	b936677ded69b0d3	punctuation style
+DialogueInfo:Greeting 1:2467121059927918346	text	efc7069df0aaac12	spacing
+DialogueInfo:Greeting 1:196906836247523550	text	eec55b98f2c61784	spacing
+DialogueInfo:Greeting 1:2458884461596521935	text	6cef8e4dca0b23c6	punctuation style
+DialogueInfo:Greeting 5:3220046292198632075	text	a559c4720fb6ecfe	punctuation style
+DialogueInfo:Greeting 5:299832978163138647	text	14c9a8d93e27ff20	punctuation style
+DialogueInfo:Greeting 5:8371922799918430	text	14c9a8d93e27ff20	punctuation style
+DialogueInfo:Greeting 5:4245030610126552	text	f58d52be8928e693	punctuation style
+DialogueInfo:Greeting 5:1888827949109469742	text	806fab8b73f1b4d6	punctuation style
+DialogueInfo:Greeting 5:135431470238981985	text	8e90ab614facd3c9	punctuation style
+DialogueInfo:Greeting 5:176032842806224684	text	aceaa292fbfca715	punctuation style
+DialogueInfo:Greeting 5:203532287815320936	text	d256fd3b29db7401	punctuation style
+DialogueInfo:Greeting 5:2711927743097530568	text	126c0bf4eca06c20	punctuation style
+DialogueInfo:Greeting 7:17241302462420210952	text	1a83dbf891067220	spacing
+DialogueInfo:Greeting 7:8046276851973525109	text	88f02de4aba0158e	spacing
+DialogueInfo:Greeting 7:527372282078813986	text	8459d2000d9e2768	spacing
+DialogueInfo:Greeting 9:875299681333828582	text	31f606fc1594dad1	punctuation style
+DialogueInfo:Greeting 9:34072753983316925	text	3730d78a7532eace	core already carries the statement
+DialogueInfo:Nerevarine:497629294140376717	text	a699976848fbe737	punctuation style
+DialogueInfo:Nerevarine:295522058519163840	text	f4f7a2f5fd2e61ed	punctuation style
+DialogueInfo:Nerevarine:104163541438428395	text	02b58d7d9e11409f	punctuation style
+DialogueInfo:Morag Tong:812889902870914474	text	3664ae6b3e4657f7	punctuation style
+DialogueInfo:Morag Tong:15944258109985949	text	5bef6159fff23c3b	punctuation style
+DialogueInfo:Morag Tong:27714143203180521012	text	08df2a3be39aad6b	punctuation style
+DialogueInfo:Morag Tong:1446748261077814141	text	be741f5fa5df9f61	punctuation style
+DialogueInfo:Morag Tong:20731179282108415012	text	5beb09ec1254df37	punctuation style
+DialogueInfo:Morag Tong:2317021167200696362	text	5beb09ec1254df37	punctuation style
+DialogueInfo:dinero adeudado:2473762911441110245	text	ba02290e788a552b	punctuation style
+DialogueInfo:fortaleza:1652623272852632620	text	bd47bf4fb1b5c874	punctuation style
+DialogueInfo:Maleficio negro:1801015442259206251	text	f3173af015027704	punctuation style
+DialogueInfo:Monte Kand:13349528327226309	text	6d76e3b1f47feae8	punctuation style
+DialogueInfo:Ra'Gruzgob:137267251550128409	text	76c77e27ca50c28d	punctuation style
+DialogueInfo:Mujer nórdica:3190416226829188	text	e45daf3583dddd99	core already has the capital
+DialogueInfo:guerras entre Casas:2076119060120279127	text	a500dacbd596ca82	punctuation style
+DialogueInfo:guerras entre Casas:2556827756858326485	text	a500dacbd596ca82	punctuation style
+DialogueInfo:asignación:2055989651238416998	text	c2f99d2a36288df3	spacing
+DialogueInfo:mi barco volador:2441478862529623720	text	fc60503c89d4f3a8	spacing
+DialogueInfo:mi barco volador:279942542129628523	text	b7dda109d7307b79	spacing
+DialogueInfo:Morrowind:26653148642147220888	text	d14217e0d0c47a0f	punctuation style
+DialogueInfo:Puerta Espiritual:89619130211014407	text	1a10e8a26117c8c3	punctuation style
+DialogueInfo:aparejo:21508226901506926086	text	aa63100417e17290	punctuation style
+DialogueInfo:aparejo:6669324891535016414	text	aa63100417e17290	punctuation style
+DialogueInfo:coleccionista:114081229067071273	text	35a93ce7bef51d43	spacing
+DialogueInfo:coleccionista:1471723992466816280	text	0f9dc2f56477471b	spacing
+DialogueInfo:coleccionista:166313732200628430	text	4080fdcf9b139139	spacing
+DialogueInfo:coleccionista:233528457296777232	text	3cef6583687bf1ff	spacing
+DialogueInfo:biografía:2207027747239327954	text	18929dc790e94f3a	punctuation style
+DialogueInfo:su sable:8985144431559211178	text	0a6f92f29f0b33e1	spacing
+DialogueInfo:mensajero:1921428689453231675	text	9e9d4872250bca99	spacing
+DialogueInfo:negocio:30571826548214184	text	97d76b072dec0252	punctuation style
+DialogueInfo:negocio:781611952132852829	text	7dd3067379412592	punctuation style
+DialogueInfo:negocio:1191819453148052298	text	f7200527d4d21b7a	punctuation style
+DialogueInfo:negocio:10614846064858263	text	f7200527d4d21b7a	punctuation style
+DialogueInfo:adalid:31873192271755619515	text	b05198b8a28891c1	punctuation style
+DialogueInfo:mi oficio:2390217901252541	text	2cfa6bf7e72bc06a	punctuation style
+DialogueInfo:mi oficio:1910030832865517132	text	33194600322b5d09	punctuation style
+DialogueInfo:Bal Fell:2815193931564914555	text	e67cbb9aad0a038e	punctuation style
+DialogueInfo:Bal Fell:260075610132046171	text	e67cbb9aad0a038e	punctuation style
+DialogueInfo:Bal Fell:315858128770220336	text	cb06b9bc12f15297	punctuation style
+DialogueInfo:Bal Fell:3211161471365522471	text	cb06b9bc12f15297	punctuation style
+DialogueInfo:Ald'ruhn:2405019711740331778	text	f79d080166062f84	punctuation style
+DialogueInfo:Imperial:3254821166219504134	text	7a66b8bd74a74694	punctuation style
+DialogueInfo:escultor:104931979206010663	text	f77a060151ca22e3	punctuation style
+DialogueInfo:escultor:2882619774129331461	text	de972b29ed3d02d8	punctuation style
+DialogueInfo:Sottilde:3180238972510928605	text	ec9b0bc9120462a9	punctuation style
+DialogueInfo:nueva obra:7101222872264716142	text	157563ae4da831cf	punctuation style
+DialogueInfo:Elanande:2306177152349029137	text	b93cb30c144956f5	spacing
+DialogueInfo:luchar contra mí:2145724092203400	text	0fbf0119268e8230	spacing
+DialogueInfo:Khajiita:3241515441106456429	text	8b17d609dd6fa53e	punctuation style
+DialogueInfo:enfermedad:32381159192783722455	text	47acc27a8220a17f	punctuation style
+DialogueInfo:enfermedad:24682215932296825717	text	47acc27a8220a17f	punctuation style
+DialogueInfo:enfermedad:215368109259289164	text	47acc27a8220a17f	punctuation style
+DialogueInfo:enfermedad:188163101303419745	text	47acc27a8220a17f	punctuation style
+DialogueInfo:enfermedad:18832131871497913666	text	47acc27a8220a17f	punctuation style
+DialogueInfo:embarullado:3838125121486224273	text	37b0b8191250f509	spacing
+DialogueInfo:Betmeri:8613179211848122921	text	7b850a33bd498d33	punctuation style
+DialogueInfo:Betmeri:1761920073853717251	text	7b850a33bd498d33	punctuation style
+DialogueInfo:Soscean:3030626921851513810	text	31f495f1399cb028	spacing
+DialogueInfo:Soscean:8233307532019519371	text	e86309ef909a5b94	spacing
+DialogueInfo:Durzogs:5428751539023583	text	7bc92a85f593d0a2	punctuation style
+DialogueInfo:wergild:131538025407411938	text	c5764440b014ab96	spacing
+DialogueInfo:wergild:317088242943423486	text	9909dabd0726b762	spacing
+DialogueInfo:wergild:7783138021837624430	text	3f7c27c25d879606	spacing
+DialogueInfo:wergild:11245268202398215569	text	e0e1f63c7235bd18	spacing
+DialogueInfo:wergild:1453428141004211904	text	e0e1f63c7235bd18	spacing
+DialogueInfo:Asoladores:80362073947489036	text	7e91bf3264b56fe3	apostrophe fix; core reads it right
+DialogueInfo:Attack:518143721474127056	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:464086111711723288	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:152991572408111402	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:2909160741821531903	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:1762130295791810215	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:2322425229536713033	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:1719961521726118644	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:242836242960911440	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:18518965279651503	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:203605265344318077	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:18566187281846814408	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:22538182802102028849	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:1601721890604721014	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:32763109981892124500	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:15850267563061225175	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:137526819501812587	text	6bb19dd408431a08	punctuation style
+DialogueInfo:Attack:31410144532747825765	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:197633231490331345	text	d5b5d7180fc10655	punctuation style
+DialogueInfo:Attack:303191180823546279	text	e4fa659c94fdaf07	punctuation style
+DialogueInfo:Attack:2942122770151073883	text	21cdb4e35ab35731	punctuation style
+DialogueInfo:Attack:16757622321703213	text	e30b60d31c44778b	spacing
+DialogueInfo:órdenes:256041812384511341	text	bfe38795ea778eee	punctuation style
+DialogueInfo:órdenes:1629619842882527404	text	4fe2948fe540f39d	punctuation style
+DialogueInfo:órdenes:7182300462392120168	text	49559696f301f16c	punctuation style
+DialogueInfo:órdenes:13405161733617114	text	49559696f301f16c	punctuation style
+DialogueInfo:Dwemer:1958550751691917436	text	77e36f3e5da6df21	punctuation style
+DialogueInfo:Dwemer:7559167152078917413	text	abbe7b6073dfd055	punctuation style
+DialogueInfo:Dwemer:1569591412834830282	text	abbe7b6073dfd055	punctuation style
+DialogueInfo:recados:166618397296526749	text	276ebaa3389b042d	punctuation style
+DialogueInfo:recados:1661217202272628910	text	e62ea833fd20f49e	punctuation style
+DialogueInfo:recados:583321781506330476	text	f516bd482f908cd7	punctuation style
+DialogueInfo:Templo:25042165042180828560	text	acf5239229ed9846	punctuation style
+DialogueInfo:Templo:8798173232147814655	text	f8143a5d9fe7e6da	punctuation style
+DialogueInfo:Templo:11761285221415415102	text	0755627ecf17ab4f	punctuation style
+DialogueInfo:Chimer:2411718612126509743	text	c797f0b6d3380af4	punctuation style
+DialogueInfo:Chimer:224115145702628414	text	c797f0b6d3380af4	punctuation style
+DialogueInfo:Dunmer:1099415527244467957	text	7be2a255c0d7a506	punctuation style
+DialogueInfo:Dunmer:30162249562192523616	text	eb337ddabb14b2e0	punctuation style
+DialogueInfo:Dunmer:25752132592427916829	text	eb337ddabb14b2e0	punctuation style
+DialogueInfo:Dunmer:17339189141133213639	text	8214d2defe55bc87	punctuation style
+DialogueInfo:Altmer:2111129191127733778	text	021bfd2ab40967cf	punctuation style
+DialogueInfo:Altmer:791120387531726794	text	c01559b6d6f8cf71	punctuation style
+DialogueInfo:Bosmer:5804186103149014641	text	1d785b8686ca6ac9	punctuation style
+DialogueInfo:Bosmer:270821422106013908	text	1d785b8686ca6ac9	punctuation style
+DialogueInfo:aburrido:1892176542245310791	text	ccf68ada65c3ef7b	spacing
+DialogueInfo:informe:21882266682668916161	text	6666de844397f639	spacing
+DialogueInfo:Hello:2377424419402128586	text	ef8f75a1da9abbf9	punctuation style
+DialogueInfo:Hello:1291291182609921551	text	ef8f75a1da9abbf9	punctuation style
+DialogueInfo:Hello:1768510681340018113	text	8a67190686d9dbd1	punctuation style
+DialogueInfo:Hello:2414418419687529538	text	f5599e647aa4cc98	sound now bracketed; core keeps its cry (DEC-0572)
+DialogueInfo:Hello:2489211522149417613	text	dd4b64de91f9d64c	punctuation style
+DialogueInfo:Hello:132083801696631084	text	438b88b00156619a	core already carries the comma of address
+DialogueInfo:Hello:10160166983150315710	text	031077bec8bc7b95	core already carries the comma of address
+DialogueInfo:un favor:19686209801618223790	text	7af703d4050df37f	spacing
+DialogueInfo:mujeres:181073250926179298	text	f922d102ae504ea2	spacing
+DialogueInfo:mujeres:6234112402309327906	text	b9dfcc9d343a104f	spacing
+DialogueInfo:mujeres:7052226952097629815	text	788d7284d1c66c92	spacing
+DialogueInfo:mujeres:32499238983307855	text	788d7284d1c66c92	spacing
+DialogueInfo:mujeres:3185925156120003071	text	92a299c350aafac1	spacing
+DialogueInfo:mujeres:377976611674222191	text	5029ee6e197e500e	punctuation style
+DialogueInfo:Ahnia:23178191041217228903	text	03bf5868bd4476bd	spacing
+DialogueInfo:Ahnia:98105796263814848	text	d83e28e124fc9e69	spacing
+DialogueInfo:Idle:31458539645359856	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:2581226521119415243	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:2801622679965131873	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2404627347132021805	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:32326141201046222833	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:25099315882327911743	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:100798467289832498	text	23befb2f8780d072	punctuation style
+DialogueInfo:Idle:18420243741821920062	text	6771f54f6c75d1fb	punctuation style
+DialogueInfo:Idle:3252857672579931512	text	23befb2f8780d072	punctuation style
+DialogueInfo:Idle:77352576356655848	text	6771f54f6c75d1fb	punctuation style
+DialogueInfo:Idle:2271626383118026324	text	23befb2f8780d072	punctuation style
+DialogueInfo:Idle:300614452208726724	text	23befb2f8780d072	punctuation style
+DialogueInfo:Idle:116532226734583008	text	fd64e6c71db202a9	punctuation style
+DialogueInfo:Idle:2107331031317033654	text	23befb2f8780d072	punctuation style
+DialogueInfo:Idle:12024197422094212445	text	fd64e6c71db202a9	punctuation style
+DialogueInfo:Idle:2841118495242530164	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:27124114862698827403	text	3fd42969fe21eb5a	punctuation style
+DialogueInfo:Idle:22569150661186112985	text	f5599e647aa4cc98	sound now bracketed; core keeps its cry (DEC-0572)
+DialogueInfo:Idle:2534100201936527323	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2022055131197720994	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:29343266631557813	text	08b67252e0b1ac32	punctuation style
+DialogueInfo:Idle:995818620111633256	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:2404210597662820867	text	53aba62fae0bc8a4	punctuation style
+DialogueInfo:Idle:792324741302141658	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:2996628339953727602	text	53aba62fae0bc8a4	punctuation style
+DialogueInfo:Idle:14361244312009954	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:123712834456618667	text	94844facc1084cdc	punctuation style
+DialogueInfo:Idle:18299132961729222866	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2189190397054231	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:13459205473175515874	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:230161198179431300	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:1267134477542428	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:1917730721185131683	text	94844facc1084cdc	punctuation style
+DialogueInfo:Idle:31973107903053529370	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:217045071520010890	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:173793939212296305	text	8a67190686d9dbd1	punctuation style
+DialogueInfo:Idle:15214184181521620922	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2041231881161233198	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:1670326901108601763	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:430013278310983516	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:277963185318217527	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:1957031616624228975	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2124744162804313751	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:54459721603811713	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:1664326553230499111	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:11107842579232570	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:29428122622249424878	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:16685291662236228343	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:1142415072162362953	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:17533249353076324962	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:1625523967139079419	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:17413289001579815550	text	3cd9a2c729c184fc	punctuation style
+DialogueInfo:Idle:142794588274553618	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:1473040422707912654	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:16762293532988423183	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:12686127041329232732	text	3cd9a2c729c184fc	punctuation style
+DialogueInfo:Idle:7634304781346015904	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:2738916327587212914	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:115876706220847775	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:2084011908273408332	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:97833169421157953	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:17838234862221520631	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:27967182132252224134	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:9061113832588317681	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:15665100573148114709	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:257802793465419784	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:2237267453012521922	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:22629207987417082	text	ff59fdd4a1c48daf	punctuation style
+DialogueInfo:Idle:248794354293245075	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:19940310452862716477	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:27201127282346932325	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:1981832010363430229	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:22957218082014814572	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:11642110312556830154	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:9381204381751131519	text	fd0410dbbd11d688	punctuation style
+DialogueInfo:Idle:16257166423235532249	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:2042816532164843098	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:22106178782051314335	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:25253193311395411798	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:159812533276083745	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:194064096202762275	text	94844facc1084cdc	punctuation style
+DialogueInfo:Idle:2981271025725876	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:94994291485412672	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:1319726843541824345	text	0b83bee3baa1b11d	punctuation style
+DialogueInfo:Idle:27024324032109611156	text	779c450693e11bd5	punctuation style
+DialogueInfo:Idle:1984249543196619411	text	01af171c8d583bca	punctuation style
+DialogueInfo:Idle:32539200971533428704	text	d287eb35cb648444	punctuation style
+DialogueInfo:Idle:21630128942774123957	text	63133584694881d3	punctuation style
+DialogueInfo:Idle:61402618629154876	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:2691055801459920530	text	3fd42969fe21eb5a	punctuation style
+DialogueInfo:Idle:32382836164663658	text	9391c8b5778d3098	punctuation style
+DialogueInfo:Idle:21526916987413233	text	d287eb35cb648444	punctuation style
+DialogueInfo:Flee:12455309123142642	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:933224441298505104	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:15608300072722710494	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:22159828612938231	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:2302527282602927792	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:5057172391803117055	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:3194206842097731235	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:171972477012394314	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:2059615479458631725	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:27218548440819571	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:349414274260496443	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:296133440268642204	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:29882228091713521243	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:4118316136640630	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Flee:23012311462581625815	text	7ea8b2807dded114	punctuation style
+DialogueInfo:Flee:218301084229833696	text	782e6eb838ccd563	punctuation style
+DialogueInfo:Skar:403987882384511062	text	66b041babad98522	punctuation style
+DialogueInfo:trabajos:192221651782585306	text	736102c4a4abfcfd	punctuation style
+DialogueInfo:trabajos:1986056692116910551	text	1017fb1b4cdc0d26	punctuation style
+DialogueInfo:Hit:1392268082315531330	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:462020851259633687	text	c19e15dc89438886	punctuation style
+DialogueInfo:Hit:250452696499765957	text	6cc64a5067b4d00a	punctuation style
+DialogueInfo:Hit:27215976195944922	text	6cc64a5067b4d00a	punctuation style
+DialogueInfo:Hit:1068518610505223907	text	6cc64a5067b4d00a	punctuation style
+DialogueInfo:Hit:255084471847625698	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:23559423254722868	text	55ce4c7a8072a07b	punctuation style
+DialogueInfo:Hit:22860160063111012830	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:11159262521664117035	text	c19e15dc89438886	punctuation style
+DialogueInfo:Hit:3087105871361311020	text	c19e15dc89438886	punctuation style
+DialogueInfo:Hit:31762118303174922962	text	47815d11bf0ad022	punctuation style
+DialogueInfo:Hit:25689314231913829267	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:25736184553065811145	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:226314586247318309	text	6cc64a5067b4d00a	punctuation style
+DialogueInfo:Hit:1249231834999814486	text	e5b633b84f14e701	sound now bracketed; core keeps its cry
+DialogueInfo:Hit:256632270260195406	text	7f0a8178ab9d23dc	punctuation style
+DialogueInfo:Hit:2563829786153074519	text	47815d11bf0ad022	punctuation style
+DialogueInfo:Hit:15815220502917724538	text	7f0a8178ab9d23dc	punctuation style

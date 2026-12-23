@@ -536,6 +536,8 @@ cites.
 - A layer may load before its set's head when the head's `after` names it; `leaves_to` gives a later layer the records both English mods write. (TOOL-0905)
 - A donor's player-sex verdict judges the same line and text; a copied row is refused. (TOOL-0906)
 - `load-order` prints a finding once per replay, with its count of orders. (TOOL-0907)
+- A donor's `format-reviewed` row clears the same string for its taker; a copied row is refused. (TOOL-0908)
+- `load-order` never tries a `leaves_to` layer's mod after the one it leaves records to. (TOOL-0909)
 - A mod layer may delete a topic: every Spanish id it maps to goes, lines and all; one the parent lacks deletes nothing. (TOOL-0897)
 - One install order serves the paste blocks, `just play` and every order-dependent check: the bundle's set in tree order, its riders, then the layers a set loads before; core's zip notes put the riders below the zips that load before them; another set's install adds the set before its head's late layers. A set's head judges each bundle pair its install reverses, its row naming `<earlier>><later>`. (TOOL-0658)
 - The release ships the l10n files (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda, the Nexus page mostly-AI voices; no upstream credit; a public release ships only own art. (DEC-0469)

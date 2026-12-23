@@ -251,7 +251,8 @@ Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
 The names passes take `docs/briefs/20261222-rebirth-names-brief.md`,
-topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`. A
+topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`, the
+patch plugin `docs/briefs/20261223-rebirth-patch-brief.md`. A
 fresh clone needs `just mod-fetch rebirth` with the plugin of the
 download's `Data Files`: the whole download holds two files of that name.
 Before the layer leaves draft:
