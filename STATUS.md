@@ -263,12 +263,6 @@ Before the layer leaves draft:
 
 Open:
 
-- `BookSkill_Mysticism5`, Charwich's garbled letter, needs the
-  `spell-nofix` row core and pfp give their garbled texts (owner: a
-  protected list).
-- Core fixes the runs met (owner): "resistencia magicka" lacks its
-  preposition in five potions; `bk_vivecs_plan` says "Los parientes ...
-  mantenido estable" in core, pfp and rebirth.
 - danmw-inspect (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until it is fixed and
   `flake.nix` pins the fix.
