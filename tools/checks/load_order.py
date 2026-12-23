@@ -256,7 +256,8 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
     for key, gone in keys:
         if key[0] == 'Header' or key[0] in WORLD:
             continue
-        if key[0] in ('Dialogue', 'DialogueInfo'):
+        # A topic the plugin deletes has no order left to hold.
+        if key[0] == 'DialogueInfo' or (key[0] == 'Dialogue' and not gone):
             touched.add(key[1])
         found = live_file(state, key)
         if gone:

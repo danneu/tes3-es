@@ -35,7 +35,9 @@ the mod. The rules, per record class:
               topic the parent renames per master), each followed by the
               INFOs that land on it; a topic the parent does not carry
               takes the id the layer's own topics.tsv gives it (G5), and
-              without a row it is an error.
+              without a row it is an error. A DELETED one erases each of
+              those topics, lines and all, as the engine does
+              (`Maps.erased_by`); a line after it is an error.
   Script      the mod's text, each visible literal ours or the parent's,
               each hidden topic id through the renames (a topic the parent
               renames per master to its recorded destination), and each
@@ -256,6 +258,8 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
     """The keys a source record lands on in the merged store: what the
     plugin emits for it and what the engine replaces. Only a Dialogue the
     parent renames per master has more than one (G4)."""
+    if rec.get('type') == 'Dialogue' and merge.deleted(rec):
+        return [('Dialogue', fold(name)) for name in maps.erased_by(rec)]
     if rec.get('type') == 'Dialogue':
         names = maps.topics_of(str(rec['id']), str(rec.get('dialogue_type')))
         if len(names) < 2:
@@ -1352,6 +1356,9 @@ class Generator:
                 elif kind == 'DialogueInfo':
                     if dial is None:
                         raise MapError('no dialogue before it', 'INFO with no dialogue')
+                    if merge.deleted(dial):
+                        raise MapError('it follows a DELETED dialogue, so the engine puts it '
+                                       'under the topic before that', 'INFO of a DELETED dialogue')
                     try:
                         lines = self.info(rec, dial, key)
                     except StringRefused as error:
@@ -1545,10 +1552,25 @@ class Generator:
         """The parent's record of each Spanish topic the mod's dialogue
         maps to; a topic the parent lacks is the mod's record under the id
         the layer's own topics.tsv gives it (G5), and a journal the parent
-        lacks is the mod's record under its own id, which no one sees."""
+        lacks is the mod's record under its own id, which no one sees.
+
+        A DELETED dialogue is a DELETED record for each topic it erases
+        (`Maps.erased_by`). The engine then drops the topic with its lines
+        (references/openmw, apps/openmw/mwworld/esmstore.cpp#ESMStore::load)
+        and lists and links only live topics
+        (apps/openmw/mwdialogue/dialoguemanagerimp.cpp), so a line, choice or
+        AddTopic elsewhere that still names it shows plain text or does
+        nothing. To delete a topic the parent does not hold is no error: the
+        engine erases nothing, and so does the record kept here for it."""
         if merge.deleted(rec):
-            raise MapError('a DELETED dialogue is not supported in a mod layer',
-                           'DELETED dialogue')
+            gone: list[Record] = []
+            for name in self.maps.erased_by(rec):
+                held = self.maps.parent_state.topics.get(fold(name))
+                if held is not None:
+                    self.sources.add(held.file)
+                gone.append(dict(json_copy(held.record if held is not None else rec),
+                                 flags='DELETED'))
+            return gone
         english = str(rec['id'])
         kind = str(rec.get('dialogue_type'))
         names = self.maps.topics_of(english, kind)

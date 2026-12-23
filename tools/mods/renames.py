@@ -334,6 +334,18 @@ class Maps:
         found = self.topic_rows.get(fold(english)) or self.own_rows.get(fold(english), set())
         return sorted({fold(s): s for s in found}.values(), key=fold)
 
+    def erased_by(self, rec: Record) -> list[str]:
+        """The ids a DELETED Dialogue `rec` of the mod erases from the
+        parent: every one of `topics_of` the parent still holds, else the
+        English id alone, which erases nothing. The type comes from the
+        English masters, since a deleted record's own can be lost
+        (references/openmw, components/esm3/loaddial.cpp#Dialogue::loadData)."""
+        english = str(rec['id'])
+        held = self.english_state.topics.get(fold(english))
+        kind = str((held.record if held is not None else rec).get('dialogue_type'))
+        return [name for name in self.topics_of(english, kind)
+                if fold(name) in self.parent_state.topics] or [english]
+
     def topic(self, english: str, kind: str = 'Topic') -> str:
         """The parent's id of an English dialogue: a Topic through
         topics.tsv (one Spanish id, the layer's own row for a topic the
@@ -435,8 +447,13 @@ class Maps:
                 head: tuple[str, str] | None = None
                 for rec in records:
                     if rec.get('type') == 'Dialogue':
-                        current = '' if merge.deleted(rec) else fold(rec.get('id'))
-                        infos, head = [], None
+                        current, infos, head = fold(rec.get('id')), [], None
+                        if merge.deleted(rec):
+                            lines.pop(current, None)
+                            for gone in [key for key in heads if key[0] == current]:
+                                del heads[gone]
+                                chains.pop(gone, None)
+                            current = ''
                     elif rec.get('type') == 'DialogueInfo' and current and \
                             not merge.deleted(rec):
                         rid = fold(rec.get('id'))

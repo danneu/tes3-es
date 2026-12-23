@@ -168,7 +168,8 @@ def record_problems(maps: Maps, source: list[Record], built: list[Record],
             out.append(f'the plugin holds {generate.show_key(key)} '
                        + ('DELETED, which its source record is not' if merge.deleted(rec) else
                           'live, which its source record deletes'))
-        if rec.get('type') == 'Dialogue' and merge.fold(rec.get('id')) in maps.erased_topics:
+        if (rec.get('type') == 'Dialogue' and not merge.deleted(rec)
+                and merge.fold(rec.get('id')) in maps.erased_topics):
             out.append(f'the plugin writes the topic {rec.get("id")!r}, which the parent erases')
     out += [f'the plugin lacks {generate.show_key(k)}' for k in expected - held]
     out += [f'the plugin holds {generate.show_key(k)}, which no source record maps to'

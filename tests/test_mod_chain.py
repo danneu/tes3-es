@@ -155,6 +155,15 @@ class Chain(unittest.TestCase):
         self.assertNotIn('Cell', {r['type'] for r in shipped})
         self.assertEqual(set(self.built('fa')), {'Header', 'fa_rock'})
 
+    def test_a_topic_a_mod_deletes_is_gone_for_the_mods_on_it(self) -> None:
+        self.put('td', td_source() + [fx.topic('kept', deleted=True)], [
+            fx.own('Npc', 'td_guard', {'name': 'Guard'}, name='Guardia'),
+            fx.own('DialogueInfo', 'n1', {'text': 'News.'}, text='Noticias.', _topic=NEWS)])
+        self.build('td', 'tr')
+        maps = Maps(self.tree, 'tr')
+        self.assertNotIn('kept', maps.parent_state.topics)
+        self.assertEqual(maps.holders(['kept'], 'k1'), [])
+
     def test_the_packed_masters_name_each_english_file_and_each_mod_ancestor(self) -> None:
         # D1, I1: a mod parent's plugin is a master even of a layer that
         # takes no text from it; core's only when a record comes from it.

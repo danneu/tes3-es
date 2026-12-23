@@ -806,6 +806,66 @@ class DialogueOrderTests(Fixture):
                       'deletes', mod_coverage.record_problems(
                           Maps(self.tree, 'ed'), records, built))
 
+    def test_a_deleted_topic_leaves_the_spanish_game_with_its_lines(self) -> None:
+        # The DATA of a deleted DIAL may hold no type, so the record can
+        # name the wrong one.
+        for kind in ('Topic', 'Greeting'):
+            with self.subTest(kind=kind):
+                records = fx.source()[:4] + [dict(fx.topic('rumors', deleted=True),
+                                                  dialogue_type=kind)]
+                self.make(records=records)
+                built = self.passes()
+                self.assertEqual([(r['id'], r['flags']) for r in built
+                                  if r['type'] in ('Dialogue', 'DialogueInfo')],
+                                 [('rumores', 'DELETED')])
+                self.assertEqual(self.order(built, 'rumores'), [])
+                # A plugin that leaves the topic live fails both checks.
+                built[-1]['flags'] = ''
+                self.write_built(built)
+                self.assertIn(f'Dialogue:rumores is live from {fx.OVERLAY}; {fx.OVERLAY} '
+                              'deletes it', load_order.problems(self.tree, 'ed')[0])
+                self.assertIn('the plugin holds Dialogue:rumores live, which its source record '
+                              'deletes', mod_coverage.record_problems(
+                                  Maps(self.tree, 'ed'), records, built))
+
+    def test_a_deleted_topic_core_renames_per_master_leaves_no_half(self) -> None:
+        records = fx.source()[:7] + [fx.topic('kept', deleted=True)]
+        self.make(records=records, core_files=self.per_master())
+        write(self.tree.place('core', 'topics'),
+              '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'{fx.MASTER}\tTopic\tkept\tguardado\t\n{fx.MASTER}\tTopic\tkept\tconservado\t\n'
+              f'{fx.MASTER}\tTopic\trumors\trumores\t\n')
+        built = self.passes()
+        self.assertEqual([r['id'] for r in built if merge.deleted(r)], ['conservado', 'guardado'])
+        for topic in ('conservado', 'guardado'):
+            self.assertEqual(self.order(built, topic), [])
+
+    def test_to_delete_a_topic_no_master_holds_changes_nothing(self) -> None:
+        self.make(records=fx.source() + [fx.topic('nowhere', deleted=True)])
+        built = self.passes()
+        self.assertEqual(self.order(built, 'rumores'), ['A2', 'b', 'c'])
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2'])
+
+    def test_a_line_after_a_deleted_topic_is_refused(self) -> None:
+        records = fx.source()
+        records[7] = fx.topic('kept', deleted=True)
+        self.make(records=records)
+        self.assertIn('it follows a DELETED dialogue', self.error())
+
+    def test_a_marker_that_names_a_deleted_topic_is_reported(self) -> None:
+        # Intent: a reader of the built game holds a deleted topic for gone
+        # (tools/links/phrase_forms.py#mod_check).
+        # Scenario: k2, which the mod changes, marks `rumores`, and the mod
+        # deletes that topic; without the deletion the marker is good.
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'][-1]['text'] = 'Dos, @rumores#.'
+        for deleted, kinds in ((False, []), (True, ['unmapped'])):
+            with self.subTest(deleted=deleted):
+                records = fx.source()[:4] + [fx.topic('rumors', deleted=deleted)] + fx.source()[7:]
+                self.make(records=records, core_files=core)
+                self.write_built()
+                self.assertEqual([p.kind for p in phrase_forms.mod_check('ed', [])[0]], kinds)
+
     def per_master(self) -> dict[str, list[Record]]:
         """Core renames `kept` per master: k1 under `guardado`, k2 under
         `conservado`."""

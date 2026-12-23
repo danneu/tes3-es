@@ -580,16 +580,17 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     `linkmap check` reads it (linkmap.py#mod_side), loaded only when a
     marker names a topic the game lacks that some line is declared."""
     from tools.links import linkmap  # linkmap reads this module's table
-    from tools.mods import generate  # noqa: E402
+    from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     built = generate.read_built(layout, layer, world=False)
     mods = [item.id for item in layout.ancestry(layer)[:-1] if item.mod is not None]
-    live = live_topics(layout.layer(layer).parent) | {
-        protect.engine_fold(str(rec.get("id") or ""))
-        for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
-        for rec in records
-        if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
+    live = set(live_topics(layout.layer(layer).parent))
+    for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]:
+        for rec in records:
+            if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic":
+                (live.discard if merge.deleted(rec) else live.add)(
+                    protect.engine_fold(str(rec.get("id") or "")))
     def owners() -> linkmap.Owners:
         spoken, _game = linkmap.mod_side(layer, built, generate.read_strings(layout, layer),
                                          Maps(layout, layer, world=False), filters=False)

@@ -250,7 +250,7 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
     topic the parent renames per master (DEC-0176), on the parent's merged
     state with the layer's plugin `records` loaded after it: its NPCs and
     each line it writes, live or DELETED, replace the parent's of the same
-    id. An NPC answers a topic when it passes a live line's speaker id,
+    id, and no one answers a topic it deletes. An NPC answers a topic when it passes a live line's speaker id,
     sex, race, class, faction and rank and its Not- filters of those
     (tools/checks/speaker_sex.py#passes), and its speaker cell where the
     NPC is placed (`placements`): in the English files, the parent's and
@@ -261,14 +261,19 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
     halves = {fold(name) for names in splits.values() for name in names}
     mine: dict[str, dict[str, Record]] = defaultdict(dict)
     people = npc_records(maps.parent_state)
+    gone: set[str] = set()
     for rec, dial in with_dialogue(records):
         if rec.get('type') == 'Npc':
             people[fold(rec.get('id'))] = rec
+        elif rec.get('type') == 'Dialogue' and merge.deleted(rec):
+            gone.add(fold(rec.get('id')))
         elif rec.get('type') == 'DialogueInfo' and dial is not None and \
                 fold(dial.get('id')) in halves:
             mine[fold(dial.get('id'))][fold(rec.get('id'))] = rec
 
     def lines_of(name: str) -> dict[str, Record]:
+        if fold(name) in gone:
+            return {}
         lines = {fold(line.record.get('id')): line.record
                  for line in maps.parent_state.order(name)}
         lines.update(mine.get(fold(name), {}))

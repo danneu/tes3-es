@@ -1423,6 +1423,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
         if partner is None:
             out.append(Finding(kind, str(rec.get("id")), "<record>", "defined",
                                "no source record maps to it"))
+        elif kind == "Dialogue" and merge.deleted(rec) and merge.deleted(partner):
+            continue  # a deleted record's type says nothing (tools/mods/renames.py#Maps.erased_by)
         elif kind == "Dialogue" and rec.get("dialogue_type") != partner.get("dialogue_type"):
             out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
                                show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
