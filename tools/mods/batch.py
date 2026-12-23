@@ -1767,7 +1767,7 @@ class Loaded:
                 self.made.strings, self.source, pending,
                 mod_copies.keep_files(self.layout, self.layer),
                 mod_copies.sex_words(self.layout, self.layer),
-                mod_copies.characters(actors)))
+                mod_copies.characters(actors), mod_copies.placed_sexes(self.made.placed)))
         return self.copies[1]
 
     def reach_problems(self, found: generate.Resolved, es: str, note: str) -> list[str]:

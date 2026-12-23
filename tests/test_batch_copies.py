@@ -1,5 +1,6 @@
 """A run's copies of one English line, held against each other before apply
 (tools/mods/copies.py, TOOL-0733, TOOL-0735, TOOL-0736)."""
+from dataclasses import replace
 import os
 import tempfile
 import unittest
@@ -94,6 +95,30 @@ class CopiesTests(unittest.TestCase):
             item(male, 'Bienvenido, amigo.'), item(twin, 'Te doy la bienvenida, amiga.')])],
             {'1': 'micarya', '1F': 'micarya'})
         self.assertEqual(found.problems('w.000'), [])
+
+    def test_the_halves_of_a_split_by_speaker_sex_are_one_line(self) -> None:
+        """The mod's own record says no sex, so the halves' sexes come from
+        the lines the build places (TOOL-0901); without them the pair is
+        two wordings."""
+        with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False,
+                                         encoding='utf-8') as f:
+            f.write('# masculine\tfeminine\tnote\nguardián\tcuidadora\tthe two forms\n')
+        self.addCleanup(os.unlink, f.name)
+        en = 'I am caretaker of the temple.'
+        male, half = line('1', en), line('2', en, twin_of='1')
+        female = replace(half, where=replace(half.where, speaker=True))
+        placed = [{'type': 'DialogueInfo', 'id': '1', 'data': {'speaker_sex': 'Male'}},
+                  {'type': 'DialogueInfo', 'id': '2', 'data': {'speaker_sex': 'Female'}},
+                  {'type': 'DialogueInfo', 'id': '3', 'data': {'speaker_sex': 'Any'}}]
+        sexes = copies.placed_sexes(placed)
+        self.assertEqual(sexes, {'1': 'male', '2': 'female'})
+        pending = copies.pending_of([('w.000', [item(male, 'Soy guardián del templo.'),
+                                                item(female, 'Soy cuidadora del templo.')])])
+        source: dict[str, dict[str, Any]] = {s.where.record: {} for s in (male, female)}
+        for halves, groups in ((sexes, 0), ({}, 1)):
+            found = copies.Copies([male, female], source, pending, [],
+                                  twin_drift.read_sex_words(f.name), None, halves)
+            self.assertEqual(len(found.problems('w.000')), groups)
 
     def test_a_button_reads_one_way_whoever_shows_it(self) -> None:
         a = line('1', 'I will pay.', field='script_text:literal')

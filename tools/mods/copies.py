@@ -278,6 +278,18 @@ _QUOTE = re.compile(r'''([^'"“«.!?]{1,60}?)[,:]\s*(['"“«])(.+)''', re.DOTA
 _CLOSES = {"'": "'", '"': '"', '“': '”', '«': '»'}
 
 
+def placed_sexes(placed: Iterable[Mapping[str, Any]]) -> dict[str, str]:
+    """Line id (engine_fold) -> the speaker sex, lower case, of each line the
+    build places with one."""
+    out: dict[str, str] = {}
+    for rec in placed:
+        said = str((rec.get('data') or {}).get('speaker_sex') or 'Any') \
+            if rec.get('type') == 'DialogueInfo' else 'Any'
+        if said != 'Any':
+            out[engine_fold(str(rec.get('id')))] = said.lower()
+    return out
+
+
 def quote_body(text: str) -> str | None:
     """The quoted words of a literal shaped as an attributed quote, or None
     for any other literal (a button, a narration)."""
@@ -384,12 +396,17 @@ def sex_words(layout: Tree, layer: str) -> twin_drift.SexWords:
 class Copies:
     """The layer's strings with the pending texts over them (module doc).
     `cast` maps a speaker id (engine_fold) to its character (`characters`);
-    an id it lacks is its own character."""
+    an id it lacks is its own character. `halves` maps a line id
+    (engine_fold) to the speaker sex the build places it with
+    (`placed_sexes`): the halves of a line the parent splits have one the
+    mod's own record does not (TOOL-0901)."""
 
     def __init__(self, strings: Iterable[Any], source: Mapping[str, Mapping[str, Any]],
                  pending: Mapping[Key, Pending], kept: Sequence[keeps.ShownKeeps],
-                 words: twin_drift.SexWords, cast: Mapping[str, str] | None = None) -> None:
+                 words: twin_drift.SexWords, cast: Mapping[str, str] | None = None,
+                 halves: Mapping[str, str] | None = None) -> None:
         cast = cast or {}
+        halves = halves or {}
         rows: list[AlignedRow] = []
         journal_rows: list[AlignedRow] = []
         pairs: list[tuple[str, str, str]] = []
@@ -474,7 +491,8 @@ class Copies:
             elif rec and (heard := voice_of(rec)):
                 filtered[lower] = heard
             faction[lower] = engine_fold(str(rec.get('speaker_faction') or '').strip())
-            sex[lower] = str((rec.get('data') or {}).get('speaker_sex') or 'Any').lower()
+            sex[lower] = halves.get(
+                lower, str((rec.get('data') or {}).get('speaker_sex') or 'Any').lower())
         self.files = files
         found_groups: list[tuple[str, twin_drift.Group]] = []
         # A copy left whole beside the halves of a sex split is read as the

@@ -3596,3 +3596,12 @@ Rule: `strings units` and `run prepare` count a string by its English record and
 Why: a line core splits by sex or speaker is one record of the mod and two Spanish ones, so the proof read the two halves of 22 Rebirth lines as one row selected twice and refused the whole topics part.
 
 Rejected: let a row repeat as often as it was selected, which would pass a half extracted twice while the other is missed.
+
+
+## TOOL-0901. The batch copy gate reads a split half's speaker sex from the build (2026-12-23, extends TOOL-0735)
+
+Rule: `tools/mods/copies.py#Copies` takes a line's speaker sex from the record the build places (`placed_sexes`), and the mod's own only for a line placed with none.
+
+Why: core splits "I am a priest" by speaker sex, and the mod's one record of it says Any. The gate then read "sacerdote" and "sacerdotisa" as two wordings of one line and never tried the `twins-sex-words` rows.
+
+Rejected: a twins-keep row per pair, which would also pass a later drift between the halves.
