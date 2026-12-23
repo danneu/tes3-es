@@ -261,25 +261,18 @@ Before the layer leaves draft:
 - Look at it in the game; nothing here has been played.
 - Judge what its draft checks still count: `lint` (names core and Rebirth
   spell apart in English with one Spanish, and term forms the glossary
-  lacks), `load-order`, `layer-clash` with the small armor and arrow mods,
-  the one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
-  twins of `player-sex-scan`.
+  lacks), `load-order`, the one lost topic "dardo" of
+  `linkmap-learnable`, and the 20 player-sex twins of `player-sex-scan`.
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
 - `rebirth-patch`: `linkmap` counts not-carried links on lines the patch
   takes whole from core, whose markers belong in core (DEC-0814); `lint`
   wants `manor.legacy` and `herder.legacy` of
-  `layers/core/terms/collection.json` to excuse this layer's copies too; and
-  `layer-clash` finds that our plugin, loaded after `entertainers`, hides
-  its sentence in Greeting 7 171343168140283456.
+  `layers/core/terms/collection.json` to excuse this layer's copies too.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
-- `load-order` of `rebirth-tools` took 102 s before `rebirth-mercenaries`
-  and takes 228 s with it: `by_topic` merges each topic once per sequence of
-  files but loads the cells for every order, and one more mod more than
-  doubles the orders.
 - `rebirth-mercenaries`: that replay finds its lines at the head of
   'Greeting 5' before or after Rebirth's, as the English file's place goes;
   judge whether any speaker can say both. Its `linkmap` also counts, as
