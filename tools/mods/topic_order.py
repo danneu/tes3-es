@@ -16,7 +16,11 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             a DELETED one goes, and every parent line with no English line
             of this topic (a sex twin or copy the parent added, or a line of
             another English topic the parent merged in) stays after the
-            parent line before it. So a line the parent splits by sex keeps
+            parent line before it. The lines of a topic the layer folds
+            into the parent's (`Maps.folds`) all go before the lines the
+            topic holds: the mod's topic stands in for the old one, whose
+            lines, where the mod leaves them on, would answer first and
+            hide its own. So a line the parent splits by sex keeps
             its copies right after it, and a DELETED one, or one the layer
             keeps whole (tools/mods/overrides.py), deletes them. A line the
             layer splits itself by player or speaker sex
@@ -127,12 +131,16 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
                 anchor = fold(pid)
             else:
                 follow.setdefault(anchor, []).append(pid)
-        result = list(follow.get(None, []))
+        others = follow.get(None, [])
+        folded = kind == 'Topic' and maps.folds.get(fold(topic)) == name
+        result = [] if folded else list(others)
         for pid in mine:
             result.append(pid)
             if (name, fold(pid)) in split:
                 result.append(split[(name, fold(pid))])
             result += follow.get(fold(pid), [])
+        if folded:
+            result += others
         out[name] = [rid for pid in result for rid in [pid] + (
             [overrides.speaker_copy_id(pid)] if (name, fold(pid)) in splits else [])]
     return out

@@ -159,6 +159,11 @@ def record_problems(maps: Maps, source: list[Record], built: list[Record],
                     gone.add(mapped)
         except MapError as error:
             out.append(f'{mod_source.record_key(rec, str((dial or {}).get("id", "")))}: {error}')
+    # The plugin holds a topic the layer folds into once
+    # (tools/mods/generate.py#Generator.place).
+    for name in set(maps.folds.values()):
+        if expected[('Dialogue', name)] > 1:
+            expected[('Dialogue', name)] = 1
     # A parent line the layer splits by speaker sex, and its Female copy.
     expected.update(key for key, _row in generate.speaker_split_keys(maps))
     held: Counter[generate.Key] = Counter()

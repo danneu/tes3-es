@@ -61,3 +61,20 @@ Ours: "TES3 Comm., traducido por danneu" (`[mod] author` in
 Records: the header.
 Why: the author plus our credit is over the header's 32 bytes, so the
 name is shortened, as the `tamriel-data` layer shortens its team's.
+
+## DEV-MRP-4. Three topics the patch renames stay one topic each (2026-12-23)
+Source: the patch mends the English id of Morrowind's topics "Darl Elf
+savant", "Daedra's heart" and "wild nix hounds" by a new topic each, "Dark
+Elf savant", "Daedra Heart" and "wild nix-hounds", with lines of its own.
+It turns the old lines of the first two off (their speaker is `dialog
+placeholder`). It leaves those of the third on, but the greetings that led
+there now name the new topic.
+Ours: the lines of both English topics are in core's one Spanish topic,
+"sabio elfo oscuro", "corazón de daedra" and "sabuesos nix salvajes", the
+patch's before the old ones. Every link and AddTopic of either goes there.
+Records: the lines of the topics Dark Elf savant, Daedra Heart and wild
+nix-hounds.
+Why: core's ids never held the slip, so the mended ids have the same
+Spanish. The patch's lines come first so that they answer as they do in
+English: its "wild nix-hounds" lines end the talk after a refusal and widen
+two journal windows, which core's old lines would hide.

@@ -12,7 +12,9 @@ they cannot disagree, and nothing copies a map into the layer:
             (`topics_of`), and an AddTopic of it takes the layer's recorded
             destination (`addtopic`, tools/mods/split_topics.py); a topic
             the parent lacks takes the layer's own `topics.tsv` row
-            (`own_rows`, plan G5);
+            (`own_rows`, plan G5), whose Spanish id is new too unless its
+            note declares that it folds into a topic of the parent
+            (`folds`);
   infos     an English INFO -> the parent's paired id (align's id pairs,
             `tools/tree/align.py#id_pairs_path`, else the same id under the
             one Spanish topic that holds it, else the layer's recorded
@@ -42,6 +44,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.checks.check_esm_reverts import Layer, load_plugin
+from tools.checks import deviations
 from tools.layout import Tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, overlay, overrides as overrides_module, source, split_topics
@@ -99,6 +102,7 @@ FAILED = '_held_failures'
 # Refusal reasons more than one lookup gives.
 PER_MASTER = 'topic core renames per master'
 NEW_TOPIC = 'new topic'
+FOLD_CLASH = 'INFO id the parent holds under the topic its topic folds into'
 LITERALS = "literals core's script pairs by position do not match"
 # The audio files a Spanish clip is (tools/voice/voice_progress.py#AUDIO_SUFFIXES).
 AUDIO_SUFFIXES: frozenset[str] = frozenset({'.mp3', '.wav'})
@@ -200,6 +204,23 @@ class Maps:
         """English Topic id (folded) -> the Spanish id the layer's own
         topics.tsv gives a topic the parent lacks."""
         return self.rows_of(self.own_registry)
+
+    @held_property
+    def folds(self) -> dict[str, str]:
+        """English Topic id (folded) -> the parent's Spanish id (folded) of
+        each own row that declares a fold: the mod's topic is one the
+        parent's Spanish already holds, as where the mod mends a slip in
+        the English id. Its note reads `<DEV id>: <why>`, a live entry of
+        this layer (tools/checks/deviations.py#note_problem), as a fold
+        within one master does (tools/links/topics.py#fold_targets).
+        `own_problems` holds each to a topic of the parent."""
+        rows = [row for row in self.own_registry.rows if row.kind == 'Topic' and row.topic_en
+                and row.topic_es and deviations.NOTE.fullmatch(row.note)]
+        if not rows:
+            return {}
+        live = deviations.live_ids(self.layout, self.layer.id)
+        return {fold(row.topic_en): fold(row.topic_es) for row in rows
+                if deviations.note_problem(row.note, live) is None}
 
     @held_property
     def es_to_en(self) -> dict[str, set[str]]:
@@ -308,7 +329,8 @@ class Maps:
         """The layer's own rows that cannot name a new topic: one the
         parent already renames, two Spanish ids for one topic, or a Spanish
         id the parent's merged state already holds (the lines would join
-        that topic)."""
+        that topic) with no declared fold (`folds`). A fold names a topic
+        the parent holds, spelled as the parent spells it."""
         out: list[str] = []
         for english, spanish in sorted(self.own_rows.items()):
             if english in self.topic_rows:
@@ -318,9 +340,19 @@ class Maps:
                 out.append(f'{self.own_registry.path}: the topic {english!r} has '
                            f'{len(spanish)} Spanish ids ({", ".join(sorted(spanish))})')
             for name in sorted(spanish):
-                if fold(name) in self.parent_state.topics:
-                    out.append(f'{self.own_registry.path}: the Spanish id {name!r} of '
-                               f'{english!r} is already a topic of the parent')
+                held = self.parent_state.topics.get(fold(name))
+                where = f'{self.own_registry.path}: the Spanish id {name!r} of {english!r} '
+                if english not in self.folds:
+                    if held is not None:
+                        out.append(where + 'is already a topic of the parent; a fold into it is '
+                                   'declared by a note `<DEV id>: <why>` that names a live '
+                                   'entry of the layer\'s DEVIATIONS.md')
+                elif held is None:
+                    out.append(where + 'is no topic of the parent, and its note declares a fold '
+                               'into one')
+                elif held.record.get('id') != name:
+                    out.append(where + f'folds into the parent\'s {held.record.get("id")!r}: '
+                               'spell it so')
         return out
 
     def topics_of(self, english: str, kind: str = 'Topic') -> list[str]:
@@ -392,7 +424,9 @@ class Maps:
         a topic the parent renames per master, the line keeps its pair: the
         one Spanish topic whose parent lines hold its id (G4); a line none
         of them holds takes the layer's recorded destination
-        (`destination`, plan/261126-1044/D3)."""
+        (`destination`, plan/261126-1044/D3). A line of a topic the layer
+        folds into the parent's (`folds`) is a new one there, so an id the
+        parent holds there is another English topic's line, and an error."""
         found = self.info_pairs.get((fold(topic), fold(rid)), [])
         if len(found) > 1:
             raise MapError(f'INFO {topic}/{rid}: align pairs it with '
@@ -401,7 +435,11 @@ class Maps:
             return found[0]
         topics = self.topics_of(topic, kind)
         if len(topics) < 2:
-            return self.topic(topic, kind), rid
+            spanish = self.topic(topic, kind)
+            if kind == 'Topic' and fold(topic) in self.folds and self.holders([spanish], rid):
+                raise MapError(f'INFO {topic}/{rid}: the layer folds {topic!r} into {spanish!r}, '
+                               'which holds a line of that id already', FOLD_CLASH)
+            return spanish, rid
         holders = self.holders(topics, rid)
         if len(holders) > 1:
             raise MapError(f'INFO {topic}/{rid}: the parent renames {topic!r} per master '

@@ -512,7 +512,9 @@ and **Rule** (the log entry that holds the why).
 - Keep: a fold is a row whose note is `<DEV id>: <why>`. A topic one
   master ships twice keeps one of its rows without a Spanish id; it takes
   the id of the row citing the same DEV id (`fold-target` fails none or
-  two). A shipped id may go by a `shipped-topics-keep.tsv` row (topic,
+  two). A mod layer folds a topic its mod adds into one the parent holds
+  by such a note on its own row; the build refuses the row without it
+  (tools/mods/renames.py#Maps.folds). A shipped id may go by a `shipped-topics-keep.tsv` row (topic,
   note); a row that allows nothing is `stale-keep`.
 - Rule: TOOL-0488, DEC-0176, TOOL-0730, TOOL-0874.
 

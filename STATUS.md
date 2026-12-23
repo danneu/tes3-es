@@ -268,10 +268,9 @@ Before the layer leaves draft:
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
 - `rebirth-patch` needs its new topic ids, `split-topics` rows for "hire
-  guards" and "business", its strings, own "Yes."/"No." literals for two
-  Choice lines whose vanilla form is unquoted (Elith-Pal Mine, sujamma),
-  and a look at the topic "work", whose order the generator cannot
-  reproduce. `audience` counts lines the patch filters by sex.
+  guards" and "business", its strings, `format-reviewed` rows for the
+  "Yes."/"No." of two Choice lines (Elith-Pal Mine, sujamma), and a look
+  at the topic "work", whose order the generator cannot reproduce. `audience` counts lines the patch filters by sex.
 - `load-order` of `rebirth-tools` takes about 90 s: `by_topic` merges each
   topic once per sequence of files but loads the cells for every order.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a

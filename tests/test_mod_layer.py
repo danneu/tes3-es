@@ -31,11 +31,12 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, link_oracle,
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
 from tools.mods import (batch, catalogs, cells, generate, merge, overrides, pack,
-                        source as mod_source_lib, source_cache, store as mod_store)
+                        renames, source as mod_source_lib, source_cache, store as mod_store)
 from tools.mods.renames import Maps
 from tools.terms import glossary
 from tools.repo import ROOT
 from tools.tree import cel_files, cell_names, cell_table, keeps, shared
+from tools.tree.literals import quoted_choices
 
 Record = dict[str, Any]
 
@@ -404,6 +405,16 @@ class FormatOnlyTests(Fixture):
               '# record\tfield\tenglish\tnote\n'
               f'Script:scr\ttext:literal\t{mod_store.fingerprint("Hello  there")}\tonly format\n')
         self.assertIn('MessageBox "Hola."', self.by_id(self.generate())['scr']['text'])
+
+    def test_bare_choice_words_of_one_version_pair_with_the_other_s_strings(self) -> None:
+        self.assertEqual(generate.literal_pairs('Journal "q" 1\r\nChoice Yes 1 No 2',
+                                                'Journal "q" 1\r\nChoice "Sí" 1 "No" 2'),
+                         {'Yes': 'Sí', 'No': 'No'})
+        for text in ('Choice "Give it\' 1 "Keep it" 2', '; Choice Yes 1', 'Choice 1 2',
+                     'MessageBox Yes'):
+            with self.subTest(text=text):
+                self.assertEqual(quoted_choices(text), text)
+        self.assertEqual(quoted_choices('Choice, Yes, 1 ; or No'), 'Choice, "Yes", 1 ; or No')
 
     def test_a_literal_pairs_by_format_only_with_one_parent_literal(self) -> None:
         found = {'Read Charter.': 'Leer los estatutos.', 'Yes.': 'Sí.', 'Yes!': '¡Sí!'}
@@ -1008,6 +1019,70 @@ class DialogueOrderTests(Fixture):
                       error)
         self.assertIn("Dialogue:cursed: the layer names the new topic 'cursed' 'kept', which "
                       'the parent already carries', error)
+
+    # The mod gives lines to `kept` and to `cursed`, a second English id of
+    # the topic core holds as `kept`.
+    FOLD_NOTE = 'DEV-ED-1: the mod mends the id'
+
+    def folded(self, note: str = FOLD_NOTE, spanish: str = 'kept', first: bool = False,
+               line: str = 'n1', draft: bool = False) -> None:
+        records = fx.source()
+        mine = [fx.topic('cursed'), fx.info(line, '', 'The cursed ones.', 'n2'),
+                fx.info('n2', line, 'More of them.')]
+        at = 1 if first else len(records)
+        records = records[:at] + mine + records[at:] + [fx.script('teach', 'AddTopic "cursed"')]
+        self.make(records=records, draft=draft, store=[
+            fx.header_own(records),
+            fx.own('DialogueInfo', line, {'text': 'The cursed ones.'}, text='Los malditos.',
+                   _topic=spanish),
+            fx.own('DialogueInfo', 'n2', {'text': 'More of them.'}, text='Más.',
+                   _topic=spanish)])
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'Mod\tTopic\tcursed\t{spanish}\t{note}\n')
+        write(self.tree.place('ed', 'deviations'), '## DEV-ED-1. One topic (2026-12-23)\n'
+              'Source: two.\nOurs: one.\nRecords: cursed.\nWhy: one id.\n')
+
+    def test_a_declared_fold_puts_the_mod_s_topic_in_the_parent_s(self) -> None:
+        for first in (False, True):
+            with self.subTest(first=first):
+                self.folded(first=first)
+                built = self.passes()
+                self.assertEqual([r['id'] for r in built if r['type'] == 'Dialogue'
+                                  and r['id'] in ('kept', 'cursed')], ['kept'])
+                # Core's lines, which the mod leaves on, would hide its
+                # own if they came first.
+                order = self.order(built, 'kept')
+                self.assertEqual(order[:2], ['n1', 'n2'])
+                self.assertEqual([rid for rid in order if rid in ('k1', 'k2')], ['k1', 'k2'])
+                self.assertIn('AddTopic "kept"', self.by_id(built)['teach']['text'])
+
+    def test_a_declared_fold_pairs_both_english_topics_with_the_spanish_one(self) -> None:
+        self.folded()
+        maps = Maps(self.tree, 'ed')
+        self.assertEqual(linkmap.registry_pairs(linkmap.ancestry_registry(maps))['kept'],
+                         {'kept', 'cursed'})
+        self.assertIn('cursed', maps.es_to_en['kept'])
+
+    def test_a_fold_needs_a_live_entry_of_its_own_layer(self) -> None:
+        for note in ('', 'the mod mends the id', 'DEV-ED-2: no such entry',
+                     'DEV-CORE-6: another layer\'s entry'):
+            with self.subTest(note=note):
+                self.folded(note)
+                self.assertIn("the Spanish id 'kept' of 'cursed' is already a topic of the "
+                              'parent', self.error())
+
+    def test_a_fold_names_a_topic_of_the_parent_as_it_spells_it(self) -> None:
+        self.folded(spanish='maldito')
+        self.assertIn("'maldito' of 'cursed' is no topic of the parent", self.error())
+        self.folded(spanish='Kept')
+        self.assertIn("folds into the parent's 'kept'", self.error())
+
+    def test_a_folded_line_may_not_take_the_id_of_the_parent_s_line(self) -> None:
+        # Both would be one record of the Spanish topic.
+        self.folded(line='k1', draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual({item.record: item.reason for item in made.refused}.get(
+            'DialogueInfo:cursed:k1'), renames.FOLD_CLASH)
 
 
 class SexSplitTests(Fixture):

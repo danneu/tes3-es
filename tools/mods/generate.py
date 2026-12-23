@@ -132,7 +132,7 @@ from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, InputError, Ma
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, cell_table, keeps, said as said_table, shared
 from tools.tree.fold import engine_fold
-from tools.tree.literals import script_literals, sub_script_literals
+from tools.tree.literals import quoted_choices, script_literals, sub_script_literals
 
 Record = dict[str, Any]
 Key = tuple[str, ...]
@@ -1144,8 +1144,9 @@ set_field = mod_store.set_field
 
 def literal_pairs(english: str, spanish: str) -> dict[str, str]:
     """English visible literal -> Spanish, by position, for two versions of
-    one script; a count mismatch or two Spanish forms is an error."""
-    en, es = script_literals(english), script_literals(spanish)
+    one script; a count mismatch or two Spanish forms is an error. A Choice
+    one of them writes with bare words counts as quoted (`quoted_choices`)."""
+    en, es = (script_literals(quoted_choices(text)) for text in (english, spanish))
     if len(en) != len(es):
         raise MapError(f'{len(en)} English literals against {len(es)} Spanish', LITERALS)
     out: dict[str, str] = {}
@@ -1562,6 +1563,7 @@ class Generator:
         choose the order the plugin holds them in, all under the first
         dialogue record of their topic: the mod's file order when the
         engine then leaves the target, else the target's own order. A
+        topic the layer folds into (`Maps.folds`) keeps that record alone. A
         DELETED INFO keeps the parent line's prev_id and next_id, so the
         engine deletes it in place; a split line that moves carries its
         copies (`carry`). The problems are each topic neither order
@@ -1583,7 +1585,11 @@ class Generator:
             return out + [f'no target order: {error}']
         home: dict[str, Segment] = {}
         lines: dict[str, list[Line]] = {}
+        folded = set(self.maps.folds.values())
         for segment in segments:
+            segment.dialogues = [dial for dial in segment.dialogues
+                                 if fold(dial.get('id')) not in folded
+                                 or fold(dial.get('id')) not in home]
             for dial in segment.dialogues:
                 home.setdefault(fold(dial.get('id')), segment)
                 segment.chosen[fold(dial.get('id'))] = []
@@ -1663,7 +1669,8 @@ class Generator:
     def dialogue(self, rec: Record) -> list[Record]:
         """The parent's record of each Spanish topic the mod's dialogue
         maps to; a topic the parent lacks is the mod's record under the id
-        the layer's own topics.tsv gives it (G5), and a journal the parent
+        the layer's own topics.tsv gives it (G5), one the layer folds into
+        the parent's topic (`Maps.folds`) the parent's, and a journal the parent
         lacks is the mod's record under its own id, which no one sees.
 
         A DELETED dialogue is a DELETED record for each topic it erases
@@ -1689,7 +1696,7 @@ class Generator:
         if not names:
             names = [self.maps.topic(english, kind)]
         new = kind == 'Topic' and fold(english) not in self.maps.topic_rows and bool(
-            self.maps.own_rows.get(fold(english)))
+            self.maps.own_rows.get(fold(english))) and fold(english) not in self.maps.folds
         if kind == 'Journal' and names == [english] and \
                 fold(english) not in self.maps.parent_state.topics:
             return [json_copy(rec)]

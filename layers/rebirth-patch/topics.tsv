@@ -1,6 +1,10 @@
 # The Spanish id of each topic Morrowind Patch Project v1.6.6 [For Rebirth].esm adds, which core
 # does not carry. Same columns as core's topics.tsv; `master` is the mod.
-# Read by tools/mods/renames.py#Maps.own_rows.
+# Read by tools/mods/renames.py#Maps.own_rows. A row whose note opens with
+# a DEV id folds its topic into the one core holds (tools/mods/renames.py#Maps.folds).
 # master	kind	topic_en	topic_es	note
 Morrowind Patch Project v1.6.6 [For Rebirth]	Topic	Agrippina Herennia	Agrippina Herennia	A clothier's name, as her NPC record and her shop's cell have it.
 Morrowind Patch Project v1.6.6 [For Rebirth]	Topic	Anarenen's Devil Tanto	Tanto diabólico de Anarenen	The patch mends the name in core's topic "Anareren's Devil Tanto" ("Tanto diabólico de Anareren"): the NPC is Anarenen. Both topics stay in the game, so the ids differ by that letter alone.
+Morrowind Patch Project v1.6.6 [For Rebirth]	Topic	Daedra Heart	corazón de daedra	DEV-MRP-4: the patch's mended id of core's topic "Daedra's heart"
+Morrowind Patch Project v1.6.6 [For Rebirth]	Topic	Dark Elf savant	sabio elfo oscuro	DEV-MRP-4: the patch's mended id of core's topic "Darl Elf savant"
+Morrowind Patch Project v1.6.6 [For Rebirth]	Topic	wild nix-hounds	sabuesos nix salvajes	DEV-MRP-4: the patch's mended id of core's topic "wild nix hounds"

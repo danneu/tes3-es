@@ -29,6 +29,27 @@ CALL_RE = re.compile(
     r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?(MessageBox|Choice|Say)\b', re.I)
 
 
+# A bare word a Choice shows: not a number, not a comment's.
+BARE_RE = re.compile(r"[^\W\d][\w'.!?-]*")
+
+
+def quoted_choices(text: str) -> str:
+    """The script with the labels of each Choice that has no quotes at all
+    (vanilla's `Choice Yes 1 No 2`) quoted, for a reader that pairs its
+    literals with another version's. A line that mixes both keeps its
+    bare words, since a lone or missing quote makes them unsure."""
+    def one_line(match: re.Match[str]) -> str:
+        line = match.group(0)
+        call = CALL_RE.match(line)
+        code, semicolon, comment = line.partition(";")
+        if call is None or call.group(1).lower() != "choice" or '"' in code:
+            return line
+        labels = BARE_RE.sub(lambda word: f'"{word.group(0)}"', code[call.end():])
+        return code[:call.end()] + labels + semicolon + comment
+
+    return SCRIPT_LINE_RE.sub(one_line, text)
+
+
 def line_literals(line: str) -> list[str]:
     """The player-visible string literals of one script line, in order.
 
