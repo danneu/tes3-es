@@ -87,3 +87,22 @@ Ours: the plugin writes no line there. Core holds the "pilgrimage" copy
 alone, in "peregrinaje" (DEV-CORE-6), and it goes on answering.
 Records: 389879302635925829.
 Why: TOOL-0911.
+
+## DEV-MRP-6. A line the patch moves within one voice keeps its own clip (2026-12-23)
+Source: the patch swaps the recordings of two Khajiit greetings and keeps
+their words, where vanilla's English audio is crossed: "The Argonian
+speaks?" and "The Bosmer speaks?" (Hlo_KF101 and Hlo_KF102).
+Ours: each keeps the master's sound path, whose Spanish clip records its own
+words (tools/mods/generate.py#own_clip).
+Records: 11651279332970911884 and 23053232212787924572; `esm-reverts` counts
+them as `own-clip`.
+Why: TOOL-0566, as DEV-PFP-14.
+
+## DEV-MRP-7. A line whose new English no longer genders the player is one line again (2026-12-23)
+Source: the patch rewords Ajira's "duties" line 12952263732722719692 and
+drops the words core's player-sex split turns on.
+Ours: the line stays whole as the patch has it, and core's female twin is
+emitted DELETED (the `unsplit` row of `layers/rebirth-patch/overrides.tsv`
+that names this entry).
+Records: 12952263732722719692.
+Why: DEC-0388, as DEV-PFP-3.

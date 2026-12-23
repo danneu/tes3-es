@@ -245,7 +245,7 @@ every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
 takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
 plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
 the records the main plugin writes too (its `leaves_to`); every other
-visible string of it has Spanish (RUN-A497 to RUN-A500). The Mercenaries add-on has no layer yet. `just game=rebirth play`
+visible string of it has Spanish (RUN-A497 to RUN-A501). The Mercenaries add-on has no layer yet. `just game=rebirth play`
 plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
@@ -267,11 +267,15 @@ Before the layer leaves draft:
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
-- `rebirth-patch`: the `linkmap` rows and markers of the lines that take a
-  parent's Spanish under the patch's own speakers; the unreviewed lines of
-  `player-sex-scan`; the 'Greeting 1' of Korst Wind-Eye (1475766503070330006),
-  which wants a "reworded:" note and a `twins-keep` row as pfp has; and what
-  `phrase-forms`, `lint`, `layer-clash` and `speaker-sex` count.
+- `rebirth-patch`: `linkmap` counts not-carried links on lines the patch
+  takes whole from core, whose markers belong in core (DEC-0814); `lint`
+  wants `manor.legacy` and `herder.legacy` of
+  `layers/core/terms/collection.json` to excuse this layer's copies too; and
+  `layer-clash` finds that our plugin, loaded after `entertainers`, hides
+  its sentence in Greeting 7 171343168140283456. Rows for the drunken lines
+  in `spell-nofix` and "to thy breast I cling" (17176237663091831884) in
+  `variety-keep` wait on the owner.
+- The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
 - `load-order` of `rebirth-tools` takes about 90 s: `by_topic` merges each

@@ -1,0 +1,12 @@
+# Records rebirth-patch emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). Our install loads the patch after the
+# bundle's plugins, so its record is the live one; each row says why the
+# earlier layer loses nothing by it. also names the other records a note
+# rests on (`-` for none). pin is the fingerprint of both layers' changes to
+# the record, as the check prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+areaeffectarrows	Door:in_velothismall_ndoor_01	-	b68d902f915598be	The plugin restates the vanilla door unchanged (Wooden Door); the patch only renames it Door, so the plugin loses nothing.
+entertainers	DialogueInfo:pequeño secreto:31094156631656225366	-	cb73f2ed43be9571	The plugin restates the vanilla line only to point its next_id at the line it adds; the patch only capitalizes "Almsivi Intervention", and the Spanish is core's in both.
+masterindex	DialogueInfo:andasreth:281954452458613273	-	05a1b935718423cd	The plugin restates the vanilla line only to point its prev_id at the line it adds; the patch keeps its words and adds the player faction Redoran, which stays.
+masterindex	DialogueInfo:falensarano:122994073048420261	-	3c0beb894be82168	The plugin restates the vanilla line only to point its prev_id at the line it adds; the patch keeps its words and limits it to Hrundi's Dissapla quest, which stays.
+masterindex	DialogueInfo:rotheran:2487228797996310828	-	cdf34ac085efc86a	The plugin restates the vanilla line only to point its prev_id at the line it adds; the patch keeps its words and limits it to Lalatia Varian's Oracle quest, which stays.

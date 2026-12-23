@@ -127,6 +127,9 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "journal-flags": ("DEV-PFP-10",),   # core's quest flag on PfP's entry
         "own-clip": ("DEV-PFP-14",),        # a line kept on its own clip of one voice
     },
+    "MRP": {
+        "own-clip": ("DEV-MRP-6",),
+    },
 }
 # What every mod layer's plugin does by construction, stated once in the
 # root layer's entries (TOOL-0619): a mod layer's category falls back to
