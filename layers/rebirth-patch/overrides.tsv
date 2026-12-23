@@ -1,0 +1,17 @@
+# The rebirth-patch layer's declared changes to its mod's logic
+# (tools/mods/overrides.py). record is the mod's pin key; filters is the
+# fingerprint of the mod's filters the row was written against; note is
+# the DEVIATIONS.md entry and a brief reason for the row.
+# record	change	filters	note
+DialogueInfo:Greeting 1:11810145313201124359	unsplit	872fd742c3f3ad7f	DEV-MRP-1: core's errata needs the last slot for its B8_MeetVivec filter, so no room for PcSex; one gender-neutral line instead
+DialogueInfo:Greeting 1:1698115947203317463	unsplit	7f91280dec170c78	DEV-MRP-1: core's errata needs the last slot for its B8_MeetVivec filter, so no room for PcSex; one gender-neutral line instead
+DialogueInfo:Greeting 1:8310196942002629898	unsplit	31d158e3652c3b09	DEV-MRP-1: core's errata needs the last slot for its B8_MeetVivec filter, so no room for PcSex; one gender-neutral line instead
+DialogueInfo:Greeting 1:6226111260312584	split	4f53cda18c2baa0c	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Advancement:1262718877221279099	split	70ee26094c798bd9	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Greeting 1:1475766503070330006	split	b400a3df7fd3502b	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Greeting 1:17347106471021322974	split	4f53cda18c2baa0c	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Greeting 1:25528780027618014	split	4f53cda18c2baa0c	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Greeting 2:3159687041617427450	split	757b4fb1beeb0a8a	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:business:2850088431265210407	split	3cea86a912c4a13d	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:Advancement:2537455472820516094	split	d96d685f898071d6	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)
+DialogueInfo:duties:148126172836425435	split	d96d685f898071d6	DEV-MRP-2: the line genders the player (its player-sex verdict in pfp)

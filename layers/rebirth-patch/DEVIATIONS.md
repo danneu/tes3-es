@@ -1,0 +1,63 @@
+# Deviations: rebirth-patch
+
+<!-- history-note -->
+> This file holds only what is in force. A deviation the plugin no longer
+> has is deleted; git keeps it. Find an entry with `git log -S <its id>`.
+<!-- /history-note -->
+
+Where the plugin this layer ships behaves or reads differently from its
+source (the pinned English Morrowind Patch Project [For Rebirth],
+`mod/source.toml`) beyond the translation itself: logic (filters, slots, scripts, deleted or added
+records, order), text kept that does not follow the source's English, and
+header fields. A wording choice is no deviation. What every mod layer's
+plugin does is stated once, in `layers/core/DEVIATIONS.md` (TOOL-0619);
+this file holds only what is particular to this layer. Ids take the
+layer's tag (`deviations` in its layer.toml), rise, and are never reused.
+`just check` runs the shape check (tools/checks/deviations.py) and `just
+cites` resolves every cite.
+
+Template:
+
+    ## DEV-TAG-N. Title (YYYY-MM-DD)
+    Source: what the source does.
+    Ours: what the shipped plugin does instead.
+    Records: the records, by id.
+    Why: the entry that holds the reason, or the reason.
+    Cost: optional; what the player loses, marking a concession.
+
+## DEV-MRP-1. Three greetings give up core's player-sex split to a fix of core's errata (2026-12-23)
+Source: the patch's `Greeting 1` lines of Divayth Fyr 11810145313201124359,
+Crassius Curio 1698115947203317463 and Athyn Sarethi 8310196942002629898
+fill five of the six filter slots. They test no B8_MeetVivec stage, so a
+player who has met Vivec is still sent to Saryoni.
+Ours: core splits each line by player sex, but core's errata needs the
+last slot for its B8_MeetVivec filter (`layers/core/tables/errata.tsv`).
+So each stays one line with the patch's five filters, core's female twin
+(`<id>F`) is emitted DELETED (`unsplit` rows of
+`layers/rebirth-patch/overrides.tsv`), and the Spanish is `pfp`'s, which
+speaks to either sex.
+Records: those three lines and their deleted twins.
+Why: Patch for Purists holds the same filter itself and settles the same
+lines this way (DEV-PFP-2); a player who loads Rebirth's patch keeps the
+fix and reads the same words.
+Cost: a female player reads neutral wording instead of core's "la
+Nerevarine" and "tímida".
+
+## DEV-MRP-2. The patch's lines that gender the player are split by player sex (2026-12-23)
+Source: a line of the patch core does not split is one line for either
+sex.
+Ours: a line whose Spanish genders the player takes `PcSex 0` in its
+highest free slot and a female twin `<id>F` follows it with `PcSex 1`, as
+core splits its own lines (DEV-CORE-8); each is a `split` row of
+`layers/rebirth-patch/overrides.tsv` (tools/mods/generate.py#Generator.own_split).
+Records: the lines those rows name and their twins.
+Why: DEC-0388; a line that genders the player is split so she hears her
+own form.
+
+## DEV-MRP-3. The header's author is our own short line (2026-12-23)
+Source: the header's author is "TES3 Community".
+Ours: "TES3 Comm., traducido por danneu" (`[mod] author` in
+`layers/rebirth-patch/layer.toml`, tools/mods/generate.py#Generator.header).
+Records: the header.
+Why: the author plus our credit is over the header's 32 bytes, so the
+name is shortened, as the `tamriel-data` layer shortens its team's.

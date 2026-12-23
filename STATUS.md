@@ -266,15 +266,13 @@ Before the layer leaves draft:
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
-- The errata build of the set fails on three back-door greetings of the
-  patch (`errata` rows on B8_MeetVivec): the player-sex split fills the slot
-  the fix needs. `pfp` keeps the same lines whole, worded for either sex
-  (DEV-PFP-2); `rebirth-patch` takes the same rows next. Until then
-  `errata-base`, `audience` and `load-order` report on erratas that were
-  not built.
 - `rebirth-patch` needs its new topic ids, `split-topics` rows for "hire
-  guards" and "business", a header author that fits, its strings, and a
-  look at the topic "work", whose order the generator cannot reproduce.
+  guards" and "business", its strings, own "Yes."/"No." literals for two
+  Choice lines whose vanilla form is unquoted (Elith-Pal Mine, sujamma),
+  and a look at the topic "work", whose order the generator cannot
+  reproduce. `audience` counts lines the patch filters by sex.
+- `load-order` of `rebirth-tools` takes about 90 s: `by_topic` merges each
+  topic once per sequence of files but loads the cells for every order.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
