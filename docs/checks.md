@@ -1162,7 +1162,9 @@ has:
   `tools/mods/store.py#write_file`.
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
-  fingerprint, note). A developer's name no player sees is a `names`
+  fingerprint, note). A donor layer's row clears the same string for the
+  taker, and an own row that repeats it is refused until `prune` deletes
+  it. A developer's name no player sees is a `names`
   row that repeats its English, its note `unseen: <the evidence>`; the
   rest of its records' text then needs nothing. A script that names
   such a record only in branches no value reaches is a

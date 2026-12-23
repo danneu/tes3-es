@@ -3794,6 +3794,66 @@ class DonorTests(Fixture):
         self.assertEqual(own.read_text(encoding='utf-8'), '# ours\nAsh Inn\tPosada Ash\n')
         self.assertIn('cell-names: 0 problems, 1 rows', self.gate())
 
+    # Core's "Kept two." with other marks: only a format review clears it.
+    MARKS = 'Kept two!'
+
+    def review(self, layer: str, *rows: tuple[str, str], rid: str = 'k2') -> None:
+        head = '# record\tfield\tenglish\tnote\n'
+        write(self.tree.place(layer, 'format-reviewed'), head + ''.join(
+            f'DialogueInfo:kept:{rid}\t{name}\t{mod_store.fingerprint(english)}\tformat\n'
+            for name, english in rows))
+
+    def marks(self, given: list[Record] | None = None, own: list[Record] | None = None) -> None:
+        records = fx.source()
+        records[8]['text'] = self.MARKS
+        self.make_pair(given or [], own, records=records)
+
+    def test_a_donors_format_review_clears_the_same_string(self) -> None:
+        self.marks()
+        self.assertIn('the format-reviewed file does not list it', self.error())
+        self.review('gv', ('text', self.MARKS))
+        self.assertEqual(self.by_id(self.passes())['k2']['text'], 'Dos.')
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.REVIEWED, 'Dos.'))
+        # Another English, field or line is not the string it read.
+        for rows, rid in (((('text', 'Kept two?'),), 'k2'),
+                          ((('script_text:literal', self.MARKS),), 'k2'),
+                          ((('text', self.MARKS),), 'k1')):
+            with self.subTest(rows=rows, rid=rid):
+                self.review('gv', *rows, rid=rid)
+                self.assertIn('the format-reviewed file does not list it', self.error())
+
+    def test_a_donors_format_review_is_for_a_line_neither_layer_splits(self) -> None:
+        # Its male half has the line's id. One we split needs Spanish for
+        # both halves, which core's one line does not give.
+        for layers, why in ((('gv',), 'the format-reviewed file does not list it'),
+                            (('ed',), 'no Spanish of ours'), (('gv', 'ed'), 'no Spanish of ours')):
+            with self.subTest(layers):
+                self.marks()
+                self.review('gv', ('text', self.MARKS))
+                for layer in layers:
+                    self.split(layer)
+                self.assertIn(why, self.error())
+
+    def test_a_donors_own_words_come_before_its_review(self) -> None:
+        self.marks([self.line(english=self.MARKS)])
+        self.review('gv', ('text', self.MARKS))
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.DONATED, 'Dos, donado.'))
+        # Our own row then says something the donor does not: core's words.
+        self.review('ed', ('text', self.MARKS))
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.REVIEWED, 'Dos.'))
+        self.assertEqual(generate.prune(self.tree, 'ed').reviews, [])
+
+    def test_an_own_format_review_that_repeats_a_donors_is_refused_and_pruned(self) -> None:
+        self.marks()
+        for layer in ('gv', 'ed'):
+            self.review(layer, ('text', self.MARKS))
+        self.assertIn('format-reviewed.tsv:2: the donor layer row', self.error())
+        self.assertEqual(len(generate.prune(self.tree, 'ed').reviews), 1)
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.REVIEWED, 'Dos.'))
+        self.assertEqual(len(mod_store.reviewed(self.tree, 'ed')), 0)
+        self.assertEqual(len(mod_store.reviewed(self.tree, 'gv')), 1)
+        self.assertEqual(generate.prune(self.tree, 'ed').reviews, [])
+
     def test_a_check_run_of_the_taker_hashes_the_donors_files(self) -> None:
         self.make_pair([self.line()])
         path = mod_store.home(self.tree, 'gv') / 'Dialogue.json'

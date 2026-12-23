@@ -415,7 +415,8 @@ class Layer:
     # The mod layers whose own Spanish this mod layer takes, in the order
     # asked, for a string of the same record, field and English that has
     # none of its own and none of the parent's
-    # (tools/mods/generate.py#Texts, TOOL-0904). A source of text for the
+    # (tools/mods/generate.py#Texts, TOOL-0904), and whose format reviews and
+    # player-sex verdicts judge its strings too. A source of text for the
     # build and nothing else: a donor joins no set, order, install or check
     # of the taker's, so its players may never load it, and two layers may
     # donate to each other.

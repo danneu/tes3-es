@@ -65,7 +65,8 @@ the mod. The rules, per record class:
 A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
 layer's format-reviewed file clears it (`Texts`, plan D3), else the own
-Spanish a donor layer has for the same record, field and English
+Spanish a donor layer has for the same record, field and English, or the
+partner's that a donor's format-reviewed file clears
 (`Donors`, TOOL-0904); an object's
 name with none takes its name's shared Spanish: the layer's `names`
 row, a mod ancestor's, or core's one rendering (tools/mods/names.py,
@@ -819,19 +820,41 @@ class Donors:
 
     def __init__(self, layout: Tree, layer: str, own: overrides.Overrides) -> None:
         self.own = own
-        self.given = [(donor, mod_store.read(layout, donor), overrides.read(layout, donor))
-                      for donor in layout.layer(layer).donors]
+        self.given = [(donor, mod_store.read(layout, donor), mod_store.reviewed(layout, donor),
+                       overrides.read(layout, donor)) for donor in layout.layer(layer).donors]
 
     def entry(self, at: Where, name: str, english: str) -> mod_store.Own | None:
         """The donor's entry for the string `name` of `at`: of the same
         key, field and English, and on a line both layers split by sex, or
         keep whole, alike. Else its text is for another audience: a line
         split by player sex gives its male half the line's own id."""
-        for donor, store, changes in self.given:
+        for donor, store, _reviewed, changes in self.given:
             found = store.owner(at.key, name, english)
             if found is not None and changes.sexes(at.record) == self.own.sexes(at.record):
                 return replace(found, where=f'{donor}/{found.where}')
         return None
+
+    def review(self, at: Where, name: str, english: str) -> keeps.Row | None:
+        """The donor's format-reviewed row that lists the string (`listed`),
+        on the terms of `entry`: both layers have one parent, so the review
+        read this very pair of English texts, and the parent's Spanish for
+        the same audience."""
+        for _donor, _store, reviewed, changes in self.given:
+            key = listed(reviewed, at, name, english)
+            if key is not None and changes.sexes(at.record) == self.own.sexes(at.record):
+                return reviewed.rows[key]
+        return None
+
+
+def listed(reviewed: keeps.Keeps, at: Where, name: str, english: str) -> keeps.Key | None:
+    """The format-reviewed row that lists the string `name` of `at`: its
+    own, else its male line's, since a twin's Spanish is that line's in the
+    other form."""
+    found = reviewed.match(mod_store.review_key(at.key, name, english))
+    if found is None and at.twin_of:
+        found = reviewed.match(mod_store.review_key(
+            (at.key[0], at.key[1], fold(at.twin_of)), name, english))
+    return found
 
 
 class Texts:
@@ -842,9 +865,11 @@ class Texts:
     format-reviewed file lists the string, or lists the male line a female
     twin copies; a donor layer's own entry (`donors`, DONATED), which as the
     partner's is for this very record, so it comes before the shared
-    Spanish of a name; else a refusal. An own entry that says what a
+    Spanish of a name; the partner's, where a donor's format-reviewed file
+    lists the string (`Donors.review`); else a refusal. An own entry that says what a
     donor would give without it is `repeated`, a problem that `prune`
-    deletes: each Spanish string has one owner. A `partner` raises a
+    deletes: each Spanish string has one owner. So is a format-reviewed row
+    whose every string a donor's row clears too (`repeated_reviews`). A `partner` raises a
     MapError with the reason NEW_STRING when the parent has no text for the
     string. A line on
     a Spanish clip (`voice`) never takes our own entry, and takes the clip's
@@ -868,6 +893,10 @@ class Texts:
         self.donors = donors
         self.used: set[tuple[Key, str, str]] = set()
         self.used_reviews: set[keeps.Key] = set()
+        # Each used review row of ours: the donor's row that would clear the
+        # string without it, or None, for each string it cleared.
+        self.cleared_by: dict[keeps.Key, list[keeps.Row | None]] = {}
+        self.repeated_reviews: dict[keeps.Key, keeps.Row] = {}
         self.strings: list[Resolved] = []
         # (key, field) of each voiced string: the Spanish it resolved to, or
         # None when refused. An own entry saying other words is unused.
@@ -934,13 +963,7 @@ class Texts:
             though their English differs in format, if any."""
             if core_en is None or not mod_store.format_only(core_en, english):
                 return None
-            found = self.reviewed.match(mod_store.review_key(at.key, name, english))
-            if found is None and at.twin_of:
-                # A twin's Spanish is its male line's in the other form, so
-                # the male line's review clears it too.
-                found = self.reviewed.match(mod_store.review_key(
-                    (at.key[0], at.key[1], fold(at.twin_of)), name, english))
-            return found
+            return listed(self.reviewed, at, name, english)
 
         def gift() -> mod_store.Own | None:
             """The donor's entry the string takes once neither our entry
@@ -949,6 +972,11 @@ class Texts:
             if self.donors is None or named is None and at.key in self.unseen:
                 return None
             return self.donors.entry(at, name, english)
+
+        def donor_review() -> keeps.Row | None:
+            if self.donors is None or named is None and at.key in self.unseen:
+                return None
+            return self.donors.review(at, name, english)
 
         def voiced() -> str:
             assert voice is not None
@@ -1014,6 +1042,12 @@ class Texts:
             found = cleared()
             if found is not None:
                 self.used_reviews.add(found)
+                # A donor's entry comes before its review, so with one the
+                # string would read otherwise without our row.
+                self.cleared_by.setdefault(found, []).append(
+                    donor_review() if gift() is None else None)
+                return done(REVIEWED, core_es)
+            if gift() is None and donor_review() is not None:
                 return done(REVIEWED, core_es)
             return shared(f"{missing}; it differs from the parent partner's {core_en!r} only "
                           'in format, and the format-reviewed file does not list it',
@@ -1031,6 +1065,12 @@ class Texts:
         out += [f'{own.where}: {own.field} says {given.spanish!r}, which the donor '
                 f'layer entry {given.where} gives without it: delete it with `python3 -m '
                 'tools.mods.generate prune`' for own, given in self.repeated.items()]
+        self.repeated_reviews = {key: rows[0] for key, rows in self.cleared_by.items()
+                                 if rows[0] is not None and None not in rows}
+        out += [f'{self.reviewed.rows[key].where()}: the donor layer row {given.where()} clears '
+                f'the string without it ({self.reviewed.rows[key].shown()}): delete it with '
+                '`python3 -m tools.mods.generate prune`'
+                for key, given in self.repeated_reviews.items()]
         for own in self.store.owned():
             if own.key in excused or (own.key, own.field, own.english) in self.used:
                 continue
@@ -2683,7 +2723,8 @@ class Pruned:
     and the notes of the records it changed that still own something, which
     a reader checks still fit; the `names` rows that repeated what
     gives their Spanish without them; and the English of the `cell-names`
-    rows that repeated a donor layer's."""
+    rows that repeated a donor layer's, and its format-reviewed rows that
+    did."""
     fields: list[str] = field(default_factory=list)
     records: list[str] = field(default_factory=list)
     verdicts: list[str] = field(default_factory=list)
@@ -2691,6 +2732,7 @@ class Pruned:
     splits: list[str] = field(default_factory=list)
     names: list[mod_names.Pruned] = field(default_factory=list)
     cells: list[str] = field(default_factory=list)
+    reviews: list[str] = field(default_factory=list)
 
 
 def prune(layout: Tree, layer: str) -> Pruned:
@@ -2706,7 +2748,8 @@ def prune(layout: Tree, layer: str) -> Pruned:
     one its donors keep whole (`Generator.redundant_splits`). First, the
     layer's `names` rows that repeat what an ancestor's row or core gives
     (tools/mods/names.py#prune), which the build reads, and the `cell-names`
-    rows a donor layer's repeat (tools/tree/cell_table.py#repeated). The
+    rows a donor layer's repeat (tools/tree/cell_table.py#repeated); so do
+    the format-reviewed rows a donor's repeat (`Texts.repeated_reviews`). The
     entries an `own-text` row keeps and a `full-slots` verdict, which a line
     kept whole needs of its own, are not redundant, so they stay. A second run finds nothing. A
     build that fails before it checks the store raises GenerateError."""
@@ -2724,9 +2767,12 @@ def prune(layout: Tree, layer: str) -> Pruned:
     try:
         gen.run()
     except GenerateError:
-        if not gen.texts.redundant and not gen.redundant_splits and not pruned and not cells:
+        if not gen.texts.redundant and not gen.texts.repeated_reviews \
+                and not gen.redundant_splits and not pruned and not cells:
             raise
     out = Pruned(names=pruned, cells=cells)
+    out.reviews = [row.shown() for row in mod_store.drop_reviews(
+        layout, name, set(gen.texts.repeated_reviews))]
     store = gen.texts.store
     by_key: dict[Key, Record] = {}
     for _path, topic, rec in store.records:
@@ -2791,6 +2837,8 @@ def prune_main(layout: Tree, layer: str) -> int:
         print(row.line())
     for cell in done.cells:
         print(f"prune: deleted the cell-names row of {cell!r}, a donor's")
+    for shown in done.reviews:
+        print(f"prune: deleted the format-reviewed row {shown}, a donor's")
     print(f'prune: {len(done.fields)} own strings inherited or a donor\'s, {len(done.records)} '
           f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines or '
           f'a donor\'s, '
