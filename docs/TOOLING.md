@@ -3551,3 +3551,48 @@ Rule: an `own-speaker-split` row of a mod layer's `overrides.tsv` names a spoken
 Why: The owner chose core's split for Tamriel_Data's crusader line. Its words apply to any class and `_english` pins them.
 
 Rejected: widening `speaker-split` (its readers would count a mod line twice); pinning the whole record (a typo fix in a new pin would refuse the row).
+
+
+## TOOL-0896. A set's head names the bundle layers it loads without (2026-12-23, plan/261113-1846, extends TOOL-0647, TOOL-0655)
+
+Rule: `[mod] without`, on a set's head alone, names the bundle layers its players cannot load. Those, and any layer that sits on one, leave the set's installs, replays, clash checks, erratas and audience views (`tools/layout.py#Tree.left_out`). A layer that is only `after` one stays. `just play` and the Nexus example omit such a set, since each loads one game with the whole bundle.
+
+Why: Rebirth brings its own patch, delays the Dark Brotherhood itself and replaces the official Firemoth, so a Rebirth player loads none of our three layers. With them in, `load-order` and `layer-clash` counted an install nobody has.
+
+Rejected: a manager of named install sets (plan/261113-1846/D2: only one set needs it); listing the dependents by hand; a filter in each reader.
+
+
+## TOOL-0897. A mod layer may delete a topic (2026-12-23, plan/261113-1846, extends TOOL-0624)
+
+Rule: a DELETED Dialogue of the mod deletes every Spanish id it maps to (`tools/mods/renames.py#Maps.erased_by`), lines and all, as the engine does. One the parent does not hold deletes nothing. A line after a deleted topic is refused. The topic's type comes from the English masters, as a deleted record can lose its own.
+
+Why: Rebirth deletes "pack of nix-hounds", and the generator refused the record, so every check that builds the layer's whole game stopped there. OpenMW erases the topic with its lines (`apps/openmw/mwworld/esmstore.cpp#ESMStore::load`).
+
+Rejected: go on refusing it; drop the record, which would leave the Spanish topic alive beside the English deletion.
+
+
+## TOOL-0898. A plugin danmw-inspect refuses for a topic's type is handed over mended; a check whose program fails prints no summary (2026-12-23, extends TOOL-0583, TOOL-0676)
+
+Rule: `tools/checks/inspector.py#run` gives danmw-inspect a copy without each DIAL DATA that is not one byte long, and the original of every other file. `script-compile`, `merge-order` and `link-oracle` exit 2 with no summary when their program fails, so a draft layer fails too. Delete `mended` once the danmw that `flake.nix` pins reads such a file; a test fails when it does.
+
+Why: OpenMW skips such a type (`components/esm3/loaddial.cpp#Dialogue::loadData`), danmw-inspect refused all of Rebirth for one, and the draft setting showed that failure as one problem among others.
+
+Rejected: a rule in the runner, which cannot tell one problem from nothing read.
+
+
+## TOOL-0899. A draft's speakers end no link row's protection (2026-12-23, extends TOOL-0765, TOOL-0771)
+
+Rule: a parent's `linkmap check` and `prune` keep each row a draft below needs, but do not count the lines only a draft's actors can say (`tools/links/linkmap.py#merged_below`). A row on such a line stays unjudged until the layer leaves draft.
+
+Why: Rebirth, half translated, gives speakers to core lines that no vanilla actor says, and core's check then failed on rows that prune would have deleted from core.
+
+Rejected: prune those core rows now, for a game no player has; leave drafts out of the check, which could delete a row a draft needs.
+
+
+## TOOL-0900. The extract proof of a unit plan counts a split line's halves apart (2026-12-23, extends TOOL-0715)
+
+Rule: `strings units` and `run prepare` count a string by its English record and the Spanish key it lands on (`tools/mods/batch.py#Proof`).
+
+Why: a line core splits by sex or speaker is one record of the mod and two Spanish ones, so the proof read the two halves of 22 Rebirth lines as one row selected twice and refused the whole topics part.
+
+Rejected: let a row repeat as often as it was selected, which would pass a half extracted twice while the other is missed.

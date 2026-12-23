@@ -3234,11 +3234,16 @@ def below_main(layer: str) -> int:
 
 
 def merged_below(below: dict[str, Below]) -> Below:
+    """The games below as one. A draft's game keeps the rows it needs, but
+    the actors it gives a line end no row's `unjudged` protection: it is
+    not whole yet, and no player has it (TOOL-0899)."""
+    layout = layout_tree()
     out = Below()
-    for each in below.values():
+    for name, each in below.items():
         out.needed |= each.needed
         out.seen |= each.seen
-        out.spoken |= each.spoken
+        if name not in layout.layers or layout.draft_of(name) is None:
+            out.spoken |= each.spoken
         out.markers |= each.markers
     return out
 

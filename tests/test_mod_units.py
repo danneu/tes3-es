@@ -234,10 +234,10 @@ class ListTests(Fixture):
         self.assertIn('8 selected in 3 chunks', out)
 
     def test_the_extract_proof_names_a_row_missed_or_doubled(self) -> None:
-        rows = [{'record': r, 'field': 'text', 'english': r} for r in ('a', 'b', 'c')]
+        rows = [{'record': r, 'key': r, 'field': 'text', 'english': r} for r in ('a', 'b', 'c')]
 
         def item(record: str) -> dict[str, Any]:
-            return {'field': 'text', 'meta': {'record': record, 'english': record}}
+            return {'field': 'text', 'meta': {'record': record, 'key': record, 'english': record}}
         self.assertEqual(mod_strings.extract_problems(rows, [[item('a'), item('b')],
                                                              [item('c')]]), [])
         self.assertEqual(mod_strings.extract_problems(rows, [[item('a'), item('b')],
@@ -245,6 +245,18 @@ class ListTests(Fixture):
             "b text 'b': selected 1 times, extracted 2",
             "c text 'c': selected 1 times, extracted 0",
             "d text 'd': extracted but not selected"])
+
+    def test_the_extract_proof_passes_a_line_the_parent_splits(self) -> None:
+        """One English record on two Spanish halves is two rows, each once;
+        a half missed or doubled is still named."""
+        rows = [{'record': 'a', 'key': k, 'field': 'text', 'english': 'e'} for k in ('m', 'f')]
+
+        def half(key: str) -> dict[str, Any]:
+            return {'field': 'text', 'meta': {'record': 'a', 'key': key, 'english': 'e'}}
+        self.assertEqual(mod_strings.extract_problems(rows, [[half('M')], [half('f')]]), [])
+        self.assertEqual(mod_strings.extract_problems(rows, [[half('m'), half('m')]]), [
+            "a (m) text 'e': selected 1 times, extracted 2",
+            "a (f) text 'e': selected 1 times, extracted 0"])
 
     def test_a_unit_and_a_journal_together_are_refused(self) -> None:
         self.make(source())

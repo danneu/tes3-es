@@ -204,7 +204,7 @@ class RunLoopTests(unittest.TestCase):
             self.write(chunk, part)
         (self.root / 'tmp/batches/q.strings.tsv').write_text(
             '# record\tkey\tfield\tenglish\n'
-            + ''.join(f'{r}\tk\ttext\t{e}\n' for r, e in rows), encoding='utf-8')
+            + ''.join(f'{r}\t{r}\ttext\t{e}\n' for r, e in rows), encoding='utf-8')
         self.runner.units = rl.Proc(0, f'strings: {len(rows)} selected in 2 chunks\n'
                                     + ''.join(f'"{c}",' for c in chunks) + '\n', '')
         self.track('docs/briefs/b.md')
@@ -218,7 +218,7 @@ class RunLoopTests(unittest.TestCase):
     @staticmethod
     def item(record: str, english: str) -> dict[str, Any]:
         return dict(type='DialogueInfo', id=record, field='text',
-                    meta=dict(record=record, english=english))
+                    meta=dict(record=record, key=record, english=english))
 
     def test_prepare_selects_a_mod_layers_units_of_the_plan(self) -> None:
         code, err = self.plan_run([[self.item('a', 'A.')], [self.item('b', 'B.')]],
@@ -246,7 +246,7 @@ class RunLoopTests(unittest.TestCase):
         a, b = self.item('a', 'A.'), self.item('b', 'B.')
         for items, last, said in (
                 ([[a, b], [b]], '2', "b text 'B.' is also in tmp/batches/q.000.json"),
-                ([[a], [self.item('c', 'C.')]], '2', 'c text is no row of the selection'),
+                ([[a], [self.item('c', 'C.')]], '2', "c text 'C.' is no row of the selection"),
                 ([[a]], '2', "b text 'B.': selected but in no chunk")):
             with self.subTest(said=said):
                 code, err = self.plan_run(items, [('a', 'A.'), ('b', 'B.')], last,

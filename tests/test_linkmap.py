@@ -1112,6 +1112,19 @@ class PruneTest(Fixture):
         spoken_below = L.Below(seen={("/p/links.tsv", 3)}, spoken={("/p/links.tsv", 3)})
         self.assertTrue(L.needless(problems[0], manifest, spoken_below))
 
+    def test_a_draft_below_keeps_a_row_but_ends_no_protection(self) -> None:
+        """A draft's actors say a line no other game's do: the row stays
+        unjudged, while a row the draft needs is still needed. Once the
+        layer is no draft its actors judge the row (TOOL-0899)."""
+        said, used = ("/p/links.tsv", 3), ("/p/links.tsv", 4)
+        games = {"mod": L.Below(needed={used}, seen={said, used}, spoken={said})}
+        for draft, spoken in ((object(), set()), (None, {said})):
+            layout = SimpleNamespace(layers={"mod": None}, draft_of=lambda name, d=draft: d)
+            with patch.object(L, "layout_tree", lambda: layout):
+                below = L.merged_below(games)
+            self.assertEqual((below.needed, below.seen, below.spoken),
+                             ({used}, {said, used}, spoken))
+
     def test_a_link_only_some_speakers_see_is_not_pruned(self) -> None:
         """The window searches the topics its actor answers
         (dialoguemanagerimp.cpp#getAvailableTopics): "casa roja", which

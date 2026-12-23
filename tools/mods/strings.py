@@ -639,15 +639,15 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
 def extract_problems(rows: list[dict[str, str]], pieces: list[list[dict[str, Any]]]
                      ) -> list[str]:
     """How the chunks fail to hold each selected row exactly once, and
-    nothing else: the extract proof of a selection by the unit plan."""
-    wanted = Counter((row['record'], row['field'], row['english']) for row in rows)
-    from tools.mods.batch import records_of
-    held = Counter((record, str(item.get('field')), str(item['meta'].get('english')))
-                   for piece in pieces for item in piece for record in records_of(item))
-    return ([f'{r} {f} {e[:40]!r}: selected {wanted[(r, f, e)]} times, extracted '
-             f'{held[(r, f, e)]}' for r, f, e in wanted if held[(r, f, e)] != 1 or wanted[(r, f, e)] != 1]
-            + [f'{r} {f} {e[:40]!r}: extracted but not selected'
-               for r, f, e in held if (r, f, e) not in wanted])
+    nothing else: the extract proof of a selection by the unit plan
+    (tools/mods/batch.py#Proof)."""
+    from tools.mods.batch import item_proofs, row_proof, shown_proof
+    wanted = Counter(row_proof(row) for row in rows)
+    held = Counter(proof for piece in pieces for item in piece for proof in item_proofs(item))
+    return ([f'{shown_proof(row)}: selected {count} times, extracted {held[row]}'
+             for row, count in wanted.items() if held[row] != 1 or count != 1]
+            + [f'{shown_proof(row)}: extracted but not selected'
+               for row in held if row not in wanted])
 
 
 def add_picks(command: argparse.ArgumentParser) -> None:

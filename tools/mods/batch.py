@@ -969,11 +969,30 @@ def expanded(items: list[Any]) -> list[Any]:
     return out
 
 
-def records_of(item: dict[str, Any]) -> list[str]:
-    """The pin keys of the records an item writes: its own and its copies'."""
+# What an extract proof counts a string by: its record, the Spanish key it
+# lands on, folded, its field and its English. A line the parent splits by
+# sex or speaker is one record on two Spanish keys (TOOL-0900).
+Proof = tuple[str, str, str, str]
+
+
+def row_proof(row: dict[str, str]) -> Proof:
+    """The proof key of a selected row (tools/mods/strings.py#tsv)."""
+    return row['record'], engine_fold(row['key']), row['field'], row['english']
+
+
+def item_proofs(item: dict[str, Any]) -> list[Proof]:
+    """The proof key of each string an item writes: its own record's and
+    its copies'."""
     meta = item.get('meta') or {}
-    return [str(meta.get('record'))] + [str(c.get('record')) for c in meta.get(COPIES) or []
-                                        if isinstance(c, dict)]
+    return [(str(each.get('record')), engine_fold(str(each.get('key'))),
+             str(item.get('field')), str(meta.get('english')))
+            for each in (meta, *(meta.get(COPIES) or [])) if isinstance(each, dict)]
+
+
+def shown_proof(proof: Proof) -> str:
+    record, key, field, english = proof
+    return (f'{record}{"" if key == engine_fold(record) else f" ({key})"} '
+            f'{field} {english[:40]!r}')
 
 
 def add_markup(item: dict[str, Any], side: Any) -> None:
