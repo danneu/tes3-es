@@ -3693,3 +3693,11 @@ Rule: whoever merges a mod layer's built or placed records in its mod's place ta
 Why: OpenMW keeps a known INFO in place when its `prev_id` is unchanged, even where another line has since come between. Core stores 22736241442127721775 of "work" so. Rebirth's patch moves it back beside that line: the shipped plugin did, but the build called the order impossible, and `linkmap` and the text checks read the topic in an order no player sees.
 
 Rejected: a keep row, or a rule that the order cannot matter (Larrius Varro can match two of the lines in one state); mending core's `prev_id`, which leaves the next such line; writing the copies into the built records, which every reader would have to skip.
+
+## TOOL-0913. A donor's twin brings its excuse (2026-12-23, extends TOOL-0904)
+
+Rule: `player-sex` excuses a twin a mod layer splits itself by the store `_note` ("identical:", "reworded:") of the record that gives its Spanish: the layer's own, else the donor's (`tools/checks/player_sex.py#twin_excuses`).
+
+Why: the note is about the text, and the donor's store holds both. Rebirth's patch takes pfp's reworded twin of 1475766503070330006.
+
+Rejected: a copy of the note in the taker's store, which would need a copy of the record, and `prune` drops that.

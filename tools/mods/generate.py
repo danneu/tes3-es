@@ -838,11 +838,24 @@ class Donors:
         key, field and English, and on a line both layers split by sex, or
         keep whole, alike. Else its text is for another audience: a line
         split by player sex gives its male half the line's own id."""
+        given = self.giver(at.key, at.record, name, english)
+        return None if given is None else replace(given[2], where=f'{given[0]}/{given[2].where}')
+
+    def giver(self, key: Key, record: str, name: str,
+              english: str) -> tuple[str, mod_store.Store, mod_store.Own] | None:
+        """The donor that gives the string `name` of the emitted `key`, whose
+        pin key is `record`, with its store and the entry (`entry`)."""
         for donor, store, _reviewed, changes in self.given:
-            found = store.owner(at.key, name, english)
-            if found is not None and changes.sexes(at.record) == self.own.sexes(at.record):
-                return replace(found, where=f'{donor}/{found.where}')
+            found = store.owner(key, name, english)
+            if found is not None and changes.sexes(record) == self.own.sexes(record):
+                return donor, store, found
         return None
+
+    def note(self, key: Key, record: str, name: str, english: str) -> str:
+        """The store `_note` of the donor's record that gives the string
+        (`giver`), or ""."""
+        given = self.giver(key, record, name, english)
+        return '' if given is None else given[1].notes.get(key, '')
 
     def review(self, at: Where, name: str, english: str) -> keeps.Row | None:
         """The donor's format-reviewed row that lists the string (`listed`),

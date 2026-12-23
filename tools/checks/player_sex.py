@@ -73,7 +73,8 @@ edit to one half during a run is still a half that moved (`changed`).
               (`divergence`), unless the note starts "reworded:" and says
               why; or a note that starts so on a pair that no longer
               drifts. On a mod layer the excuse of a pair it splits itself
-              is the twin's store `_note`, and a donor split carries its
+              is the twin's store `_note`, ours or that of the donor layer
+              whose text the twin takes, and a donor split carries its
               donor row's (`mod_pairs`);
   unlisted    a female twin (an id ending in "F") no row names;
   duplicate   two rows for one line.
@@ -1149,8 +1150,9 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
                             row.state, row.note, row.line))
     # The lines the layer splits itself (tools/mods/overrides.py `split`):
     # accepted pairs, so their twins are listed and held like the parent's.
-    # A twin's store `_note` that starts with an excuse is the row's note.
-    notes = own_excuses(layout, name)
+    # The store `_note` that starts with an excuse, ours or the donor's
+    # whose text the twin takes, is the row's note.
+    notes = twin_excuses(layout, name, strings)
     for (topic, pid), override in sorted(maps.split_lines().items()):
         found = [item for item in index.find(live.plugin, pid, "")
                  if engine_fold(item.topic) == topic]
@@ -1187,13 +1189,22 @@ def donor_excuse(donors: str, rows: Iterable[PairRow]) -> str:
     return ""
 
 
-def own_excuses(layout: Any, layer: str) -> dict[tuple[str, str], str]:
-    """(folded Spanish topic, folded twin id) -> the `_note` of each twin
-    in a mod layer's store that starts with an excuse ("identical:",
-    "reworded:"): what a pair the layer splits itself is excused by."""
-    from tools.mods import store  # noqa: E402
-    found = store.read(layout, layer)
-    return {(key[1], key[2]): note for key, note in found.notes.items()
+def twin_excuses(layout: Any, layer: str,
+                 strings: list[dict[str, Any]]) -> dict[tuple[str, str], str]:
+    """(folded topic, folded twin id) -> the store `_note` of each twin that
+    starts as a pair row's excuse does ("identical:", "reworded:"): the
+    layer's own, and for a twin whose Spanish the strings report `strings`
+    says a donor layer gave (tools/mods/generate.py#Donors, TOOL-0913), that
+    donor's, since the note is about that very text."""
+    from tools.mods import generate, overrides, store  # noqa: E402
+    notes: dict[store.Key, str] = {}
+    donors = generate.Donors(layout, layer, overrides.read(layout, layer))
+    for row in strings:
+        if row["status"] == generate.DONATED and row["twin_of"] and row["field"] == "text":
+            key = ("DialogueInfo", store.fold(row["topic"]), store.fold(row["id"]))
+            notes[key] = donors.note(key, row["record"], "text", row["english"])
+    notes.update(store.read(layout, layer).notes)
+    return {(key[1], key[2]): note for key, note in notes.items()
             if key[0] == "DialogueInfo" and key[2].endswith(align.TWIN_SUFFIX.lower())
             and note.lower().startswith((IDENTICAL_NOTE, REWORDED_NOTE))}
 

@@ -3867,6 +3867,30 @@ class DonorTests(Fixture):
         self.tree.place('gv', 'overrides').unlink()
         self.assertIn('no Spanish of ours', self.error())
 
+    def test_a_twin_that_takes_a_donors_text_takes_its_excuse(self) -> None:
+        """Regression (TOOL-0913): Rebirth's patch takes pfp's reworded twin
+        of a greeting, and the check asked for the reason pfp's store holds."""
+        twin = self.line('Dos, y de sobra ya para ti, amiga.', rid='k2F')
+        noted = {**twin, '_note': 'reworded: a test'}
+        self.make_pair([self.line('Dos, amigo.'), noted])
+        self.split('gv')
+        self.split('ed')
+
+        def judged() -> tuple[str, list[str]]:
+            self.passes()
+            table, index = player_sex.mod_pairs('ed')
+            [row] = table.rows
+            return row.note, [p.kind for p in player_sex.check(table, index)]
+
+        self.assertEqual(judged(), ('reworded: a test', []))
+        # A donor whose text the twin does not take excuses nothing: our own does.
+        fx.write_store(self.tree, 'ed', [
+            fx.header_own(fx.source()),
+            self.line('Dos, y de sobra ya para ti, mi amiga.', rid='k2F')])
+        note, kinds = judged()
+        self.assertTrue(note.startswith('split by '), note)
+        self.assertEqual(kinds, ['reworded'])
+
     def test_a_donated_string_is_not_passed_on(self) -> None:
         # `gv` has no entry of its own: it takes the line from `hv`.
         self.make_pair([])

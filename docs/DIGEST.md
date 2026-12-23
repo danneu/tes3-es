@@ -539,6 +539,7 @@ cites.
 - A donor's player-sex verdict judges the same line and text; a copied row is refused. (TOOL-0906)
 - `load-order` prints a finding once per replay, with its count of orders. (TOOL-0907)
 - A donor's `format-reviewed` row clears the same string for its taker; a copied row is refused. (TOOL-0908)
+- A twin that takes a donor's Spanish takes that donor's "identical:" or "reworded:" `_note`. (TOOL-0913)
 - `load-order` never tries a `leaves_to` layer's mod after the one it leaves records to. (TOOL-0909)
 - A merge of a mod layer's built records takes them from `overlay.py#build_file`, each line twice as it ships. (TOOL-0912)
 - A mod layer may delete a topic: every Spanish id it maps to goes, lines and all; one the parent lacks deletes nothing. (TOOL-0897)

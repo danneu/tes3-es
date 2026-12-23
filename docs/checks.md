@@ -630,9 +630,10 @@ and **Rule** (the log entry that holds the why).
 - Keep: a pair whose halves must read the same takes a note starting
   `identical:` in `layers/<layer>/tables/player-sex-pairs.tsv`; one whose
   twin must reword more takes a note starting `reworded:` there, or, for a
-  pair a mod layer splits itself, as its twin's store `_note`. A note that
-  no longer applies fails.
-- Rule: DEC-0388, TOOL-0389, TOOL-0828.
+  pair a mod layer splits itself, as its twin's store `_note`, the donor
+  layer's where the twin takes its text. A note that no longer applies
+  fails.
+- Rule: DEC-0388, TOOL-0389, TOOL-0828, TOOL-0913.
 
 ### `player-sex-scan`
 
