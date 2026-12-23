@@ -24,9 +24,10 @@ import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import inspector, publication
-from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, mod_coverage,
-                          mod_source, player_sex, player_sex_review as review,
-                          player_sex_scan as scan, runner, script_compile, speaker_sex)
+from tools.checks import (audience, check_esm_reverts, layer_clash, link_oracle, load_order,
+                          merge_order, mod_coverage, mod_source, player_sex,
+                          player_sex_review as review, player_sex_scan as scan, runner,
+                          script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
 from tools.mods import (batch, catalogs, generate, merge, overrides, pack,
@@ -563,6 +564,25 @@ class DraftTests(Fixture):
                 self.assertEqual(receipt['checks'][0]['status'], 'failed')
                 self.assertFalse(receipt['passed'])
                 self.assertFalse(status['passed'])
+
+    def test_a_program_that_fails_fails_a_drafts_check(self) -> None:
+        # Intent: a draft's counts never gate, but a check whose program
+        # read nothing has no count to give.
+        self.make(draft=True)
+        for module in (script_compile, merge_order, link_oracle):
+            name = module.__name__.rpartition('.')[2]
+            with self.subTest(name=name):
+                shown = io.StringIO()
+                with patch.object(module, 'check', side_effect=inspector.InspectError('bad file')), \
+                        contextlib.redirect_stdout(shown), \
+                        contextlib.redirect_stderr(io.StringIO()) as told:
+                    code = module.main([name, '--layer', 'ed'])
+                self.assertIn('bad file', told.getvalue())
+                shutil.rmtree(self.root / 'receipt', ignore_errors=True)
+                receipt, _status = self.run_checks(
+                    {f'ed:{name.replace("_", "-")}': self.command(shown.getvalue(), code)})
+                self.assertEqual(receipt['checks'][0]['status'], 'failed')
+                self.assertFalse(receipt['passed'])
 
     def test_the_same_counts_fail_a_layer_that_is_not_a_draft(self) -> None:
         self.make()

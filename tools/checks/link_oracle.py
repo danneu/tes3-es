@@ -207,10 +207,11 @@ def main(argv: list[str]) -> int:
     try:
         found, lines = check(layout, layer)
     except (oracle.OracleError, InspectError) as error:
-        found, lines = [f'{layer}: {error}'], 0
-    else:
-        if not lines:
-            found = [f'{layer}: no spoken line to compare']
+        # No summary: the runner passes a draft's check that prints one.
+        print(f'link-oracle: {layer}: {error}', file=sys.stderr)
+        return 2
+    if not lines:
+        found = [f'{layer}: no spoken line to compare']
     for line in found:
         print(f'link-oracle: {line}')
     print(f'link-oracle: {len(found)} differences, {lines} lines')

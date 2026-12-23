@@ -218,7 +218,9 @@ def main(argv: list[str]) -> int:
     try:
         found, topics = check(layout, layer)
     except InspectError as error:
-        found, topics = [f'{layer}: {error}'], 0
+        # No summary: the runner passes a draft's check that prints one.
+        print(f'merge-order: {layer}: {error}', file=sys.stderr)
+        return 2
     for line in found:
         print(f'merge-order: {line}')
     print(f'merge-order: {len(found)} differences, {topics} topics')

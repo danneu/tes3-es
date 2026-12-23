@@ -8,14 +8,18 @@ load order's files are; a check that runs it declares its load orders to
 the cache (tools/checks/cache.py#declared), so its file reads, which no
 trace sees, are keyed. What the tool writes to stderr on a clean exit, such
 as the record merge's warnings, goes to the check's stderr log, and never
-fails it (`run`, TOOL-0583).
+fails it (`run`, TOOL-0583). A plugin with a topic type danmw-inspect
+refuses and OpenMW skips is handed over as a mended copy (`mended`).
 """
 from __future__ import annotations
 
 import json
+import mmap
 from pathlib import Path
+import struct
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 from tools.layout import Tree
@@ -122,12 +126,83 @@ def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
               for name in layout.shipped(item)))
 
 
+RECORD = struct.Struct('<4sIII')  # a record's tag, body size, unused, flags
+FIELD = struct.Struct('<4sI')    # a subrecord's tag and body size
+
+
+def mended_dialogue(body: bytes) -> bytes:
+    """A DIAL record's body without each DATA whose size is not 1."""
+    out: list[bytes] = []
+    at = 0
+    while at < len(body):
+        tag, size = FIELD.unpack_from(body, at)
+        end = at + FIELD.size + size
+        if end > len(body):
+            raise ValueError('a subrecord runs past its record')
+        if tag != b'DATA' or size == 1:
+            out.append(body[at:end])
+        at = end
+    return b''.join(out)
+
+
+def mended(data: bytes | mmap.mmap) -> bytes | None:
+    """The plugin file `data` without the DIAL DATA subrecords
+    `mended_dialogue` drops, every other byte as it is, or None when it
+    has none, or when it is not whole: danmw-inspect says what is wrong.
+
+    OpenMW skips a topic type that is not one byte long
+    (references/openmw, components/esm3/loaddial.cpp#Dialogue::loadData),
+    and Morrowind Rebirth deletes a topic with four; danmw-inspect refuses
+    the whole file. Delete this, `mended_dialogue` and `handed` once the
+    danmw that flake.nix pins reads such a file."""
+    parts: list[bytes] = []
+    kept = at = 0
+    try:
+        while at < len(data):
+            tag, size, unused, flags = RECORD.unpack_from(data, at)
+            start, end = at + RECORD.size, at + RECORD.size + size
+            if end > len(data):
+                return None
+            if tag == b'DIAL':
+                body = data[start:end]
+                fixed = mended_dialogue(body)
+                if fixed != body:
+                    parts += [data[kept:at], RECORD.pack(tag, len(fixed), unused, flags), fixed]
+                    kept = end
+            at = end
+    except (struct.error, ValueError):
+        return None
+    return b''.join([*parts, data[kept:]]) if parts else None
+
+
+def handed(order: tuple[Path, ...], folder: Path) -> list[Path]:
+    """The files danmw-inspect gets for `order`: each one itself, or its
+    `mended` copy in `folder` under its own name, which a later file's
+    master list names. The check cache keys the originals: each check's
+    `load_orders` names those (tools/checks/cache.py#declared)."""
+    out: list[Path] = []
+    for path in order:
+        fixed = None
+        # danmw-inspect names a file that is missing or empty.
+        if path.is_file() and path.stat().st_size:
+            with path.open('rb') as stream, \
+                    mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+                fixed = mended(data)
+        if fixed is not None:
+            path = folder / path.name
+            path.write_bytes(fixed)
+        out.append(path)
+    return out
+
+
 def run(command: str, order: tuple[Path, ...]) -> list[dict[str, Any]]:
-    """What `danmw-inspect <command>` prints over the load order, one
-    object a line. On a clean exit its stderr, the record merge's warnings,
+    """What `danmw-inspect <command>` prints over the load order, its files
+    as `handed` gives them, one object a line. On a clean exit its stderr, the record merge's warnings,
     is copied to ours under a line naming the run (`relay`)."""
-    done = subprocess.run([PROGRAM, command, *map(str, order)], stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, text=True, encoding='utf-8')
+    with tempfile.TemporaryDirectory(prefix='inspect-') as folder:
+        done = subprocess.run([PROGRAM, command, *map(str, handed(order, Path(folder)))],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                              encoding='utf-8')
     if done.returncode != 0:
         raise InspectError(f'{PROGRAM} exited {done.returncode}: {done.stderr.strip()}')
     relay(command, order, done.stderr)

@@ -101,7 +101,16 @@ class Line:
         return record(b'INFO', body)
 
 
-Plugged = Script | Text | Dialogue | Line
+@dataclass(frozen=True)
+class Raw:
+    """A record as its bytes (`record`), for one no encoder here writes."""
+    data: bytes
+
+    def encode(self) -> bytes:
+        return self.data
+
+
+Plugged = Script | Text | Dialogue | Line | Raw
 # A script no test names, whose comment pads a plugin to a size.
 PAD = 'fixturepad'
 
