@@ -243,9 +243,9 @@ tooling changed). `layers/rebirth/` is a draft for the main plugin alone.
 The Birthsigns, Races and Tools add-ons have draft layers of their own,
 every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
 takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
-plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish, needs none for the
-records the main plugin writes too (its `leaves_to`), and waits for the
-rest. The Mercenaries add-on has no layer yet. `just game=rebirth play`
+plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
+the records the main plugin writes too (its `leaves_to`); every other
+visible string of it has Spanish (RUN-A497 to RUN-A500). The Mercenaries add-on has no layer yet. `just game=rebirth play`
 plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
@@ -267,10 +267,14 @@ Before the layer leaves draft:
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
-- `rebirth-patch` needs its new topic ids, `split-topics` rows for "hire
-  guards" and "business", its strings, `format-reviewed` rows for the
-  "Yes."/"No." of two Choice lines (Elith-Pal Mine, sujamma), and a look
-  at the topic "work", whose order the generator cannot reproduce. `audience` counts lines the patch filters by sex.
+- `rebirth-patch`: the order of the topic "work", which the generator
+  cannot reproduce; the `linkmap` rows and markers of the lines that take a
+  parent's Spanish under the patch's own speakers; the unreviewed lines of
+  `player-sex-scan`; the 'Greeting 1' of Korst Wind-Eye (1475766503070330006),
+  which wants a "reworded:" note and a `twins-keep` row as pfp has; and what
+  `phrase-forms`, `lint`, `layer-clash` and `speaker-sex` count.
+- The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
+  has no Spanish clip.
 - `load-order` of `rebirth-tools` takes about 90 s: `by_topic` merges each
   topic once per sequence of files but loads the cells for every order.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
@@ -284,6 +288,14 @@ Open:
   `flake.nix` pins the fix.
 - When the layer leaves draft, its speakers judge 11 core link rows no
   vanilla actor can say (TOOL-0899): prune or keep each then.
+- Slips of core the patch's runs met, none changed: "¡Muere nigromante!"
+  lacks its comma (nigromancia 28261116062223115087); "nueva cara Nórdica"
+  has a capital (Greeting 1 875715130223979614, 30651148481191013316);
+  26351180222618218171 (Mantle of Woe) drops "Tymvaul"; 53667529148037731
+  says "Empeño de Falvilo", and pfp's copy "Empeño de Falvillo", for the
+  ship whose cell is "Conato de Falvillo"; Movis Darys's button "Si no te
+  unes te proporcionaré una honorable muerte." (275917676943623769, and the
+  patch's copy 36311042238306881) reads stiffly and lacks a comma.
 - `tools/links/linkmap.py#EnglishLinks.owed` finds spoken lines only, so
   the exception of TOOL-0832 never reaches a journal entry.
 

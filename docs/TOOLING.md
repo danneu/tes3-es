@@ -3670,6 +3670,14 @@ Why: the layer has no Spanish for the records it leaves, so the other order is n
 
 Rejected: fixing both mods in place, which would not prove where a player may put them among our plugins.
 
+## TOOL-0910. A mod layer may fold a topic its mod adds into its parent's (2026-12-23, extends TOOL-0730)
+
+Rule: A mod layer's own `topics.tsv` row may give a Spanish id a parent's topic has when its note reads `<DEV id>: <why>`, the id a live entry of that layer (`tools/mods/renames.py#Maps.folds`). The mod's lines, links and AddTopics go to that topic, whose DIAL the plugin holds once, and its lines stand before the ones the topic holds (`tools/mods/topic_order.py#target`). The build refuses the row without the entry, a fold into no topic, and a line whose id the parent's topic holds. A Choice written with bare words pairs with the parent's quoted one (`tools/tree/literals.py#quoted_choices`).
+
+Why: Rebirth's patch mends the English id of three vanilla topics by a new topic each; core's Spanish never had the slip. It leaves the old "wild nix hounds" lines on, so after them its own would never answer.
+
+Rejected: a second Spanish id, which shows the player two topics of one name; the parent's lines first, which hides the mod's.
+
 ## TOOL-0911. A mod's edit of a line copy its parent dropped is not written (2026-12-23, extends TOOL-0730)
 
 Rule: Where the masters ship one INFO id under two English topics the parent folds into one, the parent holds one copy: the one with its line's speaker, conditions and filters, or of copies alike in those, the one whose `topics.tsv` row names the Spanish id (`tools/mods/renames.py#Maps.held_copies`). A mod's edit or delete of the other copy maps to no key (`Maps.spare_copy`), so no plugin writes it. A line that names no copy is refused. The build reports a mod that deletes one folded topic, or deletes or gives new conditions to the held copy, and leaves its partner (`Maps.copy_problems`).
