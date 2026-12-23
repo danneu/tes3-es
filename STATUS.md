@@ -236,6 +236,28 @@ gates under the markup-links plan's C11 release. PO9 is fixed: core's
 run writes the TR games beside each other, and a warm precommit takes
 about 31 s, against 277 on master (the plan's PO9 result).
 
+### Morrowind Rebirth
+
+Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
+tooling changed). `layers/rebirth/` is a draft for the main plugin alone;
+the patch plugin, the add-ons and Rebirth's Firemoth have no layer yet.
+Order of work: cells, object names, topic ids, then dialogue and books.
+The names passes take `docs/briefs/20261222-rebirth-names-brief.md`,
+topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`. A
+fresh clone needs `just mod-fetch rebirth` with the plugin of the
+download's `Data Files`: the whole download holds two files of that name.
+Open:
+
+- danmw-inspect (another repository) refuses a topic type of four bytes
+  that OpenMW skips; TOOL-0898 mends a copy until it is fixed and
+  `flake.nix` pins the fix.
+- `just play` cannot start the Rebirth set.
+- When the layer leaves draft, its speakers judge 11 core link rows no
+  vanilla actor can say (TOOL-0899): prune or keep each then.
+- Rebirth changes one word of journal MS_Nuccius
+  (`26386197632853930402`, "Vvardenfell" for "Morrowind"), whose link
+  `linkmap` counts as undeclared until its Spanish is written.
+
 ## Open owner calls
 
 Blocked or deferred work. Each item names its entry and who can unblock

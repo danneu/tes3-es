@@ -1,6 +1,23 @@
 # Spanish for Morrowind Rebirth 7.2
 
-Status: draft (2026-11-13). This is research/3 roadmap A1. It follows the
+Status: draft (2026-11-13), started 2026-12-22 with the `rebirth` layer
+alone. The Tamriel Rebuilt work (plan/261126-1044) has since built much of
+the tooling below, so read these first:
+
+- `rebirth` heads a set of its own by `[mod] bundle = false` (TOOL-0647)
+  and names in `without` the bundle layers its players cannot load
+  (TOOL-0896). Both replace D2's named install sets.
+- The alternate main plugin is not supported (research/3/D7, owner,
+  2026-12-22). D6, I6, PO5 and Q1 are void, and so is PO8's run with it.
+- A name is one row per English name (TOOL-0649), new cells, topics and
+  dialogue units are batches of their own (TOOL-0686, TOOL-0717,
+  TOOL-0714). They replace the run sizes of "Delivery order".
+- The first draft build (2026-12-22) counts 5,349 strings that need
+  Spanish: 4,190 names, 845 dialogue strings, 244 books, 26 effect
+  descriptions, 41 script literals, 2 settings and 1 rank; 183 cells and
+  regions and 27 topics come beside them.
+
+This is research/3 roadmap A1. It follows the
 owner's directions research/3/D1 and D5 to D9, and rests on
 research/3/F7, F9 and F10 and on the measurements below (E1 to E9).
 
@@ -32,7 +49,7 @@ only the English masters (E1).
 | File | What it is | Our layer |
 | ---- | ---------- | --------- |
 | `Morrowind Rebirth [Main].ESP` | the mod; the only required file | `rebirth` |
-| `Alternate Version/Morrowind Rebirth [Main].ESP` | same name; replaces the main plugin; 50 records differ in values (F10) | `rebirth` too (research/3/D7) |
+| `Alternate Version/Morrowind Rebirth [Main].ESP` | same name; replaces the main plugin; 50 records differ in values (F10) | none (research/3/D7) |
 | `Morrowind Patch Project v1.6.6 [For Rebirth].esm` | the 2014 patch, edited for Rebirth; replaces Patch for Purists; optional; loads before the main plugin (readme 5.7) | `rebirth-patch` (research/3/D6) |
 | `Morrowind Rebirth - Mercenaries [Addon].ESP` | hired followers: NPCs, lines, 13 topics and a journal; "a bit experimental" (readme 4.1) | `rebirth-mercenaries` |
 | `Morrowind Rebirth - Tools [Addon].ESP` | renames 36 tools to sort by kind | `rebirth-tools` |
@@ -174,7 +191,7 @@ uncommitted edits. Dumps by tes3conv of the owner's copy, keyed by
   is valid only between layers of the same sets where the shadowing one
   loads after, and `load-order` replays the shadowed layer only with the
   shadowing one.
-- D6. The two main plugins. The pin records the alternate as an accepted
+- D6. Void (research/3/D7). The two main plugins. The pin records the alternate as an accepted
   variant: its sha256, size and the fingerprints of the records it
   writes otherwise. `fetch` accepts either file (today the whole download
   fails, as it holds two files of that name,
@@ -244,7 +261,7 @@ uncommitted edits. Dumps by tes3conv of the owner's copy, keyed by
   on the same record and field, by D4; no string is copied by hand.
 - I5. `rebirth-patch`'s shipped plugin holds no key the English main
   plugin writes.
-- I6. Of the records the two main plugins write otherwise, the shipped
+- I6. Void (research/3/D7). Of the records the two main plugins write otherwise, the shipped
   plugin holds only those Q1 rules on and those whose difference OpenMW
   reads alike.
 - I7. Every paste block and bundle lists its files in tree load order,
@@ -275,7 +292,7 @@ uncommitted edits. Dumps by tes3conv of the owner's copy, keyed by
 - PO4. Shadowing: `rebirth-patch`'s shipped plugin holds no key the main
   plugin writes, its build refuses no string on them, and `mod-coverage`
   and `load-order` pass with it replayed before `rebirth`. (I5)
-- PO5. Variant: `fetch` places either main plugin and refuses a third
+- PO5. Void (research/3/D7). Variant: `fetch` places either main plugin and refuses a third
   file; the variant check fails a shipped record of the differing set
   outside I6, and passes the layer as built. (I6)
 - PO6. `just check <layer>` passes for each new layer; `just check`
@@ -361,12 +378,13 @@ uncommitted edits. Dumps by tes3conv of the owner's copy, keyed by
 - RI6. Pairwise exclusion lists between layers. Sets would be derived as
   cliques; a named set states the fact once.
 - RI7. Notes alone to keep the sets apart (research/3/D9).
-- RI8. Two layers for the two main plugins (research/3/D7).
+- RI8. Two layers for the two main plugins.
 - RI9. Folding the add-ons into `rebirth` (research/3/D8).
 
 ## Owner questions
 
-- Q1. The six records the two main plugins disagree on and that carry
+- Q1. Answered 2026-12-22: the main plugin alone (research/3/D7).
+  The six records the two main plugins disagree on and that carry
   Spanish text (E2): the enchanting flags of Drain Health, Invisibility,
   Fortify Attribute and Fortify Skill, and the gold of Creeper and the
   Mudcrab Merchant. A record ships whole, so research/3/D7's "restates

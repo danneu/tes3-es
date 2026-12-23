@@ -1,0 +1,1684 @@
+{
+  "version": 1,
+  "legacy_notes": [],
+  "terms": [
+    {
+      "id": "tainted.creature",
+      "english": {
+        "canonical": "Tainted",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The stronger Daedra of the MR_Tainted_* records: Tainted Scamp, Tainted Golden Saint."
+      },
+      "spanish": {
+        "preferred": "impuro",
+        "inflections": [
+          "impura",
+          "impuros",
+          "impuras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tainted"
+        ],
+        "forward_spanish_forms": [
+          "impuro",
+          "impura",
+          "impuros",
+          "impuras"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "Core's cell \"Ilunibi, Tainted Marrow\" is \"Ilunibi, Médula Impura\": \"Bribón impuro\", \"Penumbra alada impura\". The meshes are core's own Daedra with more resistances, so the word is only a grade after the name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "corrompido",
+          "reason": "Corrupt and Corrupted (corrupt.creature)"
+        },
+        {
+          "form": "infestado",
+          "reason": "core's word for Blighted"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "putrid.creature",
+      "english": {
+        "canonical": "Putrid",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The stronger undead of the MR_Putrid_* records, and the Putrid Husk cuirass."
+      },
+      "spanish": {
+        "preferred": "pútrido",
+        "inflections": [
+          "pútrida",
+          "pútridos",
+          "pútridas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Putrid"
+        ],
+        "forward_spanish_forms": [
+          "pútrido",
+          "pútrida",
+          "pútridos",
+          "pútridas"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "tamriel-data's Putrid Bolt is \"Rayo pútrido\": \"Esqueleto pútrido\", \"Andahuesos pútrido\". The meshes are core's undead; Putrid Husk poisons its wearer.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "podrido",
+          "reason": "core's word for a Spoiled potion"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "corrupt.creature",
+      "english": {
+        "canonical": "Corrupt",
+        "aliases": [
+          "Corrupt Ascended",
+          "Corrupt Ash",
+          "Corrupt Corprus",
+          "Corrupt Lame",
+          "Corrupted Ash"
+        ],
+        "inflections": [],
+        "sense": "The stronger Sixth House creatures of the MR_Corrupt_* records; the mod spells one of them Corrupted."
+      },
+      "spanish": {
+        "preferred": "corrompido",
+        "inflections": [
+          "corrompida",
+          "corrompidos",
+          "corrompidas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Corrupt Ascended",
+          "Corrupt Ash",
+          "Corrupt Corprus",
+          "Corrupt Lame",
+          "Corrupted Ash"
+        ],
+        "forward_spanish_forms": [
+          "corrompido",
+          "corrompida",
+          "corrompidos",
+          "corrompidas"
+        ]
+      },
+      "rationale": "tamriel-data's Corrupted Rat and Corrupted Guardian are \"Rata corrompida\" and \"Guardián corrompido\": \"Esclavo de ceniza corrompido\". The forms are whole prefixes so that core's scroll of Corrupt Arcanix, a person, stays out.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "impuro",
+          "reason": "Tainted (tainted.creature)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "summoned.creature",
+      "english": {
+        "canonical": "Summoned",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A creature a spell summons, as its own record: Summoned Scamp, Summoned Bonelord."
+      },
+      "spanish": {
+        "preferred": "invocado",
+        "inflections": [
+          "invocada",
+          "invocados",
+          "invocadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Summoned"
+        ],
+        "forward_spanish_forms": [
+          "invocado",
+          "invocada",
+          "invocados",
+          "invocadas"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "tamriel-data's Summoned Skeleton and Summoned Scamp are \"Esqueleto invocado\" and \"Bribón invocado\"; core's summon scrolls say \"invocar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ranched.netch",
+      "english": {
+        "canonical": "Ranched",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The netch kept on a ranch (netch_betty_ranched, netch_bull_ranched)."
+      },
+      "spanish": {
+        "preferred": "de rancho",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ranched"
+        ],
+        "forward_spanish_forms": [
+          "de rancho"
+        ]
+      },
+      "rationale": "Core's dialogue calls these places \"ranchos de netch\": \"Netch vaca de rancho\", \"Netch toro de rancho\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "domesticado",
+          "reason": "Domesticated, which the mod uses for a tame shalk"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "leggings.armor",
+      "english": {
+        "canonical": "Leggings",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Leg armor that takes the boots slot (armor type Boots, meshes TM\\*_leggings_gnd.nif)."
+      },
+      "spanish": {
+        "preferred": "perneras",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Leggings"
+        ],
+        "forward_spanish_forms": [
+          "perneras"
+        ]
+      },
+      "rationale": "Neither core nor a sibling layer has the word. It is not Greaves (\"Grebas\"), which every one of these sets also has, nor Boots (\"Botas\"), nor Pants (\"Pantalones\"): \"Perneras de ébano\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "grebas",
+          "reason": "core's Greaves"
+        },
+        {
+          "form": "polainas",
+          "reason": "a cloth or leather gaiter, wrong for ebony and Daedric plate"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "husk.armor",
+      "english": {
+        "canonical": "Husk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cuirass named for a shell: Aquatic Husk (dreugh mesh), Blooded Husk and Putrid Husk (trollbone mesh)."
+      },
+      "spanish": {
+        "preferred": "caparazón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Husk"
+        ],
+        "forward_spanish_forms": [
+          "caparazón"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "The word core uses for dreugh and insect shells, which these cuirasses are made of. It departs from tamriel-data's spell Husk of the Fiery Ward (\"Cáscara del amparo ígneo\"), which is no object.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cáscara",
+          "reason": "a fruit or egg shell; tamriel-data uses it for a spell only"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tribal-shield.armor",
+      "english": {
+        "canonical": "Tribal Shield",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The shields of four Ashlander tribes (MR_Shield_Ahemmusa and the rest)."
+      },
+      "spanish": {
+        "preferred": "Escudo tribal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tribal Shield"
+        ],
+        "forward_spanish_forms": [
+          "Escudo tribal"
+        ]
+      },
+      "rationale": "New: \"Escudo tribal Ahemmusa\", the tribe's name last, as core puts a House's.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "infernal.modifier",
+      "english": {
+        "canonical": "Infernal",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Silver weapons that make the target weak to fire, and the burning Infernal Plate."
+      },
+      "spanish": {
+        "preferred": "infernal",
+        "inflections": [
+          "infernales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Infernal"
+        ],
+        "forward_spanish_forms": [
+          "infernal",
+          "infernales"
+        ]
+      },
+      "rationale": "tamriel-data's Scroll of Infernal Pestilence is \"Pergamino de pestilencia infernal\": \"Lanza infernal\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "piercing.weapon",
+      "english": {
+        "canonical": "Piercing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Silver weapons that disintegrate armor (MR_Piercing_*)."
+      },
+      "spanish": {
+        "preferred": "perforante",
+        "inflections": [
+          "perforantes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Piercing"
+        ],
+        "forward_spanish_forms": [
+          "perforante",
+          "perforantes"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "New: \"perforante\" is the Spanish word for a weapon that goes through armor: \"Lanza perforante\". It departs from tamriel-data's Piercing Shriek (\"Chillido penetrante\"), a sound.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "penetrante",
+          "reason": "said of a sound or a smell"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shattering.weapon",
+      "english": {
+        "canonical": "Shattering",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Silver weapons that disintegrate the other's weapon (MR_Shattering_*)."
+      },
+      "spanish": {
+        "preferred": "destrozador",
+        "inflections": [
+          "destrozadora",
+          "destrozadores",
+          "destrozadoras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shattering"
+        ],
+        "forward_spanish_forms": [
+          "destrozador",
+          "destrozadora",
+          "destrozadores",
+          "destrozadoras"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "New, from tamriel-rebuilt's Shattered Tower (\"Torre Destrozada\"): \"Espada larga destrozadora\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "quebrantador",
+          "reason": "core's name for the hammer Sunder"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "corrosion.ammunition",
+      "english": {
+        "canonical": "of Corrosion",
+        "aliases": [
+          "Arrow of Corrosion",
+          "Bolt of Corrosion",
+          "Dart of Corrosion"
+        ],
+        "inflections": [],
+        "sense": "Ammunition that disintegrates armor and weapon."
+      },
+      "spanish": {
+        "preferred": "de corrosión",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Arrow of Corrosion",
+          "Bolt of Corrosion",
+          "Dart of Corrosion"
+        ],
+        "forward_spanish_forms": [
+          "de corrosión"
+        ]
+      },
+      "rationale": "tamriel-data's Corrosive Spray is \"Rociada corrosiva\"; the noun takes no article on a weapon (DEC-0665): \"Flecha de hierro de corrosión\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "righteous-fire.weapon",
+      "english": {
+        "canonical": "Righteous Fire",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Chitin weapons with fire damage (MR_Righteous_Fire_*)."
+      },
+      "spanish": {
+        "preferred": "fuego justiciero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Righteous Fire"
+        ],
+        "forward_spanish_forms": [
+          "fuego justiciero"
+        ]
+      },
+      "rationale": "New: the fire that punishes. Core's Righteousness is \"rectitud\", which gives no adjective that says it: \"Arco corto de fuego justiciero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "fuego justo",
+          "reason": "reads as a fair or a scant fire"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "divine-lightning.weapon",
+      "english": {
+        "canonical": "Divine Lightning",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Chitin weapons with shock damage (MR_Divine_Lightning_*)."
+      },
+      "spanish": {
+        "preferred": "rayo divino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Divine Lightning"
+        ],
+        "forward_spanish_forms": [
+          "rayo divino"
+        ]
+      },
+      "rationale": "Core has \"divino\" for Divine (\"Bastón de acero del juicio divino\"), and tamriel-data calls the bolt named plain Lightning \"Rayo\": \"Daga de rayo divino\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "chispa de dios",
+          "reason": "core's God's Spark"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "elemental.modifier",
+      "english": {
+        "canonical": "Elemental",
+        "aliases": [
+          "Elemental Claymore",
+          "Elemental Longsword",
+          "Elemental Shortsword",
+          "Elemental Spear",
+          "Elemental War Axe",
+          "Elemental Shield",
+          "Elemental Bolt",
+          "Elemental Fury",
+          "Elemental Protection"
+        ],
+        "inflections": [],
+        "sense": "Weapons, spells and scrolls that join fire, frost and shock."
+      },
+      "spanish": {
+        "preferred": "elemental",
+        "inflections": [
+          "elementales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Elemental Claymore",
+          "Elemental Longsword",
+          "Elemental Shortsword",
+          "Elemental Spear",
+          "Elemental War Axe",
+          "Elemental Shield",
+          "Elemental Bolt",
+          "Elemental Fury",
+          "Elemental Protection"
+        ],
+        "forward_spanish_forms": [
+          "elemental",
+          "elementales"
+        ]
+      },
+      "rationale": "tamriel-data's Elemental Bolt and Elemental Ring are \"Rayo elemental\" and \"Anillo elemental\". Whole names, because core's Scroll of Elemental Burst:Fire is \"Pergamino de explosión: fuego\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "elements.magic",
+      "english": {
+        "canonical": "Elements",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fire, frost and shock together: Resist Elements, Potion of Elements, Arrow of Elements."
+      },
+      "spanish": {
+        "preferred": "elementos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Elements"
+        ],
+        "forward_spanish_forms": [
+          "elementos"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "New: \"Resistir elementos\", \"Debilidad a los elementos\", \"Poción de los elementos asequible\", \"Flecha de los elementos\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "waning.mail",
+      "english": {
+        "canonical": "Waning",
+        "aliases": [
+          "Waning Fire",
+          "Waning Frost",
+          "Waning Shock"
+        ],
+        "inflections": [],
+        "sense": "The three imperial chain cuirasses with a weak elemental shield (Mail of Waning Fire)."
+      },
+      "spanish": {
+        "preferred": "menguante",
+        "inflections": [
+          "menguantes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Waning Fire",
+          "Waning Frost",
+          "Waning Shock"
+        ],
+        "forward_spanish_forms": [
+          "menguante",
+          "menguantes"
+        ]
+      },
+      "rationale": "New: \"Cota de fuego menguante\", \"Cota de hielo menguante\", \"Cota de electricidad menguante\": Waning goes with the element, which the mail makes weaker.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trading-card.item",
+      "english": {
+        "canonical": "Trading Card",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The collectible cards of the saints (MR_Card_*)."
+      },
+      "spanish": {
+        "preferred": "Carta coleccionable",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trading Card"
+        ],
+        "forward_spanish_forms": [
+          "Carta coleccionable"
+        ]
+      },
+      "rationale": "New: \"Carta coleccionable: Santa Rilms\". The saint keeps core's San or Santa.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "estampa",
+          "reason": "a devotional print, not a card one collects and trades"
+        },
+        {
+          "form": "cromo",
+          "reason": "Spain's word; the project leans to Mexican Spanish"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dwemer-card.item",
+      "english": {
+        "canonical": "Dwemer Card",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The twelve cards of the birthsigns (MR_Dwemer_Card_*)."
+      },
+      "spanish": {
+        "preferred": "Carta dwemer",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dwemer Card"
+        ],
+        "forward_spanish_forms": [
+          "Carta dwemer"
+        ]
+      },
+      "rationale": "tamriel-data's Unknown Card is \"Carta desconocida\". The sign keeps core's birthsign name, so The Lady is \"La Doncella\": \"Carta dwemer: La Doncella\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tome-of.book",
+      "english": {
+        "canonical": "Tome of",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The six skill books of the magic schools (MR_Tome_*)."
+      },
+      "spanish": {
+        "preferred": "Tomo de",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tome of"
+        ],
+        "forward_spanish_forms": [
+          "Tomo de"
+        ]
+      },
+      "rationale": "tamriel-data's Ancient Tome and Leatherbound Tome are \"Tomo antiguo\" and \"Tomo encuadernado en cuero\": \"Tomo de alteración\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-saint.creature",
+      "english": {
+        "canonical": "Silver Saint",
+        "aliases": [
+          "Silver Saints"
+        ],
+        "inflections": [],
+        "sense": "The silver twin of the Golden Saint, and its sword and shield."
+      },
+      "spanish": {
+        "preferred": "santo plateado",
+        "inflections": [
+          "santos plateados"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Saint",
+          "Silver Saints"
+        ],
+        "forward_spanish_forms": [
+          "santo plateado",
+          "santos plateados"
+        ]
+      },
+      "rationale": "Core's Golden Saint is \"Santo dorado\", an adjective of color, so the twin takes one too: \"Escudo de santo plateado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "santo de plata",
+          "reason": "breaks the pair with \"santo dorado\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "earth-atronach.creature",
+      "english": {
+        "canonical": "Earth Atronach",
+        "aliases": [
+          "Earth Atronachs"
+        ],
+        "inflections": [],
+        "sense": "The fourth atronach, which dialogue names beside the flame, frost and storm ones."
+      },
+      "spanish": {
+        "preferred": "atronach de tierra",
+        "inflections": [
+          "atronachs de tierra"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Earth Atronach",
+          "Earth Atronachs"
+        ],
+        "forward_spanish_forms": [
+          "atronach de tierra",
+          "atronachs de tierra"
+        ]
+      },
+      "rationale": "Core's \"Atronach de fuego\", \"de hielo\" and \"de tormenta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blademaster.centurion",
+      "english": {
+        "canonical": "Centurion Blademaster",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Dwemer sphere with a blade, beside the Centurion Archer."
+      },
+      "spanish": {
+        "preferred": "Centurión espadachín",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Centurion Blademaster"
+        ],
+        "forward_spanish_forms": [
+          "Centurión espadachín"
+        ]
+      },
+      "rationale": "New: one word, as core's \"Centurión arquero\"; advanced, \"Centurión espadachín avanzado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "centurión maestro de la espada",
+          "reason": "too long beside \"Centurión arquero\", and longer still with \"avanzado\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jotun.creature",
+      "english": {
+        "canonical": "Jotun",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The frost giants of MR_Jotun_01 and MR_Jotun_02."
+      },
+      "spanish": {
+        "preferred": "jotun",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jotun"
+        ],
+        "forward_spanish_forms": [
+          "jotun"
+        ]
+      },
+      "rationale": "New: a Nordic loan, kept as core keeps draugr and riekling: \"Jotun guerrero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "gigante",
+          "reason": "core and tamriel-data use it as the adjective Giant"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "voriplasm.creature",
+      "english": {
+        "canonical": "Voriplasm",
+        "aliases": [
+          "Voriplasms"
+        ],
+        "inflections": [],
+        "sense": "The green slime from Black Marsh (mesh GreenSlime.nif)."
+      },
+      "spanish": {
+        "preferred": "voriplasma",
+        "inflections": [
+          "voriplasmas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Voriplasm",
+          "Voriplasms"
+        ],
+        "forward_spanish_forms": [
+          "voriplasma",
+          "voriplasmas"
+        ]
+      },
+      "rationale": "New: the loan with the Spanish ending of \"plasma\" and \"ectoplasma\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ward.magic",
+      "english": {
+        "canonical": "Ward",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A magic protection in a spell, shield or amulet name: Ward of Fire, Llivam's Ward, Frost Ward."
+      },
+      "spanish": {
+        "preferred": "amparo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ward"
+        ],
+        "forward_spanish_forms": [
+          "amparo"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "Core's \"Amparo de Eleidon\" and \"Pergamino de amparo ígneo de Selis\"; tamriel-data's term is the same. The spells Frost Ward and Shock Ward were Frost Shield and Lightning Shield in core, and now differ from Shield (\"Escudo\"): \"Amparo de hielo\", \"Amparo eléctrico\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "escudo",
+          "reason": "Shield, which the mod keeps apart"
+        },
+        {
+          "form": "protección",
+          "reason": "core's Warding"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "embrace.name",
+      "english": {
+        "canonical": "Embrace",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An item named for an embrace: Raven's Embrace, Moon's Embrace."
+      },
+      "spanish": {
+        "preferred": "abrazo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Embrace"
+        ],
+        "forward_spanish_forms": [
+          "abrazo"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "tamriel-data's Shadow's Embrace is \"Abrazo de la sombra\": \"Abrazo del cuervo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cloak.name",
+      "english": {
+        "canonical": "Cloak",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cloak or a spell named for one: Arcane Cloak, Flame Cloak, Scroll of the Shadow-Cloak."
+      },
+      "spanish": {
+        "preferred": "capa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cloak"
+        ],
+        "forward_spanish_forms": [
+          "capa"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "New: the plain word, though the records use a robe and a cuirass mesh: \"Capa arcana\", \"Capa de llamas\", \"Pergamino de la capa de sombra\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "manto",
+          "reason": "tamriel-data's Mantle"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "breastplate.armor",
+      "english": {
+        "canonical": "Breastplate",
+        "aliases": [
+          "Chestplate",
+          "Infernal Plate",
+          "Rilms' Plate",
+          "Sacrificial Plate",
+          "Stategist's Plate"
+        ],
+        "inflections": [],
+        "sense": "A cuirass the mod calls a plate, a breastplate or a chestplate."
+      },
+      "spanish": {
+        "preferred": "peto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Breastplate",
+          "Chestplate",
+          "Infernal Plate",
+          "Rilms' Plate",
+          "Sacrificial Plate",
+          "Stategist's Plate"
+        ],
+        "forward_spanish_forms": [
+          "peto"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "Core's Chest of Fire is \"Peto de fuego\" and tamriel-data's Wintery Breastplate \"Peto invernal\": \"Peto sacrificial\". Cuirass stays \"Coraza\". The Plate names are whole, because Plate alone is a dish (\"Plato\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "coraza",
+          "reason": "core's Cuirass"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cap.headwear",
+      "english": {
+        "canonical": "Cap",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cap worn on the head: Bonemold Cap, Cap of Vigor, Imperial Silver Cap."
+      },
+      "spanish": {
+        "preferred": "gorro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cap"
+        ],
+        "forward_spanish_forms": [
+          "gorro"
+        ]
+      },
+      "rationale": "tamriel-data's ruling for headwear: Imperial Silver Cap is \"Gorro imperial de plata\". The mod has no fungus cap.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "casco",
+          "reason": "core's Helm"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "garb.armor",
+      "english": {
+        "canonical": "Garb",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A light cuirass called a garb: Alad's Garb, Erelvam's Garb."
+      },
+      "spanish": {
+        "preferred": "ropaje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Garb"
+        ],
+        "forward_spanish_forms": [
+          "ropaje"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "tamriel-rebuilt's Garb of Grabbing is \"Ropaje agarrador\": \"Ropaje de Alad\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "longspear.weapon",
+      "english": {
+        "canonical": "Longspear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A long spear."
+      },
+      "spanish": {
+        "preferred": "lanza larga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Longspear"
+        ],
+        "forward_spanish_forms": [
+          "lanza larga"
+        ]
+      },
+      "rationale": "tamriel-data's \"Lanza larga\", as core's Longsword \"Espada larga\": \"Lanza larga daédrica\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "open-helm.armor",
+      "english": {
+        "canonical": "Helm: Open",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The open-faced version of a helm; the mod puts Open after a colon."
+      },
+      "spanish": {
+        "preferred": "casco abierto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Helm: Open"
+        ],
+        "forward_spanish_forms": [
+          "casco abierto"
+        ]
+      },
+      "rationale": "tamriel-data's Open Helm, the pair of core's Closed Helm (\"Casco integral\"): \"Casco abierto de hierro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rejuvenation.magic",
+      "english": {
+        "canonical": "Rejuvenate",
+        "aliases": [
+          "Rejuvenation"
+        ],
+        "inflections": [],
+        "sense": "The potion and the ring that restore health and fatigue."
+      },
+      "spanish": {
+        "preferred": "rejuvenecimiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rejuvenate",
+          "Rejuvenation"
+        ],
+        "forward_spanish_forms": [
+          "rejuvenecimiento"
+        ]
+      },
+      "rationale": "tamriel-data's \"Poción de rejuvenecimiento\", the grade last: \"Poción de rejuvenecimiento barata\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scythe.weapon",
+      "english": {
+        "canonical": "Scythe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The mod's enchanted dai-katanas (mesh W_Daikatana): Flaming Scythe, Scythe of Noise."
+      },
+      "spanish": {
+        "preferred": "Segadora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scythe"
+        ],
+        "forward_spanish_forms": [
+          "Segadora"
+        ]
+      },
+      "rationale": "Core's Steel Flamescythe, the same mesh, is \"Segadora de acero abrasadora\": \"Segadora llameante\", \"Segadora gélida\". It departs from tamriel-data's Firebite Scythe (\"Guadaña\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "guadaña",
+          "reason": "the farm tool and tamriel-data's Warscythe, a pole weapon"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dwemer-crystal.material",
+      "english": {
+        "canonical": "Dwemer Crystal",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The crystal Dwemer weapons (MR_Dwemer_Crystal_*)."
+      },
+      "spanish": {
+        "preferred": "cristal dwemer",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dwemer Crystal"
+        ],
+        "forward_spanish_forms": [
+          "cristal dwemer"
+        ]
+      },
+      "rationale": "tamriel-data's Rock Crystal is \"Cristal de roca\", and Glass is core's \"vidrio\": \"Maza de cristal dwemer\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "companion.spell",
+      "english": {
+        "canonical": "Companion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spells cast on a companion: Companion: Cure Poison, Heal Companion."
+      },
+      "spanish": {
+        "preferred": "compañero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Companion"
+        ],
+        "forward_spanish_forms": [
+          "compañero"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
+      },
+      "rationale": "Core's Heal Companion is \"Sanar compañero\". The prefixed spells keep the colon, as core's \"Habilidad desatada: hacha\": \"Compañero: curar veneno\", \"Compañero: escudo mayor\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "training.weapon",
+      "english": {
+        "canonical": "Training",
+        "aliases": [
+          "Training Longsword",
+          "Training Mace",
+          "Training Shortsword",
+          "Training Spear",
+          "Training War Axe"
+        ],
+        "inflections": [],
+        "sense": "The blunt practice weapons (MR_Training_*)."
+      },
+      "spanish": {
+        "preferred": "de entrenamiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Training Longsword",
+          "Training Mace",
+          "Training Shortsword",
+          "Training Spear",
+          "Training War Axe"
+        ],
+        "forward_spanish_forms": [
+          "de entrenamiento"
+        ]
+      },
+      "rationale": "tamriel-rebuilt's Iron Training Sword is \"Espada de hierro de entrenamiento\", and core's cell Arena Fighters Training is \"Coliseo, Entrenamiento de Luchadores\": \"Maza de entrenamiento\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wormmouth.creature",
+      "english": {
+        "canonical": "Wormmouth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The creature and its scale."
+      },
+      "spanish": {
+        "preferred": "bocagusano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wormmouth"
+        ],
+        "forward_spanish_forms": [
+          "bocagusano"
+        ]
+      },
+      "rationale": "tamriel-data's name for the same creature: \"Escama de bocagusano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rapier.weapon",
+      "english": {
+        "canonical": "Rapier",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A thrusting sword: Iron Rapier, Steel Rapier."
+      },
+      "spanish": {
+        "preferred": "estoque",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rapier"
+        ],
+        "forward_spanish_forms": [
+          "estoque"
+        ]
+      },
+      "rationale": "tamriel-data's Rapier: \"Estoque de hierro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crime-and-punishment.book",
+      "english": {
+        "canonical": "Crime and Punishment",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The six law books, whose text names the series."
+      },
+      "spanish": {
+        "preferred": "Crimen y castigo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crime and Punishment"
+        ],
+        "forward_spanish_forms": [
+          "Crimen y castigo"
+        ]
+      },
+      "rationale": "New: the title and its mention in each volume's first line must agree: \"Crimen y castigo I\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Crímenes y castigos",
+          "reason": "loses the echo of the known title that the English makes"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    }
+  ]
+}

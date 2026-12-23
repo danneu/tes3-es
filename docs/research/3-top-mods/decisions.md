@@ -83,14 +83,17 @@
   Project, edited, so some of its changes may contradict a ruling made on
   Patch for Purists (DEC-0477). The plan says how such a line is judged.
 
-### D7 -- one Spanish layer serves the main plugin and its alternate
+### D7 -- the Spanish layer serves the main plugin alone
 
-- Status: selected by the owner on 2026-11-13.
-- Evidence used: F10.
-- Selected direction: one layer. Our plugin restates none of the values
-  in which the two differ, and a check proves it against both files.
-- Tradeoffs and correctness risks: if one of the differing NPCs needs a
-  Spanish name, the plan must say how the name ships without the values.
+- Status: selected by the owner on 2026-12-22. It replaces the direction
+  of 2026-11-13, one layer for the main plugin and its alternate.
+- Evidence used: F10, plan/261113-1846/E2.
+- Selected direction: `rebirth` pins and supports the main plugin. A
+  player of the file in `Alternate Version` who loads our plugin gets the
+  main plugin's values on the records it writes.
+- Rejected: one layer for both. Six records carry both Spanish text and a
+  value the two files disagree on, and a record ships whole, so it needs a
+  second plugin and a check of the variants for a file few players take.
 
 ### D8 -- one Spanish plugin per add-on that has text
 

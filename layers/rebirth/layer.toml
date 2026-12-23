@@ -1,0 +1,38 @@
+# Morrowind Rebirth (es): a mod layer (research/3 roadmap A). It ships a
+# Spanish overlay that loads on top of the English Morrowind Rebirth
+# (DEC-0612), generated at build time from the pinned English mod and core's
+# Spanish (tools/mods/generate.py). tools/layout.py reads this file and owns
+# every path.
+#
+# parent   core: Rebirth's main plugin masters only the three game masters.
+# release  the name of the release folder and zip.
+# masters  none: a mod layer adds no English master.
+# plugins  none: the build generates the one plugin [mod] names.
+# deviations  the tag of this layer's entries (`DEV-<tag>-N`) in
+#          DEVIATIONS.md (tools/checks/deviations.py).
+# [mod]    plugin: the English mod's file, the one in the download's
+#          `Data Files`. The file of the same name in `Alternate Version` is
+#          not supported (research/3/D7).
+#          draft: the build emits what it can and reports the rest, the
+#          checks print counts without gating, and no release ships it.
+#          Remove it when every check is at 0.
+#          bundle = false: this layer heads a set of its own, which the
+#          bundle and core's checks leave out. `just check rebirth` checks
+#          the set.
+#          without: the bundle layers a Rebirth player cannot load: Rebirth
+#          brings its own patch and delays the Dark Brotherhood itself
+#          (its readme, 5.7.3), and its compatibility readme replaces the
+#          official Firemoth plugin (TOOL-0896).
+
+id = "rebirth"
+parent = "core"
+release = "morrowind-rebirth-es"
+masters = []
+plugins = []
+deviations = "MR"
+
+[mod]
+plugin = "Morrowind Rebirth [Main].ESP"
+draft = true
+bundle = false
+without = ["pfp", "expansion-delay", "firemoth"]

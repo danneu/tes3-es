@@ -295,6 +295,7 @@
   - One Spanish layer can serve the main plugin and its alternate only if
     it restates none of the 50 records that differ, or the alternate's
     player loses that plugin's point (enchanting limits, merchant gold).
+    D7 therefore supports the main plugin alone.
   - The patch plugin is not a small add-on. About 2,240 of its texts (533,
     696 and 1,009) exist nowhere in our tree and need translating or a
     ruling; 1,901 can take our Patch for Purists layer's Spanish, and
