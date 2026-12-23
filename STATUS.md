@@ -272,9 +272,7 @@ Before the layer leaves draft:
   wants `manor.legacy` and `herder.legacy` of
   `layers/core/terms/collection.json` to excuse this layer's copies too; and
   `layer-clash` finds that our plugin, loaded after `entertainers`, hides
-  its sentence in Greeting 7 171343168140283456. Rows for the drunken lines
-  in `spell-nofix` and "to thy breast I cling" (17176237663091831884) in
-  `variety-keep` wait on the owner.
+  its sentence in Greeting 7 171343168140283456.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
