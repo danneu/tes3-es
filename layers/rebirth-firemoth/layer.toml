@@ -1,0 +1,22 @@
+# Siege at Firemoth as Morrowind Rebirth's compatibility folder ships it (es)
+# (plan/261113-1846, research/3/D9). A Rebirth player loads it in place of
+# the official plugin, so our `firemoth` layer is not in this set.
+# layers/rebirth/layer.toml explains the keys.
+#
+# donors   firemoth: nearly every line is the official plugin's, whose
+#          Spanish that layer owns (TOOL-0904).
+
+id = "rebirth-firemoth"
+parent = "core"
+masters = []
+plugins = []
+deviations = "MRF"
+
+[mod]
+plugin = "Siege at Firemoth [For Rebirth].esp"
+draft = true
+set = "rebirth"
+after = ["rebirth"]
+author = "Bethesda, traducido por danneu"
+in_parent = true
+donors = ["firemoth"]

@@ -1,0 +1,5 @@
+# Records rebirth-firemoth emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). The patch loads after Rebirth's main
+# plugin in English and in Spanish, so its record is the live one in both.
+# layer	record	also	pin	note
+rebirth	Npc:chargen captain	-	917ac1150cccffa4	The patch restates Sellus Gravius with a lower level and no greaves; it wins over Rebirth's copy in the English game too, and the name is the same.

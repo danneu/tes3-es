@@ -241,8 +241,10 @@ about 31 s, against 277 on master (the plan's PO9 result).
 Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
 tooling changed). `layers/rebirth/` is a draft for the main plugin alone.
 The Birthsigns, Races and Tools add-ons have draft layers of their own,
-every name in Spanish; the patch plugin, the Mercenaries add-on and
-Rebirth's Firemoth have none yet. `just game=rebirth play` plays them.
+every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
+takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch plugin
+and the Mercenaries add-on have none yet. `just game=rebirth play` plays
+them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
@@ -260,8 +262,12 @@ Before the layer leaves draft:
   one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
   twins of `player-sex-scan`.
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
-  last layer. `linkmap` of `rebirth-races` counts two links to the nix-hound
-  topic Rebirth deletes.
+  last layer. It repeats each finding for every order it tries, so its count
+  grows with each layer; the distinct findings are few. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
+  links to the nix-hound topic Rebirth deletes.
+- A layer does not take its donors' player-sex verdicts, so
+  `rebirth-firemoth` copies the rows of `firemoth`. Let `player-sex-scan`
+  read a donor's verdict before the patch plugin's layer starts.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
