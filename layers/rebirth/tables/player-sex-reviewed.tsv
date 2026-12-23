@@ -1,0 +1,9 @@
+# One row per spoken line a player-sex sweep judged (RUN-A380),
+# read by tools/checks/player_sex_scan.py; the columns are explained in
+# tools/checks/player_sex_review.py. verdict twin: the line genders the
+# player and wants a female twin; none: it does not; full-slots: it stays
+# one line, every filter slot taken and its published clip speaking for
+# it (DEC-0390(4)). A row whose hash no longer matches the line is
+# unreviewed again.
+# plugin	id	topic	type	hash	verdict	source	words	shape	note
+Morrowind Rebirth [Main].ESP	98057901253811951	Vodunius Nuccius	Topic	58da1e93c642	none	mr-quests-1-999			a run's verifier judged the line as the run left it
