@@ -22,7 +22,14 @@ head's plugins. Saves go to the
 profile's own `userdata/`; `settings.cfg` and `input_v3.xml` are copied
 from the player's config once, so later changes made in the test stay.
 
-Usage: python3 -m tools.build.playtest [--user-config DIR] [--out DIR]
+`--layer` plays another game: the install of that layer's set
+(tools/layout.py#Tree.installed), less the mods its players cannot load, in
+a profile of its own (`tmp/playtest-<layer>/`), so its saves never meet the
+other game's. `--list` prints the layers of the game, in tree order, for
+the recipe that builds them.
+
+Usage: python3 -m tools.build.playtest [--layer LAYER] [--list]
+       [--user-config DIR] [--out DIR]
 """
 from __future__ import annotations
 
@@ -71,7 +78,7 @@ def quoted(path: Path) -> str:
     return f'"{path}"'
 
 
-def order(layout: Tree) -> list[Layer]:
+def order(layout: Tree, layer: str | None = None) -> list[Layer]:
     """Every mod layer that loads with the bundle's set, in the order its
     player loads it (tools/layout.py#Tree.installed): the install of the
     first set outside the bundle's, which holds the bundle's, else the
@@ -79,7 +86,9 @@ def order(layout: Tree) -> list[Layer]:
     its head loads before (tools/layout.py#Tree.late), else last. So a set
     moves no layer the earlier ones placed. A set that cannot load a bundle
     layer (tools/layout.py#Tree.left_out) is in no game with it, so none of
-    its layers is here."""
+    its layers is here; `layer` asks for the install of its own set."""
+    if layer:
+        return layout.installed(layer)
     heads = [name for name in dict.fromkeys(layout.head(item.id) for item in layout.mods())
              if name != layout.root_id and not layout.left_out(name)]
     found = layout.installed(heads[0] if heads else layout.root_id)
@@ -91,12 +100,14 @@ def order(layout: Tree) -> list[Layer]:
 
 
 def profile(layout: Tree, user_cfg: str, out: Path,
-            nested: dict[str, list[Path]] | None = None) -> str:
+            nested: dict[str, list[Path]] | None = None, layer: str | None = None,
+            absent: frozenset[str] = frozenset()) -> str:
     """The profile's openmw.cfg (module doc); `nested` gives each mod
     layer's data folders inside its source folder (`nested_folders`),
-    each loaded after it."""
+    each loaded after it; `layer` picks the game (`order`), and `absent`
+    names the script lists of the mods it lacks (`absent_scripts`)."""
     core = layout.ordered()[0]
-    mods = order(layout)
+    mods = order(layout, layer)
     loaded = {name.lower() for layer in layout.ordered() for name in layout.shipped(layer.id)}
     loaded |= {f'{stem}.esp'.lower() for layer in layout.ordered()
                if (stem := layout.errata_plugin(layer.id)) is not None}
@@ -106,7 +117,7 @@ def profile(layout: Tree, user_cfg: str, out: Path,
     # OpenMW refuses a content file listed twice.
     loaded |= {guard.omwscripts(layout, layer.id).lower() for layer in layout.mods()
                if guard.ships(layout, layer.id)}
-    lines = own_lines(user_cfg, loaded)
+    lines = own_lines(user_cfg, loaded | absent)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
               f'user-data={quoted(out / "userdata")}']
     lines += [f'data={quoted(folder)}' for layer in mods
@@ -143,14 +154,27 @@ def nested_folders(layout: Tree, layer: str) -> list[Path]:
     return found
 
 
+def absent_scripts(layout: Tree, mods: list[Layer]) -> frozenset[str]:
+    """The `.omwscripts` files, in lower case, of the English mods the game
+    of `mods` lacks: a player's line of one would run its scripts without
+    its plugin."""
+    here = {item.id for item in mods}
+
+    def scripts(ids: set[str]) -> set[str]:
+        return {path.name.lower() for name in ids
+                for path in layout.source(name).rglob('*.omwscripts')}
+    return frozenset(scripts({item.id for item in layout.mods()} - here) - scripts(here))
+
+
 def guarded(out: Path, layer: Layer) -> Path:
     """Where the profile at `out` holds the layer's in-game warning."""
     return out / 'guard' / layer.id
 
 
-def write(layout: Tree, user: Path, out: Path) -> list[str]:
-    """Write the profile; return the problems that stop a test."""
-    mods = order(layout)
+def write(layout: Tree, user: Path, out: Path, layer_id: str | None = None) -> list[str]:
+    """Write the profile of the game `layer_id` picks (`order`); return the
+    problems that stop a test."""
+    mods = order(layout, layer_id)
     problems = [f'{path} is missing; run `just build {layer.id}`'
                 for layer in [layout.layer(), *mods]
                 for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
@@ -180,7 +204,8 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
         return problems
     out.mkdir(parents=True, exist_ok=True)
     (out / 'openmw.cfg').write_text(
-        profile(layout, cfg.read_text(encoding='utf-8'), out, nested), encoding='utf-8')
+        profile(layout, cfg.read_text(encoding='utf-8'), out, nested, layer_id,
+                absent_scripts(layout, mods)), encoding='utf-8')
     for name in COPIED:
         if (user / name).is_file() and not (out / name).exists():
             shutil.copyfile(user / name, out / name)
@@ -191,11 +216,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--user-config', type=Path, default=USER_CONFIG,
                         help="the player's OpenMW config directory")
-    parser.add_argument('--out', type=Path, help='the profile directory (default tmp/playtest)')
+    parser.add_argument('--out', type=Path, help='the profile directory (default '
+                        'tmp/playtest, or tmp/playtest-<layer> with --layer)')
+    parser.add_argument('--layer', default='',
+                        help="play this layer's set (default: the game of every set "
+                        'that loads with the bundle)')
+    parser.add_argument('--list', action='store_true',
+                        help="print the game's mod layers in tree order and write nothing")
     args = parser.parse_args(argv)
     layout = tree()
-    out = (args.out or layout.root / 'tmp' / 'playtest').resolve()
-    problems = write(layout, args.user_config, out)
+    layer = layout.layer(args.layer).id if args.layer else None
+    if args.list:
+        here = {item.id for item in order(layout, layer)}
+        print('\n'.join(item.id for item in layout.mods() if item.id in here))
+        return 0
+    out = (args.out or layout.root / 'tmp' / (f'playtest-{layer}' if layer else 'playtest')
+           ).resolve()
+    problems = write(layout, args.user_config, out, layer)
     for problem in problems:
         print(f'playtest: {problem}', file=sys.stderr)
     if problems:

@@ -80,6 +80,7 @@ as `--layer <id>`; the default is `core`.
                                     # fully voiced videos -> out/core/Video/ (TOOL-0601),
                                     # copied when any checkout made them (TOOL-0729)
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
+    just game=rebirth play          # the same for a set that cannot load with the rest
     just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)
     just nexus-clip <shot> [...]    # a Nexus video shot, recorded in OpenMW (macOS)
     just nexus-reel                 # the Nexus video, joined from every shot's clip

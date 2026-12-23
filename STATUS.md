@@ -266,7 +266,6 @@ Open:
 - danmw-inspect (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until it is fixed and
   `flake.nix` pins the fix.
-- `just play` cannot start the Rebirth set.
 - When the layer leaves draft, its speakers judge 11 core link rows no
   vanilla actor can say (TOOL-0899): prune or keep each then.
 - `tools/links/linkmap.py#EnglishLinks.owed` finds spoken lines only, so

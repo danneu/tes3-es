@@ -475,6 +475,7 @@ publish *args:
 # `just build <mod>` does, less rebuilding core per mod and sealing no
 # record), then each layer's errata, which the profile loads right after
 # that layer's plugins, as its zip does.
+# `game` picks the game, as for `play`.
 # Build every layer for a playtest profile
 playtest-build:
     #!/usr/bin/env bash
@@ -482,29 +483,31 @@ playtest-build:
     # Its steps read records they seal no record for, so they run as steps
     # of a build under the build lock, which a reader takes as a build step
     # (tools/build/record.py#building).
-    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" playtest-build
+    [ -n "${TES3ES_BUILD_STEP:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" "game={{game}}" playtest-build
     just align
     just build
-    for L in $({{layout}} layers); do
-        [ -n "$({{layout}} mod "$L")" ] || continue
+    layers=$(python3 -m tools.build.playtest --list --layer "{{game}}")
+    for L in $layers; do
         python3 -m tools.checks.mod_source --layer "$L"
         python3 -m tools.mods.generate build --layer "$L"
         python3 -m tools.mods.pack --layer "$L"
     done
     # After the mod builds, whose overlays it reads (DEC-0534).
-    python3 -m tools.build.errata build
+    python3 -m tools.build.errata build --layer "{{game}}"
 
 # Writes the profile (tools/build/playtest.py) and starts OpenMW on it;
 # the player's own openmw.cfg is read, never written. Arguments go to
 # OpenMW; with none,
 # it starts in Seyda Neen with character creation skipped (`--skip-menu`
 # without `--new-game` bypasses it), and `just play --` opens the menu.
+# `just game=<layer> play` plays the set that layer heads, for one that
+# cannot load with the rest, in a profile and saves of its own.
 # Play every layer's fresh build together in OpenMW, in a separate profile
 [positional-arguments]
 play *args: playtest-build
     #!/usr/bin/env bash
     set -euo pipefail
-    dir=$(python3 -m tools.build.playtest)
+    dir=$(python3 -m tools.build.playtest --layer "{{game}}")
     echo "play: $dir/openmw.cfg"
     if [ $# -eq 0 ]; then
         set -- --skip-menu --start "Seyda Neen"

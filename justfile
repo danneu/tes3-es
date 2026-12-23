@@ -200,6 +200,10 @@ align layer="": _need-mw-data
     mkdir -p "$({{layout}} tmp "$L")"
     python3 -m tools.tree.align "$({{layout}} aligned "$L")" --layer "$L"
 
+# The head of the set `play` and `playtest-build` take; empty for the game
+# of every set that loads with the bundle (tools/build/playtest.py#order).
+game := ''
+
 # The OpenMW binary `just play` starts.
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")
 

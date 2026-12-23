@@ -88,6 +88,24 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('user-data="/p/userdata"', text)
         self.assertNotIn('Old', text)
 
+    def test_a_set_that_loads_without_bundle_layers_has_its_own_game(self) -> None:
+        # Rebirth's player loads no PfP and no Tamriel layer, whatever the
+        # player's own lines hold (TOOL-0902).
+        layout = tree()
+        user = USER_CFG + ('content=Tamriel_Data.esm\ncontent=Tamriel_Data.omwscripts\n'
+                           'content=Tamriel_Data (es).omwscripts\n')
+        content = [line.removeprefix('content=') for line in playtest.profile(
+            layout, user, Path('/p'), layer='rebirth',
+            absent=frozenset({'tamriel_data.omwscripts'})).splitlines()
+            if line.startswith('content=')]
+        mods = layout.installed('rebirth')
+        self.assertNotIn('pfp', [m.id for m in mods])
+        self.assertEqual(content, ['Morrowind.esm', 'mine.esp', 'after.esp']
+                         + [str(m.mod) for m in mods]
+                         + layout.shipped(layout.root_id)
+                         + [n for m in mods for n in layout.shipped(m.id)])
+        self.assertIn('Morrowind Rebirth [Main] (es).esp', content)
+
     def test_cores_errata_loads_right_after_cores_plugins(self) -> None:
         # plan/261111-1730/D2: before any mod layer's plugin, whatever the
         # player's own content lines held.

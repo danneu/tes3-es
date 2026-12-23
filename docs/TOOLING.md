@@ -3605,3 +3605,11 @@ Rule: `tools/mods/copies.py#Copies` takes a line's speaker sex from the record t
 Why: core splits "I am a priest" by speaker sex, and the mod's one record of it says Any. The gate then read "sacerdote" and "sacerdotisa" as two wordings of one line and never tried the `twins-sex-words` rows.
 
 Rejected: a twins-keep row per pair, which would also pass a later drift between the halves.
+
+## TOOL-0902. `just game=<layer> play` plays a set that cannot load with the rest (2026-12-23, extends TOOL-0515, TOOL-0896)
+
+Rule: `game` names the head of the set to play. `tools/build/playtest.py --layer` then writes that set's install (`tools/layout.py#Tree.installed`) to a profile of its own, and `just playtest-build` builds only the layers of the game asked for. The player's own lines of our mods the game lacks go, their `.omwscripts` lists included (`absent_scripts`).
+
+Why: Rebirth loads without Patch for Purists, Expansion Delay and our Firemoth, so `just play` left it out and nobody could look at it. One profile for both games would mix their saves.
+
+Rejected: a second recipe, which would repeat the build and the start; editing the player's `openmw.cfg` by hand.
