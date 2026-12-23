@@ -246,8 +246,8 @@ takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
 plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
 the records the main plugin writes too (its `leaves_to`); every other
 visible string of it has Spanish (RUN-A497 to RUN-A501). The Mercenaries
-add-on has a draft layer, `rebirth-mercenaries`, with no Spanish yet: its
-topic ids come first. `just game=rebirth play` plays them.
+add-on's draft layer, `rebirth-mercenaries`, has its topic ids; its strings
+take `docs/briefs/20261223-rebirth-mercenaries-brief.md`. `just game=rebirth play` plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
