@@ -323,7 +323,8 @@ def load_chain(layout: Tree, layer: str) -> Chain:
         above.update((row.english, row.spanish) for row in cell_table.own_rows(item.id))
     held: dict[str, str] = {}
     for item in layout.ordered():
-        if item.id != layer and layout.has(item.id, cell_table.PART):
+        if item.id != layer and layout.has(item.id, cell_table.PART) \
+                and not layout.apart(layer, item.id):
             held.update((row.english.lower(), item.id)
                         for row in cell_table.read(layout.path(item.id, cell_table.PART)))
     keys = cell_names.Keys.of(english, mod)

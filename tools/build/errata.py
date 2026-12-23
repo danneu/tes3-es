@@ -2164,10 +2164,13 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
 def errata_layers(layout: Tree, layer: str | None) -> list[Layer]:
     """The mod layers whose erratas a build of `layer` makes: its errata
     set (tools/layout.py#Tree.errata_set), and for the head of a set
-    outside the bundle's, the bundle's set first, whose erratas its run's
-    `load-order` replays in the whole install (plan/261126-1044/FU9)."""
+    outside the bundle's, first the bundle's layers its install holds
+    (tools/layout.py#Tree.left_out), whose erratas its run's `load-order`
+    replays in the whole install (plan/261126-1044/FU9)."""
     base = layout.translation(layer)
-    shared = [] if layout.layer(layer).id == base else layout.below(base)
+    gone = layout.left_out(layer)
+    shared = [] if layout.layer(layer).id == base else [
+        item for item in layout.below(base) if item.id not in gone]
     return shared + layout.errata_set(layer)
 
 

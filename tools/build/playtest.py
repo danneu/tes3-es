@@ -1,4 +1,4 @@
-"""Write an OpenMW profile that plays every layer's fresh build together.
+"""Write an OpenMW profile that plays the layers' fresh builds together.
 
 The profile is a config directory (`tmp/playtest/` by default) that
 `openmw --replace=config --config <dir>` reads instead of the player's own
@@ -72,15 +72,22 @@ def quoted(path: Path) -> str:
 
 
 def order(layout: Tree) -> list[Layer]:
-    """Every mod layer in the order its player loads it
-    (tools/layout.py#Tree.installed): the install of the first set outside
-    the bundle's, which holds the bundle's, else the bundle's; the layers of
-    any further set after it, in tree order."""
+    """Every mod layer that loads with the bundle's set, in the order its
+    player loads it (tools/layout.py#Tree.installed): the install of the
+    first set outside the bundle's, which holds the bundle's, else the
+    bundle's; then each further set, in tree order, before the first layer
+    its head loads before (tools/layout.py#Tree.late), else last. So a set
+    moves no layer the earlier ones placed. A set that cannot load a bundle
+    layer (tools/layout.py#Tree.left_out) is in no game with it, so none of
+    its layers is here."""
     heads = [name for name in dict.fromkeys(layout.head(item.id) for item in layout.mods())
-             if name != layout.root_id]
+             if name != layout.root_id and not layout.left_out(name)]
     found = layout.installed(heads[0] if heads else layout.root_id)
-    held = {item.id for item in found}
-    return found + [item for item in layout.mods() if item.id not in held]
+    for head in heads[1:]:
+        late = {item.id for item in layout.late(head)}
+        at = next((n for n, item in enumerate(found) if item.id in late), len(found))
+        found = found[:at] + layout.members(head) + found[at:]
+    return found
 
 
 def profile(layout: Tree, user_cfg: str, out: Path,
@@ -93,10 +100,11 @@ def profile(layout: Tree, user_cfg: str, out: Path,
     loaded = {name.lower() for layer in layout.ordered() for name in layout.shipped(layer.id)}
     loaded |= {f'{stem}.esp'.lower() for layer in layout.ordered()
                if (stem := layout.errata_plugin(layer.id)) is not None}
-    loaded |= {str(layer.mod).lower() for layer in mods}
+    # Every layer's English mod, those of a set the profile cannot hold too.
+    loaded |= {str(layer.mod).lower() for layer in layout.mods()}
     # A pasted release block's warning line, which the profile adds itself:
     # OpenMW refuses a content file listed twice.
-    loaded |= {guard.omwscripts(layout, layer.id).lower() for layer in mods
+    loaded |= {guard.omwscripts(layout, layer.id).lower() for layer in layout.mods()
                if guard.ships(layout, layer.id)}
     lines = own_lines(user_cfg, loaded)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
@@ -142,8 +150,9 @@ def guarded(out: Path, layer: Layer) -> Path:
 
 def write(layout: Tree, user: Path, out: Path) -> list[str]:
     """Write the profile; return the problems that stop a test."""
+    mods = order(layout)
     problems = [f'{path} is missing; run `just build {layer.id}`'
-                for layer in layout.ordered()
+                for layer in [layout.layer(), *mods]
                 for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
                 if not path.is_file()]
     core = layout.ordered()[0].id
@@ -153,14 +162,14 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
                  if not path.is_file()]
     problems += [f'{layout.source(layer.id)} is missing; '
                  f'run `just mod-fetch {layer.id} <download>`'
-                 for layer in layout.mods() if not layout.source(layer.id).is_dir()]
+                 for layer in mods if not layout.source(layer.id).is_dir()]
     cfg = user / 'openmw.cfg'
     if not cfg.is_file():
         problems.append(f'{cfg} is missing; pass --user-config')
     if problems:
         return problems
     nested: dict[str, list[Path]] = {}
-    for layer in layout.mods():
+    for layer in mods:
         try:
             nested[layer.id] = nested_folders(layout, layer.id)
             if guard.ships(layout, layer.id):

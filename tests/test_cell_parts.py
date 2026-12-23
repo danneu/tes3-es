@@ -13,6 +13,7 @@ import unittest
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
+from tools.mods import cells
 from tools.tree import cell_names, cell_parts, keeps
 from tools.tree.cell_parts import Cell
 
@@ -187,6 +188,26 @@ class ChainGate(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("part 'TD Keep, Hall'", out)
         self.assertEqual(self.gate('tr')[0], 0)
+
+    def test_two_layers_no_player_loads_together_may_row_one_cell(self) -> None:
+        # Rebirth ships its own Firemoth: each table names the same cell.
+        head = fx.header([[f'{fx.MASTER}.esm', 100]])
+        for without, codes in (([], (1, 1)), (['fm'], (0, 0))):
+            with self.subTest(without=without):
+                tree = build(self.tree.root, Declared('fm', parent='core', mod='FM.esp'),
+                             Declared('rb', parent='core', mod='RB.esp', bundle=False,
+                                      without=without))
+                with layout.override(tree):
+                    for layer in ('fm', 'rb'):
+                        fx.write_source(tree, layer, [head, fx.interior('Fort, Hall', [])])
+                        write(tree.place(layer, 'cell-names'), 'Fort, Hall\tFuerte, Salón\n')
+                    found = {layer: self.gate(layer) for layer in ('fm', 'rb')}
+                    self.assertEqual((found['fm'][0], found['rb'][0]), codes, found)
+                    self.assertEqual("is a key of layer fm's table" in found['rb'][1],
+                                     not without)
+                    # The batch's dry run judges against the same tables.
+                    self.assertEqual('fort, hall' in cells.load_chain(tree, 'rb').held,
+                                     not without)
 
     def test_a_mod_with_no_cell_and_no_table_passes_unread(self) -> None:
         # A master dump nobody can parse: the early pass must not read it.

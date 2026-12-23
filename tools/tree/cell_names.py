@@ -281,7 +281,8 @@ def mod_lasting(rows: Sequence[Row], keys_of: Keys,
     name its English mod `mod` gives an interior, a named exterior or a
     Region and no master spells, folded: core's `.cel` loads first and wins
     a master's key, so such a row never shows. A key another layer's table
-    holds (`held`, folded key -> layer) is refused too. No value may show
+    holds (`held`, folded key -> layer) is refused too, unless no player
+    loads both layers (tools/layout.py#Tree.apart). No value may show
     as a name the game already shows: a master's cell, region or default
     name with the ancestry's rows applied (`masters_shown`), a name of the
     mod no row renames, another row's value or a key of the layer. I2 to
@@ -382,7 +383,8 @@ def mod_main(layout: Tree, layer: str) -> int:
         problems += found
         held_keys: dict[str, str] = {}
         for item in layout.ordered():
-            if item.id != layer and layout.has(item.id, PART):
+            if item.id != layer and layout.has(item.id, PART) \
+                    and not layout.apart(layer, item.id):
                 other = layout.path(item.id, PART)
                 held_keys.update((row.english.lower(), item.id)
                                  for row in parse(other.read_bytes(), other.name)[0])

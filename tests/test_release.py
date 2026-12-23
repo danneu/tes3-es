@@ -815,6 +815,19 @@ class BundleTests(unittest.TestCase):
                 'no layer ships T (es).esp, T (es).omwscripts, R (es).esp, F (es).esp')):
             stage(ours)
 
+    def test_no_game_of_the_bundle_holds_a_set_that_loads_without_one_of_its_layers(self) -> None:
+        with patch.object(playtest.fallback, 'lines', return_value=[]):
+            ours, played = release.installed_files(self.tree), playtest.profile(
+                self.tree, '', self.root / 'p')
+            layout.write_layer(self.root, 'rb', 'core', [], [], mod='B.esp', bundle=False,
+                               without=['pfp'])
+            tree = layout.Tree(self.root)
+            english_mod(tree, 'rb')
+            write(tree.out('rb') / 'B (es).esp', 'x')
+            self.assertEqual(release.installed_files(tree), ours)
+            # The player's own line of its English mod is not kept either.
+            self.assertEqual(playtest.profile(tree, 'content=B.esp\n', self.root / 'p'), played)
+
     def test_a_file_of_ours_must_carry_the_mark_the_example_reads(self) -> None:
         # Else the check would take it for the player's English line.
         write(self.tree.place('core', 'nexus') / 'description.bbcode', 'content=M.esm\n')
@@ -875,7 +888,8 @@ class RealSetNotesTests(unittest.TestCase):
         self.assertTrue(heads)
         for head in heads:
             for item in tree.members(head):
-                if item.in_parent:
+                # A draft ships nothing, so it needs no notes yet (TOOL-0648).
+                if item.in_parent or release.unreleased(tree, item.id):
                     continue
                 with self.subTest(layer=item.id):
                     notes = tree.path(item.id, 'leeme').read_text(encoding='utf-8')

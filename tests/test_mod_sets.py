@@ -12,6 +12,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+from pathlib import Path
 from typing import Any
 
 import mod_fixture as fx
@@ -20,13 +21,14 @@ from fixture_layers import write
 from test_mod_chain import TD, td_source
 from test_mod_split_topics import REGISTRY, split_core
 from tools import layout
-from tools.checks import layer_clash, load_order, runner
+from tools.build import errata, playtest
+from tools.checks import audience, layer_clash, load_order, runner
 from tools.mods import generate
 from tools.mods.renames import Maps
 from tools.tree import keeps
 
 Record = dict[str, Any]
-PP, ED, AD, T2 = 'PP.esm', 'ED.esp', 'AD.esp', 'T2.esm'
+PP, ED, AD, T2, RB = 'PP.esm', 'ED.esp', 'AD.esp', 'T2.esm', 'RB.esp'
 
 
 def pp_source() -> list[Record]:
@@ -238,6 +240,66 @@ class SetTests(test_mod_chain.Chain):
         active = runner.commands_for('t2')
         for name in ('ad:build', 'ed:build'):
             self.assertIn(name, runner.after_of('t2:layer-clash', active))
+
+    def test_a_set_never_reads_a_bundle_layer_it_loads_without(self) -> None:
+        # `rb` replaces PfP and loads after `ad`, which loads after PfP in
+        # the bundle. PfP is never built, so any reader of the set's run
+        # that brought it back would fail or name it.
+        layout.write_layer(self.root, 'ad', 'core', [], [], mod=AD, after=['pp'])
+        layout.write_layer(self.root, 'rb', 'core', [], [], mod=RB, bundle=False,
+                           after=['ad'], without=['pp', 'ed'])
+        self.tree = layout.Tree(self.root)
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        self.put('ad', ad_source(), [])
+        self.put('rb', [fx.header([[f'{fx.MASTER}.esm', 100]], author='Rb'), fx.topic('rumors'),
+                        fx.info('a', '', 'Rumor A.', 'b', speaker_race='Orc'),
+                        fx.info('b', 'a', 'Rumor B.', 'c', speaker_race='Orc')], [])
+        self.build('ad', 'rb')
+        # PfP and ED write lines a and b too.
+        self.assertEqual(self.clashes('rb'), [('ad', 'DialogueInfo:rumores:a2')])
+        self.assertEqual(load_order.combined(self.tree, 'rb'), [])
+        # A line the plugin lacks is live from the last layer of its install.
+        built = generate.read_built(self.tree, 'rb')
+        write(generate.built_json(self.tree, 'rb'), json.dumps(
+            [r for r in built if r.get('id') != 'A2'], ensure_ascii=False))
+        self.assertIn('core + ad + rb: DialogueInfo:rumores:a2 is live from AD (es).esp, '
+                      'not RB (es).esp', load_order.combined(self.tree, 'rb'))
+        # The audience view of a line: `ad` alone, with no PfP under it, and
+        # no bundle, which this player cannot load.
+        write(self.tree.place('core', 'errata'), '')
+        write(errata.plugin_json('core'), '[]')
+        heard = audience.Hearing('rb', {('rumores', 'a2')})
+        self.assertEqual(heard.error, '')
+        self.assertEqual([build.name for build in heard.builds],
+                         ['core', 'core+errata', 'ad', 'rb', 'ad+errata', 'rb+errata'])
+        # The run builds no left-out layer, and its errata build writes none.
+        active = runner.commands_for('rb')
+        self.assertIn('ad:build', active)
+        self.assertFalse([name for name in active if name.startswith(('pp:', 'ed:'))])
+        self.assertEqual([item.id for item in errata.errata_layers(self.tree, 'rb')],
+                         ['ad', 'rb'])
+        self.assertEqual({Path(path).parent.name for path in runner.declared_outputs(
+            self.tree, 'rb', 'rb:errata-build')}, {'core', 'ad', 'rb'})
+        # The game of the bundle and the TR set holds no layer of this one,
+        # though its head sorts first.
+        self.assertEqual([item.id for item in playtest.order(self.tree)],
+                         [item.id for item in self.tree.installed('td')])
+
+    def test_a_further_set_moves_no_layer_of_the_game_of_every_set(self) -> None:
+        # `aa` sorts before `td` and names no place, `zz` loads before ED:
+        # each joins the game, and PfP, the TR set and ED keep their order.
+        before = [item.id for item in playtest.order(self.tree)]
+        self.assertEqual(before, ['pp', 'td', 'tr', 'fa', 'ed'])
+        for name, late in (('aa', []), ('zz', ['ed'])):
+            layout.write_layer(self.root, name, 'core', [], [], mod=f'{name}.esm', bundle=False,
+                               before=late)
+            tree = layout.Tree(self.root)
+            now = [item.id for item in playtest.order(tree)]
+            self.assertEqual([item for item in now if item in before], before)
+            self.assertEqual(sorted(now), sorted(item.id for item in tree.mods()))
+        self.assertLess(now.index('zz'), now.index('ed'))
 
     def test_no_npc_answers_both_halves_of_a_split_in_the_whole_set(self) -> None:
         # DEC-0176 on the set: PfP's k1 drops its race filter, so every

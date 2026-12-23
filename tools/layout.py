@@ -386,6 +386,11 @@ class Layer:
     # The layers of the bundle's set that load after this head's set
     # (`Tree.installed`, plan/261126-1044/D14); only a head declares it.
     before: tuple[str, ...] = ()
+    # The layers of the bundle's set that this head's players cannot load,
+    # as its mod replaces or breaks them; only a head declares it. Its set's
+    # install holds none of them, nor a layer that sits on one
+    # (`Tree.left_out`); a layer that only loads after one stays.
+    without: tuple[str, ...] = ()
     # A mod layer's header author, written whole in place of the mod's
     # author plus our credit when that does not fit
     # (tools/mods/generate.py#Generator.header); None keeps the default.
@@ -462,17 +467,19 @@ def parse(path: Path) -> Layer:
     draft = False
     after: list[str] = []
     before: list[str] = []
+    without: list[str] = []
     author: str | None = None
     bundle = True
     plain_links = False
     if 'mod' in data:
         if not isinstance(table, dict) \
                 or set(table) - {'draft', 'after', 'before', 'author', 'in_parent', 'bundle',
-                                 'plain_links'} \
+                                 'plain_links', 'without'} \
                 != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft, after, before, author, in_parent, bundle and plain_links')
+                              'draft, after, before, without, author, in_parent, bundle and '
+                              'plain_links')
         # Only `true` is written: markup is every mod layer's default.
         if 'plain_links' in table:
             if table['plain_links'] is not True:
@@ -497,6 +504,13 @@ def parse(path: Path) -> Layer:
             if bundle:
                 raise LayoutError(f'{path}: [mod] before places a set among the bundle\'s '
                                   'layers, so only a head with bundle = false declares it')
+        if 'without' in table:
+            without = _strings(table['without'], f'{path}: [mod] without')
+            if bundle:
+                raise LayoutError(f'{path}: [mod] without leaves the bundle\'s layers out of a '
+                                  'set\'s install, so only a head with bundle = false declares it')
+            if len(set(without)) != len(without):
+                raise LayoutError(f'{path}: [mod] without repeats a layer')
         if 'author' in table:
             author = table['author']
             if not isinstance(author, str) or not author:
@@ -533,7 +547,8 @@ def parse(path: Path) -> Layer:
     return Layer(id=name, parent=data['parent'] or None, version=data.get('version', ''),
                  release=data.get('release', ''), masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
-                 after=tuple(after), before=tuple(before), author=author, in_parent=in_parent,
+                 after=tuple(after), before=tuple(before), without=tuple(without),
+                 author=author, in_parent=in_parent,
                  bundle=bundle, plain_links=plain_links)
 
 
@@ -620,6 +635,18 @@ class Tree:
                     raise LayoutError(f'layer {name}: before names {other!r}, which ships '
                                       'inside its parent\'s folder; a set cannot load before '
                                       'one of those')
+            for other in layer.without:
+                found = self.layers.get(other)
+                if found is None or found.mod is None or self.head(other) != self.root_id:
+                    raise LayoutError(f'layer {name}: without names {other!r}, no mod layer of '
+                                      'the bundle\'s set')
+            gone = self.left_out(name) if layer.without else frozenset()
+            for relation, needed in (('loads after', layer.after), ('loads before', layer.before),
+                                     ('sits on', [a.id for a in self.ancestry(name)])):
+                both = [other for other in needed if other in gone]
+                if both:
+                    raise LayoutError(f'layer {name}: it {relation} {", ".join(both)}, which its '
+                                      'without leaves out of its install')
         late = self.later_than({other for item in self.layers.values() for other in item.before})
         for name in self.order:
             layer = self.layers[name]
@@ -828,8 +855,9 @@ class Tree:
         set: the bundle's, then that set in tree order, as its paste block
         follows the bundle's (plan/261126-1044/D5, Q7), with the bundle's
         layers that load after it (`late`) moved below it, as its notes tell
-        the player (plan/261126-1044/D14, Q7). No layer of the bundle's set
-        sees one outside it."""
+        the player (plan/261126-1044/D14, Q7), and less the layers its
+        players cannot load (`left_out`). No layer of the bundle's set sees
+        one outside it."""
         members = self.members(self.root_id)
         late = self.later_than({other for item in self.layers.values() for other in item.before})
         bundle = [item for item in members if not item.in_parent and item.id not in late] \
@@ -838,18 +866,37 @@ class Tree:
         if self.head(name) == self.root_id:
             return bundle
         late = {item.id for item in self.late(name)}
+        gone = self.left_out(name)
+        bundle = [item for item in bundle if item.id not in gone]
         return ([item for item in bundle if item.id not in late] + self.members(name)
                 + [item for item in bundle if item.id in late])
+
+    def left_out(self, name: str | None = None) -> frozenset[str]:
+        """The layers of the bundle's set that `name`'s set cannot load:
+        those its head's `without` names and every one that sits on one,
+        whose plugin masters the missing layer's. A layer that only loads
+        after one stays: `after` is an order, not a need. Empty for the
+        bundle's own set."""
+        without = self.layers[self.head(name)].without
+        if not without:
+            return frozenset()
+        return frozenset(item.id for item in self.members(self.root_id)
+                         if any(a.id in without for a in self.ancestry(item.id)))
+
+    def apart(self, one: str, other: str) -> bool:
+        """Whether no player loads both layers, as the set of one leaves
+        the other out (`left_out`)."""
+        return other in self.left_out(one) or one in self.left_out(other)
 
     def late(self, name: str | None = None) -> list[Layer]:
         """The layers of the bundle's set that load after `name`'s set, in
         the bundle's order (`installed`): those its head's `before` names and
-        every one that loads after one of them or sits on one. None for the
-        bundle's set itself."""
+        every one that loads after one of them or sits on one, less those
+        its install lacks (`left_out`). None for the bundle's set itself."""
         top = self.head(name)
         if top == self.root_id:
             return []
-        wanted = self.later_than(set(self.layers[top].before))
+        wanted = self.later_than(set(self.layers[top].before)) - self.left_out(top)
         return [item for item in self.installed(self.root_id) if item.id in wanted]
 
     def later_than(self, names: set[str]) -> set[str]:
@@ -903,11 +950,14 @@ class Tree:
         its plugin masters the draft's (plan/261126-1044/D15)."""
         return next((layer for layer in self.ancestry(name) if layer.draft), None)
 
-    def loads_after(self, name: str | None = None) -> list[Layer]:
+    def loads_after(self, name: str | None = None, seen_from: str | None = None) -> list[Layer]:
         """The mod layers a mod layer loads after, in tree order (plan D7):
         those its `after` or a mod ancestor's names, and theirs, since a
         layer loads after its ancestors (plan/261126-1044/D2); none for any
-        other layer. An ancestor is never one: it is the layer's chain."""
+        other layer. An ancestor is never one: it is the layer's chain. Only
+        layers of its set's install count (`left_out`), or of the install of
+        `seen_from`'s set, where a bundle layer may load without one it
+        loads after in the bundle."""
         chain = self.ancestry(name)
         wanted: set[str] = set()
         todo = [other for item in chain for other in item.after]
@@ -916,6 +966,7 @@ class Tree:
             if item not in wanted:
                 wanted.add(item)
                 todo += self.layers[item].after
+        wanted -= self.left_out(seen_from or name)
         return [layer for layer in self.ordered() if layer.id in wanted]
 
     def loaded_with(self, name: str | None = None) -> list[Layer]:
@@ -1140,14 +1191,16 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 draft: bool = False, deviations: str | None = None,
                 after: list[str] | None = None, author: str | None = None,
                 in_parent: bool = False, bundle: bool = True,
-                before: list[str] | None = None, plain_links: bool = False) -> Path:
+                before: list[str] | None = None, plain_links: bool = False,
+                without: list[str] | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
     `author`, one that ships in its parent's folder with `in_parent`, one that
     heads a set outside the bundle's with `bundle=False`, and the bundle's
-    layers that set loads before with `before`, one whose topics link by
+    layers that set loads before with `before` and cannot load with
+    `without`, one whose topics link by
     plain matching with `plain_links`; `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
@@ -1185,6 +1238,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append('plain_links = true')
         if before:
             lines.append(f'before = {json.dumps(before)}')
+        if without:
+            lines.append(f'without = {json.dumps(without)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

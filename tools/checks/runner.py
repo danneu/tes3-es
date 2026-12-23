@@ -2416,13 +2416,12 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         plugin = layout.layer(own).mod
         return {str(layout.out(own) / plugin)} if plugin else set()
     if check == ERRATA_BUILD:
-        # Core's run's, or a set head's, which writes core's and the
-        # bundle's too (tools/build/errata.py#errata_layers,
-        # plan/261126-1044/FU9).
+        # Core's run's, or a set head's, which writes core's and those of
+        # the bundle's layers it loads too (plan/261126-1044/FU9).
+        from tools.build.errata import errata_layers
         base = layout.translation(own or layer)
         return {str(layout.out(item.id) / f'{stem}.esp')
-                for item in [layout.layer(base), *layout.below(base),
-                             *layout.errata_set(own or layer)]
+                for item in [layout.layer(base), *errata_layers(layout, own or layer)]
                 if (stem := layout.errata_plugin(item.id)) is not None}
     if own:
         return set()

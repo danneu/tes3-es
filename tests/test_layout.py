@@ -259,6 +259,62 @@ class LayoutTest(unittest.TestCase):
                     self.assertRaisesRegex(layout.LayoutError, message):
                 self.tree(*declared)
 
+    def test_a_set_loads_without_the_bundle_layers_its_head_names(self) -> None:
+        # Rebirth replaces PfP: `mi`, which loads after PfP in the bundle,
+        # stays, and `pq`, whose plugin masters PfP's, goes with it.
+        declared = [Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                    Declared('pq', 'pfp', mod='Q.esp'),
+                    Declared('ed', 'core', mod='E.esp', after=['pfp']),
+                    Declared('ee', 'core', mod='EE.esp', after=['ed']),
+                    Declared('fm', 'core', mod='F.esp', after=['pfp'], in_parent=True),
+                    Declared('mi', 'core', mod='M.esp', after=['pfp'], in_parent=True),
+                    Declared('td', 'core', mod='T.esm', bundle=False, after=['pfp'],
+                             before=['ed'])]
+        before = self.tree(*declared)
+        tree = self.tree(*declared,
+                         Declared('rb', 'core', mod='R.esp', bundle=False, after=['mi'],
+                                  before=['ee'], without=['pfp', 'ed', 'fm']),
+                         Declared('rc', 'rb', mod='RC.esp'))
+        for name in ('rb', 'rc'):
+            self.assertEqual([item.id for item in tree.installed(name)], ['mi', 'rb', 'rc', 'ee'])
+            self.assertEqual([item.id for item in tree.late(name)], ['ee'])
+            self.assertEqual([item.id for item in tree.loads_after(name)], ['mi'])
+        self.assertEqual([item.id for item in tree.loaded_with('rc')], ['mi', 'rb', 'rc'])
+        # `mi` loads after PfP in its own install, not in this one.
+        self.assertEqual([item.id for item in tree.loads_after('mi')], ['pfp'])
+        self.assertEqual(tree.loads_after('mi', 'rb'), [])
+        # Every other install is what it was.
+        for item in before.ordered():
+            self.assertEqual([other.id for other in tree.installed(item.id)],
+                             [other.id for other in before.installed(item.id)])
+        self.assertTrue(tree.apart('pq', 'rc') and tree.apart('rc', 'pq'))
+        self.assertFalse(tree.apart('rb', 'mi') or tree.apart('td', 'pfp'))
+
+    def test_without_is_a_heads_and_names_bundle_layers_its_set_does_not_need(self) -> None:
+        core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')
+        pq = Declared('pq', 'pfp', mod='Q.esp')
+
+        def head(parent: str = 'core', **keys: list[str]) -> Declared:
+            return Declared('rb', parent, mod='R.esp', bundle=False, **keys)
+        cases = [
+            ([core, pfp, Declared('rb', 'core', mod='R.esp', without=['pfp'])],
+             'without leaves .* only a head with bundle = false'),
+            ([core, pfp, head(without=['pfp', 'pfp'])], 'without repeats a layer'),
+            ([core, pfp, head(without=['absent'])], "without names 'absent', no mod layer"),
+            ([core, pfp, head(without=['core'])], "without names 'core', no mod layer"),
+            ([core, pfp, head(without=['rc']), Declared('rc', 'rb', mod='RC.esp')],
+             "without names 'rc', no mod layer of the bundle's set"),
+            ([core, pfp, head(after=['pfp'], without=['pfp'])], 'it loads after pfp, which its'),
+            ([core, pfp, head(before=['pfp'], without=['pfp'])], 'it loads before pfp, which its'),
+            # `pq` sits on PfP, so it is left out with it.
+            ([core, pfp, pq, head(before=['pq'], without=['pfp'])], 'it loads before pq, which'),
+            ([core, pfp, pq, head('pq', without=['pfp'])], 'it sits on pfp, pq, which its'),
+        ]
+        for declared, message in cases:
+            with self.subTest(message=message), \
+                    self.assertRaisesRegex(layout.LayoutError, message):
+                self.tree(*declared)
+
     def test_a_set_is_declared_once_and_the_bundle_loads_after_none_of_it(self) -> None:
         core = Declared('core')
         td = Declared('td', 'core', mod='T.esm', bundle=False)

@@ -387,9 +387,10 @@ OURS = ' (es)'
 
 
 def installed_files(layout: Tree) -> list[str]:
-    """What a player who installs every released folder loads from them,
-    in order: the root's zip, then each mod layer's files in the order its
-    player loads it (tools/build/playtest.py#order, which follows
+    """What a player who installs every released folder that loads with
+    the bundle's set loads from them, in order: the root's zip, then each
+    mod layer's files in the order its player loads it
+    (tools/build/playtest.py#order, which follows
     tools/layout.py#Tree.installed), as each folder's block lists them: its
     plugins (tools/mods/release.py#shipped), then its warning's
     `.omwscripts` (tools/mods/release.py#assemble). A draft, a layer on one

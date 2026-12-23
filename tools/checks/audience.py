@@ -344,7 +344,11 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | N
             out += [name] + ([erratas[name][0]] if name in erratas else [])
         return out
 
-    chains = [(name, [other.id for other in layout.loads_after(name)] + [name])
+    # A bundle layer's build seen from a set that cannot load one it loads
+    # after goes without that one, and the bundle's build, which no player of
+    # that set has, is left out (tools/layout.py#Tree.left_out).
+    view = seen_from or layout.root_id
+    chains = [(name, [other.id for other in layout.loads_after(name, view)] + [name])
               for name, _r in mods]
     if root in erratas:
         # With the erratas (plan/261111-1730/D2, D3): core's, each mod
@@ -354,7 +358,7 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | N
         chains = [(f'{root}+errata', core)] + chains + [
             (f'{name}+errata', core + fixed(chain)) for name, chain in chains]
         bundle = layout.bundle()
-        if bundle is not None:
+        if bundle is not None and not layout.left_out(view):
             chains.append((bundle, core + fixed([n for n, _r in mods
                                                  if layout.head(n) == root])))
     return assemble(root, layout.plugin_dirs(layer),
