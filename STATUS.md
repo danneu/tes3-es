@@ -245,8 +245,9 @@ every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
 takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
 plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
 the records the main plugin writes too (its `leaves_to`); every other
-visible string of it has Spanish (RUN-A497 to RUN-A501). The Mercenaries add-on has no layer yet. `just game=rebirth play`
-plays them.
+visible string of it has Spanish (RUN-A497 to RUN-A501). The Mercenaries
+add-on has a draft layer, `rebirth-mercenaries`, with no Spanish yet: its
+topic ids come first. `just game=rebirth play` plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
@@ -261,8 +262,7 @@ Before the layer leaves draft:
 - Judge what its draft checks still count: `lint` (names core and Rebirth
   spell apart in English with one Spanish, and term forms the glossary
   lacks), `load-order`, `layer-clash` with the small armor and arrow mods,
-  `phrase-forms` rows of core whose topics only a Tamriel layer has, the
-  one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
+  the one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
   twins of `player-sex-scan`.
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
   last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
@@ -278,8 +278,14 @@ Before the layer leaves draft:
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
-- `load-order` of `rebirth-tools` takes about 90 s: `by_topic` merges each
-  topic once per sequence of files but loads the cells for every order.
+- `load-order` of `rebirth-tools` took 102 s before `rebirth-mercenaries`
+  and takes 228 s with it: `by_topic` merges each topic once per sequence of
+  files but loads the cells for every order, and one more mod more than
+  doubles the orders.
+- `rebirth-mercenaries`: that replay finds its lines at the head of
+  'Greeting 5' before or after Rebirth's, as the English file's place goes.
+  The two lines named so far have speakers of their own; judge it once the
+  layer has its Spanish.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
