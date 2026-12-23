@@ -72,7 +72,10 @@ A layer that leaves records to a later layer of its set
 (tools/mods/shadow.py) is replayed alone on its English mod without them,
 since no player loads it so; where that later layer is in the replay too,
 the English mod is the whole file (`played`), and the later layer's checks
-prove which copy is live.
+prove which copy is live. The two English mods then keep their order in
+every place tried (`left_ahead`): the layer that leaves records has no
+Spanish for them, so an order that loads its mod last would show them in
+English and is not supported (plan/261113-1846/D5).
 
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
@@ -94,7 +97,7 @@ import json
 import sys
 from typing import Any, Callable
 
-from tools.layout import Tree, tree
+from tools.layout import Layer, Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, split_topics, topic_order
 from tools.mods.renames import MapError, Maps
 
@@ -306,7 +309,8 @@ class Placed:
 
 def places(base: list[merge.File], middle: list[merge.File],
            mods: list[tuple[merge.File, str]],
-           free: frozenset[int] | None = None) -> list[Placed]:
+           free: frozenset[int] | None = None,
+           ahead: Collection[tuple[int, int]] = ()) -> list[Placed]:
     """Every order of plan/261111-1152/E13: `base` (the English masters),
     then `middle` (the parent's plugins and the overlays, in load order),
     with each English mod of `mods` (each with its overlay's name) in any
@@ -315,7 +319,9 @@ def places(base: list[merge.File], middle: list[merge.File],
     the order of `mods`. A place before one of the English mod's own
     masters is left out: the engine would refuse the mod there. With
     `free` (indexes into `mods`), only those mods leave the declared place
-    and change their order among themselves (`together`)."""
+    and change their order among themselves (`together`). Of each pair of
+    `ahead` (indexes too), the first English mod loads before the second
+    in every order (`left_ahead`)."""
     # Each name folded once; an order is judged by first places, as
     # `list.index` finds them.
     folded = {id(item): merge.fold(item.name)
@@ -330,7 +336,7 @@ def places(base: list[merge.File], middle: list[merge.File],
     counts.update(name for name, _ in needs)
     unique = {name: i for i, (name, _) in enumerate(needs) if counts[name] == 1}
     edges = [(unique[master], i) for i, (_, masters) in enumerate(needs)
-             for master in masters if master in unique]
+             for master in masters if master in unique] + list(ahead)
     loose = frozenset(range(len(mods))) if free is None else free
 
     def ways_of(members: list[int]) -> list[tuple[int, ...]]:
@@ -353,6 +359,9 @@ def places(base: list[merge.File], middle: list[merge.File],
             groups.setdefault(gap, []).append(n)
         keys = sorted(groups)
         for ways in itertools.product(*(ways_of(groups[k]) for k in keys)):
+            turn = [n for members in ways for n in members]
+            if any(turn.index(one) > turn.index(other) for one, other in ahead):
+                continue
             at = dict(zip(keys, ways))
             files = list(base)
             said: list[str] = []
@@ -463,14 +472,15 @@ def seen(mark: tuple[str, str], where: Scope) -> bool:
 
 
 def every_place(base: list[merge.File], middle: list[merge.File],
-                mods: list[tuple[merge.File, str]], where: Scope | None = None) -> list[Placed]:
+                mods: list[tuple[merge.File, str]], where: Scope | None = None,
+                ahead: Collection[tuple[int, int]] = ()) -> list[Placed]:
     """The orders of `places` for each set of `together`, the declared
     order first and each order once."""
     files = base + [mod for mod, _plugin in mods] + middle
     out: dict[str, Placed] = {}
     sets = together([mod for mod, _plugin in mods], files, where, base)
     for free in [frozenset[int]()] + sets:
-        for order in places(base, middle, mods, free):
+        for order in places(base, middle, mods, free, ahead):
             out.setdefault(order.label, order)
     return list(out.values())
 
@@ -1059,6 +1069,16 @@ def walk(merging: merge.Merge, orders: list[Placed], depth: int,
         walk(branch, part, depth + 1, visit)
 
 
+def left_ahead(chain: list[Layer]) -> list[tuple[int, int]]:
+    """The pairs of the chain (by index) whose first layer leaves records
+    to the second (`[mod] leaves_to`): their English mods are replayed in
+    that order alone. The layer has no Spanish for the records it leaves,
+    so an order that shows its mod's copies is not supported
+    (plan/261113-1846/D5)."""
+    at = {item.id: n for n, item in enumerate(chain)}
+    return [(n, at[item.leaves_to]) for n, item in enumerate(chain) if item.leaves_to in at]
+
+
 def played(layout: Tree, layer: str, others: Collection[str],
            mod: merge.File | None = None) -> merge.File:
     """The layer's English mod as a replay with the mod layers `others`
@@ -1237,7 +1257,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                 out.append(f'the topic {topic!r} does not hold the English order of '
                            f'{item.id}\'s lines: ' + ', '.join(moved))
     orders = every_place(base, spanish + plugins,
-                         [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
+                         [(mod, str(item.overlay)) for mod, item in zip(english, chain)],
+                         ahead=left_ahead(chain))
     out += replay(orders, scope(english, base + english + spanish + plugins, spanish + plugins))
     return [f'{shown}: {line}' for line in out]
 
@@ -1318,7 +1339,8 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
         where = scope(erratas + [whole], declared.files + middle,
                       spanish + overlays + erratas + [whole])
         orders = every_place(base, middle, [
-            (mod, str(item.overlay)) for mod, item in zip(english, chain)], where)
+            (mod, str(item.overlay)) for mod, item in zip(english, chain)], where,
+            left_ahead(chain))
         shown = ' + '.join([root] + [item.id for item in chain])
         out += [f'errata, {shown}: {line}' for line in replay([declared] + orders, where)]
         mine = errata_file(layout, chain[-1].id)

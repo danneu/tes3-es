@@ -155,6 +155,26 @@ class LayerTests(unittest.TestCase):
         self.assertEqual(ids(load_order.played(self.tree, 'ed', ['ed', 'bb']).records),
                          ids(self.MINE[1:]))
 
+    def test_no_replay_loads_the_later_mod_first(self) -> None:
+        labels: list[str] = []
+        real = load_order.every_place
+
+        def every(*args: Any, **kwargs: Any) -> Any:
+            found = real(*args, **kwargs)
+            labels.extend(order.label for order in found)
+            return found
+        self.make()
+        chain = self.tree.members('core')
+        self.assertEqual(load_order.left_ahead(chain), [(0, 1)])
+        self.assertEqual(load_order.left_ahead(chain[:1]), [])
+        self.build('ed')
+        self.build('bb')
+        with mock.patch.object(load_order, 'every_place', side_effect=every):
+            self.assertEqual(load_order.combined(self.tree, 'bb'), [])
+        self.assertGreater(len(labels), 1)
+        for label in labels:
+            self.assertLess(label.index('Mod.ESP after'), label.index('Later.esp after'))
+
     def test_a_plugin_that_writes_one_of_them_fails(self) -> None:
         self.make()
         built = self.build('ed')

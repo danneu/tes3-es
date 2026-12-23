@@ -117,6 +117,27 @@ class PlacesTests(unittest.TestCase):
         self.assertIn('Mod.ESP after C3.esp, Two.esp after Mod (es).esp',
                       [order.label for order in orders])
 
+    def test_a_mod_kept_ahead_of_another_loads_first_in_every_order(self) -> None:
+        # plan/261113-1846/D5: the first mod's layer leaves records to the
+        # second's. Of e13's 24 orders for three core plugins, those with
+        # the second mod first go, and no other.
+        three = [*CORE, merge.File('C3.esp', [], [])]
+        mods = [(ENGLISH, OVERLAY), (merge.File('Two.esp', ['M.esm'], []), 'Two (es).esp')]
+        middle = [*three, merge.File(OVERLAY, [], []), merge.File('Two (es).esp', [], [])]
+
+        def first(order: load_order.Placed) -> bool:
+            names = [item.name for item in order.files]
+            return names.index('Mod.ESP') < names.index('Two.esp')
+        every = load_order.places([MASTER], middle, mods)
+        orders = load_order.places([MASTER], middle, mods, ahead=[(0, 1)])
+        self.assertEqual([order.label for order in orders],
+                         [order.label for order in every if first(order)])
+        self.assertEqual(len(orders), 5 + 4 + 3 + 2)
+        # One of the two alone may vary: it stays on its side of the other.
+        for free in (frozenset({0}), frozenset({1})):
+            found = load_order.places([MASTER], middle, mods, free, [(0, 1)])
+            self.assertTrue(found and all(first(order) for order in found))
+
     def test_a_place_before_the_mods_own_master_is_left_out(self) -> None:
         late = merge.File('Late.esp', ['M.esm', 'C1.esp'], [])
         plugin = merge.File('Late (es).esp', [], [])
