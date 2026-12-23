@@ -3669,3 +3669,11 @@ Rule: where a layer declares `leaves_to`, no order tried loads its English mod a
 Why: the layer has no Spanish for the records it leaves, so the other order is not supported (TOOL-0905).
 
 Rejected: fixing both mods in place, which would not prove where a player may put them among our plugins.
+
+## TOOL-0911. A mod's edit of a line copy its parent dropped is not written (2026-12-23, extends TOOL-0730)
+
+Rule: Where the masters ship one INFO id under two English topics the parent folds into one, the parent holds one copy: the one with its line's speaker, conditions and filters, or of copies alike in those, the one whose `topics.tsv` row names the Spanish id (`tools/mods/renames.py#Maps.held_copies`). A mod's edit or delete of the other copy maps to no key (`Maps.spare_copy`), so no plugin writes it. A line that names no copy is refused. The build reports a mod that deletes one folded topic, or deletes or gives new conditions to the held copy, and leaves its partner (`Maps.copy_problems`).
+
+Why: Rebirth's patch turns off 389879302635925829 under the typo "pligrimage" and leaves "pilgrimage" on. Both landed on core's one line of "peregrinaje", so nobody answered the topic. The dropped copy is no line of the Spanish game, so an edit of it has nothing to change there.
+
+Rejected: a `keep-parent` override row, which someone must think of for each such line; skipping whenever the mod leaves the partner alone, which would lose an edit of the held copy.

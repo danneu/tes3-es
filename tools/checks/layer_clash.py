@@ -78,6 +78,8 @@ def sources(layout: Tree, layer: str, maps: Maps | None = None) -> dict[generate
     records = mod_source.load(layout, layer, world=False).records
     out: dict[generate.Key, list[Source]] = {}
     for rec, dial in generate.emitted_source(layout, layer, records):
+        if generate.spare(maps, rec, dial):
+            continue
         key = generate.mapped_key(maps, rec, dial)
         if key[0] not in ('Header', 'Dialogue'):
             out.setdefault(key, []).append((rec, dial))

@@ -78,3 +78,12 @@ Why: core's ids never held the slip, so the mended ids have the same
 Spanish. The patch's lines come first so that they answer as they do in
 English: its "wild nix-hounds" lines end the talk after a refusal and widen
 two journal windows, which core's old lines would hide.
+
+## DEV-MRP-5. The typo copy of the "pilgrimage" line is left alone (2026-12-23)
+Source: the patch turns off the line 389879302635925829 under the typo
+"pligrimage" (its speaker is `dialog placeholder`) and leaves the same line
+under "pilgrimage" on.
+Ours: the plugin writes no line there. Core holds the "pilgrimage" copy
+alone, in "peregrinaje" (DEV-CORE-6), and it goes on answering.
+Records: 389879302635925829.
+Why: TOOL-0911.

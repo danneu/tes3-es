@@ -984,6 +984,67 @@ class DialogueOrderTests(Fixture):
         self.assertEqual(self.order(built, 'guardado'), ['k1', 'k2', 'k3'])
         self.assertEqual(self.by_id(built)['k3']['text'], 'Tres.')
 
+    # The master ships k1 under `kept` and under its typo `kpet`, which
+    # differ in one filter, as Morrowind ships "pilgrimage"; core holds the
+    # `kept` copy alone, under `guardado`.
+    def one_line_twice(self, topic: str, line: Record | None, held: Record | None = None,
+                       gone: bool = False) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept', deleted=True)]
+        core['04_Dialogue/0003_kpet.json'] = [fx.topic('kpet', deleted=True)]
+        core['04_Dialogue/0004_guardado.json'] = [fx.topic('guardado'), held or fx.info(
+            'k1', '', 'Uno.', filters=[fx.not_cell('Hall')])]
+        records = [fx.source()[0], fx.topic(topic, deleted=gone)]
+        records += [line] if line is not None else []
+        self.make(records=records, core_files=core, store=[fx.header_own(records)])
+        english = fx.english()
+        english = english[:-3] + [
+            fx.topic('kept'), fx.info('k1', '', 'Kept one.', filters=[fx.not_cell('Hall')]),
+            fx.topic('kpet'), fx.info('k1', '', 'Kept one.')]
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        write(self.tree.place('core', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'{fx.MASTER}\tTopic\tkept\t\tDEV-CORE-6: the line (DEC-0176)\n'
+              f'{fx.MASTER}\tTopic\tkpet\tguardado\tDEV-CORE-6: the typo (DEC-0176)\n'
+              f'{fx.MASTER}\tTopic\trumors\trumores\t\n')
+
+    def test_an_edit_of_the_copy_core_dropped_leaves_core_s_line_alone(self) -> None:
+        # Regression: Rebirth's patch turns off the "pligrimage" copy, and
+        # the build turned off the one Spanish line, so no one answered.
+        for line in (fx.info('k1', '', 'Kept one.', speaker_id='dialog placeholder'),
+                     fx.info('k1', '', 'Kept one.', flags='DELETED')):
+            with self.subTest(flags=line['flags']):
+                self.one_line_twice('kpet', line)
+                built = self.passes()
+                self.assertNotIn('k1', [r.get('id') for r in built])
+                maps = Maps(self.tree, 'ed')
+                state = merge.load(maps.english_files + maps.parent_files
+                                   + [merge.plugin_file(fx.MOD, built)])
+                [found] = state.order('guardado')
+                self.assertEqual((found.record['text'], found.record['speaker_id']), ('Uno.', ''))
+                self.assertEqual(maps.english_of('guardado', 'k1'), ('kept', 'k1'))
+
+    def test_a_change_of_only_the_copy_core_holds_is_reported(self) -> None:
+        # In English the other copy still answers; the Spanish has no other.
+        self.one_line_twice('kept', fx.info('k1', '', 'Kept one.', speaker_id='bob'))
+        self.assertIn("leaves the copy under 'kpet', which the Spanish game then lacks",
+                      self.error())
+        self.one_line_twice('kept', fx.info('k1', '', 'Kept one.', flags='DELETED'))
+        self.assertIn("leaves the copy under 'kpet'", self.error())
+        # New words for the same people change what the line says, no more.
+        self.one_line_twice('kept', fx.info('k1', '', 'Kept one!',
+                                            filters=[fx.not_cell('Hall')]))
+        self.assertNotIn('leaves the copy', self.error())
+
+    def test_a_deleted_topic_whose_partner_stays_is_reported(self) -> None:
+        self.one_line_twice('kpet', None, gone=True)
+        self.assertIn("the mod deletes the topic, and the parent holds 'kept' in the same "
+                      'Spanish topic', self.error())
+
+    def test_a_copy_core_s_line_does_not_name_is_refused(self) -> None:
+        self.one_line_twice('kpet', fx.info('k1', '', 'Kept one.', speaker_id='bob'),
+                            held=fx.info('k1', '', 'Uno.', speaker_id='ana'))
+        self.assertIn('does not say whose copy it is', self.error())
+
     def new_topic(self) -> list[Record]:
         return fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.'),
                               fx.script('teach', 'AddTopic "cursed"')]

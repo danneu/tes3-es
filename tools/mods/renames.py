@@ -104,6 +104,11 @@ PER_MASTER = 'topic core renames per master'
 NEW_TOPIC = 'new topic'
 FOLD_CLASH = 'INFO id the parent holds under the topic its topic folds into'
 LITERALS = "literals core's script pairs by position do not match"
+# What decides who says a line and when, which two copies of one line are
+# told apart by (`Maps.held_copies`).
+LOGIC: tuple[str, ...] = ('speaker_id', 'speaker_race', 'speaker_class', 'speaker_faction',
+                          'speaker_cell', 'player_faction', 'data', 'filters')
+COPY_UNCLEAR = 'which English copy the parent holds is unclear'
 # The audio files a Spanish clip is (tools/voice/voice_progress.py#AUDIO_SUFFIXES).
 AUDIO_SUFFIXES: frozenset[str] = frozenset({'.mp3', '.wav'})
 
@@ -140,7 +145,7 @@ class Maps:
     PARENT_ONLY: tuple[str, ...] = (
         'registries', 'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back',
         'parent_dialogue', 'english_files', 'translations', 'parent_plugins', 'parent_files',
-        'english_state', 'parent_state', 'erased_topics', 'spanish_clips', 'clip_owners',
+        'english_state', 'parent_state', 'erased_topics', 'held_copies', 'spanish_clips', 'clip_owners',
         'clip_says', 'clip_partners', 'parent_said', 'translation_states', 'core_names')
 
     def sibling(self, layer: str) -> Maps:
@@ -365,6 +370,117 @@ class Maps:
             return [english]
         found = self.topic_rows.get(fold(english)) or self.own_rows.get(fold(english), set())
         return sorted({fold(s): s for s in found}.values(), key=fold)
+
+    @held_property
+    def held_copies(self) -> dict[tuple[str, str], tuple[str, list[str]]]:
+        """(Spanish topic, INFO id), folded -> the English topic (folded)
+        whose copy of the line the parent holds, and every English topic
+        with a live copy, for each line the English masters ship under two
+        English topics the parent folds into one (tools/links/topics.py
+        #fold_targets). The Spanish topic holds one line of an id, so the
+        parent keeps one copy's logic (`LOGIC`): that names the copy, and of
+        copies alike in logic, the one whose row names the Spanish record.
+        Empty when neither names one."""
+        english: dict[str, set[str]] = defaultdict(set)
+        for name, found in self.topic_rows.items():
+            for spanish in found:
+                english[fold(spanish)].add(name)
+        record = {fold(row.topic_en) for registry in self.registries for row in registry.rows
+                  if row.kind == 'Topic' and row.topic_es}
+        out: dict[tuple[str, str], tuple[str, list[str]]] = {}
+        for spanish, names in english.items():
+            if len(names) < 2:
+                continue
+            copies: dict[str, dict[str, Record]] = defaultdict(dict)
+            for name in sorted(names):
+                topic = self.english_state.topics.get(name)
+                for line in topic.order.final() if topic is not None else []:
+                    copies[fold(line.record.get('id'))][name] = line.record
+            for rid, found_in in copies.items():
+                if len(found_in) < 2:
+                    continue
+                lines, places = self.parent_order(spanish)
+                if rid not in places:
+                    continue
+                mine = logic(lines[places[rid]].record)
+                same = [name for name, rec in found_in.items() if logic(rec) == mine]
+                if len(same) > 1:
+                    same = [name for name in same if name in record]
+                out[(spanish, rid)] = (same[0] if len(same) == 1 else '', list(found_in))
+        return out
+
+    def spare_copy(self, topic: str, rid: str, kind: str = 'Topic') -> bool:
+        """Whether the English INFO `rid` of `topic` is a copy the parent
+        dropped: the parent folds `topic` into the Spanish topic of another
+        English one that ships the line too, and holds that one's copy
+        (`held_copies`). The mod's edit of it changes no line of the Spanish
+        game, so no plugin writes it: written, it would replace the copy the
+        mod left alone. An error when the parent's line does not say which
+        copy it is."""
+        topics = self.topics_of(topic, kind)
+        # The light tests first: most lines need no merged state.
+        if kind != 'Topic' or len(topics) != 1 or not self.holders(topics, rid) \
+                or not self.folded_together(topic):
+            return False
+        found = self.held_copies.get((fold(topics[0]), fold(rid)))
+        if found is None or fold(topic) not in found[1]:
+            return False
+        if not found[0]:
+            raise MapError(f'INFO {topic}/{rid}: the masters ship the line under '
+                           f'{", ".join(map(repr, found[1]))}, which the parent folds into '
+                           f'{topics[0]!r}, and its line there does not say whose copy it is',
+                           COPY_UNCLEAR)
+        return found[0] != fold(topic)
+
+    def folded_together(self, topic: str) -> bool:
+        """Whether the parent gives another English topic the Spanish id
+        of `topic` too."""
+        mine = {fold(name) for name in self.topic_rows.get(fold(topic), ())}
+        return any(mine & {fold(name) for name in found}
+                   for other, found in self.topic_rows.items() if other != fold(topic))
+
+    def copy_problems(self, records: list[Record]) -> list[str]:
+        """Where the source `records` change one of two English topics the
+        parent folds into one, and the Spanish cannot follow: the mod
+        deletes a topic, or deletes or gives other logic to the copy of a
+        line the parent holds (`held_copies`), and leaves the other alone.
+        The English game still has that other, the Spanish one does not."""
+        out: list[str] = []
+        lines: dict[tuple[str, str], Record] = {}
+        gone: list[str] = []
+        topic = ''
+        for rec in records:
+            if rec.get('type') == 'Dialogue':
+                topic = str(rec['id']) if rec.get('dialogue_type') == 'Topic' or merge.deleted(rec) \
+                    else ''
+                if topic and merge.deleted(rec) and fold(topic) in self.topic_rows:
+                    gone.append(topic)
+            elif rec.get('type') == 'DialogueInfo' and topic and fold(topic) in self.topic_rows:
+                lines[(fold(topic), fold(rec.get('id')))] = rec
+        for name in gone:
+            left = [other for other, found in self.topic_rows.items()
+                    if other not in {fold(each) for each in gone}
+                    and other in self.english_state.topics
+                    and {fold(s) for s in found} & {fold(s) for s in self.topics_of(name)}]
+            if left:
+                out.append(f'Dialogue:{name}: the mod deletes the topic, and the parent holds '
+                           f'{", ".join(map(repr, sorted(left)))} in the same Spanish topic, '
+                           'which the mod leaves')
+        for (name, rid), rec in lines.items():
+            if not self.folded_together(name):
+                continue
+            for spanish in self.topics_of(name):
+                held, copies = self.held_copies.get((fold(spanish), rid), ('', []))
+                left = [other for other in copies if other != name and (other, rid) not in lines
+                        and other not in {fold(each) for each in gone}]
+                if held != name or not left:
+                    continue
+                known = self.english_state.topics[name].order.lines[rid].record
+                if merge.deleted(rec) or logic(rec) != logic(known):
+                    out.append(f'DialogueInfo:{name}:{rid}: the mod changes who says this copy of '
+                               f'the line, which {spanish!r} holds, and leaves the copy under '
+                               f'{", ".join(map(repr, left))}, which the Spanish game then lacks')
+        return out
 
     def erased_by(self, rec: Record) -> list[str]:
         """The ids a DELETED Dialogue `rec` of the mod erases from the
@@ -682,7 +798,12 @@ class Maps:
         back = self.info_back.get((fold(topic), fold(rid)))
         if back is not None:
             return back
-        for english in self.es_to_en.get(fold(topic), {fold(topic)}) | {fold(topic)}:
+        pairs = self.es_to_en.get(fold(topic), set())
+        names = pairs | {fold(topic)}
+        held = self.held_copies.get((fold(topic), fold(rid)), ('', []))[0] \
+            if len(pairs) > 1 else ''
+        # The copy the parent holds first, then a fixed order.
+        for english in sorted(names, key=lambda name: (name != held, name)):
             found = self.english_state.topics.get(english)
             line = found.order.lines.get(fold(rid)) if found is not None else None
             if found is not None and line is not None and not line.deleted:
@@ -859,6 +980,15 @@ class Maps:
                 for text in sorted(texts - {''}):
                     out[(key, text)].append(partner)
         return dict(out)
+
+
+def logic(rec: Record) -> dict[str, Any]:
+    """What decides who says a line and when (`LOGIC`), without a sex
+    split's PcSex filter and the slots, which a split may shift."""
+    out = {name: rec.get(name) or None for name in LOGIC}
+    out['filters'] = [{k: v for k, v in item.items() if k != 'index'}
+                      for item in rec.get('filters') or [] if item.get('function') != align.PC_SEX]
+    return out
 
 
 @dataclass

@@ -1108,6 +1108,8 @@ def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
         if reason is not None and reason not in generate.STRING_REASONS:
             continue
         try:
+            if generate.spare(maps, rec, dial):
+                continue
             topic, rid = maps.info(str(dial['id']), str(rec['id']),
                                    str(dial.get('dialogue_type')))
         except MapError as error:

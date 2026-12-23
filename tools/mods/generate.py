@@ -264,7 +264,8 @@ class Refusal:
 def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
     """The keys a source record lands on in the merged store: what the
     plugin emits for it and what the engine replaces. Only a Dialogue the
-    parent renames per master has more than one (G4)."""
+    parent renames per master has more than one (G4), and a line copy the
+    parent dropped has none (`Maps.spare_copy`)."""
     if rec.get('type') == 'Dialogue' and merge.deleted(rec):
         return [('Dialogue', fold(name)) for name in maps.erased_by(rec)]
     if rec.get('type') == 'Dialogue':
@@ -272,6 +273,8 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         if len(names) < 2:
             names = [maps.topic(str(rec['id']), str(rec.get('dialogue_type')))]
         return [('Dialogue', fold(name)) for name in names]
+    if spare(maps, rec, dial):
+        return []
     key = mapped_key(maps, rec, dial)
     if key[0] == 'DialogueInfo':
         # A line the parent splits by sex lands on each half (G6), and one
@@ -287,6 +290,13 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
                         for half, _of in maps.copies(key[1], key[2])] + own
     return [key]
+
+
+def spare(maps: Maps, rec: Record, dial: Record | None) -> bool:
+    """Whether the source record is a line copy the parent dropped, which
+    the plugin does not write (`Maps.spare_copy`)."""
+    return (rec.get('type') == 'DialogueInfo' and dial is not None
+            and maps.spare_copy(str(dial['id']), str(rec['id']), str(dial.get('dialogue_type'))))
 
 
 def speaker_split_keys(maps: Maps) -> list[tuple[Key, overrides.Override]]:
@@ -317,7 +327,7 @@ def mapped_states(maps: Maps, rec: Record, dial: Record | None) -> list[tuple[Ke
     of a DELETED record, and the parent's copies of a line the layer keeps
     whole (tools/mods/overrides.py) or its donors do (`donor_whole`)."""
     keys = mapped_keys(maps, rec, dial)
-    whole = (rec.get('type') == 'DialogueInfo' and dial is not None
+    whole = (rec.get('type') == 'DialogueInfo' and dial is not None and bool(keys)
              and (maps.unsplit(str(dial['id']), rec) is not None
                   or donor_whole(maps, rec, keys[0][1], keys[0][2])))
     return [(key, merge.deleted(rec) or (whole and n > 0)) for n, key in enumerate(keys)]
@@ -1472,6 +1482,8 @@ class Generator:
                     if merge.deleted(dial):
                         raise MapError('it follows a DELETED dialogue, so the engine puts it '
                                        'under the topic before that', 'INFO of a DELETED dialogue')
+                    if spare(self.maps, rec, dial):
+                        continue
                     try:
                         lines = self.info(rec, dial, key)
                     except StringRefused as error:
@@ -1519,7 +1531,8 @@ class Generator:
             return [rec for loaded in self.maps.english_files for rec in loaded.records
                     if rec.get('type') == 'Cell']
         errors += names.unseen_problems(self.source.records, shown, english, cells)
-        problems = self.maps.own_problems() + names.entry_problems()
+        problems = (self.maps.own_problems() + self.maps.copy_problems(self.source.records)
+                    + names.entry_problems())
         segments = [item for item in body if isinstance(item, Segment)]
         # A declared change is an error even in a draft (`run`).
         errors += self.speaker_splits(segments)
