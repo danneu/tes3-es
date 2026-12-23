@@ -1,0 +1,239 @@
+# The hyperlink manifest (docs/links.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books),
+# and per way a journal entry differs from its English entry's links (rule J).
+#   link         the Spanish links `topic` on purpose, by a marker; `count`
+#                is how many markers of it the line holds, empty for one
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# spoken line. `#` starts a comment line only; the note is free prose.
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# An id written `<layer>:<id>` names that layer's copy of the journal entry, in
+# a game that loads it with this one (Manifest.for_line): the row replaces the
+# plain row of its side (link or en-*) and topic for that copy alone.
+# An id written `+<layer>:<id>` names the line in a game that loads `<layer>`
+# with this one alone, whichever copy it shows: the row replaces the plain row
+# of its side and topic there, a drop row hides it, and no other game reads it.
+# kind	id	dialogue	topic	count	note
+link	2475025436213429675		Aguamiel		
+link	10330189601847426766		apartarme un poco		
+link	10883915368320215		apartarme un poco		
+link	19764148872695421721		apartarme un poco		
+link	20361175862299022336		apartarme un poco		
+link	21261305291036213626		apartarme un poco		
+link	249921977225883339		apartarme un poco		
+link	26753961142624263		apartarme un poco		
+link	27415162721676129956		apartarme un poco		
+link	45651543124958939		apartarme un poco		
+link	794215130278998997		apartarme un poco		
+link	14021304981272627317		Argoniano		
+link	222452967980725759		Argoniano		
+link	953717760112706486		Argoniano		
+link	21261305291036213626		armadura ligera		
+link	1693631075379023817		Balmora		
+link	2116128600754421944		Balmora		
+link	10330189601847426766		caminar sobre el agua		
+link	10883915368320215		caminar sobre el agua		
+link	19764148872695421721		caminar sobre el agua		
+link	20361175862299022336		caminar sobre el agua		
+link	21261305291036213626		caminar sobre el agua		
+link	249921977225883339		caminar sobre el agua		
+link	26753961142624263		caminar sobre el agua		
+link	27415162721676129956		caminar sobre el agua		
+link	45651543124958939		caminar sobre el agua		
+link	794215130278998997		caminar sobre el agua		
+link	1293237732269912943		contratar ayuda		
+link	14822104501952422318		contratar ayuda		
+link	15613265922036630630		contratar ayuda		
+link	1730530854664817378		contratar ayuda		
+link	17883271621016221142		contratar ayuda		
+link	2139725466216831561		contratar ayuda		
+link	2325519864544931729		contratar ayuda		
+link	260253852427625775		contratar ayuda		
+link	2773136684618786		contratar ayuda		
+link	3189515083493110461		contratar ayuda		
+link	2361916400300187087		curar enfermedad		
+link	2659414512668712865		curar enfermedad		
+link	1053416482139596612		dejar tu servicio		
+link	1426723105520527585		dejar tu servicio		
+link	1522114513168351793		dejar tu servicio		
+link	162735942524126657		dejar tu servicio		
+link	2905116726216103050		dejar tu servicio		
+link	401262251601223998		dejar tu servicio		
+link	54782480794927187		dejar tu servicio		
+link	677332337301154729		dejar tu servicio		
+link	6844321011594628683		dejar tu servicio		
+link	763721135230269452		dejar tu servicio		
+link	10330189601847426766		esperar fuera		
+link	1053416482139596612		esperar fuera		
+link	10883915368320215		esperar fuera		
+link	1426723105520527585		esperar fuera		
+link	1522114513168351793		esperar fuera		
+link	162735942524126657		esperar fuera		
+link	19764148872695421721		esperar fuera		
+link	20361175862299022336		esperar fuera		
+link	21261305291036213626		esperar fuera		
+link	249921977225883339		esperar fuera		
+link	26753961142624263		esperar fuera		
+link	27415162721676129956		esperar fuera		
+link	2905116726216103050		esperar fuera		
+link	401262251601223998		esperar fuera		
+link	45651543124958939		esperar fuera		
+link	54782480794927187		esperar fuera		
+link	677332337301154729		esperar fuera		
+link	6844321011594628683		esperar fuera		
+link	763721135230269452		esperar fuera		
+link	794215130278998997		esperar fuera		
+link	10330189601847426766		forastero		
+link	10883915368320215		forastero		
+link	249921977225883339		forastero		
+link	226001020872946427		Gremio de Luchadores		
+link	63063603142925651		Gremio de Magos		
+link	815011353655814599		Gremio de Magos		
+link	21261305291036213626		hechizos de intervención		
+link	505693272075025469		Hla Oad		
+link	75121852722515615		Hla Oad		
+link	10330189601847426766		levitar		
+link	10883915368320215		levitar		
+link	19764148872695421721		levitar		
+link	20361175862299022336		levitar		
+link	21261305291036213626		levitar		
+link	249921977225883339		levitar		
+link	26753961142624263		levitar		
+link	27415162721676129956		levitar		
+link	45651543124958939		levitar		
+link	794215130278998997		levitar		
+link	10330189601847426766		mis habilidades		
+link	1053416482139596612		mis habilidades		
+link	10883915368320215		mis habilidades		
+link	1426723105520527585		mis habilidades		
+link	1522114513168351793		mis habilidades		
+link	162735942524126657		mis habilidades		
+link	19764148872695421721		mis habilidades		
+link	20361175862299022336		mis habilidades		
+link	21261305291036213626		mis habilidades		
+link	249921977225883339		mis habilidades		
+link	26753961142624263		mis habilidades		
+link	27415162721676129956		mis habilidades		
+link	2905116726216103050		mis habilidades		
+link	401262251601223998		mis habilidades		
+link	45651543124958939		mis habilidades		
+link	54782480794927187		mis habilidades		
+link	677332337301154729		mis habilidades		
+link	6844321011594628683		mis habilidades		
+link	763721135230269452		mis habilidades		
+link	794215130278998997		mis habilidades		
+link	50171315534921697		Pantano Negro		
+link	21261305291036213626		retorno		
+link	10330189601847426766		seguirte		
+link	1053416482139596612		seguirte		
+link	10883915368320215		seguirte		
+link	1426723105520527585		seguirte		
+link	1522114513168351793		seguirte		
+link	162735942524126657		seguirte		
+link	19764148872695421721		seguirte		
+link	20361175862299022336		seguirte		
+link	21261305291036213626		seguirte		
+link	23305155712470032111		seguirte		
+link	249921977225883339		seguirte		
+link	26753961142624263		seguirte		
+link	27415162721676129956		seguirte		
+link	2905116726216103050		seguirte		
+link	401262251601223998		seguirte		
+link	45651543124958939		seguirte		
+link	54782480794927187		seguirte		
+link	677332337301154729		seguirte		
+link	6844321011594628683		seguirte		
+link	763721135230269452		seguirte		
+link	794215130278998997		seguirte		
+link	589729297995625934		Solstheim		
+en-accident	45651543124958939		guard		English accident: the verb "wait outside and guard"; the topic guard is about city guards ("Guards keep the peace", DialogueInfo 2248215152682921955)
+en-accident	6095291741116519904		guard		English accident: "wait outside and guard" is the verb; the topic guard/guardia answers about city guards (DialogueInfo 47554637406118853).
+en-accident	224625164753332147		need		"if you need me again" is the plain verb, not the topic.
+en-accident	*		follow		English accident in every vanilla line: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	*		levitate		English accident in every vanilla line: the plain verb; the add-on's topic is a hired mercenary's own answer
+en-accident	*		recall		English accident in every vanilla line: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer
+en-accident	17545243371364211941		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	26112136631386124671		hired help		English accident: the plain words; the add-on's topic hires one of its mercenaries
+en-accident	2553114363315668575		wait outside		English accident: the plain words; the add-on's topic is the order to a hired mercenary
+en-accident	622024704482325305		wait outside		English accident: the plain words; the add-on's topic is the order to a hired mercenary
+en-accident	11820293791638324115		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	130092451299027628		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	2434564272699531005		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	2743028927321120475		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	29563231743082829893		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	30755319342640224073		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	874411083585918399		cure disease		English accident: core links the disease; the add-on's topic is Mabrel's service
+en-accident	10521211282130110466		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	1108125016267223729		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	11587251332087013163		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	1208205971885916464		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	12503177702101228792		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	14053268222332422191		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	155946986227161440		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	15625242182690320029		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	15804955983431560		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	1602179541029615577		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	16510247332609229131		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	172971984689679019		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	18464145472347432644		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	1959633601235132284		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	203225715127086236		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2054422806398518963		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	227706054446428233		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2298480873050719102		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	23625226092203132423		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2415827812272362405		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2426919290113067214		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	25625284531759513598		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	26831474054906863		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2698570491825316990		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	27161557674897606		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2758645442036718723		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2850831940103411378		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	2877969592878615523		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	295807103156468560		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	301817962838019145		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	30784108052940023869		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	30939254212277012878		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	312585775371613589		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	32447303331857022666		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	3601262843096317546		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	54691900078732483		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	5851227881731623173		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	7392263603260720591		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	799911165242925427		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	8442939412649654		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	8951296252418318767		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	932394512219013514		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	9399220262148028841		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	948411040709326862		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	960718489344731661		follow		English accident: the plain verb; the add-on's topic is the order to a hired mercenary
+en-accident	9922187322699931682		levitate		English accident: the plain verb; the add-on's topic is a hired mercenary's own answer
+en-accident	154914999223579748		my skills		English accident: the plain words; the add-on's topic reads out a mercenary's skills
+en-accident	2643091023092520039		my skills		English accident: the plain words; the add-on's topic reads out a mercenary's skills
+en-accident	714614241209077819		my skills		English accident: the plain words; the add-on's topic reads out a mercenary's skills
+en-accident	723123997500018044		my skills		English accident: the plain words; the add-on's topic reads out a mercenary's skills
+en-accident	1176113133180926635		recall		English accident: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer
+en-accident	18491716250902834		recall		English accident: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer
+en-accident	3138830649292862176		recall		English accident: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer
+en-accident	93357471205120343		recall		English accident: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer
+en-accident	12034159261009064		wait outside		English accident: the plain words; the add-on's topic is the order to a hired mercenary
+en-accident	29521132721337330018		wait outside		English accident: the plain words; the add-on's topic is the order to a hired mercenary
+link	11820293791638324115		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	130092451299027628		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	17545243371364211941		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	2434564272699531005		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	2743028927321120475		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	289838901293911506		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	29563231743082829893		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	30755319342640224073		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+link	874411083585918399		enfermedad		core's link; in English the add-on's topic "cure disease" takes the word "disease" here
+en-accident	rebirth-patch:3570128511963218185		recall		English accident: the verb, or the spell in another's mouth; the add-on's topic is Skeeme's own answer

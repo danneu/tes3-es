@@ -1,0 +1,8 @@
+# The rebirth-mercenaries layer's declared changes to its mod's logic
+# (tools/mods/overrides.py). record is the mod's pin key; filters is the
+# fingerprint of the mod's filters the row was written against; note is
+# the DEVIATIONS.md entry and a brief reason for the row.
+# record	change	filters	note
+DialogueInfo:hired help:10883915368320215	split	4f1f0a3d56757e85	DEV-MRM-1: the mercenary calls the player "forastero"
+DialogueInfo:hired help:10330189601847426766	split	4f1f0a3d56757e85	DEV-MRM-1: the mercenary calls the player "forastero"
+DialogueInfo:hired help:249921977225883339	split	4f1f0a3d56757e85	DEV-MRM-1: the mercenary calls the player "forastero"

@@ -1,0 +1,27 @@
+[
+  {
+    "type": "Script",
+    "id": "RM_armour",
+    "literals": {
+      "text": {
+        "Block %g, Restoration %g, Destruction %g and my current health is %.0f percent": "Bloqueo %g, Restauración %g, Destrucción %g, y mi salud está al %.0f por ciento",
+        "I will heal you when I can.": "Te curaré cuando pueda.",
+        "Light Armour %g, Medium Armour %g, Heavy Armour %g, Unarmoured %g": "Armadura ligera %g, Armadura media %g, Armadura pesada %g, Desprotegido %g",
+        "Longblade %g, Axe %g, Shortblade %g, Blunt Weapon %g, Hand to Hand %g, Marksman %g": "Espada larga %g, Hacha %g, Espada corta %g, Arma contundente %g, Cuerpo a cuerpo %g, Tirador %g",
+        "Spear %g, Armourer %g, Acrobatics %g, Athletics %g": "Lanza %g, Armero %g, Acrobacias %g, Atletismo %g",
+        "Strength %g, Intelligence %g, Agility %g, Endurance %g": "Fuerza %g, Inteligencia %g, Agilidad %g, Resistencia %g",
+        "You do not wish to be healed.": "No quieres que te cure."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "RM_lvl_up",
+    "literals": {
+      "text": {
+        "Through watching your actions your companion has improved some skills.": "Al observar lo que haces, tu acompañante ha mejorado algunas habilidades."
+      }
+    },
+    "_note": "\"acompañante\", not \"compañero\": the message shows for all ten mercenaries, four of them women."
+  }
+]

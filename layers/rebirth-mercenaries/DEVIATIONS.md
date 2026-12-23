@@ -24,3 +24,13 @@ Template:
     Records: the records, by id.
     Why: the entry that holds the reason, or the reason.
     Cost: optional; what the player loses, marking a concession.
+
+## DEV-MRM-1. Lines that gender the player are split by player sex (2026-12-23)
+Source: a line of the add-on is one line for either sex.
+Ours: a line whose Spanish genders the player takes `PcSex 0` in its
+highest free slot and a female twin `<id>F` follows it with `PcSex 1`, as
+core splits its own lines (DEV-CORE-8); each is a `split` row of
+`layers/rebirth-mercenaries/overrides.tsv` (tools/mods/generate.py#Generator.own_split).
+Records: the lines those rows name and their twins.
+Why: DEC-0388; a line that genders the player is split so she hears her
+own form.

@@ -246,8 +246,8 @@ takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
 plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
 the records the main plugin writes too (its `leaves_to`); every other
 visible string of it has Spanish (RUN-A497 to RUN-A501). The Mercenaries
-add-on's draft layer, `rebirth-mercenaries`, has its topic ids; its strings
-take `docs/briefs/20261223-rebirth-mercenaries-brief.md`. `just game=rebirth play` plays them.
+add-on's layer, `rebirth-mercenaries`, has all its Spanish too (RUN-A502 and
+RUN-A503, on `docs/briefs/20261223-rebirth-mercenaries-brief.md`). `just game=rebirth play` plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
@@ -283,9 +283,10 @@ Before the layer leaves draft:
   files but loads the cells for every order, and one more mod more than
   doubles the orders.
 - `rebirth-mercenaries`: that replay finds its lines at the head of
-  'Greeting 5' before or after Rebirth's, as the English file's place goes.
-  The two lines named so far have speakers of their own; judge it once the
-  layer has its Spanish.
+  'Greeting 5' before or after Rebirth's, as the English file's place goes;
+  judge whether any speaker can say both. Its `linkmap` also counts, as
+  `with-spoken`, links that core's, the main plugin's and the patch's lines
+  do not carry in the whole set; none is a line of its own.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
