@@ -52,6 +52,7 @@ class Declared:
     without: list[str] = field(default_factory=list)
     joins: str | None = None
     donors: list[str] = field(default_factory=list)
+    leaves_to: str | None = None
 
 
 def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
@@ -64,7 +65,8 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
                            after=layer.after, author=layer.author,
                            in_parent=layer.in_parent, bundle=layer.bundle,
                            before=layer.before, plain_links=layer.plain_links,
-                           without=layer.without, joins=layer.joins, donors=layer.donors)
+                           without=layer.without, joins=layer.joins, donors=layer.donors,
+                           leaves_to=layer.leaves_to)
     tree = layout.Tree(root)
     FIXTURES.add(Path(root).resolve())
     if decisions is not None:

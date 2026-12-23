@@ -23,6 +23,8 @@
 #          brings its own patch and delays the Dark Brotherhood itself
 #          (its readme, 5.7.3), and its compatibility readme replaces the
 #          official Firemoth plugin (TOOL-0896).
+#          after: Rebirth's own patch, a master file that loads before its
+#          main plugin. It joins this set by this line and `set`.
 
 id = "rebirth"
 parent = "core"
@@ -35,4 +37,5 @@ deviations = "MR"
 plugin = "Morrowind Rebirth [Main].ESP"
 draft = true
 bundle = false
+after = ["rebirth-patch"]
 without = ["pfp", "expansion-delay", "firemoth"]

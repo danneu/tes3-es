@@ -411,6 +411,25 @@ class BundleTests(unittest.TestCase):
         # below PfP's alone.
         self.assertEqual(release.riders_below(tree, 'core'), ['P'])
 
+    def test_a_set_s_folder_lists_each_rider_where_its_install_loads_it(self) -> None:
+        # plan/261113-1846/I7: Rebirth's patch plugin loads before the main
+        # plugin that ships it, so its switched-off line comes first.
+        layout.write_layer(self.root, 'zp', 'core', [], [], mod='Z.esm', in_parent=True,
+                           joins='rb')
+        layout.write_layer(self.root, 'rb', 'core', [], [], mod='B.esp', bundle=False,
+                           after=['zp'])
+        layout.write_layer(self.root, 'ad', 'core', [], [], mod='A.esp', in_parent=True,
+                           joins='rb', after=['rb'])
+        tree = layout.Tree(self.root)
+        for layer in ('zp', 'rb', 'ad'):
+            english_mod(tree, layer)
+            write(tree.out(layer) / str(tree.layer(layer).overlay), layer)
+        write(tree.place('rb', 'leeme'), 'rb\n@OPTIONAL@\n')
+        folder = release.stage(tree, 'rb').folder
+        block = (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+        self.assertEqual([line for line in block if 'content=' in line],
+                         ['#content=Z (es).esp', 'content=B (es).esp', '#content=A (es).esp'])
+
     def test_core_s_notes_must_say_where_a_zip_player_puts_its_riders(self) -> None:
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)
@@ -901,7 +920,7 @@ class RealSetNotesTests(unittest.TestCase):
                         self.assertIn(f'"{guard.omwscripts(tree, item.id)}"', notes)
                     # Its switched-off plugins (D13, AR5).
                     if [rider for rider in tree.members(head)
-                            if rider.in_parent and rider.parent == item.id]:
+                            if rider.in_parent and tree.host(rider.id) == item.id]:
                         self.assertIn('@OPTIONAL@\n', notes)
                     # E1: the title the pinned readme gives its build.
                     pin = mod_source.pin_of(tree, item.id)

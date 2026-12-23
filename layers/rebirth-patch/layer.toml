@@ -1,0 +1,26 @@
+# Morrowind Patch Project as Morrowind Rebirth's compatibility folder ships
+# it (es) (plan/261113-1846/D1, D5). A Rebirth player loads it in place of
+# the patch our `pfp` layer serves, so that layer is not in this set.
+# layers/rebirth/layer.toml explains the keys.
+#
+# after      none: it loads before Rebirth's main plugin, whose `after`
+#            names it.
+# donors     pfp: it owns the Spanish of the fixes both patches make.
+# leaves_to  rebirth: the main plugin writes many of the same records and
+#            loads after this one, so its copies are the ones the game
+#            shows. This layer needs no Spanish for them and ships none
+#            (tools/mods/shadow.py).
+
+id = "rebirth-patch"
+parent = "core"
+masters = []
+plugins = []
+deviations = "MRP"
+
+[mod]
+plugin = "Morrowind Patch Project v1.6.6 [For Rebirth].esm"
+draft = true
+set = "rebirth"
+in_parent = true
+donors = ["pfp"]
+leaves_to = "rebirth"

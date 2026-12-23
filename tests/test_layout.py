@@ -313,6 +313,49 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual([item.id for item in tree.below('core')],
                          [item.id for item in before.below('core')])
 
+    def test_a_layer_may_join_a_set_before_its_head(self) -> None:
+        # Rebirth's patch plugin loads before its main plugin, whose folder
+        # ships it; the head says so, and the add-on follows both.
+        tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                         Declared('zp', 'core', mod='Z.esm', in_parent=True, joins='rb',
+                                  leaves_to='rb'),
+                         Declared('rb', 'core', mod='R.esp', bundle=False, after=['zp']),
+                         Declared('ad', 'core', mod='A.esp', after=['rb'], in_parent=True,
+                                  joins='rb'))
+        self.assertEqual({tree.head(name) for name in ('zp', 'rb', 'ad')}, {'rb'})
+        for name in ('zp', 'rb', 'ad'):
+            self.assertEqual([item.id for item in tree.installed(name)],
+                             ['pfp', 'zp', 'rb', 'ad'])
+        self.assertEqual([item.id for item in tree.errata_set('rb')], ['zp', 'rb', 'ad'])
+        self.assertEqual([item.id for item in tree.below('rb')], ['zp', 'ad'])
+        self.assertEqual([item.id for item in tree.riders('rb')], ['zp', 'ad'])
+        self.assertEqual({name: [item.id for item in tree.loads_after(name)]
+                          for name in ('zp', 'rb', 'ad')},
+                         {'zp': [], 'rb': ['zp'], 'ad': ['zp', 'rb']})
+        self.assertEqual([item.id for item in tree.loaded_with('rb')], ['zp', 'rb'])
+        self.assertEqual([item.id for item in tree.installed('core')], ['pfp'])
+
+    def test_records_are_left_only_to_a_later_layer_of_the_set(self) -> None:
+        core, rb = Declared('core'), Declared('rb', 'core', mod='R.esp', bundle=False)
+
+        def zp(leaves_to: str, **keys: Any) -> Declared:
+            return Declared('zp', 'core', mod='Z.esm', leaves_to=leaves_to, **keys)
+        cases = [
+            ('absent', [core, zp('absent')]), ('core', [core, zp('core')]),
+            ('zp', [core, zp('zp')]),
+            # `rb` loads first, or beside it in no declared order, or in
+            # another set, whose players may load one alone.
+            ('rb', [core, rb, zp('rb', after=['rb'], joins='rb')]),
+            ('ot', [core, zp('ot'), Declared('ot', 'core', mod='O.esp')]),
+            ('rb', [core, zp('rb'), Declared('rb', 'core', mod='R.esp', bundle=False,
+                                             after=['zp'])]),
+        ]
+        for name, declared in cases:
+            with self.subTest(name, count=len(declared)), self.assertRaisesRegex(
+                    layout.LayoutError, f"leaves_to names '{name}', no mod layer of its set "
+                                        'that loads after it'):
+                self.tree(*declared)
+
     def test_a_donor_gives_text_and_joins_nothing(self) -> None:
         # TOOL-0904: `fr` takes `fm`'s Spanish though no player loads both,
         # and two layers may donate to each other.

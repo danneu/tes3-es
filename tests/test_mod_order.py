@@ -146,8 +146,8 @@ class CombinedTests(Fixture):
         self.assertEqual(found, [
             'core + ed + ed2: DialogueInfo:kept:k2 is live from '
             f'{fx.OVERLAY}, not {layout.overlay_name(TWO)}',
-            f'core + ed + ed2: Mod.ESP after M.esm, Two.esp after {fx.OVERLAY}: {changed}',
-            f'core + ed + ed2: Mod.ESP after M (es).esp, Two.esp after {fx.OVERLAY}: {changed}'])
+            f'core + ed + ed2: Mod.ESP after M.esm, Two.esp after {fx.OVERLAY}: {changed} '
+            '(and in 1 more order)'])
 
 
 if __name__ == '__main__':

@@ -37,7 +37,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Collection, Iterable, Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 import hashlib
 import json
@@ -553,10 +553,13 @@ def dump_each(layout: Tree, layers: Iterable[str]) -> None:
     chain's start is taken after this (TOOL-0789): a dump written during a
     chain that one of its steps did not write fails the chain's seal, and
     the pack reads the dump the records chain's `mod-source` would write.
+    So is the source of the layer each leaves records to, which its
+    records chain reads (`load`).
     A dump whose source changed while it was made is removed, so the
     chain's `mod-source` makes it again; a source that cannot be dumped is
     left to `mod-source`, which reports why."""
-    for layer in layers:
+    read = [name for layer in layers for name in (layer, layout.layer(layer).leaves_to) if name]
+    for layer in dict.fromkeys(read):
         try:
             name, dump = pinned_dump(layout, layer)
             path = layout.source(layer) / name
@@ -605,18 +608,39 @@ def load_records(layout: Tree, layer: str, keys: Collection[str]) -> dict[str, R
     return found
 
 
-def load(layout: Tree | None = None, layer: str | None = None, world: bool = True) -> Source:
+def load(layout: Tree | None = None, layer: str | None = None, world: bool = True,
+         whole: bool = False) -> Source:
     """The pinned source of a mod layer, its bytes checked against the pin;
     a record whose fingerprint the pin does not list is an error too, since
     the pin then no longer describes the file. Without `world` each
-    record's `WORLD_FIELDS` are `Unread`, once its fingerprint is taken."""
+    record's `WORLD_FIELDS` are `Unread`, once its fingerprint is taken.
+    The records a layer leaves to a later one (`[mod] leaves_to`) are not
+    among them (tools/mods/shadow.py), so no reader takes one for the
+    layer's to translate or ship; `whole` gives the file as it is, for a
+    replay of the real files."""
     layout = layout or tree()
-    name = layout.layer(layer).id
+    item = layout.layer(layer)
+    if whole or item.leaves_to is None:
+        return loaded(layout, item.id, world)
+    # Imported here: tools/mods/shadow.py reads this module's keys.
+    from tools.mods import shadow
+    if HELD is not None and world and (item.id, True) in HELD:
+        return HELD[(item.id, True)]
+    found = loaded(layout, item.id, world)
+    found = replace(found, records=shadow.kept(
+        found.records, read_source(layout, item.leaves_to, world=False).records))
     if HELD is not None and world:
-        if name not in HELD:
-            HELD[name] = read_source(layout, name)
-        return HELD[name]
-    return read_source(layout, name, world)
+        HELD[(item.id, True)] = found
+    return found
+
+
+def loaded(layout: Tree, name: str, world: bool) -> Source:
+    """The layer's file whole (`load`), read once in a `held` block."""
+    if HELD is None or not world:
+        return read_source(layout, name, world)
+    if (name, False) not in HELD:
+        HELD[(name, False)] = read_source(layout, name)
+    return HELD[(name, False)]
 
 
 def read_source(layout: Tree, name: str, world: bool = True) -> Source:
@@ -811,8 +835,9 @@ def keep_source(layout: Tree, name: str, raw: bytes, digest: str, pin: Pin,
     source_cache.prune(layout.tmp(name) / source_cache.FOLDER)
 
 
-# The sources a `held` block has loaded, by layer.
-HELD: dict[str, Source] | None = None
+# The sources a `held` block has loaded, by layer and whether they lack
+# the records the layer leaves to a later one (`load`).
+HELD: dict[tuple[str, bool], Source] | None = None
 # The built lists the innermost open `held` block has read, which share
 # its sources' records, so they live and die with it
 # (tools/mods/generate.py#record_list).

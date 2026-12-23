@@ -505,8 +505,9 @@ class Scan:
     female player only, the female twins whose Choice labels its male
     line's verdict wants changed but which equal the male line's, the
     full-slots rows that do not hold (`check_full_slots`), the lines no
-    current verdict covers, and the reviewed table's rows naming no line
-    (only on a scan of every topic).
+    current verdict covers, and, only on a scan of every topic, the
+    reviewed table's rows naming no line and its rows that repeat a donor
+    layer's, each with that one (`ModTables.repeated`).
     """
     candidates: list[Candidate]
     classes: Counter[str]
@@ -515,6 +516,7 @@ class Scan:
     full_slots: list[str] = field(default_factory=list)
     unreviewed: list[Unreviewed] = field(default_factory=list)
     stale_reviewed: list[review.Row] = field(default_factory=list)
+    repeated: list[tuple[review.Row, review.Row]] = field(default_factory=list)
 
 
 def scan(layer: str, topics: set[str]) -> Scan:
@@ -617,7 +619,10 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     each sorted as `scan` sorts core's. A line's verdict is the layer's own
     row (its plugin's file name as `plugin`), else a row of the parent's
     table for the same id and topic whose hash is the line's: a line that
-    keeps core's text and Choice labels keeps core's verdict. A line that
+    keeps core's text and Choice labels keeps core's verdict; else such a
+    row of a donor layer's own table (tools/layout.py#Layer.donors), so a
+    line that takes a donor layer's Spanish needs no copy of its row, and
+    a copy is refused (`ModTables.repeated`). A line that
     takes its donors' Spanish (tools/mods/generate.py#clip_donors, named in
     the strings report) takes the verdict its donors' rows give
     (`donor_verdict`), each half its donors' half's, but for a line kept
@@ -716,12 +721,13 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
             # The donors' verdict, else the line's own row for the text it
             # plays (its donors'), as for donors in a layer with no table.
             row = (donor_verdict(core, core_plugins, gave, current)
-                   or own.find_current(plugin, iid, topic, current))
+                   or own.find_current(plugin, iid, topic, current)
+                   or tables.donated(iid, topic, current))
         elif (row := own.find(plugin, iid, topic, reused)) is None or row.hash != current:
             inherited = next((r for p in core_plugins
                               if (r := core.find(p, iid, topic, reused)) is not None
                               and r.hash == current), None)
-            row = inherited or row
+            row = inherited or tables.donated(iid, topic, current) or row
         check_full_slots(found, plugin, topic, rec, row, published)
         if tests_pc_sex(rec):
             found.classes[SPLIT] += 1
@@ -756,6 +762,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
                 'es' if clip else '', '', row, labels, en, text, protected_by(iid, lists)))
     if not topics:
         found.stale_reviewed = own.stale()
+        found.repeated = tables.repeated()
     return found
 
 
@@ -764,18 +771,46 @@ class ModTables:
     """A mod layer's verdicts: its own table, every ancestor's rows as one
     table (`ancestors`), and the plugin names those rows use (`plugins`):
     a mod ancestor's rows name its English mod's file, as the layer's own
-    rows do (tools/mods/dialogue.py#live_dialogue)."""
+    rows do (tools/mods/dialogue.py#live_dialogue). `donors` holds each
+    donor layer's own table (tools/layout.py#Layer.donors), in the order
+    asked, with the plugin name its rows use."""
     own: review.Reviewed
     ancestors: review.Reviewed
     plugins: list[str]
+    donors: tuple[tuple[str, review.Reviewed], ...] = ()
 
     def current(self, plugin: str, iid: str, topic: str, current: str) -> review.Row | None:
         """The row that judges a line no donor gives its text, as
         `mod_scan` reads it, but only for the line's `review_hash`
-        (`current`): the layer's own, else an ancestor's."""
-        return self.own.find_current(plugin, iid, topic, current) or next(
-            (r for p in self.plugins
-             if (r := self.ancestors.find_current(p, iid, topic, current)) is not None), None)
+        (`current`): the layer's own, else an ancestor's, else a donor
+        layer's."""
+        return (self.own.find_current(plugin, iid, topic, current)
+                or self.inherited(iid, topic, current) or self.donated(iid, topic, current))
+
+    def inherited(self, iid: str, topic: str, current: str) -> review.Row | None:
+        return next((r for p in self.plugins if (r := self.ancestors.find_current(
+            p, iid, topic, current)) is not None), None)
+
+    def donated(self, iid: str, topic: str, current: str) -> review.Row | None:
+        """The first donor layer's row for the same line, by id and topic,
+        and the same shown text and Choice labels (`current`). A full-slots
+        row rules on its own layer's filters and clip, so none is taken."""
+        return next((r for p, table in self.donors if (r := table.find_current(
+            p, iid, topic, current)) is not None and r.verdict != review.FULL_SLOTS), None)
+
+    def repeated(self) -> list[tuple[review.Row, review.Row]]:
+        """Each own row that a donor's row makes needless, with it: the
+        line would take the same verdict without it. A row whose note the
+        donor's lacks stays, since a note can clear a doubt (`mod_scan`)."""
+        out: list[tuple[review.Row, review.Row]] = []
+        for row in self.own.rows:
+            given = self.donated(row.id, row.topic, row.hash)
+            if given is not None and self.inherited(row.id, row.topic, row.hash) is None \
+                    and (row.verdict, row.words, row.shape) \
+                    == (given.verdict, given.words, given.shape) \
+                    and (given.note.strip() or not row.note.strip()):
+                out.append((row, given))
+        return out
 
 
 def mod_tables(layout: Tree, layer: str) -> ModTables:
@@ -788,7 +823,10 @@ def mod_tables(layout: Tree, layer: str) -> ModTables:
         review.read(str(layout.place(layer, 'player-sex-reviewed'))),
         review.Reviewed(tables[-1].path, [row for table in tables for row in table.rows]),
         [part for a in ancestors
-         for part in [d.name for d in layout.plugin_dirs(a.id)] + ([a.mod] if a.mod else [])])
+         for part in [d.name for d in layout.plugin_dirs(a.id)] + ([a.mod] if a.mod else [])],
+        tuple((str(layout.layer(donor).mod),
+               review.read(str(layout.place(donor, 'player-sex-reviewed'))))
+              for donor in layout.layer(layer).donors))
 
 
 def donor_verdict(core: review.Reviewed, plugins: list[str],
@@ -916,7 +954,12 @@ def main(argv: list[str] | None = None) -> int:
         print(line)
     for stale in found.stale_reviewed:
         print(stale.stale_line('player-sex-scan'))
-    return 1 if found.twin_choices or found.full_slots or found.stale_reviewed else 0
+    for row, given in found.repeated:
+        print(f'player-sex-scan: player-sex-reviewed:{row.line} {row.plugin} {row.id} '
+              f"({row.topic}) repeats the donor's row {given.plugin}:{given.line}: delete it "
+              f'with `python3 -m tools.mods.generate prune --layer {layer}`')
+    return 1 if found.twin_choices or found.full_slots or found.stale_reviewed \
+        or found.repeated else 0
 
 
 # How many unreviewed lines `unreviewed_lines` names one by one.

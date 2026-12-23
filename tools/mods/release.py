@@ -152,9 +152,11 @@ def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
 
 
 def block(name: str, version: str, plugins: list[str], parent: str, mod: str,
-          riders: list[tuple[str, list[str]]] | None = None) -> str:
+          riders: list[tuple[str, list[str]]] | None = None,
+          ahead: list[tuple[str, list[str]]] | None = None) -> str:
     """The lines a player pastes at the end of openmw.cfg, loading `plugins`
-    in order, then each file of `riders` commented out (`commented`); `mod`
+    in order, then each file of `riders` commented out (`commented`); those
+    of `ahead` load before `plugins`, so their lines come first; `mod`
     is the English mod they are built for, with its version (`english`)."""
     return '\n'.join([
         f'# --- {name}: inicio ---',
@@ -162,6 +164,7 @@ def block(name: str, version: str, plugins: list[str], parent: str, mod: str,
         f'# Pega todo este bloque al final de tu openmw.cfg, después del bloque de {parent},',
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
+        *commented(ahead or [], note=MODULE_NOTE),
         *(f'content={plugin}' for plugin in plugins),
         *commented(riders or [], note=MODULE_NOTE),
         f'# --- {name}: fin ---',
@@ -228,6 +231,11 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     # The mod layers that ship inside this folder, switched off, as
     # Tamriel Rebuilt's Factions ships in Mainland's (plan/261126-1044/D13).
     riders = copy_riders(layout, item.id, folder)
+    # One the set loads before its head goes above the head's lines.
+    order = [other.id for other in layout.installed(item.id)]
+    before = {str(rider.mod) for rider in layout.riders(item.id)
+              if order.index(rider.id) < order.index(item.id)}
+    ahead = [rider for rider in riders if rider[0] in before]
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
     if riders and '@OPTIONAL@' not in notes:
         raise ValueError(f'{layout.place(item.id, "leeme").relative_to(layout.root)}: the notes '
@@ -238,7 +246,7 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
         block(item.release, item.version, content, layout.layer(item.parent).release,
-              english(layout, item.id), riders),
+              english(layout, item.id), [r for r in riders if r not in ahead], ahead),
         encoding='utf-8')
     if guard.ships(layout, item.id):
         guard.write(layout, item.id, folder)

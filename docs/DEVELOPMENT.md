@@ -290,7 +290,8 @@ A mod layer whose `layer.toml` says `[mod] in_parent = true` has no
 folder of its own: its plugin with its `.cel`, and its errata when it has
 one, ship in its parent's folder and in the bundle, and each one's `content=` line is
 written commented out, after every live one, for the player who has the
-English plugin to uncomment (TOOL-0620).
+English plugin to uncomment (TOOL-0620). One that its set loads before the
+head has its line above the head's (`tools/mods/release.py#assemble`).
 A draft one ships nothing, and neither does one whose plugin would do
 nothing: no record, no `.cel` rows and no errata (TOOL-0637). Its parent
 is core, or a mod layer with a folder of its own outside the bundle's set:

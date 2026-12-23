@@ -144,11 +144,11 @@ def restates(rec: Record, english: dict[Key, Record], core: frozenset[Key]) -> b
 
 def english_file(layout: Tree, layer: str,
                  source: mod_source.Source | None = None,
-                 world: bool = True) -> tuple[merge.File, int]:
+                 world: bool = True, whole: bool = False) -> tuple[merge.File, int]:
     """The layer's pinned English mod as a content file, and its size;
-    `world` as tools/mods/source.py#load takes it."""
+    `world` and `whole` as tools/mods/source.py#load takes them."""
     item = layout.layer(layer)
-    source = source or mod_source.load(layout, item.id, world)
+    source = source or mod_source.load(layout, item.id, world, whole)
     if merge.fold(source.pin.file) != merge.fold(item.mod):
         raise OverlayError(f'layer {item.id} names the mod {item.mod}, its pin {source.pin.file}')
     return merge.plugin_file(source.pin.file, source.records), source.pin.size

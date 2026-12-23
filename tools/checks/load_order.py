@@ -68,6 +68,12 @@ errata settles. From the last layer of a set, the whole set is merged once
 more and no NPC may answer two Spanish ids of one English topic
 (`set_answers`, DEC-0176).
 
+A layer that leaves records to a later layer of its set
+(tools/mods/shadow.py) is replayed alone on its English mod without them,
+since no player loads it so; where that later layer is in the replay too,
+the English mod is the whole file (`played`), and the later layer's checks
+prove which copy is live.
+
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
 proven before P5 translates them. The plugin's header masters list the
@@ -81,6 +87,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Collection
 from dataclasses import dataclass, field
 import itertools
 import json
@@ -767,10 +774,10 @@ SHOWN = 10
 
 
 def replay(orders: list[Placed], where: Scope) -> list[str]:
-    """Each order's differences from the first's (`differences`), each line
-    prefixed with the order's label. Orders that start with the same files
-    load them once (`walk`). Past `SHOWN` lines an order's rest is one
-    line. When each file's dialogue reads alone (`split`), each topic is
+    """The differences of the orders from the first (`differences`), each
+    once, prefixed with the first order that shows it (`Told`). Orders that
+    start with the same files load them once (`walk`). Past `SHOWN` lines an
+    order's rest is one line. When each file's dialogue reads alone (`split`), each topic is
     merged and compared once per sequence of the files that write it
     (`by_topic`), not once per order (TOOL-0734)."""
     lean: dict[int, merge.File] = {}
@@ -804,26 +811,45 @@ def head_of(orders: list[Placed], where: Scope) -> tuple[merge.Merge, int, merge
     return head, shared, declared
 
 
-def shown(label: str, lines: list[str]) -> list[str]:
-    """An order's difference lines as `replay` prints them."""
-    out = [f'{label}: {line}' for line in lines[:SHOWN]]
-    if len(lines) > SHOWN:
-        out.append(f'{label}: and {len(lines) - SHOWN} more differences')
-    return out
+class Told:
+    """The difference lines of a replay as it prints them: each once, under
+    the first order that shows it, with how many more orders do. A set of
+    mod layers has tens of thousands of orders, and one fault shows in most."""
+
+    def __init__(self) -> None:
+        self.first: dict[str, str] = {}
+        self.count: Counter[str] = Counter()
+
+    def add(self, label: str, lines: list[str]) -> None:
+        """An order's lines; past `SHOWN` its rest is one line."""
+        said = lines[:SHOWN]
+        if len(lines) > SHOWN:
+            said.append(f'and {len(lines) - SHOWN} more differences')
+        for line in dict.fromkeys(said):
+            self.first.setdefault(line, label)
+            self.count[line] += 1
+
+    def lines(self) -> list[str]:
+        out: list[str] = []
+        for line, label in self.first.items():
+            more = self.count[line] - 1
+            tail = f' (and in {more} more order{"s" if more > 1 else ""})' if more else ''
+            out.append(f'{label}: {line}{tail}')
+        return out
 
 
 def whole(orders: list[Placed], where: Scope) -> list[str]:
     """`replay` of trimmed orders, each merged whole."""
     head, shared, declared = head_of(orders, where)
     first = view(declared, where)
-    out: list[str] = []
+    out = Told()
 
     def visit(order: Placed, merging: merge.Merge) -> None:
-        out.extend(shown(order.label, differences(first, view(merging, where))))
+        out.add(order.label, differences(first, view(merging, where)))
 
     if len(orders) > 1:
         walk(head, orders[1:], shared, visit)
-    return out
+    return out.lines()
 
 
 @dataclass
@@ -997,7 +1023,7 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
         for ids in later:
             compared[(key, ids)] = topic_differences(key, mine, states[ids])
         del states, mine
-    out: list[str] = []
+    out = Told()
 
     def visit(cells: Placed, merging: merge.Merge) -> None:
         loaded, refused = merge.loadable(lean[id(cells)].files)
@@ -1006,11 +1032,11 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
         found = writers_of(loaded)
         for key in topics:
             lines += compared[(key, tuple(id(item) for item in found[key]))]
-        out.extend(shown(cells.label, lines + world_differences(first, got)))
+        out.add(cells.label, lines + world_differences(first, got))
 
     if len(walked) > 1:
         walk(head, walked[1:], shared, visit)
-    return out
+    return out.lines()
 
 
 def walk(merging: merge.Merge, orders: list[Placed], depth: int,
@@ -1031,6 +1057,17 @@ def walk(merging: merge.Merge, orders: list[Placed], depth: int,
         branch = merging if n == len(parts) - 1 else merging.copy()
         branch.add(part[0].files[depth])
         walk(branch, part, depth + 1, visit)
+
+
+def played(layout: Tree, layer: str, others: Collection[str],
+           mod: merge.File | None = None) -> merge.File:
+    """The layer's English mod as a replay with the mod layers `others`
+    loads it: the whole file when the layer it leaves records to is among
+    them, whose own copies then follow, else `mod`, the file less those
+    records (read when not given)."""
+    if layout.layer(layer).leaves_to in others:
+        return overlay.english_file(layout, layer, whole=True)[0]
+    return mod or overlay.english_file(layout, layer)[0]
 
 
 def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
@@ -1135,6 +1172,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     out: list[str] = []
     # One loaded maps per parent, as tools/checks/layer_clash.py#clashes keeps.
     kin: dict[str | None, Maps] = {maps.parent: maps}
+    ids = {item.id for item in chain}
     for item in chain:
         assert item.overlay is not None
         wrote.append({})
@@ -1146,7 +1184,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             kin.setdefault(item.parent, mine)
         source = mod_source.load(layout, item.id)
         mod, size = overlay.english_file(layout, item.id, source)
-        english.append(mod)
+        english.append(played(layout, item.id, ids, mod))
         placed = generate.read_placed(layout, item.id)
         plugins.append(merge.plugin_file(item.overlay, overlay.records(
             placed, mod, size, overlay.core_keys(mine.parent_files))))
@@ -1260,9 +1298,10 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
         middle = spanish + [core]
         erratas = [core]
         shipped: gen.ModPlugins = []
+        ids = {item.id for item in chain}
         for item in chain:
             assert item.overlay is not None
-            english.append(overlay.english_file(layout, item.id)[0])
+            english.append(played(layout, item.id, ids))
             shipped.append((item.id, generate.read_shipped(layout, item.id)))
             overlays.append(merge.plugin_file(str(item.overlay), shipped[-1][1]))
             middle.append(overlays[-1])
@@ -1325,10 +1364,11 @@ def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:
     english: list[merge.File] = []
     plugins: list[merge.File] = []
     core = overlay.core_keys(spanish)
+    ids = {item.id for item in mods}
     for item in mods:
         assert item.overlay is not None
         mod, size = overlay.english_file(layout, item.id)
-        english.append(mod)
+        english.append(played(layout, item.id, ids, mod))
         # Its parent's files are core's and each mod ancestor's plugin,
         # which load before it here.
         ancestors = {a.overlay for a in layout.ancestry(item.id)[:-1] if a.overlay}

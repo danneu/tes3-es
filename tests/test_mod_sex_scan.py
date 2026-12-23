@@ -67,6 +67,57 @@ class ModScanTests(unittest.TestCase):
         self.assertEqual((found.classes[scan.NONE], found.unreviewed), (3, []))
         self.assertEqual([row.id for row in found.stale_reviewed], ['gone'])
 
+    def donor(self, *rows: tuple[str, str, str], back: str = '') -> None:
+        """Make `gv` a donor of `ed`, with `rows` (id, said, verdict) on
+        lines of `kept` in its table, and `ed` the row `back` text of k2."""
+        layout.write_layer(self.tree.root, 'gv', 'core', [], [], mod='Giver.esp')
+        layout.write_layer(self.tree.root, 'ed', 'core', [], [], mod=fx.MOD, draft=True,
+                           donors=['gv'])
+        self.tree = layout.Tree(self.tree.root)
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        write(self.tree.place('gv', 'player-sex-reviewed'), HEAD + ''.join(
+            self.row('Giver.esp', *row) for row in rows))
+        write(self.tree.place('ed', 'player-sex-reviewed'), HEAD + back)
+
+    def row(self, plugin: str, iid: str, said: str, verdict: str, note: str = '') -> str:
+        words = {'twin': 'listo\tadjective', 'none': '\t',
+                 'full-slots': 'listo\tadjective'}[verdict]
+        return (f'{plugin}\t{iid}\tkept\tTopic\t{review.review_hash(said, [], "Topic")}\t{verdict}'
+                f'\tsweep\t{words}\t{note or ("why" if verdict != "none" else "")}\n')
+
+    def test_a_donor_layers_verdict_judges_the_same_line_with_the_same_text(self) -> None:
+        self.core_row('Dos, antes.')
+        self.donor(('k2', 'Dos.', 'none'))
+        self.assertEqual(scan.scan('ed', set()).unreviewed, [])
+        # Another text, another line and a ruling on the donor's own slots
+        # judge nothing here.
+        for rows in ([('k2', 'Dos, ayer.', 'none')], [('k1', 'Dos.', 'none')],
+                     [('k2', 'Dos.', 'full-slots')]):
+            with self.subTest(rows=rows):
+                self.donor(*rows)
+                self.assertEqual([u.rec['id'] for u in scan.scan('ed', set()).unreviewed], ['k2'])
+
+    def test_an_own_row_wins_and_one_that_repeats_the_donors_is_refused_and_pruned(self) -> None:
+        self.core_row('Dos, antes.')
+        table = self.tree.place('ed', 'player-sex-reviewed')
+        for kept in (self.row(fx.MOD, 'k2', 'Dos.', 'twin'),
+                     # Its note can clear a doubt the donor's bare row leaves.
+                     self.row(fx.MOD, 'k2', 'Dos.', 'none', 'no word names the player')):
+            with self.subTest(kept=kept):
+                self.donor(('k2', 'Dos.', 'none'), back=kept)
+                found = scan.scan('ed', set())
+                self.assertEqual((found.repeated, found.unreviewed), ([], []))
+                self.assertEqual(generate.prune(self.tree, 'ed').verdicts, [])
+        self.donor(('k2', 'Dos.', 'none'), back=self.row(fx.MOD, 'k2', 'Dos.', 'none'))
+        self.assertEqual([(own.id, given.plugin) for own, given in
+                          scan.scan('ed', set()).repeated], [('k2', 'Giver.esp')])
+        self.assertEqual(generate.prune(self.tree, 'ed').verdicts, ['k2 (kept)'])
+        self.assertEqual(review.read(str(table)).rows, [])
+        found = scan.scan('ed', set())
+        self.assertEqual((found.repeated, found.unreviewed), ([], []))
+
     def test_the_review_index_holds_the_lines_that_wait_for_spanish(self) -> None:
         index = player_sex.layer_index('ed')
         self.assertEqual(index.plugins, [fx.MOD])

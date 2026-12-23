@@ -3629,3 +3629,27 @@ Rule: `[mod] donors` names mod layers of the same parent (`tools/layout.py#Layer
 Why: Rebirth's patch plugins restate records that `firemoth` and `pfp` have translated already, for players who load neither. One owner per Spanish string keeps the copies from drifting, and an edit to the donor makes the taker's build stale.
 
 Rejected: copying the Spanish by script (plan/261113-1846/RI3); matching by English alone, which gives a line another record's sense (RI4); giving the donor's `names` rows, which name no record; letting the taker's `names` row beat a donor's entry, since a row does not beat the parent's Spanish either.
+
+## TOOL-0905. A layer may load before its set's head, and leave it the records both write (2026-12-23, plan/261113-1846)
+
+Rule: A layer that joins a set by `set` names the head in its `after`, or the head's `after` names it. `[mod] leaves_to` names a later layer of the same set; the layer then answers for no record that layer's English mod writes too (`tools/mods/shadow.py#kept`). `tools/mods/source.py#load` leaves them out for every reader; `whole` gives the real file for a replay that holds both. A topic both write stays while a line of the layer's own stays, and a line after one that went is linked to the line before it. World records stay.
+
+Why: Rebirth's patch loads before its main plugin, whose copies of the shared records are the live ones. Spanish for the patch's copies would never be seen.
+
+Rejected: a skip in each check, which every new reader must repeat; a list of keys in the layer, which goes stale; dropping the shared topic records, which leaves the layer's own lines with no topic.
+
+## TOOL-0906. A donor's player-sex verdict judges the same line (2026-12-23)
+
+Rule: `player-sex-scan` takes a donor layer's row when id, topic and hash match (`tools/checks/player_sex_scan.py#ModTables.donated`). A `full-slots` row is never taken. An own row that repeats a donor's is refused and `prune` deletes it, unless its note says what the donor's lacks.
+
+Why: a taker shows the donor's text, so a copied row states one judgment twice and can drift.
+
+Rejected: copying rows at build time.
+
+## TOOL-0907. `load-order` says each finding once per replay (2026-12-23)
+
+Rule: a replay prints a difference under the first order that shows it, with the count of further orders (`tools/checks/load_order.py#Told`).
+
+Why: a set has tens of thousands of orders, and one fault shows in most, so the count grew with each layer added and said nothing.
+
+Rejected: a cap on the whole log, which could hide a distinct finding.

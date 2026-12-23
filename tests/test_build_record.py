@@ -190,6 +190,20 @@ class RecordTests(ModLayer):
                        self.add(overrides, f'{overrides.name} changed, appeared')], check)
             self.assert_current()
 
+    def test_a_change_to_the_mod_that_shadows_a_layer_leaves_it_stale(self) -> None:
+        # plan/261113-1846/D5: the build reads which records the later mod writes.
+        self.tree = fx.make(self.root / 'left', leaves_to='bb', extra=[
+            Declared('bb', parent='core', mod='B.esp', after=['ed'])])
+        with layout.override(self.tree):
+            later = [fx.header([]), fx.npc('bob', 'Bob')]
+            fx.write_source(self.tree, 'bb', later)
+            self.record_build()
+            self.assert_current()
+            fx.write_source(self.tree, 'bb', [*later, fx.script('scr', 'short x')])
+            self.assert_stale('source.toml changed, appeared or went missing')
+            fx.write_source(self.tree, 'bb', later)
+            self.assert_current()
+
     def test_a_missing_record_is_stale_and_says_so(self) -> None:
         record.record_path(self.tree, 'ed').unlink()
         self.assert_stale('has no record of what its build read')

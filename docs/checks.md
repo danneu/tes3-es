@@ -645,7 +645,10 @@ and **Rule** (the log entry that holds the why).
   then its own row is stale. When the donors give no verdict (a donor in a
   layer with no table, such as tamriel-data), its own row judges it if
   that row's hash is current. A row's hash covers the shown text, so a
-  marker is no edit (TOOL-0804). One kept whole over donors the parent splits
+  marker is no edit (TOOL-0804). A line whose shown text a layer named in
+  `[mod] donors` judged takes that verdict; an own row that repeats it is
+  refused, and `python3 -m tools.mods.generate prune --layer <layer>`
+  deletes it. One kept whole over donors the parent splits
   keeps its own `full-slots` row. On a mod layer, the scan and every
   verdict command read the build, and rebuild its stale records first, so
   a verdict after an edit needs no `just build`.
@@ -1131,7 +1134,9 @@ has:
 ### `mod-coverage`
 
 - Guards: the layer's own strings and its plugin are complete and current:
-  every visible string resolves, one record per source record. The
+  every visible string resolves, one record per source record. A layer
+  that declares `[mod] leaves_to` answers for no record the later layer's
+  English mod writes too (`tools/mods/shadow.py`). The
   shipped records write every record the English mod writes, live or
   deleted, save the lines of a topic they delete, each cell, reference,
   path grid, land or region the build holds as the mod does, and each

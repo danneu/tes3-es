@@ -146,6 +146,11 @@ def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
                for other in layout.ancestry(read) if other.mod is not None
                for name, command in mod_commands(other.id).items()
                if base_name(name) in jobs}
+    # The layer it leaves records to: its build reads that English mod
+    # (tools/mods/shadow.py), and nothing else of it.
+    if item.leaves_to is not None:
+        job = f'{item.leaves_to}{SEP}mod-source'
+        earlier.setdefault(job, mod_commands(item.leaves_to)[job])
     return {'align': base['align'], 'build': base['build'], 'publication': base['publication'],
             **ancestors, **earlier,
             **erratas, **mod_commands(item.id)}
@@ -425,7 +430,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     elif base == 'mod-source':
         wanted = (f'{parent}{SEP}build',) if parent else ()
     elif base == 'build':
+        layout = tree()
+        leaves_to = layout.layer(layer).leaves_to if layer in layout.layers else None
         wanted = ('align', f'{layer}{SEP}mod-source',
+                  *((f'{leaves_to}{SEP}mod-source',) if leaves_to else ()),
                   *((f'{parent}{SEP}build',) if parent else ()))
     elif base == PACK:
         wanted = ('build', f'{layer}{SEP}build', *((f'{parent}{SEP}{PACK}',) if parent else ()))
@@ -1005,6 +1013,7 @@ def run_mods(layout: Tree, layer: str) -> list[Layer]:
     for item in [layout.layer(layer), *layout.below(layer)]:
         for read in [item.id, *(installed_reads(layout, item.id) if item.mod else [])]:
             wanted |= {a.id for a in layout.ancestry(read) if a.mod is not None}
+            wanted |= {left} if (left := layout.layer(read).leaves_to) else set()
     return [item for item in layout.mods() if item.id in wanted]
 
 
@@ -1122,6 +1131,8 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
             layers.update(a.id for a in layout.ancestry(child.id))
     # A donor's own Spanish is its taker's too (tools/layout.py#Layer.donors).
     layers.update([donor for name in layers for donor in layout.layer(name).donors])
+    # So is the pin of the layer it leaves records to (tools/mods/shadow.py).
+    layers.update([left for name in layers if (left := layout.layer(name).leaves_to)])
     paths: set[Path] = set()
     for layer_id in layers:
         paths |= layout.own_inputs(layer_id)

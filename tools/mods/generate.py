@@ -2663,6 +2663,11 @@ def build(layout: Tree, layer: str) -> int:
                                                       ensure_ascii=False) + '\n'
         sides[report] = report_text(plugin, total, made.refused, made.problems)
     publish(made.records, built_json(layout, name), sides)
+    leaves_to = layout.layer(name).leaves_to
+    if leaves_to is not None:
+        assert made.source is not None
+        print(f'build: {len(made.source.pin.records) - len(made.source.records)} records left '
+              f'to {leaves_to} (tools/mods/shadow.py)')
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')
     if draft:
@@ -2695,6 +2700,8 @@ def prune(layout: Tree, layer: str) -> Pruned:
     record left owning nothing with its note, a topic record left with no
     lines, the layer's player-sex verdict rows of inherited lines, whose
     verdict is their donors' (tools/checks/player_sex_scan.py#mod_scan), and
+    those that repeat a donor layer's
+    (tools/checks/player_sex_scan.py#ModTables.repeated), and
     each `split` row on a line its donors split already and `unsplit` row on
     one its donors keep whole (`Generator.redundant_splits`). First, the
     layer's `names` rows that repeat what an ancestor's row or core gives
@@ -2703,7 +2710,7 @@ def prune(layout: Tree, layer: str) -> Pruned:
     entries an `own-text` row keeps and a `full-slots` verdict, which a line
     kept whole needs of its own, are not redundant, so they stay. A second run finds nothing. A
     build that fails before it checks the store raises GenerateError."""
-    from tools.checks import player_sex_review as review  # noqa: E402
+    from tools.checks import player_sex_review as review, player_sex_scan  # noqa: E402
     name = layout.layer(layer).id
     # What can fail to load loads first, so a refusal has pruned nothing.
     maps = Maps(layout, name)
@@ -2747,8 +2754,11 @@ def prune(layout: Tree, layer: str) -> Pruned:
     lines = {(fold(item.where.topic), fold(item.where.id)) for item in gen.texts.strings
              if item.status == INHERITED and item.where.type == 'DialogueInfo'}
     table = str(layout.place(name, 'player-sex-reviewed'))
-    found = review.read(table)
-    dropped = [row for row in found.rows if row.plugin.lower() == plugin.lower()
+    tables = player_sex_scan.mod_tables(layout, name)
+    found = tables.own
+    repeated = {id(row) for row, _given in tables.repeated()}
+    dropped = [row for row in found.rows if id(row) in repeated
+               or row.plugin.lower() == plugin.lower()
                and (fold(row.topic), fold(row.id)) in lines and row.verdict != review.FULL_SLOTS]
     if dropped:
         out.verdicts = [f'{row.id} ({row.topic})' for row in dropped]
@@ -2782,7 +2792,8 @@ def prune_main(layout: Tree, layer: str) -> int:
     for cell in done.cells:
         print(f"prune: deleted the cell-names row of {cell!r}, a donor's")
     print(f'prune: {len(done.fields)} own strings inherited or a donor\'s, {len(done.records)} '
-          f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines, '
+          f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines or '
+          f'a donor\'s, '
           f'{len(done.splits)} split or unsplit rows its donors make, '
           f'{len(done.names)} names rows that repeat what gives them')
     return 0

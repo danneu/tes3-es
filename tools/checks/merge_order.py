@@ -106,13 +106,15 @@ def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File
     tools/checks/inspector.py#with_mods gives: the English mod of each mod
     layer of the layer's ancestry (tools/checks/inspector.py#mod_line) and
     of `mods` after the masters, and each one's records as its plugin
-    ships them, on its English mod (tools/mods/generate.py#read_shipped)."""
+    ships them, on its English mod (tools/mods/generate.py#read_shipped).
+    The inspector loads the files on disk, so each English mod is whole,
+    with what its layer leaves to a later one (tools/mods/shadow.py)."""
     from tools.mods import generate, overlay
     translation = layout.translation(layer)
     base = files(layout, translation)
     count = len(layout.masters(translation))
     line = [*mod_line(layout, layer), *mods]
-    english = [overlay.english_file(layout, m, world=False)[0] for m in line]
+    english = [overlay.english_file(layout, m, world=False, whole=True)[0] for m in line]
     shipped = [content(str(layout.layer(m).overlay), generate.read_shipped(layout, m))
                for m in line]
     return base[:count] + english + base[count:] + shipped

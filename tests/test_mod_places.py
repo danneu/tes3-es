@@ -224,9 +224,7 @@ class GateTests(unittest.TestCase):
         self.assertTrue(covered)
         # Core's own delete hides greet only while the mod loads before it.
         self.assertIn("Mod.ESP after C1.esp: the topic 'greet' is live; the declared order "
-                      'erases it', replayed)
-        self.assertIn("Mod.ESP after C2.esp: the topic 'greet' is live; the declared order "
-                      'erases it', replayed)
+                      'erases it (and in 1 more order)', replayed)
 
     def test_the_overlay_leaves_every_cell_to_the_english_mod(self) -> None:
         # plan/261113-0850/I1: the build holds Hall and Gone as the mod does.
@@ -279,9 +277,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(covered, [])
         self.assertEqual(replayed, [
             "Mod.ESP after C1.esp: the topic 't' holds its lines in another order: line 2 is c, "
-            "the declared order's n",
-            "Mod.ESP after C2.esp: the topic 't' holds its lines in another order: line 2 is c, "
-            "the declared order's n"])
+            "the declared order's n (and in 1 more order)"])
 
 
 class OursTests(unittest.TestCase):

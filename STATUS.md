@@ -242,9 +242,11 @@ Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
 tooling changed). `layers/rebirth/` is a draft for the main plugin alone.
 The Birthsigns, Races and Tools add-ons have draft layers of their own,
 every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
-takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch plugin
-and the Mercenaries add-on have none yet. `just game=rebirth play` plays
-them.
+takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
+plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish, needs none for the
+records the main plugin writes too (its `leaves_to`), and waits for the
+rest. The Mercenaries add-on has no layer yet. `just game=rebirth play`
+plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
@@ -262,12 +264,17 @@ Before the layer leaves draft:
   one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
   twins of `player-sex-scan`.
 - The set's replay in `load-order` now reports under `rebirth-tools`, its
-  last layer. It repeats each finding for every order it tries, so its count
-  grows with each layer; the distinct findings are few. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
+  last layer. `linkmap` of `rebirth-races` and `rebirth-firemoth` counts two
   links to the nix-hound topic Rebirth deletes.
-- A layer does not take its donors' player-sex verdicts, so
-  `rebirth-firemoth` copies the rows of `firemoth`. Let `player-sex-scan`
-  read a donor's verdict before the patch plugin's layer starts.
+- The errata build of the set fails on three back-door greetings of the
+  patch (`errata` rows on B8_MeetVivec): the player-sex split fills the slot
+  the fix needs. `pfp` keeps the same lines whole, worded for either sex
+  (DEV-PFP-2); `rebirth-patch` takes the same rows next. Until then
+  `errata-base`, `audience` and `load-order` report on erratas that were
+  not built.
+- `rebirth-patch` needs its new topic ids, `split-topics` rows for "hire
+  guards" and "business", a header author that fits, its strings, and a
+  look at the topic "work", whose order the generator cannot reproduce.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.
