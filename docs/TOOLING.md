@@ -3701,3 +3701,11 @@ Rule: `player-sex` excuses a twin a mod layer splits itself by the store `_note`
 Why: the note is about the text, and the donor's store holds both. Rebirth's patch takes pfp's reworded twin of 1475766503070330006.
 
 Rejected: a copy of the note in the taker's store, which would need a copy of the record, and `prune` drops that.
+
+## TOOL-0914. A mod layer answers for its own markers and rows (2026-12-23, extends TOOL-0813)
+
+Rule: on a mod layer, `phrase-forms` reports a dead or bad `.top` row only of the layer's own table. A marker in a text the parent or a donor gives may name a topic absent from the layer's game where the giver's own check accepts it as absent (`tools/links/phrase_forms.py#Taken`). A topic the giver's game has and this one lacks, such as one the mod deletes, is still a fault, and so is a marker through a parent's row that opens nothing.
+
+Why: core marks topics only Tamriel Rebuilt has (DEC-0814). Patch for Purists loads with it, so its check passed. No order holds Rebirth and Tamriel Rebuilt, so the Rebirth layers failed on core's own lines and rows.
+
+Rejected: skipping every text that is not the layer's own, which hides a link that breaks when a mod deletes its topic; declaring core's links again in each Rebirth layer.

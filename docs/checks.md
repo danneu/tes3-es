@@ -818,12 +818,14 @@ and **Rule** (the log entry that holds the why).
   A marker or row may name no topic of its game only for a topic a layer
   outside its game declares that line links, in an order that defines it
   (DEC-0814); a row naming a reused id's dialogue declares that line alone.
-  A mod layer ships its own rows as `<overlay stem>.top`.
+  A mod layer ships its own rows as `<overlay stem>.top`. Its check judges
+  its own rows and texts; a text its parent or a donor gives may also name a
+  topic that layer's check accepts as absent.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
 - Rule: DEC-0388, DEC-0639, DEC-0720, DEC-0814, TOOL-0640, TOOL-0723,
-  TOOL-0801, TOOL-0813, TOOL-0849.
+  TOOL-0801, TOOL-0813, TOOL-0849, TOOL-0914.
 
 ### `errata-build`
 

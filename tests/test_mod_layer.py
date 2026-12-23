@@ -3891,6 +3891,50 @@ class DonorTests(Fixture):
         self.assertTrue(note.startswith('split by '), note)
         self.assertEqual(kinds, ['reworded'])
 
+    def test_phrase_forms_judges_only_what_the_layer_answers_for(self) -> None:
+        """Regression (TOOL-0914): no order holds Rebirth and Tamriel
+        Rebuilt, so the markers and rows core and pfp keep for a topic only
+        that mod has failed on the Rebirth layers. Here `tr` heads a set
+        without `ed`; core's k1 and the donor's k2 mark its topic."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'][1]['text'] = 'Uno, las @ruinas#.'
+
+        def kinds(k2: str, rows: str = '', own_k2: str = '', own_rows: str = '') -> list[str]:
+            records = fx.source()
+            records[8]['text'] = self.CHANGED
+            records.insert(8, fx.info('k1', '', 'Kept one.', 'k2', speaker_class='Scout'))
+            self.root = Path(tempfile.mkdtemp(dir=self.root))
+            self.make(records=records, core_files=core, donors=['gv'], store=[
+                fx.header_own(records), *([self.line(own_k2)] if own_k2 else [])],
+                extra=[Declared('gv', parent='core', mod='Giver.esp'),
+                       Declared('tr', parent='core', mod='Land.esm', bundle=False,
+                                without=['ed'])])
+            fx.write_store(self.tree, 'gv', [self.line(k2)])
+            fx.write_source(self.tree, 'gv', [fx.header([[f'{fx.MASTER}.esm', 100]]),
+                                              fx.topic('Gift')])
+            fx.write_source(self.tree, 'tr', [fx.header([[f'{fx.MASTER}.esm', 100]]),
+                                              fx.topic('Bal Ur')])
+            write(self.tree.place('tr', 'links'), '# kind\tid\tdialogue\ttopic\tcount\tnote\n'
+                  'link\tk1\t\tBal Ur\t\tn\nlink\tk2\t\tBal Ur\t\tn\n')
+            write(self.tree.place('core', 'phrase-forms'), '# phrase\ttopic\tnote\n'
+                  'ruinas\tBal Ur\tthe land mod\n' + rows)
+            write(self.tree.place('ed', 'phrase-forms'), '# phrase\ttopic\tnote\n' + own_rows)
+            self.passes()
+            found = phrase_forms.mod_check('ed', phrase_forms.layer_rows('ed'))[0]
+            return [f'{p.kind} {p.where}' for p in found]
+
+        self.assertEqual(kinds('Dos, @Bal Ur#.'), [])
+        self.assertEqual(kinds('Dos.', rows='nada\tNada\tcore answers for it\n'), [])
+        # A marker its giver could not excuse, one the giver's game alone
+        # opens, and one in our own text or row are ours to answer for.
+        k2 = ['unmapped DialogueInfo k2']
+        self.assertEqual(kinds('Dos, @Bal Urr#.'), k2)
+        self.assertEqual(kinds('Dos, @Gift#.'), k2)
+        self.assertEqual(kinds('Dos.', own_k2='Dos, @Bal Ur#.'), k2)
+        self.assertEqual(kinds('Dos.', own_k2='Dos, las @ruinas#.'), k2)
+        self.assertEqual(kinds('Dos.', own_rows='tierra\tBal Ur\tn\n'),
+                         ['dead phrase-forms.tsv:2'])
+
     def test_a_donated_string_is_not_passed_on(self) -> None:
         # `gv` has no entry of its own: it takes the line from `hv`.
         self.make_pair([])
@@ -4511,9 +4555,11 @@ class SpeakerSplitRowTests(Fixture):
             game.spoken.owners)
         self.assertEqual(declared.topics('k1W', 'kept'), {'bal ur'})
         # Another line's marker of the topic still fails.
-        built = generate.read_built(self.tree, 'ed')
-        self.by_id(built)['k2']['text'] = 'Dos de @Bal Ur#.'
-        self.write_built(built)
+        fx.write_store(self.tree, 'ed', [
+            fx.header_own(fx.source()), twin,
+            fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos de @Bal Ur#.',
+                   _topic='kept')])
+        self.passes()
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = phrase_forms.main(['check', '--layer', 'ed'])

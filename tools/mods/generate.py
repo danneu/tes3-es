@@ -2646,6 +2646,28 @@ def read_strings(layout: Tree, layer: str) -> list[dict[str, Any]]:
     return data
 
 
+def text_givers(layout: Tree, layer: str,
+                strings: list[dict[str, Any]]) -> dict[tuple[str, str], str]:
+    """(engine-folded topic, engine-folded id) -> the layer whose text each
+    line of the strings report `strings` says, where it is not the layer's
+    own: the parent, or the donor that gave it (`Donors.giver`)."""
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    donors = Donors(layout, layer, overrides.read(layout, layer))
+    out: dict[tuple[str, str], str] = {}
+    for row in strings:
+        if row['type'] != 'DialogueInfo' or row['field'] != 'text' or row['status'] == OWN:
+            continue
+        giver: str | None = parent
+        if row['status'] == DONATED:
+            given = donors.giver(('DialogueInfo', fold(row['topic']), fold(row['id'])),
+                                 row['record'], 'text', row['english'])
+            giver = given[0] if given is not None else None
+        if row['status'] in RESOLVED and giver is not None:
+            out[engine_fold(row['topic']), engine_fold(row['id'])] = giver
+    return out
+
+
 def strings_text(strings: list[Resolved]) -> str:
     return json.dumps([item.row() for item in strings], indent=1, ensure_ascii=False) + '\n'
 

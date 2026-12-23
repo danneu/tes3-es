@@ -54,7 +54,8 @@ other than its topic's id in some A to Z case. It reports, one line each:
   bad-row      a row the engine cannot read as written: a form or topic with
                a tab, "@" or "#", or a character Windows-1252 cannot encode;
 and its unused rows as stale. On a mod layer it reads the built plugin
-(`mod_check`). Summary:
+(`mod_check`), and what comes from the parent or a donor layer is that
+layer's to answer for (`Taken`). Summary:
     phrase-forms: N problems, M stale (K kept)
 Exit 1 on any problem or stale row.
 
@@ -274,8 +275,29 @@ def used_forms(records: Iterable[Record]) -> dict[str, str]:
     return out
 
 
+@dataclass(frozen=True)
+class Taken:
+    """What a mod layer's game takes from other layers, whose own checks
+    judge it (TOOL-0914): the rows of any table but `table`, the layer's
+    own, and the text of the lines `givers` names, (engine-folded topic,
+    engine-folded id) -> the layer that gives it. `absent` gives the topics
+    that layer's own game lacks and its own check still accepts
+    (`conditional_targets`). So a marker of a topic the giver's game has,
+    or of none any order defines, is still a fault here."""
+    table: str
+    givers: Mapping[tuple[str, str], str]
+    absent: Callable[[str], set[str]]
+
+    def topics(self, where: str, dialogue: str) -> set[str]:
+        """The topics the line `where` (`marked_texts`) may name in vain."""
+        kind, _space, iid = where.partition(" ")
+        giver = self.givers.get((protect.engine_fold(dialogue), protect.engine_fold(iid)))
+        return self.absent(giver) if kind == "DialogueInfo" and giver is not None else set()
+
+
 def check(rows: list[Row], records: Iterable[Record], live: set[str],
-          declared: Declared | None = None) -> tuple[list[Problem], list[Row]]:
+          declared: Declared | None = None,
+          taken: Taken | None = None) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
@@ -285,12 +307,18 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
     it among them. The rule is one for every topic (module doc).
     `declared` names the topics a layer outside the game declares a line
     links: a marker or row naming one of them may name nothing here.
+    `taken` names what a mod layer takes from others: a row of theirs is no
+    finding, only a marker of the layer's game that opens nothing by it.
     """
     anywhere = declared.anywhere if declared is not None else set()
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
     used: set[str] = set()
-    for row in rows:
+    # The rows this layer answers for, and the topics a dead one of them
+    # reports, so a marker does not report it again.
+    judged = [row for row in rows if taken is None or row.path == taken.table]
+    dead: set[str] = set()
+    for row in judged:
         for name, value in (("phrase", row.phrase), ("topic", row.topic)):
             bad = [c for c in FORBIDDEN if c in value]
             try:
@@ -301,12 +329,16 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
                 problems.append(Problem("bad-row", row.where(),
                                         f"{name} {value!r} holds {', '.join(map(repr, bad))}"))
         if protect.engine_fold(row.topic) not in live | anywhere:
+            dead.add(row.phrase)
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, parsed, dialogue in marked_texts(records):
         def mine(topic: str, where: str = where, dialogue: str = dialogue) -> bool:
-            """Whether `declared` gives the line `topic`, asked only for a
-            topic absent from the game that some line is declared."""
+            """Whether the line may name `topic`, absent from the game: its
+            giver's check accepts it (`taken`), or `declared` gives it the
+            topic, asked only for one some line is declared."""
+            if taken is not None and topic in taken.topics(where, dialogue):
+                return True
             return (declared is not None and topic in anywhere
                     and where.startswith("DialogueInfo ")
                     and topic in declared.topics(where.partition(" ")[2], dialogue))
@@ -318,7 +350,7 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
             elif key in by_phrase:
                 used.add(key)
                 target = protect.engine_fold(by_phrase[key].topic)
-                if target not in live and target in anywhere and not mine(target):
+                if target not in live and key not in dead and not mine(target):
                     problems.append(Problem("unmapped", where,
                                             f"@{key}# opens {by_phrase[key].topic!r}, which "
                                             "this game lacks and no layer loaded with it "
@@ -575,8 +607,9 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     parent's `.top` maps in game, so the rows are the ancestry's and the
     live topics the translation plugins' and those of each mod layer's
     build along the ancestry, the plugin's own included
-    (plan/261126-1044/D2). Only the layer's own rows can be stale. The
-    lines' owners are those of the merged Spanish game the build makes, as
+    (plan/261126-1044/D2). Only the layer's own rows can be stale, dead or
+    bad, and a text the parent or a donor gives is judged as `Taken` says.
+    The lines' owners are those of the merged Spanish game the build makes, as
     `linkmap check` reads it (linkmap.py#mod_side), loaded only when a
     marker names a topic the game lacks that some line is declared."""
     from tools.links import linkmap  # linkmap reads this module's table
@@ -585,20 +618,36 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     layout = tree()
     built = generate.read_built(layout, layer, world=False)
     mods = [item.id for item in layout.ancestry(layer)[:-1] if item.mod is not None]
-    live = set(live_topics(layout.layer(layer).parent))
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    live = set(live_topics(parent))
+    given: set[str] = set()  # the parent's live topics
     for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]:
+        if records is built:
+            given = set(live)
         for rec in records:
             if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic":
                 (live.discard if merge.deleted(rec) else live.add)(
                     protect.engine_fold(str(rec.get("id") or "")))
+    strings = generate.read_strings(layout, layer)
+    found: dict[str, set[str]] = {}
+
+    def absent(giver: str) -> set[str]:
+        if giver not in found:
+            there = given if giver == parent else given | defined_topics(giver, layout)
+            found[giver] = {protect.engine_fold(row.topic)
+                            for row in conditional_targets(giver, there, layout)}
+        return found[giver]
+
     def owners() -> linkmap.Owners:
-        spoken, _game = linkmap.mod_side(layer, built, generate.read_strings(layout, layer),
+        spoken, _game = linkmap.mod_side(layer, built, strings,
                                          Maps(layout, layer, world=False), filters=False)
         return spoken.owners
-    problems, stale = check(rows, built, live,
-                            Declared(conditional_targets(layer, live, layout), owners))
-    problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
+    problems, stale = check(rows, built, live,
+                            Declared(conditional_targets(layer, live, layout), owners),
+                            Taken(own, generate.text_givers(layout, layer, strings), absent))
+    problems += resolution_problems(layer, used_forms(built), layout)
     return problems, [row for row in stale if row.path == own]
 
 
