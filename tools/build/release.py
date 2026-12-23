@@ -269,9 +269,10 @@ def copy_companions(layout: Tree, layer: str, plugin: str, folder: Path) -> None
     """Copy into `folder` each companion file the build wrote beside the
     layer's `plugin` (tools/build/companions.py#SUFFIXES). Every release
     path calls it, so no folder ships a plugin without them. The `.cel` of
-    a content file is required while the layer's own cell-names table has
-    rows: a missing one is a ValueError, since the player would read the
-    English names (plan/261113-0007/D7, TOOL-0635). So is the `.mrk`
+    a content file is required while the layer has cell-names rows, its own
+    or a donor's (tools/tree/cell_table.py#layer_rows): a missing one is a
+    ValueError, since the player would read the English names
+    (plan/261113-0007/D7, TOOL-0635). So is the `.mrk`
     while the layer has markup rows: without it, its topics would link
     wherever their word appears (tools/links/markup.py, DEC-0720). The
     tables are read through `layout`, not the checkout's tree."""
@@ -281,8 +282,7 @@ def copy_companions(layout: Tree, layer: str, plugin: str, folder: Path) -> None
         if beside.is_file():
             shutil.copyfile(beside, folder / beside.name)
         elif plugin in layout.content(layer) and (
-                (suffix == cel_files.SUFFIX and layout.has(layer, cell_table.PART)
-                 and cell_table.read(layout.path(layer, cell_table.PART)))
+                (suffix == cel_files.SUFFIX and cell_table.layer_rows(layer, layout))
                 or (suffix == markup.SUFFIX and markup.rows(layer, layout))):
             raise ValueError(f'{beside.relative_to(layout.root)} is missing; build it first')
 

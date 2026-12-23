@@ -238,14 +238,15 @@ def make(root: Path, records: list[Record] | None = None,
          store: list[Record] | None = None,
          extra: list[Declared] | None = None, draft: bool = False,
          author: str | None = None, plain_links: bool = False,
-         after: list[str] | None = None) -> layout.Tree:
+         after: list[str] | None = None, donors: list[str] | None = None) -> layout.Tree:
     """The fixture tree under `root`; `draft` makes `ed` a draft layer,
     `author` gives it its own header author, `plain_links` lets its
-    topics link by plain matching (DEC-0720) and `after` names the layers
-    of `extra` it loads after."""
+    topics link by plain matching (DEC-0720), `after` names the layers
+    of `extra` it loads after and `donors` those it takes Spanish from."""
     tree = build(root, Declared('core', masters=[MASTER], plugins=[(PLUGIN_DIR, MASTER)]),
                  Declared('ed', parent='core', mod=MOD, draft=draft, author=author,
-                          plain_links=plain_links, after=after or []), *(extra or []))
+                          plain_links=plain_links, after=after or [], donors=donors or []),
+                 *(extra or []))
     write(tree.english(MASTER), json.dumps(english()))
     for inside, recs in (core_files or core()).items():
         write(tree.plugin_dirs('core')[0] / inside, json.dumps(recs, ensure_ascii=False))

@@ -1120,6 +1120,8 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     for child in layout.descendants(layer):
         if child.mod is not None:
             layers.update(a.id for a in layout.ancestry(child.id))
+    # A donor's own Spanish is its taker's too (tools/layout.py#Layer.donors).
+    layers.update([donor for name in layers for donor in layout.layer(name).donors])
     paths: set[Path] = set()
     for layer_id in layers:
         paths |= layout.own_inputs(layer_id)

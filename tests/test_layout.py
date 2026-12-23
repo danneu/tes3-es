@@ -313,6 +313,39 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual([item.id for item in tree.below('core')],
                          [item.id for item in before.below('core')])
 
+    def test_a_donor_gives_text_and_joins_nothing(self) -> None:
+        # TOOL-0904: `fr` takes `fm`'s Spanish though no player loads both,
+        # and two layers may donate to each other.
+        def declared(donors: list[str], back: list[str]) -> list[Declared]:
+            return [Declared('core'), Declared('fm', 'core', mod='F.esp', donors=back),
+                    Declared('rb', 'core', mod='R.esp', bundle=False, without=['fm']),
+                    Declared('fr', 'core', mod='FR.esp', after=['rb'], in_parent=True, joins='rb',
+                             donors=donors)]
+        before, tree = self.tree(*declared([], [])), self.tree(*declared(['fm'], ['fr']))
+        self.assertEqual((tree.layer('fr').donors, tree.layer('fm').donors), (('fm',), ('fr',)))
+        self.assertTrue(tree.apart('fr', 'fm'))
+        self.assertEqual(tree.order, before.order)
+        for name in tree.order:
+            for asked in (tree.ancestry, tree.installed, tree.below, tree.members,
+                          tree.loads_after, tree.errata_set):
+                was = getattr(before, asked.__name__)
+                self.assertEqual([item.id for item in asked(name)],
+                                 [item.id for item in was(name)], (name, asked.__name__))
+
+    def test_a_donor_is_another_mod_layer_of_the_same_parent(self) -> None:
+        core = Declared('core')
+        pfp = Declared('pfp', 'core', mod='P.esp')
+        for name, other, wanted in (
+                ('absent', pfp, "donors names 'absent'"), ('core', pfp, "donors names 'core'"),
+                ('ad', pfp, "donors names 'ad'"),
+                ('pq', Declared('pq', 'pfp', mod='Q.esp'), "donors names 'pq'")):
+            with self.subTest(name), self.assertRaisesRegex(
+                    layout.LayoutError, wanted + ", no other mod layer of its parent 'core'"):
+                self.tree(core, pfp, *([other] if other is not pfp else []),
+                          Declared('ad', 'core', mod='A.esp', donors=[name]))
+        with self.assertRaisesRegex(layout.LayoutError, 'donors repeats a layer'):
+            self.tree(core, pfp, Declared('ad', 'core', mod='A.esp', donors=['pfp', 'pfp']))
+
     def test_a_set_is_joined_by_name_only_where_the_ancestry_gives_none(self) -> None:
         core = Declared('core')
         rb = Declared('rb', 'core', mod='R.esp', bundle=False)

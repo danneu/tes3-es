@@ -3621,3 +3621,11 @@ Rule: `[mod] set` names the head whose set the layer joins while its parent stay
 Why: a layer entered a set only by sitting on its head. Rebirth's add-ons master the game's files alone, so a parent of `rebirth` would make each Spanish add-on master a plugin its English does not need, which the build refuses. Without a set they would join the bundle, whose players have no Rebirth.
 
 Rejected: lifting the refusal (plan/261113-1846/RI2); folding the add-ons into `rebirth`, whose player may leave any of them off (research/3/D8); a head per add-on, which would never check it beside Rebirth.
+
+## TOOL-0904. A mod layer may take a donor layer's Spanish for identical English (2026-12-23, plan/261113-1846)
+
+Rule: `[mod] donors` names mod layers of the same parent (`tools/layout.py#Layer.donors`). A string with no own entry and no parent's Spanish takes the first donor's own entry for the same record key, field and English (`tools/mods/generate.py#Donors`), before any shared name. A line's text passes only where both layers declare the same sex change on it. A donor's `cell-names` row serves a cell the taker's English mod names exactly so (`tools/tree/cell_table.py#donated`). A donor gives only what its own store and cell table hold, so two layers may donate to each other. It joins no set, order or install of the taker. An own string or cell row that repeats a donor's is refused, and `python3 -m tools.mods.generate prune` deletes it.
+
+Why: Rebirth's patch plugins restate records that `firemoth` and `pfp` have translated already, for players who load neither. One owner per Spanish string keeps the copies from drifting, and an edit to the donor makes the taker's build stale.
+
+Rejected: copying the Spanish by script (plan/261113-1846/RI3); matching by English alone, which gives a line another record's sense (RI4); giving the donor's `names` rows, which name no record; letting the taker's `names` row beat a donor's entry, since a row does not beat the parent's Spanish either.

@@ -64,8 +64,10 @@ the mod. The rules, per record class:
 
 A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
-layer's format-reviewed file clears it (`Texts`, plan D3); an object's
-name with neither takes its name's shared Spanish: the layer's `names`
+layer's format-reviewed file clears it (`Texts`, plan D3), else the own
+Spanish a donor layer has for the same record, field and English
+(`Donors`, TOOL-0904); an object's
+name with none takes its name's shared Spanish: the layer's `names`
 row, a mod ancestor's, or core's one rendering (tools/mods/names.py,
 plan/261126-1044/D6). A script
 literal's partner is the parent's same literal, else its one literal of the
@@ -95,8 +97,9 @@ the records alone name them as the English mod (tools/layout.py#Layer.mod).
 
 Usage: python3 -m tools.mods.generate build --layer ID
        python3 -m tools.mods.generate prune --layer ID   (deletes the store's
-           entries, verdict rows and split rows of inherited strings, and
-           the `names` rows that repeat what an ancestor or core gives, `prune`)
+           entries, verdict rows and split rows of inherited strings, the
+           `names` rows that repeat what an ancestor or core gives, and the
+           entries and cell rows that repeat a donor layer's, `prune`)
 """
 from __future__ import annotations
 
@@ -126,7 +129,7 @@ from tools.mods import (catalogs as mod_catalogs, merge, names as mod_names, ove
                         topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, InputError, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
-from tools.tree import align, keeps, said as said_table, shared
+from tools.tree import align, cell_table, keeps, said as said_table, shared
 from tools.tree.fold import engine_fold
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -233,13 +236,16 @@ VOICED = 'core, voiced'
 # or with English its partner's is not: their Spanish (`clip_donors`,
 # `moved_donors`), whatever the layer's store holds.
 INHERITED = 'core, same clip'
+# A string with no Spanish of ours and none of the parent's that takes a
+# donor layer's own (`Donors`), which is no parent's line on a clip.
+DONATED = 'donor'
 # An object name its partner leaves to the shared sources of
 # plan/261126-1044/D6 (tools/mods/names.py): the layer's row, an
 # ancestor's, core's one rendering.
 NAMED: frozenset[str] = frozenset({mod_names.ROW, mod_names.ANCESTOR_ROW,
                                    mod_names.UNSEEN_ROW, mod_names.CORE_NAME})
 # The other text of a record whose name an unseen row keeps: its English.
-RESOLVED: frozenset[str] = (frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED,
+RESOLVED: frozenset[str] = (frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED, DONATED,
                                        mod_names.UNSEEN_TEXT}) | NAMED)
 
 
@@ -803,14 +809,44 @@ class Resolved:
         return out
 
 
+class Donors:
+    """The own Spanish of the layers one mod layer names as its donors
+    (tools/layout.py#Layer.donors, TOOL-0904), the first that has an entry
+    winning. A donor gives what its store holds and never what it took from
+    a donor of its own, so two layers may donate to each other. Its `names`
+    rows are not given: a row names no record, and which records it served
+    only the donor's English file tells."""
+
+    def __init__(self, layout: Tree, layer: str, own: overrides.Overrides) -> None:
+        self.own = own
+        self.given = [(donor, mod_store.read(layout, donor), overrides.read(layout, donor))
+                      for donor in layout.layer(layer).donors]
+
+    def entry(self, at: Where, name: str, english: str) -> mod_store.Own | None:
+        """The donor's entry for the string `name` of `at`: of the same
+        key, field and English, and on a line both layers split by sex, or
+        keep whole, alike. Else its text is for another audience: a line
+        split by player sex gives its male half the line's own id."""
+        for donor, store, changes in self.given:
+            found = store.owner(at.key, name, english)
+            if found is not None and changes.sexes(at.record) == self.own.sexes(at.record):
+                return replace(found, where=f'{donor}/{found.where}')
+        return None
+
+
 class Texts:
     """The Spanish of each visible string, in this order: our own entry
     (tools/mods/store.py) whose English is the mod's, a stale one refused;
     the parent partner's while its English equals the mod's; the partner's
     when the two differ only in format (`store.format_only`) and the
     format-reviewed file lists the string, or lists the male line a female
-    twin copies; else a refusal. A `partner` raises a MapError with the
-    reason NEW_STRING when the parent has no text for the string. A line on
+    twin copies; a donor layer's own entry (`donors`, DONATED), which as the
+    partner's is for this very record, so it comes before the shared
+    Spanish of a name; else a refusal. An own entry that says what a
+    donor would give without it is `repeated`, a problem that `prune`
+    deletes: each Spanish string has one owner. A `partner` raises a
+    MapError with the reason NEW_STRING when the parent has no text for the
+    string. A line on
     a Spanish clip (`voice`) never takes our own entry, and takes the clip's
     text (VOICED) where it would need ours (plan D4); an entry that says the
     text the line got is harmless, and one that says other words is unused.
@@ -825,10 +861,11 @@ class Texts:
     `strings`."""
 
     def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps,
-                 names: mod_names.Names | None = None) -> None:
+                 names: mod_names.Names | None = None, donors: Donors | None = None) -> None:
         self.store = store
         self.reviewed = reviewed
         self.names = names
+        self.donors = donors
         self.used: set[tuple[Key, str, str]] = set()
         self.used_reviews: set[keeps.Key] = set()
         self.strings: list[Resolved] = []
@@ -838,8 +875,11 @@ class Texts:
         # (key, field) of each inherited string: what it took, or None when
         # refused. Any own entry on one is unused (`redundant`).
         self.inherited: dict[tuple[Key, str], Inheritance | None] = {}
-        # The own entries on inherited strings, which `unused` lists.
+        # The own entries on inherited strings and the `repeated` ones,
+        # which `unused` lists.
         self.redundant: list[mod_store.Own] = []
+        # Our entries that a donor's entry repeats, each with the donor's.
+        self.repeated: dict[mod_store.Own, mod_store.Own] = {}
         # The records that show a name an unseen row keeps in English
         # (tools/mods/names.py#Names.unseen_problems judges them the same).
         self.unseen: set[Key] = set()
@@ -889,6 +929,27 @@ class Texts:
             self.voiced[(at.key, name)] = None
             own = None
 
+        def cleared() -> keeps.Key | None:
+            """The review that lets the string take its partner's Spanish
+            though their English differs in format, if any."""
+            if core_en is None or not mod_store.format_only(core_en, english):
+                return None
+            found = self.reviewed.match(mod_store.review_key(at.key, name, english))
+            if found is None and at.twin_of:
+                # A twin's Spanish is its male line's in the other form, so
+                # the male line's review clears it too.
+                found = self.reviewed.match(mod_store.review_key(
+                    (at.key[0], at.key[1], fold(at.twin_of)), name, english))
+            return found
+
+        def gift() -> mod_store.Own | None:
+            """The donor's entry the string takes once neither our entry
+            nor the parent gives its Spanish. A record whose name an unseen
+            row keeps in English keeps its other text so too."""
+            if self.donors is None or named is None and at.key in self.unseen:
+                return None
+            return self.donors.entry(at, name, english)
+
         def voiced() -> str:
             assert voice is not None
             try:
@@ -903,6 +964,10 @@ class Texts:
                     # partner's Spanish while their English is the same.
                     self.names.entry(named, own.spanish, at.key in self.store.notes, own.where,
                                      core_es if core_en == english else None)
+                if at.unsplit or core_en != english and cleared() is None:
+                    given = gift()
+                    if given is not None and given.spanish == own.spanish:
+                        self.repeated[own] = given
                 return done(OWN, own.spanish)
             raise refuse(f'stale own string ({own.where}): its English {own.english}, the '
                          f"mod's {digest} {english!r}", STALE_OWN)
@@ -911,8 +976,12 @@ class Texts:
         missing = f'no Spanish of ours for {english!r} (english {digest})'
 
         def shared(message: str, reason: str) -> str:
-            """The name's shared Spanish where its partner gives none,
-            else the refusal the partner's case gives."""
+            """A donor's Spanish, or the name's shared Spanish, where the
+            string's partner gives none, else the refusal the partner's
+            case gives."""
+            given = gift()
+            if given is not None:
+                return done(DONATED, given.spanish)
             if named is None and at.key in self.unseen:
                 return done(mod_names.UNSEEN_TEXT, english)
             if named is None or self.names is None:
@@ -930,6 +999,9 @@ class Texts:
             # Spanish clip never takes: it says the clip's text.
             return voiced()
         if at.unsplit:
+            given = gift()
+            if given is not None:
+                return done(DONATED, given.spanish)
             raise refuse(f'{missing}; the layer keeps the split line whole ({at.unsplit}), so '
                          "neither half's Spanish fits", UNSPLIT_STRING)
         if core_en is None or core_es is None:
@@ -939,12 +1011,7 @@ class Texts:
         if core_en == english:
             return done(CORE, core_es)
         if mod_store.format_only(core_en, english):
-            found = self.reviewed.match(mod_store.review_key(at.key, name, english))
-            if found is None and at.twin_of:
-                # A twin's Spanish is its male line's in the other form, so
-                # the male line's review clears it too.
-                found = self.reviewed.match(mod_store.review_key(
-                    (at.key[0], at.key[1], fold(at.twin_of)), name, english))
+            found = cleared()
             if found is not None:
                 self.used_reviews.add(found)
                 return done(REVIEWED, core_es)
@@ -960,7 +1027,10 @@ class Texts:
         """The store's entries and review rows that name no string the build
         resolved, less those of a record refused for another reason."""
         out: list[str] = []
-        self.redundant = []
+        self.redundant = list(self.repeated)
+        out += [f'{own.where}: {own.field} says {given.spanish!r}, which the donor '
+                f'layer entry {given.where} gives without it: delete it with `python3 -m '
+                'tools.mods.generate prune`' for own, given in self.repeated.items()]
         for own in self.store.owned():
             if own.key in excused or (own.key, own.field, own.english) in self.used:
                 continue
@@ -1287,10 +1357,12 @@ class Generator:
         self.source = source or mod_source.load(layout, self.layer.id)
         try:
             names = mod_names.Names(layout, self.layer.id, lambda: self.maps.core_names)
-        except mod_names.NamesError as error:
+            donors = Donors(layout, self.layer.id, self.maps.overrides) \
+                if self.layer.donors else None
+        except (mod_names.NamesError, overrides.OverrideError) as error:
             raise GenerateError(str(error)) from error
         self.texts = Texts(store if store is not None else mod_store.read(layout, self.layer.id),
-                           mod_store.reviewed(layout, self.layer.id), names)
+                           mod_store.reviewed(layout, self.layer.id), names, donors)
         self.sources: set[str] = set()
         # The layer's `split` rows on lines its donors split already
         # (`donor_split`), and its `unsplit` rows on lines its donors keep
@@ -2156,11 +2228,12 @@ class Generator:
 
     def halves_agree(self, mark: int, pending: Pending) -> None:
         """The halves of a split take one string from one source: when one
-        takes our own Spanish, a half that takes the parent's is refused
-        (HALF_OWNED), as the `player-sex` gate fails a half that changed
-        alone. `mark` is where the split's strings start in `Texts.strings`."""
+        takes our own Spanish, or a donor layer's, a half that takes the
+        parent's is refused (HALF_OWNED), as the `player-sex` gate fails a
+        half that changed alone. `mark` is where the split's strings start in `Texts.strings`."""
         strings = self.texts.strings
-        owned = {(item.field, item.english) for item in strings[mark:] if item.status == OWN}
+        owned = {(item.field, item.english) for item in strings[mark:]
+                 if item.status in (OWN, DONATED)}
         for n in range(mark, len(strings)):
             item = strings[n]
             if (item.field, item.english) in owned and item.status in (CORE, REVIEWED):
@@ -2603,28 +2676,32 @@ class Pruned:
     """What `prune` deleted: the own fields, the records left owning
     nothing, the verdict rows, the redundant `split` and `unsplit` rows,
     and the notes of the records it changed that still own something, which
-    a reader checks still fit; and the `names` rows that repeated what
-    gives their Spanish without them."""
+    a reader checks still fit; the `names` rows that repeated what
+    gives their Spanish without them; and the English of the `cell-names`
+    rows that repeated a donor layer's."""
     fields: list[str] = field(default_factory=list)
     records: list[str] = field(default_factory=list)
     verdicts: list[str] = field(default_factory=list)
     kept_notes: list[str] = field(default_factory=list)
     splits: list[str] = field(default_factory=list)
     names: list[mod_names.Pruned] = field(default_factory=list)
+    cells: list[str] = field(default_factory=list)
 
 
 def prune(layout: Tree, layer: str) -> Pruned:
-    """Delete what the build reports redundant for inherited strings
-    (`Texts.redundant`): each own field and its `_english` entry, a store
+    """Delete what the build reports redundant (`Texts.redundant`), an
+    entry of an inherited string or one that repeats a donor layer's: each
+    own field and its `_english` entry, or own literal, a store
     record left owning nothing with its note, a topic record left with no
     lines, the layer's player-sex verdict rows of inherited lines, whose
     verdict is their donors' (tools/checks/player_sex_scan.py#mod_scan), and
     each `split` row on a line its donors split already and `unsplit` row on
     one its donors keep whole (`Generator.redundant_splits`). First, the
     layer's `names` rows that repeat what an ancestor's row or core gives
-    (tools/mods/names.py#prune), which the build reads. Literals, the entries an `own-text` row
-    keeps and a `full-slots` verdict, which a line kept whole needs of its
-    own, are not redundant, so they stay. A second run finds nothing. A
+    (tools/mods/names.py#prune), which the build reads, and the `cell-names`
+    rows a donor layer's repeat (tools/tree/cell_table.py#repeated). The
+    entries an `own-text` row keeps and a `full-slots` verdict, which a line
+    kept whole needs of its own, are not redundant, so they stay. A second run finds nothing. A
     build that fails before it checks the store raises GenerateError."""
     from tools.checks import player_sex_review as review  # noqa: E402
     name = layout.layer(layer).id
@@ -2635,13 +2712,14 @@ def prune(layout: Tree, layer: str) -> Pruned:
         pruned = mod_names.prune(layout, name, lambda: maps.core_names)
     except mod_names.NamesError as error:
         raise GenerateError(str(error)) from error
+    cells = cell_table.prune(layout, name)
     gen = Generator(layout, name, maps=maps, source=source, store=store)
     try:
         gen.run()
     except GenerateError:
-        if not gen.texts.redundant and not gen.redundant_splits and not pruned:
+        if not gen.texts.redundant and not gen.redundant_splits and not pruned and not cells:
             raise
-    out = Pruned(names=pruned)
+    out = Pruned(names=pruned, cells=cells)
     store = gen.texts.store
     by_key: dict[Key, Record] = {}
     for _path, topic, rec in store.records:
@@ -2650,11 +2728,7 @@ def prune(layout: Tree, layer: str) -> Pruned:
     changed: dict[int, Record] = {}
     for own in gen.texts.redundant:
         rec = by_key[own.key]
-        rec.pop(own.field, None)
-        english = rec.get(mod_store.ENGLISH) or {}
-        english.pop(own.field, None)
-        if not english:
-            rec.pop(mod_store.ENGLISH, None)
+        mod_store.drop(rec, own)
         changed[id(rec)] = rec
         out.fields.append(f'{mod_store.show_key(own.key)} {own.field}')
     gone: set[int] = set()
@@ -2705,7 +2779,9 @@ def prune_main(layout: Tree, layer: str) -> int:
         print(f'prune: kept the note of {note}')
     for row in done.names:
         print(row.line())
-    print(f'prune: {len(done.fields)} own fields of inherited strings, {len(done.records)} '
+    for cell in done.cells:
+        print(f"prune: deleted the cell-names row of {cell!r}, a donor's")
+    print(f'prune: {len(done.fields)} own strings inherited or a donor\'s, {len(done.records)} '
           f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines, '
           f'{len(done.splits)} split or unsplit rows its donors make, '
           f'{len(done.names)} names rows that repeat what gives them')

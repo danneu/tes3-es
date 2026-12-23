@@ -244,10 +244,40 @@ class Store:
     def literal(self, key: Key, name: str, english: str) -> Own | None:
         return self.literals.get((key, name), {}).get(english)
 
+    def owner(self, key: Key, name: str, english: str) -> Own | None:
+        """The entry whose Spanish translates `english` in the string
+        `name` of `key`, a field or a `<field>:literal`; a stale one is none."""
+        if name.endswith(LITERAL):
+            return self.literal(key, name.removesuffix(LITERAL), english)
+        found = self.field(key, name)
+        return found if found is not None and found.english == fingerprint(english) else None
+
     def owned(self) -> Iterator[Own]:
         yield from self.fields.values()
         for found in self.literals.values():
             yield from found.values()
+
+
+def drop(rec: Record, own: Own) -> None:
+    """Take the owned string `own` out of its store record `rec`."""
+    if own.field.endswith(LITERAL):
+        # A record has one literal field (LITERAL_FIELDS).
+        pairs = rec[LITERALS][own.field.removesuffix(LITERAL)]
+        pairs.pop(own.english)
+        if not pairs:
+            rec.pop(LITERALS)
+        return
+    found = INDEXED.fullmatch(own.field)
+    if found:
+        items = rec[found.group(1)]
+        items[int(found.group(2))] = None
+        if not any(items):
+            rec.pop(found.group(1))
+    else:
+        rec.pop(own.field)
+    rec[ENGLISH].pop(own.field)
+    if not rec[ENGLISH]:
+        rec.pop(ENGLISH)
 
 
 def check_record(rec: Record, where: str) -> None:

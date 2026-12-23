@@ -91,6 +91,9 @@ FIELD = 'name'
 NEW, OWN = 'new', 'own'
 # The listing reason of a cell a `cell-names-kept` row keeps English.
 KEPT = 'kept'
+# The listing reason of a cell a donor layer's row shows
+# (tools/tree/cell_table.py#donated).
+DONOR = 'donor'
 # A site's name ends at the first of these; each later one cuts a site
 # larger than a chunk.
 SITE = re.compile(r', |: ')
@@ -280,6 +283,7 @@ class Chain:
     names: list[tuple[str, str]]          # (owner, English) of every chain cell
     own: dict[str, OwnCell]               # the layer's own cells by English
     above: dict[str, str]                 # English -> the ancestors' rows' Spanish
+    donated: dict[str, Row]               # English -> the donor layer's row that shows it
     kept: dict[str, keeps.Keeps]
     held: dict[str, str]                  # folded key -> the other layer whose table keys it
     masters_shown: list[str]
@@ -320,7 +324,7 @@ def load_chain(layout: Tree, layer: str) -> Chain:
     taken = {name.lower() for owner, name in names if owner != layer}
     above: dict[str, str] = {}
     for item in layout.ancestry(layer)[:-1]:
-        above.update((row.english, row.spanish) for row in cell_table.own_rows(item.id))
+        above.update((row.english, row.spanish) for row in cell_table.layer_rows(item.id))
     held: dict[str, str] = {}
     for item in layout.ordered():
         if item.id != layer and layout.has(item.id, cell_table.PART) \
@@ -331,6 +335,7 @@ def load_chain(layout: Tree, layer: str) -> Chain:
     parent = layout.layer(layer).parent
     return Chain(layout, layer, english, mod, ancestors, names,
                  {cell.english: cell for cell in own_cells(mod, taken)}, above,
+                 {row.english: row for row in cell_table.donated(layer, layout)},
                  {item.id: cell_parts.read_keeps(layout, item.id)
                   for item in layout.ancestry(layer)},
                  held, cell_table.shown_names(parent, keys.masters.values()), keys)
@@ -339,15 +344,18 @@ def load_chain(layout: Tree, layer: str) -> Chain:
 def shown_rows(chain: Chain, rows: Iterable[Row]) -> dict[str, str]:
     """English -> the name shown, for every row of the chain with the
     layer's own `rows` in place of its table: a nearer layer's row wins, as
-    the `.cel` files load (tools/tree/cell_table.py#shown_names)."""
-    return {**chain.above, **{row.english: row.spanish for row in rows}}
+    the `.cel` files load (tools/tree/cell_table.py#shown_names), and an
+    own row wins over a donor's."""
+    return {**chain.above, **{row.english: row.spanish
+                              for row in [*chain.donated.values(), *rows]}}
 
 
 # --- list -------------------------------------------------------------------------
 
 def listing(chain: Chain, reasons: Collection[str], types: Collection[str]) -> list[dict[str, str]]:
     """The layer's own cells as rows of the strings TSV
-    (tools/mods/strings.py#COLUMNS), those of `reasons` (new, own) and,
+    (tools/mods/strings.py#COLUMNS), those of `reasons` (new, own, kept,
+    donor) and,
     when given, of `types` (cell, region; lower case)."""
     rows = {row.english: row for row in chain.rows()}
     kept = chain.kept_cells()
@@ -355,7 +363,8 @@ def listing(chain: Chain, reasons: Collection[str], types: Collection[str]) -> l
     for cell in chain.own.values():
         kind = 'Region' if cell.kind == 'region' else 'Cell'
         reason = (OWN if cell.english in rows
-                  else KEPT if kept.key(cell.english) in kept else NEW)
+                  else KEPT if kept.key(cell.english) in kept
+                  else DONOR if cell.english in chain.donated else NEW)
         if reason not in reasons or (types and kind.lower() not in types):
             continue
         key = f'{kind}:{cell.english}'
@@ -475,10 +484,11 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             continue
         mine = table.get(cell.english)
         keep = kept.rows.get(kept.key(cell.english))
+        given = chain.donated.get(cell.english)
         item: dict[str, Any] = {
             'type': CELLS_TYPE, 'id': cell.english, 'field': FIELD, 'en': cell.english,
-            'es': mine.spanish if mine else cell.english,
-            'flags': [OWN if mine else KEPT if keep else NEW],
+            'es': shown[cell.english] if mine or given else cell.english,
+            'flags': [OWN if mine else KEPT if keep else DONOR if given else NEW],
             'protect': [], 'twins': [],
             'meta': {'layer': chain.layer, 'key': f'{CELLS_TYPE}:{cell.english}',
                      'english': cell.english, 'cell': cell.kind}}
@@ -823,7 +833,8 @@ def english_left(chain: Chain, rows: Sequence[Row],
 
 
 def lasting_lines(chain: Chain, rows: Sequence[Row]) -> list[Problem]:
-    return cell_names.mod_lasting(rows, chain.keys, chain.held, chain.masters_shown)
+    return cell_names.mod_lasting(rows, chain.keys, chain.held, chain.masters_shown,
+                                  list(chain.donated.values()))
 
 
 def parts_judged(chain: Chain, rows: Sequence[Row], answered: Collection[str]) -> cell_parts.Judgment:
@@ -1136,7 +1147,7 @@ def cell_rows(layout: Tree, layer: str, mod: Sequence[Record],
     the batch has loaded already) names. Reads no record file."""
     shown: dict[str, str] = {}
     for item in layout.ancestry(layer):
-        shown.update((row.english, row.spanish) for row in cell_table.own_rows(item.id))
+        shown.update((row.english, row.spanish) for row in cell_table.layer_rows(item.id))
     kept = {row.values[0]: row.note for row in read_kept(layout, layer).rows.values()}
     taken: set[str] = set()
     for records in below:

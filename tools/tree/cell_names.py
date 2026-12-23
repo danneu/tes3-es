@@ -58,6 +58,8 @@ shows (`mod_lasting`). A mod layer also fails on:
   hold        a door, travel line, AI package, line or script of its
               English mod reaches a holding cell (`TR_HOLD_`), save a
               script its `hold-keep` file pins (tools/mods/cells.py#hold_problems);
+  donor       a row says what a donor layer's row gives without it
+              (tools/tree/cell_table.py#repeated);
   stale       a `hold-keep` row pins no such script, or a `cell-names-kept`
               row names a cell gone or one with a row (tools/mods/cells.py#kept_problems).
 
@@ -275,8 +277,8 @@ class Keys:
                              if low not in masters})
 
 
-def mod_lasting(rows: Sequence[Row], keys_of: Keys,
-                held: dict[str, str], masters_shown: Sequence[str]) -> list[Problem]:
+def mod_lasting(rows: Sequence[Row], keys_of: Keys, held: dict[str, str],
+                masters_shown: Sequence[str], given: Sequence[Row] = ()) -> list[Problem]:
     """A mod layer's table (plan/261113-0007/D3, D4): each key is exactly a
     name its English mod `mod` gives an interior, a named exterior or a
     Region and no master spells, folded: core's `.cel` loads first and wins
@@ -285,8 +287,10 @@ def mod_lasting(rows: Sequence[Row], keys_of: Keys,
     loads both layers (tools/layout.py#Tree.apart). No value may show
     as a name the game already shows: a master's cell, region or default
     name with the ancestry's rows applied (`masters_shown`), a name of the
-    mod no row renames, another row's value or a key of the layer. I2 to
-    I4 are core's (`row_problems`)."""
+    mod no row renames, another row's value or a key of the layer. The rows
+    donors give the layer (`given`, tools/tree/cell_table.py#donated) show
+    too, so they are held to that last rule; their own gate holds them to
+    the others. I2 to I4 are core's (`row_problems`)."""
     problems: list[Problem] = []
     masters, named = keys_of.masters, keys_of.named
     exact = set(named.values())
@@ -311,6 +315,8 @@ def mod_lasting(rows: Sequence[Row], keys_of: Keys,
             problems.append(Problem("key", row.where,
                                     f"{row.english!r} is a key of layer {held[low]}'s table"))
     problems += row_problems(rows)
+    keys = {row.english for row in rows}
+    rows = [*rows, *(row for row in given if row.english not in keys)]
     keys = {row.english for row in rows}
     taken: dict[str, str] = {}
     for name in masters_shown:
@@ -377,10 +383,16 @@ def mod_main(layout: Tree, layer: str) -> int:
     problems: list[Problem] = list(held)
     english = [rec for master in layout.masters(layer)
                for rec in english_dumps.load(layout.english(master))]
+    given = cell_table.donated(layer, layout)
     if has_table:
         path = layout.path(layer, PART)
         rows, found = parse(path.read_bytes(), path.name)
         problems += found
+        problems += [Problem("donor", row.where, f"{row.english!r} shows as {row.spanish!r} by "
+                             f"{other.where} already: delete the row with `python3 -m "
+                             "tools.mods.generate prune`")
+                     for row, other in cell_table.repeated(layer, layout)]
+    if rows or given:
         held_keys: dict[str, str] = {}
         for item in layout.ordered():
             if item.id != layer and layout.has(item.id, PART) \
@@ -391,7 +403,7 @@ def mod_main(layout: Tree, layer: str) -> int:
         parent = layout.layer(layer).parent
         keys_of = Keys.of(english, mod)
         problems += mod_lasting(rows, keys_of, held_keys,
-                                cell_table.shown_names(parent, keys_of.masters.values()))
+                                cell_table.shown_names(parent, keys_of.masters.values()), given)
     names = cell_parts.chain_names(layout, layer, english, mod)
     problems += mod_cells.kept_problems(kept, [name for owner, name in names if owner == layer],
                                         [row.english for row in rows])

@@ -11,8 +11,9 @@ the strings, so a list is never older than the store:
            (`--layer <mod layer>`), or with --counts their counts. The kind
            `cell`, which lists alone, gives the interiors, named exteriors
            and regions the layer's English mod adds, reason `new` with no
-           row of the layer's cell-names table, `own` with one and `kept`
-           with a row of its cell-names-kept file
+           row of the layer's cell-names table, `own` with one, `kept`
+           with a row of its cell-names-kept file and `donor` with a donor
+           layer's row
            (tools/mods/cells.py#listing); no generator runs.
            --topics-unnamed, which lists alone, gives the topics the
            English mod adds with no Spanish id in any topics.tsv of the
@@ -38,6 +39,8 @@ the strings, so a list is never older than the store:
            English, tools/mods/generate.py#clip_donors), and the refusals
            of such a line, partners (they disagree), audience (they fit no
            audience of it) and speaker-sex (one is split by speaker sex);
+           donor (a string with none of ours nor core's that takes a donor
+           layer's own Spanish, tools/mods/generate.py#Donors);
            an object name's shared Spanish (tools/mods/names.py): name-row
            (the layer's row), ancestor-name-row, unseen (a row of the
            layer or an ancestor that keeps a name no player sees in English,
@@ -115,7 +118,7 @@ REASONS: dict[str, str] = {
     generate.FORMAT_ONLY: 'format', generate.STALE_OWN: 'stale',
     generate.UNSPLIT_STRING: 'unsplit', generate.VOICE_OWNERS: 'voice',
     generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed',
-    generate.VOICED: 'voiced', generate.INHERITED: 'inherited',
+    generate.VOICED: 'voiced', generate.INHERITED: 'inherited', generate.DONATED: 'donor',
     generate.CLIP_PARTNERS: 'partners', generate.CLIP_AUDIENCE: 'audience',
     generate.CLIP_SPEAKER_SEX: 'speaker-sex', mod_names.ROW: 'name-row',
     mod_names.ANCESTOR_ROW: 'ancestor-name-row', mod_names.CORE_NAME: 'core-name',

@@ -11,13 +11,16 @@ A tool that needs a Spanish cell name takes it from here, never from a Cell
 record, whose name goes back to English at research/2 roadmap C1
 (plan/261112-1915/D1, D3). This module reads only the table: no English
 dump and no aligned table, so a check that runs beside `align` may call it
-(tools/checks/runner.py#BESIDE_ALIGN).
+(tools/checks/runner.py#BESIDE_ALIGN). For a mod layer with donors
+(tools/layout.py#Layer.donors, TOOL-0904) it reads the donors' tables too,
+and the layer's pinned English mod, which says which of their rows are
+for its cells (`offered`).
 """
 from __future__ import annotations
 
 import codecs
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from tools.layout import Tree, tree
@@ -88,12 +91,12 @@ def parse(data: bytes, name: str) -> tuple[list[Row], list[Problem]]:
     return rows, problems
 
 
-def own_rows(layer: str | None) -> list[Row]:
+def own_rows(layer: str | None, layout: Tree | None = None) -> list[Row]:
     """The rows of the layer's own table, none when it has no part of its
     own (a mod layer whose mod adds no cell it names, TOOL-0635), or Refused
     naming each line the reader cannot read: `parse` skips a broken row,
-    which would drop it unseen."""
-    layout = tree()
+    which would drop it unseen. `layout` defaults to the checkout's tree."""
+    layout = layout or tree()
     item = layout.layer(layer)
     if not layout.has(item.id, PART):
         return []
@@ -108,15 +111,76 @@ def read(path: Path) -> list[Row]:
     return rows
 
 
-def rows_of(layer: str | None, layout: Tree | None = None) -> list[Row]:
-    """The layer's own rows for its `.cel` files, or Refused. The root layer
-    must have a table; a mod layer may have none, and then ships no `.cel`
-    (plan/261113-0007/D5). `layout` defaults to the checkout's tree."""
+def offered(layer: str | None, layout: Tree | None = None) -> dict[str, Row]:
+    """English name -> the row a donor layer's own table (`Layer.donors`)
+    has for it, the first donor's that has one, for each interior, named
+    exterior and region the layer's English mod names exactly so. `where`
+    names the donor. Refused on a donor's row the reader cannot read."""
     layout = layout or tree()
     item = layout.layer(layer)
-    if item.id != layout.root_id and not layout.has(item.id, PART):
+    rows = {row.english: replace(row, where=f"{donor}/{row.where}")
+            for donor in reversed(item.donors) for row in own_rows(donor, layout)}
+    if not rows:
+        return {}
+    from tools.mods import source as mod_source
+    from tools.tree import cell_names
+    names = cell_names.mod_names(mod_source.load(layout, item.id, world=False).records)
+    return {name: rows[name] for name in names.values() if name in rows}
+
+
+def donated(layer: str | None, layout: Tree | None = None) -> list[Row]:
+    """The rows the layer takes from its donors (`offered`): those of the
+    cells it neither has a row for nor keeps English by a
+    `cell-names-kept` row (tools/mods/cells.py#read_kept)."""
+    layout = layout or tree()
+    rows = offered(layer, layout)
+    if not rows:
         return []
-    return read(layout.path(item.id, PART))
+    from tools.mods.cells import read_kept
+    kept = read_kept(layout, layout.layer(layer).id)
+    own = {row.english for row in own_rows(layer, layout)}
+    return [row for name, row in rows.items() if name not in own and kept.key(name) not in kept]
+
+
+def repeated(layer: str | None, layout: Tree | None = None) -> list[tuple[Row, Row]]:
+    """The layer's own rows that say what a donor's gives without them,
+    each with the donor's: the gate refuses them
+    (tools/tree/cell_names.py#mod_main) and `prune` deletes them."""
+    rows = offered(layer, layout)
+    return [(row, rows[row.english]) for row in (own_rows(layer, layout) if rows else [])
+            if row.english in rows and rows[row.english].spanish == row.spanish]
+
+
+def prune(layout: Tree, layer: str) -> list[str]:
+    """Delete the layer's `repeated` rows; the English names of their cells."""
+    gone = [row for row, _given in repeated(layer, layout)]
+    if gone:
+        path = layout.path(layer, PART)
+        lines = {f"{row.english}\t{row.spanish}" for row in gone}
+        path.write_text("".join(line + "\n" for line in
+                                path.read_text(encoding="utf-8").splitlines()
+                                if line not in lines), encoding="utf-8")
+    return [row.english for row in gone]
+
+
+def layer_rows(layer: str | None, layout: Tree | None = None) -> list[Row]:
+    """Every row the layer's cells show by: its own (`own_rows`) and those
+    its donors give (`donated`), sorted by the English."""
+    given = donated(layer, layout)
+    rows = own_rows(layer, layout)
+    return sorted([*rows, *given], key=lambda row: row.english) if given else rows
+
+
+def rows_of(layer: str | None, layout: Tree | None = None) -> list[Row]:
+    """The layer's rows for its `.cel` files (`layer_rows`), or Refused. The
+    root layer must have a table; a mod layer may have none, and then ships
+    no `.cel` (plan/261113-0007/D5) unless a donor gives it a row. `layout`
+    defaults to the checkout's tree."""
+    layout = layout or tree()
+    item = layout.layer(layer)
+    if item.id == layout.root_id:
+        return read(layout.path(item.id, PART))
+    return layer_rows(item.id, layout)
 
 
 def spanish_names(layer: str | None) -> list[str]:
@@ -137,7 +201,7 @@ def shown_names(layer: str | None, master_names: Iterable[str]) -> list[str]:
     layout = tree()
     shown: dict[str, str] = {}
     for item in layout.ancestry(layer):
-        shown.update((row.english, row.spanish) for row in own_rows(item.id))
+        shown.update((row.english, row.spanish) for row in layer_rows(item.id))
     return [shown.get(name, name) for name in master_names]
 
 
@@ -149,7 +213,7 @@ def shown_by_key(layer: str | None) -> dict[str, str]:
     layout = tree()
     shown: dict[str, str] = {}
     for item in layout.ancestry(layer):
-        shown.update((row.english.lower(), row.spanish) for row in own_rows(item.id))
+        shown.update((row.english.lower(), row.spanish) for row in layer_rows(item.id))
     return shown
 
 

@@ -9,7 +9,7 @@ aside):
     == <Type>:<id>       the record the plugin emits, the mod's pin key
     twin of:             of a half core adds to split a line by sex, the
                          line it copies
-    <field>:             status (own, core, reviewed, or why it is
+    <field>:             status (own, core, reviewed, donor, or why it is
                          refused), the mod's English, core's partner
                          English and Spanish, and our own Spanish
     note:                the store record's `_note`
@@ -183,6 +183,8 @@ def show_record(shown: str, items: list[mod_strings.Row], name: str, parent: str
             print(f'  es (core): {body(item["core_es"], full)}')
         if item['status'] == generate.OWN:
             print(f'  es (ours): {body(item["spanish"], full)}')
+        if item['status'] == generate.DONATED:
+            print(f'  es (a donor layer\'s): {body(item["spanish"], full)}')
         if item.get('donors'):
             print('  donors (core\'s lines on its clip with its English): '
                   + ', '.join(f'{topic}:{rid}' for topic, rid in item['donors']))

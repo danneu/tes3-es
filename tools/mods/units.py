@@ -441,6 +441,8 @@ PARTS: tuple[str, ...] = (PLANNED, DONE, CORE, REFUSED)
 # How a string takes core's Spanish (tools/mods/generate.py#RESOLVED).
 FROM_CORE: frozenset[str] = frozenset({generate.CORE, generate.REVIEWED, generate.VOICED,
                                        generate.INHERITED})
+# A string a mod layer owns: this one, or a donor of it.
+OWNED: frozenset[str] = frozenset({generate.OWN, generate.DONATED})
 # A string: its record's pin key, its field and its English.
 Key = tuple[str, str, str]
 LITERAL_FIELD = 'script_text' + LITERAL
@@ -491,7 +493,7 @@ def partition(plan: Plan, records: Sequence[Record],
     """Sort every string of `universe` into one of PARTS by a build's
     resolved `strings` (record, field, English, status) and its `refused`
     records (pin key -> reason): planned when a status's short name
-    (`short`) is in `needed`, done when it is our own, core when it is
+    (`short`) is in `needed`, done when it is our own or a donor's, core when it is
     core's, else refused with its reason. A string with two statuses (a
     line split by sex) takes the first that applies in that order. A
     string in no part, a planned one with no unit and a string of the
@@ -521,13 +523,13 @@ def partition(plan: Plan, records: Sequence[Record],
                                 'resolved nor refused')
             continue
         reasons = [short.get(status, status) for status in found]
-        resolved = [status in FROM_CORE or status == generate.OWN for status in found]
+        resolved = [status in FROM_CORE | OWNED for status in found]
         if any(reason in wanted for reason in reasons):
             parts[key] = (PLANNED, next(r for r in reasons if r in wanted))
         elif not all(resolved):
             parts[key] = (REFUSED, next(r for r, ok in zip(reasons, resolved) if not ok))
-        elif generate.OWN in found:
-            parts[key] = (DONE, short.get(generate.OWN, generate.OWN))
+        elif OWNED & set(found):
+            parts[key] = (DONE, next(r for r, status in zip(reasons, found) if status in OWNED))
         else:
             parts[key] = (CORE, reasons[0])
         if parts[key][0] == PLANNED and record not in plan.places:

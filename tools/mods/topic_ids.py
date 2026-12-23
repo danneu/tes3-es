@@ -354,7 +354,7 @@ class Context:
                 self.core.setdefault(fold(english), []).append(
                     {'kind': kind, 'es': sorted(spanish)})
         shown = {row.english: row.spanish for item in layout.ancestry(layer)
-                 for row in cell_table.own_rows(item.id)}
+                 for row in cell_table.layer_rows(item.id)}
         self.cells = {key: sorted(forms) for key, forms in cells.part_forms(shown).items()
                       if any(form.lower() != key for form in forms)}
         self.shown_cells = cell_table.shown_by_key(layer)

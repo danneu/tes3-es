@@ -5,12 +5,13 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
 (tools/mods/generate.py#built_json):
 
   store    no own string and no format-reviewed row names a string the
-           source lacks, and no own string's English fingerprint is stale;
+           source lacks, no own string's English fingerprint is stale, and
+           none repeats what a donor layer gives without it;
            each file holds its records in the store's canonical order and
            form (tools/mods/store.py#unordered);
   texts    every visible string resolves: ours, the parent partner's while
-           its English equals the source's, or the partner's for a
-           format-only change the review cleared; every map lookup the
+           its English equals the source's, the partner's for a
+           format-only change the review cleared, or a donor layer's; every map lookup the
            generator makes succeeds (tools/mods/generate.py#Texts);
   records  the plugin holds one record per source record, by mapped key
            (one per master for a dialogue the parent renames per master),

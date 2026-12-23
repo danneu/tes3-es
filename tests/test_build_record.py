@@ -170,6 +170,26 @@ class RecordTests(ModLayer):
             self.record_build()
             self.assert_current()
 
+    def test_an_edit_to_a_donor_leaves_its_taker_stale(self) -> None:
+        # TOOL-0904: the taker's build reads its donor's entries, so the
+        # trace holds them, and a donor's first override or cell row too.
+        self.tree = fx.make(self.root / 'given', donors=['gv'], extra=[
+            Declared('gv', parent='core', mod='Giver.esp', deviations='GV')])
+        with layout.override(self.tree):
+            fx.write_store(self.tree, 'gv', [fx.own('Npc', 'ann', {'name': 'Ann'}, name='Ana')])
+            self.record_build()
+            self.assert_current()
+            store = mod_store.home(self.tree, 'gv')
+            overrides = self.tree.place('gv', 'overrides')
+
+            def check(why: str, change: Callable[[], None]) -> None:
+                change()
+                self.assert_stale(why)
+            self.each([self.edit(store / 'Npc.json'),
+                       self.add(store / 'Zz.json', f'{store.name} gained, lost or renamed'),
+                       self.add(overrides, f'{overrides.name} changed, appeared')], check)
+            self.assert_current()
+
     def test_a_missing_record_is_stale_and_says_so(self) -> None:
         record.record_path(self.tree, 'ed').unlink()
         self.assert_stale('has no record of what its build read')

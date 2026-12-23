@@ -2566,12 +2566,13 @@ class ModGame:
 
 def own_texts(strings: Iterable[dict[str, object]]) -> set[str]:
     """The INFO ids (engine_fold) of a mod build's resolved strings whose
-    text is the layer's own (`status` "own"), not a parent's it carries:
+    text is the layer's own (`status` "own") or a donor layer's ("donor"),
+    which no other check judges in this game, not a parent's it carries:
     the parent's check judges a parent's text in this game too
     (`layer_findings`)."""
     return {engine_fold(str(row.get("id", ""))) for row in strings
             if row.get("type") == "DialogueInfo" and row.get("field") == "text"
-            and row.get("status") == "own"}
+            and row.get("status") in ("own", "donor")}
 
 
 def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:

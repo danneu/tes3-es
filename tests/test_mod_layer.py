@@ -30,12 +30,12 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, link_oracle,
                           script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
-from tools.mods import (batch, catalogs, generate, merge, overrides, pack,
+from tools.mods import (batch, catalogs, cells, generate, merge, overrides, pack,
                         source as mod_source_lib, source_cache, store as mod_store)
 from tools.mods.renames import Maps
 from tools.terms import glossary
 from tools.repo import ROOT
-from tools.tree import keeps, shared
+from tools.tree import cel_files, cell_names, cell_table, keeps, shared
 
 Record = dict[str, Any]
 
@@ -3614,6 +3614,190 @@ class RunnerTests(Fixture):
         self.assertNotEqual(runner.fingerprint(self.tree, 'core')['sources'], before)
         (self.tree.source('ed') / fx.MOD).unlink()
         self.assertEqual(runner.fingerprint(self.tree, 'core')['sources'], {'ed': None})
+
+
+class DonorTests(Fixture):
+    """TOOL-0904 (docs/plans/wip/261113-1846-rebirth-layers.md D4, PO3):
+    `ed` takes the own Spanish of its donor `gv`, a sibling on core, for a
+    string neither its store nor core gives."""
+
+    CHANGED = 'Kept two, changed.'
+    ENTRY = '## DEV-{0}-1. A split (2026-12-23)\nSource: a.\nOurs: b.\nRecords: k2.\nWhy: c.\n'
+
+    def line(self, text: str = 'Dos, donado.', english: str = CHANGED, rid: str = 'k2') -> Record:
+        return fx.own('DialogueInfo', rid, {'text': english}, text=text, _topic='kept')
+
+    def make_pair(self, given: list[Record], own: list[Record] | None = None,
+                  records: list[Record] | None = None, back: bool = False,
+                  **kwargs: Any) -> layout.Tree:
+        """`ed` changes k2's English; its store holds `own` and its donor's
+        `given`. With `back`, `ed` donates to `gv` too. The donor's English
+        file is not in place: a build of the taker never needs it."""
+        self.root = Path(tempfile.mkdtemp(dir=self.root))
+        if records is None:
+            records = fx.source()
+            records[8]['text'] = self.CHANGED
+        self.make(records=records, store=[fx.header_own(records), *(own or [])], donors=['gv'],
+                  extra=[Declared('gv', parent='core', mod='Giver.esp', deviations='GV',
+                                  donors=['ed'] if back else [])], **kwargs)
+        fx.write_store(self.tree, 'gv', given)
+        return self.tree
+
+    def strings(self, layer: str = 'ed') -> dict[tuple[str, str], tuple[str, str]]:
+        return {(s.where.id, s.field): (s.status, s.spanish)
+                for s in generate.Generator(self.tree, layer).run().strings}
+
+    def split(self, layer: str, change: str = 'split') -> None:
+        tag = 'ED' if layer == 'ed' else 'GV'
+        write(self.tree.place(layer, 'deviations'), '# Deviations\n\n' + self.ENTRY.format(tag))
+        write(self.tree.place(layer, 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join(('DialogueInfo:kept:k2', change, overrides.filters_fingerprint([]),
+                           f'DEV-{tag}-1: a test row')) + '\n')
+
+    def test_a_donors_entry_of_the_same_key_field_and_english_gives_its_spanish(self) -> None:
+        records = fx.source()
+        records[1] = fx.script('scr', 'MessageBox "Wake up."')
+        records[8]['text'] = self.CHANGED
+        records.insert(4, fx.npc('ann', 'Ann'))
+        self.make_pair([self.line(), fx.own('Npc', 'ann', {'name': 'Ann'}, name='Ana'), fx.own(
+            'Script', 'scr', literals={'text': {'Wake up.': '¡Despierta!'}})], records=records)
+        built = self.by_id(self.passes())
+        self.assertEqual((built['k2']['text'], built['ann']['name']), ('Dos, donado.', 'Ana'))
+        self.assertIn('MessageBox "¡Despierta!"', built['scr']['text'])
+        found = self.strings()
+        for key in (('k2', 'text'), ('ann', 'name'), ('scr', 'text:literal')):
+            self.assertEqual(found[key][0], generate.DONATED, key)
+        # Its text is judged in this game, which the donor's checks never see.
+        self.assertIn('k2', linkmap.own_texts(generate.read_strings(self.tree, 'ed')))
+
+    def test_another_english_key_or_field_gives_nothing(self) -> None:
+        for given in (self.line(english='Kept two, otherwise.'), self.line(rid='k1'),
+                      fx.own('DialogueInfo', 'k2', literals={'script_text': {self.CHANGED: 'No.'}},
+                             _topic='kept')):
+            with self.subTest(given):
+                self.make_pair([given])
+                self.assertIn('DialogueInfo:kept:k2: text: no Spanish of ours', self.error())
+
+    def test_our_entry_wins_and_then_the_parents(self) -> None:
+        self.make_pair([self.line()], [self.line('Dos, nuestro.')])
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.OWN, 'Dos, nuestro.'))
+        self.make_pair([self.line(english='Kept two.')], records=fx.source())
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.CORE, 'Dos.'))
+
+    def test_a_donors_entry_for_a_record_wins_over_the_shared_name(self) -> None:
+        core = fx.core()
+        core['02_Npc.json'] = [fx.npc('bob', 'Roberto'), fx.SCOUT]
+        records = fx.source() + [fx.npc('bob2', 'Bob')]
+        given = [fx.own('Npc', 'bob2', {'name': 'Bob'}, name='Beto')]
+        self.make_pair(given, records=records, core_files=core)
+        self.assertEqual(self.strings()[('bob2', 'name')], (generate.DONATED, 'Beto'))
+        # As with a partner's Spanish, our `names` row decides only the
+        # records nothing gives a Spanish of their own.
+        write(self.tree.place('ed', 'names'), '# type\tenglish\tspanish\tnote\n'
+              'Npc:male\tBob\tRober\ta row of ours\n')
+        self.assertIn("Npc:male 'Bob'", self.error())
+        fx.write_store(self.tree, 'gv', [])
+        self.assertEqual(self.strings()[('bob2', 'name')][1], 'Rober')
+
+    def test_a_line_the_donor_splits_is_taken_only_where_we_split_it(self) -> None:
+        given = [self.line('Dos, amigo.'), self.line('Dos, amiga.', rid='k2F')]
+        self.make_pair(given)
+        self.split('gv')
+        self.assertIn('DialogueInfo:kept:k2: text: no Spanish of ours', self.error())
+        self.split('ed')
+        built = self.by_id(self.generate())
+        self.assertEqual((built['k2']['text'], built['k2F']['text']), ('Dos, amigo.', 'Dos, amiga.'))
+        # Nor does a line the donor leaves whole say either of our halves.
+        self.tree.place('gv', 'overrides').unlink()
+        self.assertIn('no Spanish of ours', self.error())
+
+    def test_a_donated_string_is_not_passed_on(self) -> None:
+        # `gv` has no entry of its own: it takes the line from `hv`.
+        self.make_pair([])
+        layout.write_layer(self.root, 'hv', 'core', [], [], mod='Third.esp')
+        layout.write_layer(self.root, 'gv', 'core', [], [], mod='Giver.esp', donors=['hv'])
+        self.tree = layout.Tree(self.root)
+        fx.write_store(self.tree, 'hv', [self.line()])
+        self.assertIn('DialogueInfo:kept:k2: text: no Spanish of ours', self.error())
+
+    def test_prune_deletes_an_entry_its_donor_gives_alike_and_the_other_side_keeps_it(self) -> None:
+        records = fx.source()
+        records[1] = fx.script('scr', 'MessageBox "Wake up."', 'MessageBox "Stop."')
+        records[8]['text'] = self.CHANGED
+        both = [self.line(), fx.own('Script', 'scr', literals={'text': {'Wake up.': '¡Despierta!'}})]
+        mine = [self.line(), fx.own('Script', 'scr', literals={
+            'text': {'Wake up.': '¡Despierta!', 'Stop.': '¡Alto!'}})]
+        self.make_pair(both, mine, records, back=True)
+        fx.write_source(self.tree, 'gv', records)
+        self.assertIn('DialogueInfo k2): text says \'Dos, donado.\', which the donor layer entry '
+                      'gv/Dialogue.json', self.error())
+        done = generate.prune(self.tree, 'ed')
+        self.assertEqual(sorted(done.fields), ['DialogueInfo:kept:k2 text', 'Script:scr text:literal'])
+        self.assertEqual(done.records, ['DialogueInfo:k2'])
+        store = mod_store.read(self.tree, 'ed')
+        self.assertEqual([own.spanish for own in store.owned() if own.field != 'description'],
+                         ['¡Alto!'])
+        found = self.strings()
+        self.assertEqual(found[('k2', 'text')], (generate.DONATED, 'Dos, donado.'))
+        self.assertEqual(generate.prune(self.tree, 'ed').fields, [])
+        # The donor is now the only owner, so its own prune deletes nothing,
+        # though we donate to it too.
+        self.assertEqual(self.strings('gv')[('k2', 'text')], (generate.OWN, 'Dos, donado.'))
+        self.assertEqual(generate.prune(self.tree, 'gv').fields, [])
+
+    def test_prune_keeps_an_entry_that_the_parent_or_another_spanish_would_replace(self) -> None:
+        # Without our entry the string would take core's "Dos.", not the donor's.
+        kept = self.line(english='Kept two.')
+        self.make_pair([kept], [kept], fx.source())
+        self.assertEqual(self.strings()[('k2', 'text')], (generate.OWN, 'Dos, donado.'))
+        self.assertEqual(generate.prune(self.tree, 'ed').fields, [])
+
+    def test_a_donors_cell_row_shows_a_cell_our_mod_names_alike(self) -> None:
+        records = fx.source() + [fx.interior(name, []) for name in (
+            'Fort Ash', 'Fort Ash, Attic', 'Fort Ash, Cellar', 'Fort Ash, Well')]
+        self.make_pair([], records=records)
+        write(self.tree.place('gv', 'cell-names'),
+              'Fort Ash\tFuerte Ash\nFort Ash, Attic\tFuerte Ash, desván\n'
+              'Fort Ash, Cellar\tFuerte Ash, bodega\nFort Ash, Moat\tFuerte Ash, foso\n')
+        write(self.tree.place('ed', 'cell-names'), 'Fort Ash, Attic\tFuerte Ash, altillo\n')
+        write(self.tree.place('ed', 'cell-names-kept'),
+              '# cell\tnote\nFort Ash, Cellar\tkept: a test\n')
+        [path] = cel_files.write(cell_table.rows_of('ed'), 'ed', self.tree.out('ed'))
+        self.assertEqual(path.read_text(encoding='cp1252').splitlines(),
+                         ['Fort Ash\tFuerte Ash', 'Fort Ash, Attic\tFuerte Ash, altillo'])
+        self.assertEqual(cell_table.shown_names('ed', ['Fort Ash', 'Fort Ash, Moat']),
+                         ['Fuerte Ash', 'Fort Ash, Moat'])
+        chain = cells.load_chain(self.tree, 'ed')
+        self.assertEqual({row['english']: row['reason'] for row in cells.listing(
+            chain, ('new', 'own', 'kept', 'donor'), ())}, {
+                'Fort Ash': 'donor', 'Fort Ash, Attic': 'own', 'Fort Ash, Cellar': 'kept',
+                'Fort Ash, Well': 'new'})
+
+    def gate(self) -> str:
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cell_names.main(['check', '--layer', 'ed'])
+        return out.getvalue()
+
+    def test_the_cell_gate_judges_donated_names_and_refuses_a_row_a_donor_repeats(self) -> None:
+        records = fx.source() + [fx.interior(name, []) for name in ('Ash Fort', 'Ash Inn')]
+        self.make_pair([], records=records)
+        given = self.tree.place('gv', 'cell-names')
+        write(given, 'Ash Fort\tFuerte Ash\n')
+        self.assertIn('cell-names: 0 problems, 0 rows', self.gate())
+        write(given, 'Ash Fort\tAsh Inn\n')
+        self.assertIn("shown gv/cell-names.tsv:1 -- 'Ash Inn' is also the mod's", self.gate())
+        write(given, 'Ash Fort\tFuerte Ash\n')
+        own = self.tree.place('ed', 'cell-names')
+        write(own, '# ours\nAsh Fort\tFuerte Ash\nAsh Inn\tPosada Ash\n')
+        self.assertIn('donor cell-names.tsv:2', self.gate())
+        self.assertEqual(generate.prune(self.tree, 'ed').cells, ['Ash Fort'])
+        self.assertEqual(own.read_text(encoding='utf-8'), '# ours\nAsh Inn\tPosada Ash\n')
+        self.assertIn('cell-names: 0 problems, 1 rows', self.gate())
+
+    def test_a_check_run_of_the_taker_hashes_the_donors_files(self) -> None:
+        self.make_pair([self.line()])
+        path = mod_store.home(self.tree, 'gv') / 'Dialogue.json'
+        self.assertIn(str(path.relative_to(self.root)), runner.basis(self.tree, 'ed'))
 
 
 class ClashTests(Fixture):

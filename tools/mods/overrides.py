@@ -99,6 +99,9 @@ OWN_SPEAKER_SPLIT = 'own-speaker-split'
 # player-sex twin's F (tools/tree/align.py#twin_id), so the Male line can
 # still take a twin of its own.
 SPEAKER_COPY_SUFFIX = 'W'
+# The changes that split a line by sex or keep a split one whole: they say
+# which halves of the line a Spanish text of it is for (`Overrides.sexes`).
+SEX_CHANGES: frozenset[str] = frozenset({UNSPLIT, SPLIT, SPEAKER_SPLIT, OWN_SPEAKER_SPLIT})
 SAY_SOUND = re.compile(r'say-sound ([1-9][0-9]*) ([^"\s][^"]*)')
 
 
@@ -163,6 +166,10 @@ class Overrides:
 
     def of(self, key: str) -> list[Override]:
         return self.rows.get(engine_fold(key), [])
+
+    def sexes(self, key: str) -> frozenset[str]:
+        """The SEX_CHANGES the layer declares on the line of pin key `key`."""
+        return frozenset(row.change for row in self.of(key)) & SEX_CHANGES
 
     def unsplit(self, key: str) -> Override | None:
         """The row that keeps the line of pin key `key` whole, if any."""

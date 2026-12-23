@@ -412,6 +412,14 @@ class Layer:
     # head's (`Tree.head`). With `in_parent` it ships in the head's folder
     # (`Tree.host`). None: the set comes from the ancestry.
     joins: str | None = None
+    # The mod layers whose own Spanish this mod layer takes, in the order
+    # asked, for a string of the same record, field and English that has
+    # none of its own and none of the parent's
+    # (tools/mods/generate.py#Texts, TOOL-0904). A source of text for the
+    # build and nothing else: a donor joins no set, order, install or check
+    # of the taker's, so its players may never load it, and two layers may
+    # donate to each other.
+    donors: tuple[str, ...] = ()
     # True when a mod layer declares `[mod] plain_links = true`: its topics
     # link by plain matching, as core's do, not only by markup
     # (`markup`, tools/links/markup.py). Only a layer released before
@@ -474,6 +482,7 @@ def parse(path: Path) -> Layer:
     after: list[str] = []
     before: list[str] = []
     without: list[str] = []
+    donors: list[str] = []
     author: str | None = None
     bundle = True
     plain_links = False
@@ -481,12 +490,12 @@ def parse(path: Path) -> Layer:
     if 'mod' in data:
         if not isinstance(table, dict) \
                 or set(table) - {'draft', 'after', 'before', 'author', 'in_parent', 'bundle',
-                                 'plain_links', 'without', 'set'} \
+                                 'plain_links', 'without', 'set', 'donors'} \
                 != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
                               'draft, after, before, without, author, in_parent, bundle, '
-                              'set and plain_links')
+                              'set, donors and plain_links')
         # Only `true` is written: markup is every mod layer's default.
         if 'plain_links' in table:
             if table['plain_links'] is not True:
@@ -525,6 +534,10 @@ def parse(path: Path) -> Layer:
                                   'set\'s install, so only a head with bundle = false declares it')
             if len(set(without)) != len(without):
                 raise LayoutError(f'{path}: [mod] without repeats a layer')
+        if 'donors' in table:
+            donors = _strings(table['donors'], f'{path}: [mod] donors')
+            if len(set(donors)) != len(donors):
+                raise LayoutError(f'{path}: [mod] donors repeats a layer')
         if 'author' in table:
             author = table['author']
             if not isinstance(author, str) or not author:
@@ -563,7 +576,7 @@ def parse(path: Path) -> Layer:
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
                  after=tuple(after), before=tuple(before), without=tuple(without),
                  author=author, in_parent=in_parent,
-                 bundle=bundle, joins=joins, plain_links=plain_links)
+                 bundle=bundle, joins=joins, donors=tuple(donors), plain_links=plain_links)
 
 
 class Tree:
@@ -628,6 +641,14 @@ class Tree:
                 if layer.parent == top.parent and top.id not in layer.after:
                     raise LayoutError(f'layer {name}: it joins the set of {top.id}, so its '
                                       f'after must name {top.id}, which its players load first')
+            for donor in layer.donors:
+                # The keys of both layers' entries, and the parent's splits
+                # they were written against, are read through one parent.
+                other = self.layers.get(donor)
+                if donor == name or other is None or other.mod is None \
+                        or other.parent != layer.parent:
+                    raise LayoutError(f'layer {name}: donors names {donor!r}, no other mod layer '
+                                      f'of its parent {layer.parent!r}')
         for name in self.order:
             layer = self.layers[name]
             if layer.in_parent:
@@ -1230,7 +1251,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 after: list[str] | None = None, author: str | None = None,
                 in_parent: bool = False, bundle: bool = True,
                 before: list[str] | None = None, plain_links: bool = False,
-                without: list[str] | None = None, joins: str | None = None) -> Path:
+                without: list[str] | None = None, joins: str | None = None,
+                donors: list[str] | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
@@ -1238,7 +1260,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
     `author`, one that ships in its parent's folder with `in_parent`, one that
     heads a set outside the bundle's with `bundle=False`, and the bundle's
     layers that set loads before with `before` and cannot load with
-    `without`, one that joins a head's set by name with `joins`, one whose topics link by
+    `without`, one that joins a head's set by name with `joins`, one that takes
+    the Spanish of the layers `donors`, one whose topics link by
     plain matching with `plain_links`; `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
@@ -1280,6 +1303,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append(f'without = {json.dumps(without)}')
         if joins:
             lines.append(f'set = {json.dumps(joins)}')
+        if donors:
+            lines.append(f'donors = {json.dumps(donors)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 
