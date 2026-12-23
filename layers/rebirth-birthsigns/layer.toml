@@ -1,0 +1,19 @@
+# Morrowind Rebirth's add-on with its birthsign powers (es)
+# (plan/261113-1846). layers/rebirth/layer.toml explains the keys.
+#
+# parent   core: the add-on masters only the three game masters.
+# set      it plays in Rebirth's game, after it (TOOL-0903).
+# in_parent  it ships in Rebirth's folder, switched off (plan/261113-1846/D3).
+
+id = "rebirth-birthsigns"
+parent = "core"
+masters = []
+plugins = []
+deviations = "MRB"
+
+[mod]
+plugin = "Morrowind Rebirth - Birthsigns [Addon].ESP"
+draft = true
+set = "rebirth"
+after = ["rebirth"]
+in_parent = true

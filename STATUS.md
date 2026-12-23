@@ -239,8 +239,10 @@ about 31 s, against 277 on master (the plan's PO9 result).
 ### Morrowind Rebirth
 
 Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
-tooling changed). `layers/rebirth/` is a draft for the main plugin alone;
-the patch plugin, the add-ons and Rebirth's Firemoth have no layer yet.
+tooling changed). `layers/rebirth/` is a draft for the main plugin alone.
+The Birthsigns, Races and Tools add-ons have draft layers of their own,
+every name in Spanish; the patch plugin, the Mercenaries add-on and
+Rebirth's Firemoth have none yet. `just game=rebirth play` plays them.
 Every visible string of the main plugin has Spanish (RUN-A490 to RUN-A496):
 cells, names, topic ids, quests, topic dialogue, books, then effects,
 settings and script messages.
@@ -257,6 +259,9 @@ Before the layer leaves draft:
   `phrase-forms` rows of core whose topics only a Tamriel layer has, the
   one lost topic "dardo" of `linkmap-learnable`, and the 20 player-sex
   twins of `player-sex-scan`.
+- The set's replay in `load-order` now reports under `rebirth-tools`, its
+  last layer. `linkmap` of `rebirth-races` counts two links to the nix-hound
+  topic Rebirth deletes.
 - Sign names need `proper-nouns` rows for Ramine and Angus and a
   `case-exceptions` row for "Sevisa Thindo: Prestamista", if
   `sentence_case.py` ever runs on the layer.

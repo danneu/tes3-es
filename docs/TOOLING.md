@@ -3613,3 +3613,11 @@ Rule: `game` names the head of the set to play. `tools/build/playtest.py --layer
 Why: Rebirth loads without Patch for Purists, Expansion Delay and our Firemoth, so `just play` left it out and nobody could look at it. One profile for both games would mix their saves.
 
 Rejected: a second recipe, which would repeat the build and the start; editing the player's `openmw.cfg` by hand.
+
+## TOOL-0903. A mod layer may join a set by name (2026-12-23, plan/261113-1846, extends TOOL-0896)
+
+Rule: `[mod] set` names the head whose set the layer joins while its parent stays the layer its records build on (`tools/layout.py#Layer.joins`). It loads after the head, plays only in the head's game, and its erratas and checks run with the head's (`Tree.head`, `Tree.below`). With `in_parent` it ships in the head's folder (`Tree.host`).
+
+Why: a layer entered a set only by sitting on its head. Rebirth's add-ons master the game's files alone, so a parent of `rebirth` would make each Spanish add-on master a plugin its English does not need, which the build refuses. Without a set they would join the bundle, whose players have no Rebirth.
+
+Rejected: lifting the refusal (plan/261113-1846/RI2); folding the add-ons into `rebirth`, whose player may leave any of them off (research/3/D8); a head per add-on, which would never check it beside Rebirth.

@@ -290,6 +290,47 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(tree.apart('pq', 'rc') and tree.apart('rc', 'pq'))
         self.assertFalse(tree.apart('rb', 'mi') or tree.apart('td', 'pfp'))
 
+    def test_a_layer_joins_a_set_by_name_without_sitting_on_its_head(self) -> None:
+        # `ad` is an add-on of `rb` whose English masters only the game's:
+        # it builds on core, plays in the head's game and ships in its folder.
+        declared = [Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                    Declared('rb', 'core', mod='R.esp', bundle=False, without=['pfp'])]
+        before = self.tree(*declared)
+        tree = self.tree(*declared, Declared('ad', 'core', mod='A.esp', after=['rb'],
+                                             in_parent=True, joins='rb'))
+        self.assertEqual(tree.head('ad'), 'rb')
+        self.assertEqual([item.id for item in tree.ancestry('ad')], ['core', 'ad'])
+        for name in ('rb', 'ad'):
+            self.assertEqual([item.id for item in tree.installed(name)], ['rb', 'ad'])
+        self.assertEqual([item.id for item in tree.below('rb')], ['ad'])
+        self.assertEqual(tree.below('ad'), [])
+        self.assertEqual([item.id for item in tree.errata_set('rb')], ['rb', 'ad'])
+        self.assertEqual([item.id for item in tree.riders('rb')], ['ad'])
+        self.assertEqual(tree.riders('core'), [])
+        self.assertEqual(tree.layer('ad').release, tree.layer('rb').release)
+        self.assertTrue(tree.apart('ad', 'pfp'))
+        # The bundle's set does not see it.
+        self.assertEqual([item.id for item in tree.below('core')],
+                         [item.id for item in before.below('core')])
+
+    def test_a_set_is_joined_by_name_only_where_the_ancestry_gives_none(self) -> None:
+        core = Declared('core')
+        rb = Declared('rb', 'core', mod='R.esp', bundle=False)
+        cases = [
+            ([core, Declared('pfp', 'core', mod='P.esm'),
+              Declared('ad', 'core', mod='A.esp', after=['pfp'], joins='pfp')],
+             "set names 'pfp', no layer that heads a set"),
+            ([core, Declared('ad', 'core', mod='A.esp', joins='absent')], "set names 'absent'"),
+            ([core, rb, Declared('ad', 'rb', mod='A.esp', joins='rb')], 'already gives it one'),
+            ([core, rb, Declared('ad', 'core', mod='A.esp', joins='rb')], 'after must name rb'),
+            ([core, rb, Declared('ad', 'core', mod='A.esp', bundle=False, joins='rb')],
+             'a head with bundle = false declares none'),
+        ]
+        for declared, message in cases:
+            with self.subTest(message=message), \
+                    self.assertRaisesRegex(layout.LayoutError, message):
+                self.tree(*declared)
+
     def test_without_is_a_heads_and_names_bundle_layers_its_set_does_not_need(self) -> None:
         core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')
         pq = Declared('pq', 'pfp', mod='Q.esp')
