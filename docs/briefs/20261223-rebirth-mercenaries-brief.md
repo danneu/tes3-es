@@ -31,6 +31,19 @@ wherever the text is the same, so the player learns one set of commands.
 Change a repeated line only where the speaker's sex or manner needs it, and
 say so in `note`. The variety rule does not ask for ten wordings here.
 
+These repeats fall in more than one batch, so their Spanish is fixed here.
+A verifier who finds one wrong logs a dispute and leaves it.
+
+- "You really want me to leave your service %PCName?": "¿De verdad quieres
+  que deje tu servicio, %PCName?" Buttons: "Sí. No te aguanto más." and "No.
+  Era broma."
+- "You want me to want outside and guard or come in with you?": "¿Quieres que
+  espere fuera y monte guardia o que entre contigo?" Buttons: "Espera fuera."
+  and "Entra conmigo."
+- "Yes. I can water walk. ...": "Sí, puedo caminar sobre el agua. También me
+  lo enseñó Marayn Dren. Lanzaré el hechizo si veo que tú lo usas."
+- "Right behind you %PCName.": "Voy justo detrás de ti, %PCName."
+
 ## Topics
 
 The ids are in `layers/rebirth-mercenaries/topics.tsv`. The hiring line and
