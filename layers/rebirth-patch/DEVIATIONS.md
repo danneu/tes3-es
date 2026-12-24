@@ -106,3 +106,13 @@ emitted DELETED (the `unsplit` row of `layers/rebirth-patch/overrides.tsv`
 that names this entry).
 Records: 12952263732722719692.
 Why: DEC-0388, as DEV-PFP-3.
+
+## DEV-MRP-8. Three greetings to a woman are said to women again (2026-12-23)
+Source: the patch turns the `PcSex 1` filter of three voiced Hello lines
+into `PcSex 0`, so men hear "madame" (1471425417489527714,
+7923176221386930086) and "lass" (150051390181335852).
+Ours: each keeps core's `PcSex 1` (`restore-filter` rows of
+`layers/rebirth-patch/overrides.tsv`); their words and clips do not change.
+Records: those three lines.
+Why: TOOL-0918; the owner chose it (2026-12-23). The change is the patch's
+slip, in English too: the lines and their recordings speak to a woman.

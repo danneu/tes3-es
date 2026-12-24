@@ -322,13 +322,42 @@ class Maps:
             for row in rows:
                 if row.change != change:
                     continue
-                _kind, topic, rid = row.record.split(':', 2)
-                # Only a Topic is renamed (`topics_of`), and every Topic the
-                # build maps has a row, so a topic with none is another kind.
-                named = fold(topic) in self.topic_rows or fold(topic) in self.own_rows
-                spanish, pid = self.info(topic, rid, 'Topic' if named else 'Greeting')
+                spanish, pid = self.override_line(row.record)
                 out[(fold(spanish), fold(pid))] = row
         return out
+
+    def override_line(self, key: str) -> tuple[str, str]:
+        """(Spanish topic, parent id) of the INFO of pin key `key`."""
+        _kind, topic, rid = key.split(':', 2)
+        # Only a Topic is renamed (`topics_of`), and every Topic the
+        # build maps has a row, so a topic with none is another kind.
+        named = fold(topic) in self.topic_rows or fold(topic) in self.own_rows
+        return self.info(topic, rid, 'Topic' if named else 'Greeting')
+
+    def parent_line(self, key: str) -> Record | None:
+        """The parent's live record of the mod's INFO of pin key `key`, None
+        for a line it lacks. Of a line the parent splits by player sex, less
+        the PcSex filter of the split, which the build gives each half
+        itself (tools/mods/generate.py#Generator.split)."""
+        topic, rid = self.override_line(key)
+        order, places = self.parent_order(topic)
+        at = places.get(fold(rid))
+        if at is None:
+            return None
+        rec = order[at].record
+        if any(align.pc_sex(half) is not None for half, _of in self.copies(topic, rid)):
+            return dict(rec, filters=[f for f in rec.get('filters') or []
+                                      if f.get('function') != align.PC_SEX])
+        return rec
+
+    def declared(self, key: str, rec: Record) -> Record:
+        """The mod's INFO `rec` of pin key `key` with the filters the layer
+        declares for it (tools/mods/overrides.py#Overrides.filters): the
+        build and every reader of the source's filters ask here, so all
+        judge the line by the filters the plugin writes."""
+        if not any(row.changes_filters for row in self.overrides.of(key)):
+            return rec
+        return dict(rec, filters=self.overrides.filters(key, rec, lambda: self.parent_line(key)))
 
     def own_problems(self) -> list[str]:
         """The layer's own rows that cannot name a new topic: one the

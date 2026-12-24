@@ -1319,8 +1319,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     add the split's `PcSex` filter and the speaker sex the parent's half has
     (generate.parent_halves), and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
-    are the source's logic for it: its dropped filter slots, a Say's sound
-    file it changes, and the copies
+    are the source's logic for it: its dropped filter slots, the parent's
+    filter it restores in one, a Say's sound file it changes, and the copies
     it deletes to keep a line whole are not compared, and the halves of a
     line it splits by player sex itself are held as a parent's split; a
     parent line it splits by speaker sex and its Female copy are held to
@@ -1379,12 +1379,11 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
             # A declared change to the mod's filters is the source's logic
             # for the layer (tools/mods/overrides.py).
             pin = mod_source.record_key(rec, str(dial.get("id")))
-            if maps.overrides.of(pin):
-                rec = dict(rec, filters=maps.overrides.filters(pin, rec))
-                for row in maps.overrides.of(pin):
-                    count(tally, f"override {row.dev}")
-                if maps.overrides.split(pin) is not None:
-                    own_split.update(keys)
+            rec = maps.declared(pin, rec)
+            for row in maps.overrides.of(pin):
+                count(tally, f"override {row.dev}")
+            if maps.overrides.split(pin) is not None:
+                own_split.update(keys)
             # A line the mod moves within one voice keeping its words stays
             # on the master's clip (generate.own_clip).
             kept = generate.own_clip(maps, rec, dial) if not merge.deleted(rec) else None

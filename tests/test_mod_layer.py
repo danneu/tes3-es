@@ -3075,6 +3075,132 @@ class CoverageTests(Fixture):
         self.assertIn('the plugin holds Script:stray, which no source record maps to', problems)
 
 
+class RestoreFilterTests(Fixture):
+    """tools/mods/overrides.py `restore-filter` (TOOL-0918): the plugin puts
+    the parent's filter back in one slot of a line the mod changes. Why it
+    exists: Rebirth's patch turns PcSex 1 into PcSex 0 on three greetings,
+    so men hear "¿Sí, señora?"."""
+
+    LEVEL = dict(fx.pc_sex(3, 1), function='PcLevel', comparison='Greater')
+    HERS = [fx.pc_sex(1, 0), LEVEL]
+    MODS = [fx.pc_sex(0, 0), fx.not_cell('Hallway', 2)]
+
+    def setup(self, change: str = 'restore-filter 0', mods: list[Record] | None = None,
+              theirs: list[Record] | None = None, line: str = 'k2',
+              digest: str | None = None, core: dict[str, list[Record]] | None = None,
+              **extra: Any) -> list[Record]:
+        """Core's k2 with the filters `theirs`, the mod's with `mods`, and a
+        row on the mod's INFO `line`, pinned to both unless `digest` is given."""
+        mods = self.MODS if mods is None else mods
+        theirs = self.HERS if theirs is None else theirs
+        records = fx.source()
+        records[8].update(copy.deepcopy({'filters': mods, **extra}))
+        if core is None:
+            core = fx.core()
+            core['04_Dialogue/0002_kept.json'][2]['filters'] = copy.deepcopy(theirs)
+        if line != 'k2':
+            records.append(fx.info(line, 'k2', 'New.', filters=copy.deepcopy(mods)))
+        self.make(records=records, core_files=core)
+        slot = [f for f in theirs if f['index'] == int(change[-1])]
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((f'DialogueInfo:kept:{line}', change,
+                           digest or overrides.restore_fingerprint(mods, slot),
+                           'DEV-ED-1: a test row')) + '\n')
+        return records
+
+    def test_the_parents_filter_returns_and_the_mods_others_stay(self) -> None:
+        records = self.setup()
+        built = self.passes()
+        line = self.by_id(built)['k2']
+        self.assertEqual(line['filters'], [fx.pc_sex(1, 0), fx.not_cell('Hallway', 2)])
+        self.assertEqual((line['text'], line['speaker_class']), ('Dos.', 'Scout'))
+        nobody = audience.Npcs(frozenset(), frozenset())
+        self.assertEqual([audience.shown(audience.audience(rec, nobody))
+                          for rec in (records[8], line)], ['male', 'female'])
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual(tally['override DEV-ED-1'], 1)
+        # The declared filter is held: the mod's own in its place is a finding.
+        line['filters'] = copy.deepcopy(self.MODS)
+        self.write_built(built)
+        self.assertEqual([(f.id, f.field) for f in check_esm_reverts.mod_findings('ed')],
+                         [('k2', '.filters')])
+
+    def test_a_slot_the_mod_empties_takes_the_parents_filter_in_its_place(self) -> None:
+        self.setup('restore-filter 1')
+        self.assertEqual(self.by_id(self.passes())['k2']['filters'],
+                         [fx.pc_sex(0, 0), self.LEVEL, fx.not_cell('Hallway', 2)])
+
+    def test_a_row_with_nothing_to_restore_stops_the_build(self) -> None:
+        for name, kwargs, wanted in (
+                ('new line', {'line': 'n1'}, 'the parent has no such line'),
+                ('empty slot', {'change': 'restore-filter 3'}, 'the parent has no filter in slot 3'),
+                ('same filter', {'mods': self.HERS}, "is the parent's already"),
+                ('deleted line', {'flags': 'DELETED'}, 'the mod deletes the line'),
+                ('no such slot', {'change': 'restore-filter 6'}, 'change must be'),
+                ('no such record', {'line': 'k9'}, '')):
+            with self.subTest(name):
+                self.setup(**kwargs)
+                if name == 'no such record':
+                    fx.write_source(self.tree, 'ed', fx.source())
+                    wanted = 'names no record'
+                self.assertIn(wanted, self.error())
+
+    def test_a_change_of_either_side_refuses_the_row(self) -> None:
+        written = overrides.restore_fingerprint(self.MODS, [fx.pc_sex(1, 0)])
+        for name, kwargs in (('mod', {'mods': self.MODS[:1]}),
+                             ('parent', {'theirs': [fx.pc_sex(2, 0)]})):
+            with self.subTest(name):
+                self.setup(digest=written, **kwargs)
+                self.assertIn('check DEV-ED-1 again', self.error())
+
+    def test_two_rows_never_change_one_slot(self) -> None:
+        self.setup()
+        path = self.tree.place('ed', 'overrides')
+        write(path, path.read_text(encoding='utf-8') + '\t'.join((
+            'DialogueInfo:kept:k2', 'drop-filter 0', overrides.filters_fingerprint(self.MODS),
+            'DEV-ED-1: a test row')) + '\n')
+        self.assertIn('another row changes slot 0', self.error())
+
+    def test_the_filter_of_the_parents_own_split_is_none_to_restore(self) -> None:
+        # The build gives each half its PcSex itself (Generator.split).
+        self.setup('restore-filter 5', theirs=[fx.pc_sex(0)], core=SexSplitTests.core())
+        self.assertIn('the parent has no filter in slot 5', self.error())
+
+    def test_the_keys_follow_the_declared_filters(self) -> None:
+        """The mod's PcSex keeps its line whole over split donors; with the
+        parent's filter back the line tests none, so the build splits it as
+        its donors, and the checks must expect the twin."""
+        clip = DonorSplitTests.CLIP
+        core = fx.core()
+        level = [dict(self.LEVEL, index=0)]
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=clip, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path='Vo\\a\\m\\X1F.mp3',
+                    filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.', filters=level)]
+        self.setup(mods=[fx.pc_sex(1, 0)], theirs=level, core=core,
+                   text='Kept one.', sound_path=clip)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['filters']) for r in ('k2', 'k2F')],
+                         [('Uno.', level + [fx.pc_sex(0)]), ('Una.', level + [fx.pc_sex(1)])])
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k1F', 'k2', 'k2F'])
+
+    def test_the_rows_command_writes_a_row_the_build_takes(self) -> None:
+        self.setup()
+        path = self.tree.place('ed', 'overrides')
+        written = path.read_text(encoding='utf-8')
+        write(path, written.splitlines()[0] + '\n')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(overrides.main([
+                'overrides', 'rows', '--layer', 'ed', '--change', 'restore-filter 0',
+                '--note', 'DEV-ED-1: a test row', '--write', 'k2']), 0)
+        self.assertEqual(path.read_text(encoding='utf-8'), written)
+
+
 class InheritedTests(Fixture):
     """docs/plans/impl/261104-1048-pfp-clip-partners.md: the checks on a new
     line that takes the Spanish of core's lines on its clip with its English

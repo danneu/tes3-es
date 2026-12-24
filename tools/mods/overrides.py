@@ -9,8 +9,12 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
     record    the mod's pin key (tools/mods/source.py#record_key), or a
               parent line's key in that shape, for `speaker-split`;
     change    `drop-filter <slot>`: the build leaves out the mod's filter in
-              that slot; `unsplit`: the build keeps the mod's line whole
-              under the parent's id of the line the parent splits by player
+              that slot; `restore-filter <slot>`: the build writes the
+              parent's filter in that slot of a line the mod changes, in
+              place of the mod's filter there, if any, and keeps the mod's
+              other filters (`Overrides.restored`); `unsplit`: the build
+              keeps the mod's line whole under the parent's id of the line
+              the parent splits by player
               sex, emits each of the parent's copies DELETED, and takes the
               line's text from the layer's own Spanish alone, or keeps a
               new line whole whose donors the parent splits
@@ -46,7 +50,9 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               line splits by one sex only, `generate.own_split_spec`);
     filters   the fingerprint of the mod's filters the row was written
               against (`filters_fingerprint`), for `say-sound` of the
-              sound file the mod's Say plays (`sound_fingerprint`), and
+              sound file the mod's Say plays (`sound_fingerprint`), for
+              `restore-filter` of the mod's filters and the parent's filter
+              it puts back (`restore_fingerprint`), and
               for `speaker-split` of the parent's line (`line_fingerprint`),
               so a new pin or a parent edit that changes them refuses the
               row until someone looks again;
@@ -54,10 +60,13 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
-whose slot holds no filter (no Say, for `say-sound`), or that the build never applies stops the build: an
+whose slot holds no filter (no Say, for `say-sound`), or that the build
+never applies stops the build: an
 `own-text` row counts only where its line has donors, whatever other rows
-its record has. Only INFO filters, player-sex splits, a line's own text, a
-Say's sound file and a line's speaker-sex split are covered: a layer
+its record has. So does a `restore-filter` row whose line the parent lacks
+or the mod deletes, whose slot holds no filter of the parent's, or whose
+filter the mod holds already. Only INFO filters, player-sex splits, a
+line's own text, a Say's sound file and a line's speaker-sex split are covered: a layer
 needs nothing else yet.
 
 Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
@@ -90,6 +99,7 @@ Record = dict[str, Any]
 
 COLUMNS: tuple[str, ...] = ('record', 'change', 'filters', 'note')
 DROP = re.compile(r'drop-filter ([0-5])')
+RESTORE = re.compile(r'restore-filter ([0-5])')
 UNSPLIT = 'unsplit'
 SPLIT = 'split'
 OWN_TEXT = 'own-text'
@@ -123,6 +133,17 @@ class Override:
         return int(m.group(1)) if m else None
 
     @property
+    def restores(self) -> int | None:
+        """The slot of a `restore-filter` row."""
+        m = RESTORE.fullmatch(self.change)
+        return int(m.group(1)) if m else None
+
+    @property
+    def changes_filters(self) -> bool:
+        """Whether the row changes a filter of the mod's (`Overrides.filters`)."""
+        return self.slot is not None or self.restores is not None
+
+    @property
     def say_sound(self) -> tuple[int, str] | None:
         """(Say number, sound file) of a `say-sound` row."""
         m = SAY_SOUND.fullmatch(self.change)
@@ -132,6 +153,18 @@ class Override:
 def filters_fingerprint(filters: list[Record] | None) -> str:
     """The digest of an INFO's filters, as a row records it."""
     return fingerprint(list(filters or []))
+
+
+def in_slot(filters: list[Record] | None, slot: int) -> list[Record]:
+    """The filters of an INFO's list that sit in `slot`."""
+    return [f for f in filters or [] if f.get('index') == slot]
+
+
+def restore_fingerprint(filters: list[Record] | None, theirs: list[Record]) -> str:
+    """The digest a `restore-filter` row records: the mod's filters and the
+    parent's filters of the slot (`theirs`), so a change of either refuses
+    the row."""
+    return fingerprint({'mod': list(filters or []), 'parent': theirs})
 
 
 def line_fingerprint(rec: Record) -> str:
@@ -201,24 +234,35 @@ class Overrides:
     def check(self, key: str, rec: Record) -> None:
         """Refuse a row of `key` written against other filters than the
         mod's, and mark its rows used but an `own-text` one, which the build
-        marks where it applies."""
+        marks where it applies. `restored` judges a `restore-filter` row."""
         rows = [row for row in self.of(key) if row.change != SPEAKER_SPLIT]
         if not rows:
             return
         digest = filters_fingerprint(rec.get('filters'))
         for row in rows:
-            if row.filters != digest:
+            if row.restores is None and row.filters != digest:
                 raise OverrideError(f'{row.where}: {row.record}: the mod\'s filters are now '
                                     f'{digest}, the row was written against {row.filters}; '
                                     f'check {row.dev} again')
         self.used.update(row for row in rows if row.change != OWN_TEXT)
 
-    def filters(self, key: str, rec: Record) -> list[Record]:
+    def filters(self, key: str, rec: Record,
+                parent: Callable[[], Record | None]) -> list[Record]:
         """The filters the plugin writes for the mod's INFO `rec`: the mod's,
-        less each slot a row drops."""
+        less each slot a row drops, with the parent's in each slot a row
+        restores. `parent` gives the parent's record of the line, None for
+        a line it lacks."""
         self.check(key, rec)
         filters = [dict(f) for f in rec.get('filters') or []]
+        taken: set[int] = set()
         for row in self.of(key):
+            at = row.slot if row.slot is not None else row.restores
+            if at is not None and at in taken:
+                raise OverrideError(f'{row.where}: {row.record}: another row changes slot {at}')
+            taken |= {at} if at is not None else set()
+            if row.restores is not None:
+                filters = self.restored(row, rec, filters, parent())
+                continue
             slot = row.slot
             if slot is None:
                 continue
@@ -227,6 +271,33 @@ class Overrides:
                 raise OverrideError(f'{row.where}: {row.record}: no filter in slot {slot}')
             filters = kept
         return filters
+
+    @staticmethod
+    def restored(row: Override, rec: Record, filters: list[Record],
+                 parent: Record | None) -> list[Record]:
+        """`filters`, of the mod's INFO `rec`, with the filter `parent`
+        holds in the slot of the `restore-filter` row in place of the
+        mod's."""
+        slot = row.restores
+        assert slot is not None
+        theirs = in_slot(parent.get('filters') if parent is not None else None, slot)
+
+        def shown(items: list[Record]) -> list[Record]:
+            return [dict(f, id=engine_fold(str(f.get('id') or ''))) for f in items]
+        problem = ('the mod deletes the line' if 'DELETED' in str(rec.get('flags') or '') else
+                   'the parent has no such line, so no filter to restore' if parent is None else
+                   f'the parent has no filter in slot {slot}' if not theirs else
+                   f"the mod's filter in slot {slot} is the parent's already"
+                   if shown(theirs) == shown(in_slot(rec.get('filters'), slot)) else '')
+        digest = restore_fingerprint(rec.get('filters'), theirs)
+        if not problem and row.filters != digest:
+            problem = (f"the mod's filters or the parent's filter are now {digest}, the row was "
+                       f'written against {row.filters}')
+        if problem:
+            raise OverrideError(f'{row.where}: {row.record}: {problem}; check {row.dev} again')
+        kept = [f for f in filters if f.get('index') != slot]
+        at = next((n for n, f in enumerate(kept) if int(f.get('index') or 0) > slot), len(kept))
+        return kept[:at] + [dict(f) for f in theirs] + kept[at:]
 
     def script_text(self, key: str, text: str) -> str:
         """The mod's text of the script of pin key `key` with each of its
@@ -280,9 +351,10 @@ def read(layout: Tree, layer: str) -> Overrides:
         where = row.where()
         say = SAY_SOUND.fullmatch(change)
         if change not in (UNSPLIT, SPLIT, OWN_TEXT, SPEAKER_SPLIT, OWN_SPEAKER_SPLIT) \
-                and not DROP.fullmatch(change) and not say:
-            raise OverrideError(f'{where}: change must be `drop-filter <slot>`, `unsplit`, '
-                                f'`split`, `own-text`, `speaker-split`, `own-speaker-split` or '
+                and not DROP.fullmatch(change) and not RESTORE.fullmatch(change) and not say:
+            raise OverrideError(f'{where}: change must be `drop-filter <slot>`, '
+                                f'`restore-filter <slot>`, `unsplit`, `split`, `own-text`, '
+                                f'`speaker-split`, `own-speaker-split` or '
                                 f'`say-sound <N> <path>`, not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
@@ -299,14 +371,17 @@ def read(layout: Tree, layer: str) -> Overrides:
 
 
 def new_rows(records: list[Record], change: str, note: str, specs: list[str],
-             parent_id: Callable[[str, str, Record], str] | None = None) -> list[str]:
+             parent_id: Callable[[str, str, Record], str] | None = None,
+             digest: Callable[[str, Record], str] | None = None) -> list[str]:
     """One row per `<id>[@<English topic>]` of `specs` over the mod's
     `records` (file order, each INFO after its Dialogue). An id names the
     mod's INFO, or else the one `parent_id` (English topic, dialogue type,
     INFO) maps to that id in the parent, as the checks name lines. An id
     that names no INFO, or several without a topic to choose, is an
     error. For a `say-sound` change each spec is a script id instead, and
-    the fingerprint is that of the sound file its Say plays in the mod."""
+    the fingerprint is that of the sound file its Say plays in the mod.
+    `digest` (pin key, INFO) gives the fingerprint of a change that is not
+    pinned to the mod's filters alone."""
     from tools.mods.source import record_key  # noqa: E402
     say = SAY_SOUND.fullmatch(change)
     if say:
@@ -341,8 +416,9 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
             raise OverrideError(f'{spec}: {len(found)} INFOs of the mod; name its English topic '
                                 'as <id>@<topic>' if found else f'{spec}: no INFO of the mod')
         t, rec = found[0]
-        out.append('\t'.join((record_key(rec, t), change, filters_fingerprint(rec.get('filters')),
-                              note)))
+        key = record_key(rec, t)
+        out.append('\t'.join((key, change, digest(key, rec) if digest is not None
+                              else filters_fingerprint(rec.get('filters')), note)))
     return out
 
 
@@ -404,11 +480,19 @@ def main(argv: list[str]) -> int:
                 return maps.info(topic, str(rec.get('id')), kind)[1]
             except MapError:
                 return ''
+        restore = RESTORE.fullmatch(args.change)
+
+        def restore_digest(key: str, rec: Record) -> str:
+            parent = maps.parent_line(key)
+            assert restore is not None
+            return restore_fingerprint(rec.get('filters'), in_slot(
+                parent.get('filters') if parent is not None else None, int(restore.group(1))))
         records = source.load(layout, args.layer).records
         if args.change == SPEAKER_SPLIT:
             mod_writes(records, args.ids)
         made = (parent_rows(maps, args.note, args.ids) if args.change == SPEAKER_SPLIT
-                else new_rows(records, args.change, args.note, args.ids, parent_id))
+                else new_rows(records, args.change, args.note, args.ids, parent_id,
+                              restore_digest if restore else None))
         have = read(layout, args.layer)
     except OverrideError as error:
         print(f'overrides: {error}', file=sys.stderr)

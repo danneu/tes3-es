@@ -3733,3 +3733,11 @@ Rule: a path grid the English mod writes with no points or no connections must b
 Why: OpenMW erases an empty grid on purpose, and an exterior's grid may bear its region's name (`apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load`). Rebirth empties grids and names one "Ashlands Region", so the check called them not live. Its shipped plugin holds no cell, so the replay expected core's Suran Slave Market doors without the owner Rebirth gives them.
 
 Rejected: keep rows for right data; a second copy of the empty-grid test, which `tools/mods/merge.py#Cells` models.
+
+## TOOL-0918. A mod layer puts its parent's filter back on a line (2026-12-23, extends TOOL-0485)
+
+Rule: a `restore-filter <slot>` row of a mod layer's `overrides.tsv` writes the parent's filter in that slot of a line the mod changes, and keeps the mod's others. It is pinned to the mod's filters and the parent's filter together. The build refuses a stale row, and one on a line the parent lacks or the mod deletes, on a slot the parent leaves empty, or on a filter the mod already has. The build, its keys and order, and `esm-reverts` read the line's filters from one place (`tools/mods/renames.py#Maps.declared`).
+
+Why: Rebirth's patch turns `PcSex 1` into `PcSex 0` on three greetings, so men heard "señora" and "muchacha" (DEV-MRP-8).
+
+Rejected: new words for men, which the clips do not say; an `audience-keep` row, which leaves the fault in the game; a row that spells the filter out, which a change in core would leave behind.

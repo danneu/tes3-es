@@ -1084,7 +1084,9 @@ written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
 '<DEV id>: why' [--write] ID...` (TOOL-0485); its change kinds are listed
 in tools/mods/overrides.py, and a Script's `say-sound` row takes the
-script's id (TOOL-0610). The checks only a mod layer
+script's id (TOOL-0610). A line's filters, for the build and every check,
+are the mod's with those rows applied (`tools/mods/renames.py#Maps.declared`,
+TOOL-0918). The checks only a mod layer
 has:
 
 ### `mod-source`

@@ -22,7 +22,8 @@ the mod. The rules, per record class:
               sex the parent's split gives that half (`Generator.split`)
               and the half's own text; its copies keep their place after it,
               and a DELETED one deletes them all. The layer's declared
-              changes (tools/mods/overrides.py) drop a filter slot first,
+              changes (tools/mods/overrides.py) drop a filter slot or
+              restore the parent's filter in one first,
               or keep a split line whole: the mod's line under the parent's
               id with our own text alone, each copy DELETED. A `speaker-split`
               row splits a parent line the mod does not write by speaker
@@ -283,10 +284,11 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         # The copy id of a split the layer declares comes from its spec.
         assert dial is not None
         spec = own_split_spec(maps, str(dial['id']), rec)
+        said = maps.declared(mod_source.record_key(rec, str(dial['id'])), rec)
         own = [] if merge.deleted(rec) else [
             ('DialogueInfo', key[1], fold(spec.copy_id(key[2])))] if spec is not None else [
             ('DialogueInfo', key[1], fold(align.twin_id(key[2])))] if donor_split(
-                maps, rec, str(dial['id']), key[1], key[2]) else []
+                maps, said, str(dial['id']), key[1], key[2]) else []
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
                         for half, _of in maps.copies(key[1], key[2])] + own
     return [key]
@@ -329,7 +331,8 @@ def mapped_states(maps: Maps, rec: Record, dial: Record | None) -> list[tuple[Ke
     keys = mapped_keys(maps, rec, dial)
     whole = (rec.get('type') == 'DialogueInfo' and dial is not None and bool(keys)
              and (maps.unsplit(str(dial['id']), rec) is not None
-                  or donor_whole(maps, rec, keys[0][1], keys[0][2])))
+                  or donor_whole(maps, maps.declared(mod_source.record_key(rec, str(dial['id'])),
+                                                     rec), keys[0][1], keys[0][2])))
     return [(key, merge.deleted(rec) or (whole and n > 0)) for n, key in enumerate(keys)]
 
 
@@ -1280,7 +1283,8 @@ class Generated:
 
 @dataclass
 class Line:
-    """An INFO the plugin places: the mod's record, the Spanish topic it
+    """An INFO the plugin places: the mod's record, without the layer's
+    declared changes once `Generator.run` holds it, the Spanish topic it
     lands on and the record the plugin holds, whose prev_id and next_id
     `Generator.place` sets. `emitted` is False for one refused for a
     string, which only `Generated.placed` holds. A copy that splits a line
@@ -1501,11 +1505,11 @@ class Generator:
                         lines = self.info(rec, dial, key)
                     except StringRefused as error:
                         if lost is None and segment is not None:
-                            segment.lines += error.lines
+                            segment.lines += [replace(line, source=rec) for line in error.lines]
                         raise
                     if lost is not None or segment is None:
                         raise MapError(f'its dialogue {lost} is refused', 'dialogue refused')
-                    segment.lines += lines
+                    segment.lines += [replace(line, source=rec) for line in lines]
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 elif kind in ('Cell', 'PathGrid'):
@@ -1823,10 +1827,10 @@ class Generator:
         chain = maps.copies(topic, rid) if line is not None else []
         # A split the layer declares on the line, refused beside another.
         spec = own_split_spec(maps, str(dial['id']), rec)
-        if maps.overrides.of(key):
-            # The layer's declared changes (tools/mods/overrides.py): the
-            # mod's filters less the slots a row drops.
-            rec = dict(rec, filters=maps.overrides.filters(key, rec))
+        # The layer's declared changes: each row held to the mod's filters,
+        # then those that change them.
+        maps.overrides.check(key, rec)
+        rec = maps.declared(key, rec)
         kept = own_clip(maps, rec, dial) if not merge.deleted(rec) else None
         if kept is not None:
             rec = dict(rec, sound_path=kept)

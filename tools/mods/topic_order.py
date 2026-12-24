@@ -42,6 +42,7 @@ from typing import Any
 
 from tools.mods import merge, overlay, overrides
 from tools.mods.renames import Maps, fold
+from tools.mods.source import record_key
 from tools.tree import align
 
 Record = dict[str, Any]
@@ -76,6 +77,10 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     into the same Spanish topic keep the places an earlier call gave them."""
     lines = english(maps, topic, [item.record for item in placed])
     where = {fold(item.record.get('id')): item for item in placed}
+
+    def declared(item: Placed) -> Record:
+        """The mod's record with the filters the layer declares for it."""
+        return maps.declared(record_key(item.record, topic), item.record)
     # A DELETED line takes the parent's sex copies of it along (Maps.copies).
     gone = {(fold(item.topic), fold(rid)) for item in placed if merge.deleted(item.record)
             for rid in [item.id] + [str(rec.get('id'))
@@ -85,7 +90,7 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     from tools.mods.generate import donor_split, donor_whole, own_split_spec  # noqa: E402
     gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
              if maps.unsplit(topic, item.record) is not None
-             or donor_whole(maps, item.record, item.topic, item.id)
+             or donor_whole(maps, declared(item), item.topic, item.id)
              for rec, _of in maps.copies(item.topic, item.id)}
     # A line the layer splits itself (tools/mods/overrides.py; its copy id
     # is the spec's, generate.py#own_split_spec), or splits as the parent
@@ -98,7 +103,7 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
         spec = own_split_spec(maps, topic, item.record)
         if spec is not None:
             split[(fold(item.topic), fold(item.id))] = spec.copy_id(item.id)
-        elif donor_split(maps, item.record, topic, item.topic, item.id):
+        elif donor_split(maps, declared(item), topic, item.topic, item.id):
             split[(fold(item.topic), fold(item.id))] = align.twin_id(item.id)
     # A parent line the layer splits by speaker sex (tools/mods/overrides.py
     # `speaker-split`) takes its Female copy right after it.
