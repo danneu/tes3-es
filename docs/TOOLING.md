@@ -3725,3 +3725,11 @@ Rule: before `lint` groups the names that share one Spanish, it drops an ancesto
 Why: a `names` row holds no record id, so TOOL-0671 could not see that a core record was the layer's. Each record Rebirth only renames was judged against its own old English, a name its game never shows: 341 findings, nearly all of them false.
 
 Rejected: a `shared-names-keep` row for each, which says two names are one thing where the game has one name; dropping every restated record, which hides a real pair: Rebirth keeps core's "Hlervu Locket" (exquisite_amulet_hlervu1) beside "Hlervu's Locket".
+
+## TOOL-0917. `load-order` reads path grids as the engine does and the log on the layer's whole game (2026-12-23, extends TOOL-0784)
+
+Rule: a path grid the English mod writes with no points or no connections must be gone, as a DELETED one must. A 0,0 grid is an interior's only when a loaded interior has its name (`tools/checks/load_order.py#grid_states`). The replay judges the errata log on each layer's records on its English mod, as the errata build does (`tools/build/errata.py#on_english`).
+
+Why: OpenMW erases an empty grid on purpose, and an exterior's grid may bear its region's name (`apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load`). Rebirth empties grids and names one "Ashlands Region", so the check called them not live. Its shipped plugin holds no cell, so the replay expected core's Suran Slave Market doors without the owner Rebirth gives them.
+
+Rejected: keep rows for right data; a second copy of the empty-grid test, which `tools/mods/merge.py#Cells` models.

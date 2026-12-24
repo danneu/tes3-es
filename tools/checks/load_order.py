@@ -21,9 +21,11 @@ parent's content, then the layer's plugin as it ships, on the English mod
   - cells (tools/mods/merge.py#load_cells, plan G7, I3): every cell the
     source writes is live under the name the last English plugin gives
     it (DEC-0634): the English mod's, else the parent's, every path grid live
-    from the plugin, and every reference the plugin writes live from it
-    where it writes it (or gone, where it deletes one); and no RefNum the plugin writes is live in two cells, as the engine's
-    reference registry holds one object per RefNum (plan AR2). A cell or
+    from the plugin, or gone where the mod empties it (`grid_states`), and
+    every reference the plugin writes live from it where it writes it (or
+    gone, where it deletes one); and no RefNum the plugin writes is live in
+    two cells, as the engine's reference registry holds one object per
+    RefNum (plan AR2). A cell or
     path grid the plugin leaves out is read from the English mod in its
     place. Only the cells the plugin can change are modeled.
 
@@ -151,8 +153,6 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             if rec.get('type') == 'Cell':
                 records.setdefault(merge.cell_key(rec), []).append((rec, item))
         owned.update(records)
-    # The path grids the plugin writes; any other may be live from an English mod.
-    grids = {merge.grid_key(rec) for rec in mine.records if rec.get('type') == 'PathGrid'}
     # Only the cells the plugin can change are modeled: its own and every
     # cell that can place one of its RefNums.
     nums: set[merge.RefNum] = set()
@@ -180,7 +180,11 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             for rec in item.records:
                 if rec.get('type') == 'Cell' and merge.cell_key(rec) in names:
                     names[merge.cell_key(rec)] = str(rec.get('name') or '')
-    for item in loaded[at:]:
+    cells.load(mine)
+    # The path grids the plugin writes; any other may be live from an English mod.
+    grids = {merge.grid_key(rec, cells.interiors) for rec in mine.records
+             if rec.get('type') == 'PathGrid'}
+    for item in loaded[at + 1:]:
         cells.load(item)
     out: list[str] = []
     for key, gone in keys:
@@ -191,9 +195,13 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             elif names[key[1]] is not None and now != names[key[1]]:
                 out.append(f'{generate.show_key(key)} is named {now!r}; the last English '
                            f'plugin names it {names[key[1]]!r}')
-        elif key[0] == 'PathGrid' and not gone:
+        elif key[0] == 'PathGrid':
             grid = cells.grids.get(key[1])
-            if grid is None:
+            if gone:
+                if grid is not None:
+                    out.append(f'{generate.show_key(key)} is live from {grid[1]}; the mod '
+                               'erases it')
+            elif grid is None:
                 out.append(f'{generate.show_key(key)} is not live')
             elif merge.fold(grid[1]) != merge.fold(plugin) and (
                     key[1] in grids or merge.fold(grid[1]) not in english):
@@ -240,6 +248,23 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
         out.append(f'reference {num[0]}#{num[1]} is live in {len(where)} cells: '
                    + ', '.join(sorted(where)))
     return out
+
+
+def grid_states(masters: list[merge.File], mod: merge.File,
+                grids: list[Record]) -> list[tuple[Key, bool]]:
+    """The key of each of the English mod's path grids `grids`, and whether
+    the mod erases it, as the engine reads the mod after its `masters`
+    (tools/mods/merge.py#Cells): a 0,0 grid is an interior's only when a
+    loaded interior has its name, and an exterior's is often named by its
+    region; a grid with no points or connections is erased as a DELETED one
+    is (TOOL-0917)."""
+    # No cell is modeled, only the interiors' names and the mod's grids.
+    after = merge.Cells(watch=frozenset(), interiors={
+        merge.cell_key(rec) for item in masters for rec in item.records
+        if rec.get('type') == 'Cell'})
+    after.load(mod)
+    keys = [merge.grid_key(rec, after.interiors) for rec in grids]
+    return [(('PathGrid', key), key not in after.grids) for key in keys]
 
 
 def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
@@ -1320,19 +1345,22 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
         overlays: list[merge.File] = []
         middle = spanish + [core]
         erratas = [core]
-        shipped: gen.ModPlugins = []
+        judged_on: gen.ModPlugins = []
         ids = {item.id for item in chain}
         for item in chain:
             assert item.overlay is not None
             english.append(played(layout, item.id, ids))
-            shipped.append((item.id, generate.read_shipped(layout, item.id)))
-            overlays.append(merge.plugin_file(str(item.overlay), shipped[-1][1]))
+            # The log is judged on what the layer holds in the game: a record
+            # its plugin leaves to the English mod is still its own (TOOL-0917).
+            judged_on.append((item.id, gen.on_english(item.id)))
+            overlays.append(merge.plugin_file(str(item.overlay),
+                                              generate.read_shipped(layout, item.id)))
             middle.append(overlays[-1])
             mine = errata_file(layout, item.id)
             if mine is not None:
                 middle.append(mine)
                 erratas.append(mine)
-        judged = gen.errata(made, shipped, layout.plugin_dirs(root), root, keep)
+        judged = gen.errata(made, judged_on, layout.plugin_dirs(root), root, keep)
         behind = [f.name for f in base + spanish + overlays]
         whole = merge.File('the log judged on these plugins', behind, judged.records(behind))
         declared = Placed('the log judged on these plugins', base + english
@@ -1414,14 +1442,17 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
     placed = generate.read_placed(layout, layer)
-    keys = [state for rec, dial in generate.emitted_source(layout, layer, source.records)
+    mod, size = overlay.english_file(layout, layer, source)
+    emitted = generate.emitted_source(layout, layer, source.records)
+    keys = [state for rec, dial in emitted if rec.get('type') != 'PathGrid'
             for state in generate.mapped_states(maps, rec, dial)]
+    keys += grid_states(maps.english_files, mod, [
+        rec for rec, _dial in emitted if rec.get('type') == 'PathGrid'])
     keys += [(key, False) for key, _row in generate.speaker_split_keys(maps)]
     targets, found = target_orders(maps, source.records,
                                    generate.read_refused(layout, layer))
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
-    mod, size = overlay.english_file(layout, layer, source)
     shipped = overlay.records(placed, mod, size, overlay.core_keys(maps.parent_files))
     plugin = merge.plugin_file(name, shipped)
     files = (maps.english_files + [mod] + maps.parent_files + [plugin])

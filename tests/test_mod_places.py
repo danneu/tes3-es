@@ -361,6 +361,37 @@ class OursTests(unittest.TestCase):
             [master, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
             ["Cell:ext:3,4 is named ''; the last English plugin names it 'Bal Foyen'"])
 
+    def test_a_path_grid_the_english_mod_empties_must_be_gone(self) -> None:
+        # TOOL-0917: the engine erases an empty grid
+        # (apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load); a
+        # later file that brings it back is caught.
+        def grid(cell: str, points: int) -> Record:
+            return {'type': 'PathGrid', 'cell': cell, 'data': {'grid': [0, 0]},
+                    'points': [{'x': n} for n in range(points)], 'connections': [0] * points}
+
+        master = merge.File('M.esm', [], [interior('Hall', []), grid('Hall', 2)])
+        english = merge.File('Mod.ESP', ['M.esm'], [grid('Hall', 0)])
+        later = merge.File('Z.esp', ['M.esm'], [grid('Hall', 1)])
+        mine = merge.File(OVERLAY, ['M.esm', 'Mod.ESP'], [])
+        keys = [(('PathGrid', 'int:hall'), True)]
+        self.assertEqual(load_order.world_problems(
+            [master, english, mine], OVERLAY, keys, frozenset({'mod.esp'})), [])
+        self.assertEqual(load_order.world_problems(
+            [master, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
+            ['PathGrid:int:hall is live from Z.esp; the mod erases it'])
+
+    def test_a_plugins_own_grid_named_by_its_region_is_an_exteriors(self) -> None:
+        # TOOL-0917: the plugin writes the grid of the exterior 0,0, and the
+        # English mod, loaded after it, wins.
+        grid = {'type': 'PathGrid', 'cell': 'Ashlands Region', 'data': {'grid': [0, 0]},
+                'points': [{'x': 1}], 'connections': [0]}
+        mine = merge.File(OVERLAY, ['M.esm'], [grid])
+        english = merge.File('Mod.ESP', ['M.esm'], [dict(grid)])
+        self.assertEqual(load_order.world_problems(
+            [MASTER, mine, english], OVERLAY, [(('PathGrid', 'ext:0,0'), False)],
+            frozenset({'mod.esp'})),
+            ['PathGrid:ext:0,0 is live from Mod.ESP, not Mod (es).esp'])
+
     def test_a_reference_the_english_mod_writes_in_two_cells_is_its_own(self) -> None:
         # TOOL-0784: TR_Mainland writes its cave entrance #241981 in two
         # cells, so it is live in both in English too; the overlay places no

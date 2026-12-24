@@ -1195,7 +1195,8 @@ has:
   leaves to its English mod may be live from it with the build's values,
   unless it is dialogue. A cell keeps the name its last English plugin
   gives it, and a RefNum the English mod itself writes in two cells
-  passes (TOOL-0784). Replayed after the layers it loads after, each
+  passes (TOOL-0784). A path grid the English mod writes empty must be
+  gone (TOOL-0917). Replayed after the layers it loads after, each
   layer's lines hold the order the English game gives them (TOOL-0785).
   Two mods
   move at once only when both write the same record. Two orders of a
@@ -1217,7 +1218,7 @@ has:
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
   TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658, TOOL-0734, TOOL-0784,
-  TOOL-0785, TOOL-0793, TOOL-0915.
+  TOOL-0785, TOOL-0793, TOOL-0915, TOOL-0917.
 
 ### `layer-clash`
 

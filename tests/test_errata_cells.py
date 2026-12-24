@@ -2,15 +2,18 @@
 from __future__ import annotations
 
 import copy
+import json
 import unittest
 from typing import Any
 
+from fixture_layers import write
 from test_errata import PFP, LayerFixture
 
 from tools.build import errata as gen
 from tools.checks import errata_base as base
 from tools.checks import load_order
-from tools.mods import merge
+from tools.mods import generate, merge
+from tools.mods.renames import Maps
 
 Record = dict[str, Any]
 SHOP = 'Tienda'
@@ -191,6 +194,24 @@ class CellErrataTest(CellFixture):
                 self.assertEqual(self.found('pfp'), [])
         self.assertEqual(carried, 2 * [[head_of(english) | {
             'references': [door(mast_index=1, lock_level=90, key='key_shop')]}]])
+
+    def test_the_replay_judges_the_door_the_overlay_leaves_to_the_english_mod(self) -> None:
+        # TOOL-0917: the shipped plugin holds no cell, so a log judged on it
+        # alone expected the master's door, without the lock the mod gives it.
+        self.log(KEY_ROW.replace(SHOP, 'Shop'))
+        self.english_mod('pfp', cell('Shop', door(mast_index=1, lock_level=90)))
+        self.overlay('pfp')
+        shipped = generate.shipped_json(self.tree, 'pfp').read_text(encoding='utf-8')
+        write(generate.built_json(self.tree, 'pfp'), shipped)
+        out = self.written()
+        self.assertEqual([ref['lock_level'] for ref in out['pfp'][1]['references']], [90])
+        maps = Maps(self.tree, 'pfp')
+        self.assertEqual(load_order.errata_replays(self.tree, 'pfp', maps), [])
+        # An errata that puts the master's lock back is still caught.
+        out['pfp'][1]['references'][0]['lock_level'] = 50
+        write(gen.plugin_json('pfp'), json.dumps(out['pfp']))
+        found = load_order.errata_replays(self.tree, 'pfp', maps)
+        self.assertTrue(any('morrowind.esm#7' in line for line in found), found)
 
     def test_a_reference_the_overlay_adds_or_leaves_alone_brings_no_errata(self) -> None:
         self.log(KEY_ROW)

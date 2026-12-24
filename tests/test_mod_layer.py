@@ -751,6 +751,21 @@ class LoadOrderTests(Fixture):
                     found = check_esm_reverts.mod_findings('ed')
                 self.assertEqual(bool(found), plugin is not bare)  # it reads what is there
 
+    def test_a_path_grid_is_judged_as_the_engine_loads_it(self) -> None:
+        """TOOL-0917. Intent: a grid the mod empties is meant to be gone, and
+        a 0,0 grid is an interior's only when an interior has its name.
+        Why it exists: Rebirth empties grids of cells it rebuilt and names
+        the grid of the exterior 0,0 by its region, "Ashlands Region"; the
+        check called each of them not live."""
+        points = {'points': [{'location': [0, 0, 0]}], 'connections': [0]}
+        records = fx.source() + [
+            fx.exterior('', (0, 0)), dict(fx.path_grid('Ashlands Region', (0, 0)), **points),
+            fx.path_grid('Hall', (0, 0)),
+            dict(fx.path_grid('Hallway', (0, 0)), points=points['points'])]
+        fx.write_source(self.tree, 'ed', records)
+        self.write_built()
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
+
     def test_the_english_plugin_after_core_resurrects_the_topic_and_its_english(self) -> None:
         found = self.check(fx.source())
         self.assertIn("the topic 'rumors', which the parent erases, is live again from Mod.ESP",
