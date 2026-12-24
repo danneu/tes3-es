@@ -3741,3 +3741,11 @@ Rule: a `restore-filter <slot>` row of a mod layer's `overrides.tsv` writes the 
 Why: Rebirth's patch turns `PcSex 1` into `PcSex 0` on three greetings, so men heard "señora" and "muchacha" (DEV-MRP-8).
 
 Rejected: new words for men, which the clips do not say; an `audience-keep` row, which leaves the fault in the game; a row that spells the filter out, which a change in core would leave behind.
+
+## TOOL-0919. The Finder's own file is no folder entry (2026-12-23, extends TOOL-0854)
+
+Rule: `tools/checks/trace.py#entries` leaves `.DS_Store` out of each folder it lists, so a folder's listing in a build record or a check key is the same with or without one. A step that opens or probes the file by its path still records it: that costs a rebuild in the snapshot, never a failed check.
+
+Why: git ignores the file, so a check run's snapshot has none while the checkout may. A layer built in the checkout then read as stale in the snapshot ("layers gained, lost or renamed an entry"), and one built in the snapshot as stale in the checkout, though no input differed.
+
+Rejected: deleting the file, which the Finder writes again; leaving out every file git ignores, since a build may read one.

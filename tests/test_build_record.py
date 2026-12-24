@@ -54,6 +54,16 @@ class RecordTests(ModLayer):
             generate.shipped_json(self.tree, 'ed').write_text('[]')
             self.assertIn('shipped records differ', str(mod_coverage.problems(self.tree, 'ed')[0]))
 
+    def test_the_finders_own_file_stales_nothing(self) -> None:
+        # TOOL-0919: a snapshot has no `.DS_Store`, the checkout may.
+        folder = mod_store.home(self.tree, 'ed')
+        before = record.listing(str(folder))
+        write(folder / '.DS_Store', '')
+        self.assertEqual(record.listing(str(folder)), before)
+        self.assert_current()
+        write(folder / 'Zz.json', '[]')
+        self.assertNotEqual(record.listing(str(folder)), before)
+
     def test_replaced_output_cannot_prove_generation(self) -> None:
         replace = os.replace
         for target in (generate.built_json(self.tree, 'ed'),

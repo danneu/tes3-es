@@ -89,6 +89,9 @@ WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 # on reach the key through the environment and the runner's fingerprint).
 # No module of this repository writes either, so this module names them.
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
+# The file the macOS Finder leaves in any folder it shows. Git ignores it
+# and nothing reads it, so no folder's entries hold it (`entries`).
+FINDER = '.DS_Store'
 # The variable that gives a check run's processes a byte code folder of
 # their own (tools/checks/cache.py#private_byte_code).
 PYCACHE = 'PYTHONPYCACHEPREFIX'
@@ -284,14 +287,15 @@ def module_target() -> list[str]:
 
 def entries(path: str) -> list[list[str]] | None:
     """A directory's entries, sorted: each name, its kind ('dir', 'file' or
-    'link') and a link's target; None when it cannot be listed."""
+    'link') and a link's target, less the Finder's own file (`FINDER`,
+    TOOL-0919); None when it cannot be listed."""
     def entry(found: os.DirEntry[str]) -> list[str]:
         if found.is_symlink():
             return [found.name, 'link', os.readlink(found.path)]
         return [found.name, 'dir' if found.is_dir(follow_symlinks=False) else 'file', '']
     try:
         with os.scandir(path) as listing:
-            return sorted(entry(e) for e in listing)
+            return sorted(entry(e) for e in listing if e.name != FINDER)
     except OSError:
         return None
 
