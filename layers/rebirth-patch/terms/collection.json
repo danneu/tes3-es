@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "legacy_notes": [],
+  "terms": [
+    {
+      "id": "manor-house.building",
+      "english": {
+        "canonical": "manor houses",
+        "aliases": [
+          "manor residence",
+          "manor residences"
+        ],
+        "inflections": [],
+        "sense": "A noble's house as a kind of building, in the lines on Dunmer architecture."
+      },
+      "spanish": {
+        "preferred": "casa señorial",
+        "inflections": [
+          "casas señoriales",
+          "residencias señoriales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "manor houses",
+          "manor residence",
+          "manor residences"
+        ],
+        "forward_spanish_forms": [
+          "casa señorial",
+          "casas señoriales",
+          "residencias señoriales"
+        ],
+        "narrows": [
+          {
+            "term_id": "manor.legacy",
+            "reason": "a kind of building in prose, not the Feudo or Mansión of a cell name."
+          }
+        ]
+      },
+      "rationale": "Core's exceptions to manor.legacy for its own copies of these lines give the same words.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    }
+  ]
+}

@@ -1,4 +1,8 @@
 # family	spanish	english	note
-Armor	esposa de esclavo der.	Slave Bracer: Right | Slave's Bracer: Right	One object: the English differs only by the possessive (slave_bracer_right, AM_FarmerScythe).
-Armor	esposa de esclavo izq.	Slave Bracer: Left | Slave's Bracer: Right	One object: Rebirth names the left one of its pair Right by a slip (AM_FarmerSack is a LeftBracer), so it takes the name of slave_bracer_left.
+item	calavera de san valas	Skull of Saint Valas | Skull of St. Valas	One relic: the parchment MR_Note_Valas is the plaque of the skull MR_Skull_Valas in Kahnud Temple and is titled with the skull's name, as in English.
+item	esposa de esclavo der.	Slave Bracer: Right | Slave's Bracer: Right	One kind of thing: the English differs only by the possessive; slave_bracer_right and AM_FarmerScythe share mesh, enchantment and data, and only the worn body part differs.
+item	esposa de esclavo izq.	Slave Bracer: Left | Slave's Bracer: Right	One kind of thing: Rebirth names the left one of its pair Right by a slip (AM_FarmerSack is a LeftBracer), so it takes the name of slave_bracer_left, whose mesh, enchantment and data it shares.
+item	guante nórdico común izquierdo	Nordic Common Glove: Left | Nordic Common Glove: Right	One kind of thing: Rebirth names the left glove BM_Nordic01_gloveL Right by a slip (it is a LeftGlove), so it takes the name of the left glove BM_Nordic02_gloveL; they differ in mesh alone, and core's English names both alike.
+item	medallón de hlervu	Hlervu Locket | Hlervu's Locket	The player meets only one: hlervu_locket_unique (Hlervu's Locket) is placed nowhere, and the quest uses exquisite_amulet_hlervu1. Core gives both this name too.
 actor	ghoul de ceniza corrompido	Corrupt Ash Ghoul | Corrupted Ash Ghoul	One creature under two spellings: both records share the mesh, script, spells and inventory (Corrupt_Ash_Ghoul, MR_Corrupt_Ash_Ghoul).
+Spell	hacha de batalla vinculada	Bound Battle-Axe | Bound Battleaxe	One effect, Bound Battle-Axe on self: the player's spell (bound battle-axe) and an ability only two Dremora have (MR_Dremora_Battleaxe).

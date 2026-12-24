@@ -6355,6 +6355,17 @@
           "topic": "",
           "reason": "\"raise a glass to his lips\" is the drinking glass, \"copa\", not the material (books run 02)",
           "status": "accepted"
+        },
+        {
+          "term_id": "glass.legacy",
+          "direction": "forward",
+          "scope": "rebirth",
+          "type": "DialogueInfo",
+          "id": "6612236762572818078",
+          "field": "text",
+          "topic": "descanso del zancador",
+          "reason": "\"my glass of mead\" is the idiom \"my cup of tea\", \"santo de mi devoción\", not the material.",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -7262,7 +7273,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "herder.legacy",
+          "direction": "forward",
+          "scope": "rebirth-patch",
+          "type": "DialogueInfo",
+          "id": "1396624250759619968",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "\"I am a herder\", a class line for either sex: \"Me dedico al pastoreo\".",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Herder's Belt and Herder's Crook; Pastor is the corpus word. Feminine for the guar herder who is a woman."
       ],
@@ -17105,6 +17128,17 @@
           "topic": "Sortija laberíntica de Barilzar",
           "reason": "the English verb \"the thought chills my bones\", not the disease Chills (DEC-0214).",
           "status": "accepted"
+        },
+        {
+          "term_id": "chills.spell",
+          "direction": "forward",
+          "scope": "rebirth",
+          "type": "Book",
+          "id": "MR_Book_Dunmer Burials",
+          "field": "text",
+          "topic": "",
+          "reason": "\"a name forgotten chills it\" is the verb, \"la enfría\", not the spell.",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [],
@@ -25792,7 +25826,9 @@
       },
       "spanish": {
         "preferred": "Trabajador soñador",
-        "inflections": [],
+        "inflections": [
+          "Trabajadora soñadora"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -25802,7 +25838,8 @@
           "Dreamer Worker"
         ],
         "forward_spanish_forms": [
-          "Trabajador soñador"
+          "Trabajador soñador",
+          "Trabajadora soñadora"
         ]
       },
       "rationale": "Sentence case.",
@@ -27119,7 +27156,9 @@
       },
       "spanish": {
         "preferred": "Arquero imperial",
-        "inflections": [],
+        "inflections": [
+          "Arquera imperial"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -27129,7 +27168,8 @@
           "Imperial Archer"
         ],
         "forward_spanish_forms": [
-          "Arquero imperial"
+          "Arquero imperial",
+          "Arquera imperial"
         ]
       },
       "rationale": "Demonym lower case in names (DEC-0030).",
@@ -28336,7 +28376,9 @@
       },
       "spanish": {
         "preferred": "Francotirador Telvanni",
-        "inflections": [],
+        "inflections": [
+          "Francotiradora Telvanni"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -28346,7 +28388,8 @@
           "Telvanni Sharpshooter"
         ],
         "forward_spanish_forms": [
-          "Francotirador Telvanni"
+          "Francotirador Telvanni",
+          "Francotiradora Telvanni"
         ]
       },
       "rationale": "one word for Sharpshooter across the three houses",
@@ -46466,6 +46509,17 @@
           "topic": "",
           "reason": "\"no sound of hard labor in the courtyard\": workers at their work, not a sentence.",
           "status": "accepted"
+        },
+        {
+          "term_id": "hard-labor.crime",
+          "direction": "forward",
+          "scope": "rebirth",
+          "type": "Book",
+          "id": "MR_Book_Prepare_Bread",
+          "field": "text",
+          "topic": "",
+          "reason": "\"hard miles and hard labor\": heavy work, \"faenas pesadas\", not a sentence.",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [],
@@ -51357,7 +51411,19 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "mead.item",
+          "direction": "forward",
+          "scope": "rebirth",
+          "type": "DialogueInfo",
+          "id": "6612236762572818078",
+          "field": "text",
+          "topic": "descanso del zancador",
+          "reason": "\"my glass of mead\" is the idiom \"my cup of tea\", \"santo de mi devoción\"; no drink is meant.",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

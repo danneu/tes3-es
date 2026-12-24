@@ -30,10 +30,7 @@
           "impura",
           "impuros",
           "impuras"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "Core's cell \"Ilunibi, Tainted Marrow\" is \"Ilunibi, Médula Impura\": \"Bribón impuro\", \"Penumbra alada impura\". The meshes are core's own Daedra with more resistances, so the word is only a grade after the name.",
       "provenance": "documented",
@@ -687,10 +684,7 @@
         ],
         "forward_spanish_forms": [
           "elementos"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "New: \"Resistir elementos\", \"Debilidad a los elementos\", \"Poción de los elementos asequible\", \"Flecha de los elementos\".",
       "provenance": "documented",
@@ -906,9 +900,7 @@
       "id": "earth-atronach.creature",
       "english": {
         "canonical": "Earth Atronach",
-        "aliases": [
-          "Earth Atronachs"
-        ],
+        "aliases": [],
         "inflections": [],
         "sense": "The fourth atronach, which dialogue names beside the flame, frost and storm ones."
       },
@@ -923,8 +915,7 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Earth Atronach",
-          "Earth Atronachs"
+          "Earth Atronach"
         ],
         "forward_spanish_forms": [
           "atronach de tierra",
@@ -1081,10 +1072,7 @@
         ],
         "forward_spanish_forms": [
           "amparo"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "Core's \"Amparo de Eleidon\" and \"Pergamino de amparo ígneo de Selis\"; tamriel-data's term is the same. The spells Frost Ward and Shock Ward were Frost Shield and Lightning Shield in core, and now differ from Shield (\"Escudo\"): \"Amparo de hielo\", \"Amparo eléctrico\".",
       "provenance": "documented",
@@ -1127,10 +1115,7 @@
         ],
         "forward_spanish_forms": [
           "abrazo"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "tamriel-data's Shadow's Embrace is \"Abrazo de la sombra\": \"Abrazo del cuervo\".",
       "provenance": "documented",
@@ -1217,10 +1202,7 @@
         ],
         "forward_spanish_forms": [
           "peto"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "Core's Chest of Fire is \"Peto de fuego\" and tamriel-data's Wintery Breastplate \"Peto invernal\": \"Peto sacrificial\". Cuirass stays \"Coraza\". The Plate names are whole, because Plate alone is a dish (\"Plato\").",
       "provenance": "documented",
@@ -1513,10 +1495,7 @@
         ],
         "forward_spanish_forms": [
           "compañero"
-        ],
-        "names_only": {
-          "reason": "prose uses the word in its common sense; the rule governs names only."
-        }
+        ]
       },
       "rationale": "Core's Heal Companion is \"Sanar compañero\". The prefixed spells keep the colon, as core's \"Habilidad desatada: hacha\": \"Compañero: curar veneno\", \"Compañero: escudo mayor\".",
       "provenance": "documented",
@@ -1672,6 +1651,1209 @@
           "reason": "loses the echo of the known title that the English makes"
         }
       ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-shardstar.weapon",
+      "english": {
+        "canonical": "Dire Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Dire Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de esquirlas\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "iron-shardstar.weapon",
+      "english": {
+        "canonical": "Iron Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Iron Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de hierro de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Iron Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de hierro de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de esquirlas\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-shardstar.weapon",
+      "english": {
+        "canonical": "Silver Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Silver Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de plata de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de plata de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de esquirlas\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "steel-shardstar.weapon",
+      "english": {
+        "canonical": "Steel Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Steel Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de acero de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Steel Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de acero de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de esquirlas\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-sparkstar.weapon",
+      "english": {
+        "canonical": "Dire Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Dire Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de rayos\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "iron-sparkstar.weapon",
+      "english": {
+        "canonical": "Iron Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Iron Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de hierro de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Iron Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de hierro de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de rayos\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-sparkstar.weapon",
+      "english": {
+        "canonical": "Silver Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Silver Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de plata de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de plata de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de rayos\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-viperstar.weapon",
+      "english": {
+        "canonical": "Dire Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Dire Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de víbora\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "iron-viperstar.weapon",
+      "english": {
+        "canonical": "Iron Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Iron Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de hierro de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Iron Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de hierro de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de víbora\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-viperstar.weapon",
+      "english": {
+        "canonical": "Silver Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Silver Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de plata de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de plata de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de víbora\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "steel-viperstar.weapon",
+      "english": {
+        "canonical": "Steel Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Steel Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella de acero de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Steel Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de acero de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The make or the grade sits inside core's name, as core's own \"Estrella cruel de víbora\" and \"Hacha de hierro de esquirlas\" do.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cruel-flamebolt.weapon",
+      "english": {
+        "canonical": "Cruel Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Cruel Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote cruel de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cruel Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote cruel de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: the make or the grade sits inside core's bolt name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "steel-flamebolt.weapon",
+      "english": {
+        "canonical": "Steel Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Steel Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote de acero de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Steel Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote de acero de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: the make or the grade sits inside core's bolt name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cruel-viperbolt.weapon",
+      "english": {
+        "canonical": "Cruel Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Cruel Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote cruel de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cruel Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote cruel de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: the make or the grade sits inside core's bolt name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "steel-viperbolt.weapon",
+      "english": {
+        "canonical": "Steel Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Steel Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote de acero de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Steel Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote de acero de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: the make or the grade sits inside core's bolt name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nordic-common-robe.clothing",
+      "english": {
+        "canonical": "Nordic Common Robe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Nordic Common Robe."
+      },
+      "spanish": {
+        "preferred": "Túnica nórdica común",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nordic Common Robe"
+        ],
+        "forward_spanish_forms": [
+          "Túnica nórdica común"
+        ],
+        "narrows": [
+          {
+            "term_id": "common-robe.legacy",
+            "reason": "the full name holds common-robe.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Core puts \"nórdico\" next to the garment and the rest after it (\"Espada larga nórdica de plata\"), so it stands inside core's \"Común\" name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nordic-common-pants.clothing",
+      "english": {
+        "canonical": "Nordic Common Pants",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Nordic Common Pants."
+      },
+      "spanish": {
+        "preferred": "Pantalones nórdicos comunes",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nordic Common Pants"
+        ],
+        "forward_spanish_forms": [
+          "Pantalones nórdicos comunes"
+        ],
+        "narrows": [
+          {
+            "term_id": "common-pants.legacy",
+            "reason": "the full name holds common-pants.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Core puts \"nórdico\" next to the garment and the rest after it (\"Espada larga nórdica de plata\"), so it stands inside core's \"Común\" name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nordic-common-shirt.clothing",
+      "english": {
+        "canonical": "Nordic Common Shirt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Nordic Common Shirt."
+      },
+      "spanish": {
+        "preferred": "Camisa nórdica común",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nordic Common Shirt"
+        ],
+        "forward_spanish_forms": [
+          "Camisa nórdica común"
+        ],
+        "narrows": [
+          {
+            "term_id": "common-shirt.legacy",
+            "reason": "the full name holds common-shirt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Core puts \"nórdico\" next to the garment and the rest after it (\"Espada larga nórdica de plata\"), so it stands inside core's \"Común\" name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nordic-common-shoes.clothing",
+      "english": {
+        "canonical": "Nordic Common Shoes",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Nordic Common Shoes."
+      },
+      "spanish": {
+        "preferred": "Zapatos nórdicos comunes",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nordic Common Shoes"
+        ],
+        "forward_spanish_forms": [
+          "Zapatos nórdicos comunes"
+        ],
+        "narrows": [
+          {
+            "term_id": "common-shoes.legacy",
+            "reason": "the full name holds common-shoes.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Core puts \"nórdico\" next to the garment and the rest after it (\"Espada larga nórdica de plata\"), so it stands inside core's \"Común\" name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-staff-of-god-s-shock.weapon",
+      "english": {
+        "canonical": "Silver Staff of God's Shock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon name Silver Staff of God's Shock."
+      },
+      "spanish": {
+        "preferred": "Bastón plata de electricidad de dios",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Staff of God's Shock"
+        ],
+        "forward_spanish_forms": [
+          "Bastón plata de electricidad de dios"
+        ],
+        "narrows": [
+          {
+            "term_id": "silver-staff.legacy",
+            "reason": "the full name holds silver-staff.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dagoth-s-amulet-of-heartfire.clothing",
+      "english": {
+        "canonical": "Dagoth's Amulet of Heartfire",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Dagoth's Amulet of Heartfire."
+      },
+      "spanish": {
+        "preferred": "Amuleto Dagoth de fuego del corazón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dagoth's Amulet of Heartfire"
+        ],
+        "forward_spanish_forms": [
+          "Amuleto Dagoth de fuego del corazón"
+        ],
+        "narrows": [
+          {
+            "term_id": "amulet-of-heartfire.clothing",
+            "reason": "the full name holds amulet-of-heartfire.clothing's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dagoth-s-soul-ring.clothing",
+      "english": {
+        "canonical": "Dagoth's Soul Ring",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The clothing name Dagoth's Soul Ring."
+      },
+      "spanish": {
+        "preferred": "Anillo Dagoth del alma",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dagoth's Soul Ring"
+        ],
+        "forward_spanish_forms": [
+          "Anillo Dagoth del alma"
+        ],
+        "narrows": [
+          {
+            "term_id": "soul-ring.legacy",
+            "reason": "the full name holds soul-ring.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "key-to-jhamondile-s-chest.item",
+      "english": {
+        "canonical": "Key to Jhamondile's Chest",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The item name Key to Jhamondile's Chest."
+      },
+      "spanish": {
+        "preferred": "Llave de la casa de Jhamondile",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Key to Jhamondile's Chest"
+        ],
+        "forward_spanish_forms": [
+          "Llave de la casa de Jhamondile"
+        ],
+        "narrows": [
+          {
+            "term_id": "chest.legacy",
+            "reason": "the full name holds chest.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "key-to-dumbuk-gro-bolak-s-chest.item",
+      "english": {
+        "canonical": "Key to Dumbuk gro-Bolak's Chest",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The item name Key to Dumbuk gro-Bolak's Chest."
+      },
+      "spanish": {
+        "preferred": "Llave de la caja fuerte de Dumbuk gro-Bolak",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Key to Dumbuk gro-Bolak's Chest"
+        ],
+        "forward_spanish_forms": [
+          "Llave de la caja fuerte de Dumbuk gro-Bolak"
+        ],
+        "narrows": [
+          {
+            "term_id": "chest.legacy",
+            "reason": "the full name holds chest.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "raw-adamantium-ore.ingredient",
+      "english": {
+        "canonical": "Raw Adamantium Ore",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The ingredient name Raw Adamantium Ore."
+      },
+      "spanish": {
+        "preferred": "Mineral de adamantio en bruto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Raw Adamantium Ore"
+        ],
+        "forward_spanish_forms": [
+          "Mineral de adamantio en bruto"
+        ],
+        "narrows": [
+          {
+            "term_id": "raw-adamantium.legacy",
+            "reason": "the full name holds raw-adamantium.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The ingredient, not the rock: core's \"Mineral de adamantio\" plus the \"en bruto\" of its \"Vidrio en bruto\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sallet-helm.armor",
+      "english": {
+        "canonical": "Sallet Helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The helmet of the name Iron Sallet Helm."
+      },
+      "spanish": {
+        "preferred": "Celada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sallet Helm"
+        ],
+        "forward_spanish_forms": [
+          "Celada"
+        ],
+        "narrows": [
+          {
+            "term_id": "helm.legacy",
+            "reason": "a sallet is its own helmet, the celada."
+          }
+        ]
+      },
+      "rationale": "The names.tsv row's note gives the reason.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tavern-keeper.class",
+      "english": {
+        "canonical": "Tavern Keeper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The class Tavern Keeper."
+      },
+      "spanish": {
+        "preferred": "Tabernero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tavern Keeper"
+        ],
+        "forward_spanish_forms": [
+          "Tabernero"
+        ],
+        "narrows": [
+          {
+            "term_id": "keeper.legacy",
+            "reason": "the Keeper of this name is a tabernero, not the rank."
+          }
+        ],
+        "names_only": {
+          "reason": "the class line \"I am a tavern keeper\" names the trade (\"Atiendo una taberna\"), not the gendered noun."
+        }
+      },
+      "rationale": "The plain word for one who keeps a tavern.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ship-helm.object",
+      "english": {
+        "canonical": "at the helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A ship's steering wheel, in prose."
+      },
+      "spanish": {
+        "preferred": "al timón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "at the helm"
+        ],
+        "forward_spanish_forms": [
+          "al timón"
+        ],
+        "narrows": [
+          {
+            "term_id": "helm.legacy",
+            "reason": "a ship's helm is a timón, not the Casco."
+          }
+        ]
+      },
+      "rationale": "Core's own books say \"al timón\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ship-master.person",
+      "english": {
+        "canonical": "ship master",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The captain of a hired ship, in prose."
+      },
+      "spanish": {
+        "preferred": "capitán del barco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "ship master"
+        ],
+        "forward_spanish_forms": [
+          "capitán del barco"
+        ],
+        "narrows": [
+          {
+            "term_id": "master.legacy",
+            "reason": "a ship's master is its captain, not the Maestro title."
+          }
+        ]
+      },
+      "rationale": "The plain word for the one who commands a ship.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wine-glass.object",
+      "english": {
+        "canonical": "glass of comberry wine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A glass of wine to drink."
+      },
+      "spanish": {
+        "preferred": "copa de vino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "glass of comberry wine"
+        ],
+        "forward_spanish_forms": [
+          "copa de vino"
+        ],
+        "narrows": [
+          {
+            "term_id": "glass.legacy",
+            "reason": "a drinking glass is a copa, not the material."
+          }
+        ]
+      },
+      "rationale": "Core's rule for \"glass of wine\" says the same.",
+      "provenance": "documented",
+      "rejected": [],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],
