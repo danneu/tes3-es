@@ -259,14 +259,6 @@ download's `Data Files`: the whole download holds two files of that name.
 Before the layer leaves draft:
 
 - Look at it in the game; nothing here has been played.
-- Judge what its draft checks still count: `lint` (names core and Rebirth
-  spell apart in English with one Spanish, and term forms the glossary
-  lacks), `load-order`, the one lost topic "dardo" of
-  `linkmap-learnable`, and the 20 player-sex twins of `player-sex-scan`.
-- The set's replay in `load-order` now reports under `rebirth-tools`, its
-  last layer.
-- `rebirth-patch`: `lint` wants `manor.legacy` and `herder.legacy` of
-  `layers/core/terms/collection.json` to excuse this layer's copies too.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
