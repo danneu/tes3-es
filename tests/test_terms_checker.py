@@ -994,12 +994,11 @@ class TermsCheckerTest(unittest.TestCase):
                 {"form": "outlandish", "scope": "tr", "reason": "A pun."}]}]
         plain = self.chain([term()], [])
         scoped = self.chain([outlander], [])
-        with patch("tools.mods.generate.read_strings",
-                   return_value=[{"field": "text", "english": "outlandish"}]), \
-                patch("tools.mods.source.pin_of"), patch("tools.mods.source.dump_path"), \
+        strings = [{"field": "text", "english": "outlandish"}]
+        with patch("tools.mods.source.pin_of"), patch("tools.mods.source.dump_path"), \
                 patch.object(glossary.dumps, "load", return_value=[]):
-            self.assertEqual(glossary.mod_masters(plain, "tr"), [])
-            self.assertEqual(glossary.mod_masters(scoped, "tr"), [("text", "outlandish")])
+            self.assertEqual(glossary.mod_masters(plain, "tr", strings), [])
+            self.assertEqual(glossary.mod_masters(scoped, "tr", strings), [("text", "outlandish")])
 
     def test_an_invalid_rule_scope_is_refused_at_load(self) -> None:
         override = {"reason": "A fixture override.", "decision_refs": ["DEC-0018"]}
@@ -1129,9 +1128,10 @@ class SharedSpanishTest(unittest.TestCase):
         return keeps.read(str(self.keep), glossary.SHARED_KEEP_COLUMNS,
                           pinned=glossary.SHARED_KEEP_PINNED)
 
-    def found(self, own: list[AlignedRow], below: list[AlignedRow],
-              rows: str = "") -> tuple[list[tuple[str, str, str]], list[str]]:
-        findings, stale = glossary.shared_spanish(own, below, self.kept(rows))
+    def found(self, own: list[AlignedRow], below: list[AlignedRow], rows: str = "",
+              shown: dict[tuple[str, str], str] | None = None
+              ) -> tuple[list[tuple[str, str, str]], list[str]]:
+        findings, stale = glossary.shared_spanish(own, below, self.kept(rows), shown or {})
         return ([(hit.row["id"], hit.term, hit.expected) for hit in findings],
                 [row.shown() for row in stale])
 
@@ -1165,6 +1165,27 @@ class SharedSpanishTest(unittest.TestCase):
         for case, (own, below) in cases.items():
             with self.subTest(case):
                 self.assertEqual(self.found(own, below), ([], []))
+
+    def test_a_record_the_layer_renames_is_judged_by_its_new_name(self) -> None:
+        """TOOL-0916. Intent: a record is one object, under the name the
+        layer's game shows for it.
+        Why it exists: a `names` row holds no record id, so each core record
+        Rebirth only renames was judged against its own old English.
+        Scenario: Rebirth mends "Skull of St. Roris" and keeps core's name of
+        exquisite_amulet_hlervu1 beside its own "Hlervu's Locket"."""
+        own = [name_row("MiscItem", "Skull of Saint Roris", "Calavera", "names:MiscItem:Skull")]
+        below = [name_row("MiscItem", "Skull of St. Roris", "Calavera", "Skull_Roris", "core")]
+        renamed = {("MiscItem", "skull_roris"): "Skull of Saint Roris"}
+        self.assertEqual(self.found(own, below, shown=renamed), ([], []))
+        # A second record core names so, which the layer leaves alone, stays a pair.
+        left = [*below, name_row("MiscItem", "Skull of St. Roris", "Calavera", "copy", "core")]
+        self.assertEqual(len(self.found(own, left, shown=renamed)[0]), 1)
+        # So does a record the layer restates under the ancestor's own name.
+        locket = [name_row("Clothing", "Hlervu's Locket", "Relicario Hlervu",
+                           "names:Clothing:Hlervu's Locket")]
+        amulet = [name_row("Clothing", "Hlervu Locket", "Relicario Hlervu", "Amulet", "core")]
+        self.assertEqual(len(self.found(locket, amulet, shown={
+            ("Clothing", "amulet"): "Hlervu Locket"})[0]), 1)
 
     def test_a_keep_row_pins_the_english_it_judged(self) -> None:
         own = [name_row("Armor", "Steel Helmet", "Casco de acero")]

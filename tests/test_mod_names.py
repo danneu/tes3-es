@@ -19,11 +19,13 @@ import mod_fixture as fx
 import test_mod_chain
 from fixture_layers import build_plugins, write
 from test_mod_layer import Fixture
+from test_terms_checker import name_row, term
 from tools import layout
 from tools.checks import name_width
 from tools.edit import batch as core_batch
 from tools.mods import (batch as mod_batch, generate, names, source as mod_source,
                         store as mod_store, strings, widths as mod_widths)
+from tools.terms import glossary
 
 Record = dict[str, Any]
 
@@ -187,6 +189,29 @@ class NameTests(NameFixture):
         # A format-only change with no review takes the shared Spanish too.
         self.names([thing('crate_a', 'CRATE')], 'Container\tCRATE\tCaja grande\t\n')
         self.assertEqual(self.by_id(self.passes())['crate_a']['name'], 'Caja grande')
+
+    def test_lint_judges_a_record_the_mod_renames_by_its_new_name(self) -> None:
+        """TOOL-0916 end to end: `lint` reads the mod's name of each record
+        from the last build. The mod renames core's two crates "Barrel" and
+        gives that name core's own "Caja"."""
+        below = [name_row('Container', 'Crate', 'Caja', rid, 'core')
+                 for rid in ('Crate_A', 'crate_b')]
+        for case, crate_b, count in (('both renamed', [thing('crate_b', 'Barrel')], 0),
+                                     ('one left to core', [], 1),
+                                     ('one restated', [thing('crate_b', 'Crate', lock=5)], 1)):
+            with self.subTest(case):
+                self.names([thing('crate_a', 'Barrel'), *crate_b], 'Container\tBarrel\tCaja\t\n')
+                self.write_built()
+                write(self.tree.doc('decisions'), '# Decisions\n\n## DEC-0018. A fixture decision\n')
+                write(self.tree.place('core', 'terms'), json.dumps(
+                    {'version': 1, 'terms': [term('bob', 'Bob', 'Bob')], 'legacy_notes': []}))
+                with patch.object(glossary, 'rows_below', return_value=[('core', below)]), \
+                        contextlib.redirect_stdout(io.StringIO()), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    report = glossary.check(layer='ed')
+                self.assertEqual([hit.row['id'] for hit in report.findings
+                                  if hit.term_id == glossary.SHARED_NAME_ID],
+                                 ['names:Container:Barrel'] * count)
 
     def test_entries_on_one_name_with_no_shared_source_must_agree(self) -> None:
         store = [fx.own('Container', 'mod_barrel_1', {'name': 'Barrel'}, name='Barril'),

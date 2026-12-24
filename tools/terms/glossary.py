@@ -50,7 +50,8 @@ A name takes no exception, save a mod layer's own, which excuses that
 one record under that one term (`tools/terms/term_store.py#_term`, TOOL-0693);
 no such excuse carries to a child. Its run also
 finds each Spanish name its own names share with a different English name
-of the layer or its ancestors in one family (`shared_spanish`, TOOL-0671);
+of the layer or its ancestors in one family (`shared_spanish`, TOOL-0671,
+TOOL-0916);
 a row of its `shared-names-keep` file keeps an intended one.
 
 Every English form a term matches on (`forward_english_forms` and each
@@ -78,7 +79,7 @@ Rejected designs:
 
 import argparse
 import collections
-from collections.abc import Callable, Collection, Iterable, Iterator
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 import functools
 from dataclasses import asdict, dataclass, field
 import json
@@ -1035,21 +1036,22 @@ def mod_rows(layout: Tree, layer: str) -> list[AlignedRow]:
     return rows
 
 
-def mod_masters(store: Store, layer: str) -> list[tuple[str, str]]:
+def mod_masters(store: Store, layer: str,
+                strings: list[dict[str, Any]]) -> list[tuple[str, str]]:
     """The English a mod layer's own terms must occur in (`absent_forms`):
-    every string of its last build's strings report and the cell names,
-    topic ids and scripts of its English dump. None is read when the layer
-    defines no term and no collection scopes a required form to it, since
-    only those are its run's to judge."""
+    every string of its last build's strings report (`strings`) and the cell
+    names, topic ids and scripts of its English dump. No dump is read when
+    the layer defines no term and no collection scopes a required form to
+    it, since only those are its run's to judge."""
     scoped = any(item["scope"] == layer for collection in store.collections.values()
                  for term in collection["terms"] for reservation in term["reservations"]
                  for item in reservation.get("scoped_required_english_forms", []))
     if not store.collections[layer]["terms"] and not scoped:
         return []
-    from tools.mods import generate, source as mod_source
+    from tools.mods import source as mod_source
     layout = store.layout
     texts = [(str(row["field"]).removesuffix(":literal"), str(row["english"]))
-             for row in generate.read_strings(layout, layer)]
+             for row in strings]
     dump = mod_source.dump_path(layout, layer, mod_source.pin_of(layout, layer).sha256)
     return texts + master_texts(dumps.load(dump))
 
@@ -1060,7 +1062,21 @@ def name_family(kind: str) -> str:
     return "item" if kind in ITEM_TYPES else "actor" if kind in ACTOR_TYPES else kind
 
 
-def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.Keeps
+def english_names(layout: Tree, layer: str,
+                  strings: list[dict[str, Any]]) -> dict[tuple[str, str], str]:
+    """The English name of each record a mod layer or a mod ancestor of it
+    restates, by (type, folded id), as the layer's game shows it: the
+    nearest layer's, from the strings report of each one's last build, the
+    layer's own given as `strings`."""
+    from tools.mods import generate
+    reports = [generate.read_strings(layout, item.id)
+               for item in layout.ancestry(layer)[:-1] if item.mod is not None]
+    return {(str(row["type"]), str(row["id"]).casefold()): str(row["english"])
+            for report in [*reports, strings] for row in report if row["field"] == "name"}
+
+
+def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.Keeps,
+                   shown: Mapping[tuple[str, str], str]
                    ) -> tuple[list[Diagnostic], list[keeps.Row]]:
     """Each Spanish name a mod layer's own name rows (`own`) share, within a
     family (`name_family`), with a different English name of theirs or of
@@ -1070,12 +1086,17 @@ def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.K
     English names are one when they have the same words in any order
     (`store.words`): case, spaces, punctuation and a left/right word moved
     are twins the game already pairs. An ancestor's record the layer, or a
-    nearer ancestor, restates is the layer's. A group of ancestors' names
-    alone is the ancestors' runs' to judge. A keep row names the family, the
-    Spanish and every English of the group, so a new English re-opens it."""
+    nearer ancestor, restates is the layer's. A `names` row holds no record
+    id, so `shown` (`english_names`) tells which records it renames: an
+    ancestor's row whose record now has another English name is out of the
+    game, and one restated under its own name stays (TOOL-0916). A group of
+    ancestors' names alone is the ancestors' runs' to judge. A keep row names
+    the family, the Spanish and every English of the group, so a new English
+    re-opens it."""
     from tools.mods import store as mod_store
     from tools.tree import align
     named = {kind for kind, (_id, fields) in align.FIELDS.items() if "name" in fields}
+    layer = own[0]["layer"] if own else ""
     seen: set[tuple[str, str]] = set()
     groups: dict[tuple[str, str], dict[tuple[str, ...], list[AlignedRow]]] = \
         collections.defaultdict(lambda: collections.defaultdict(list))
@@ -1089,8 +1110,10 @@ def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.K
         if not spanish:
             continue
         twins = tuple(sorted(mod_store.words(row["en"])))
+        if row["layer"] != layer and record in shown and \
+                tuple(sorted(mod_store.words(shown[record]))) != twins:
+            continue
         groups[(name_family(row["type"]), spanish.casefold())][twins].append(row)
-    layer = own[0]["layer"] if own else ""
     findings: list[Diagnostic] = []
     used: set[keeps.Key] = set()
     for (family, spanish), names in sorted(groups.items()):
@@ -1161,17 +1184,19 @@ def check(aligned: str | None = None, explain: bool = False,
     (`mod_rows`), judged against its whole ancestry's terms."""
     store = Store.load()
     if layer is not None and store.layout.layer(layer).mod is not None:
-        from tools.mods import widths as mod_widths
+        from tools.mods import generate, widths as mod_widths
+        strings = generate.read_strings(store.layout, layer)
         rows = mod_rows(store.layout, layer)
         rows += l10n_rows(store.layout, {layer})
         report = analyze(store, rows, mod_widths.lint_widths(store.layout, layer),
-                         mod_masters(store, layer), {layer})
+                         mod_masters(store, layer, strings), {layer})
         kept = keeps.read(str(store.layout.place(layer, "shared-names-keep")),
                           SHARED_KEEP_COLUMNS, pinned=SHARED_KEEP_PINNED)
         below = rows_below(store.layout, layer)
         shared, report.stale_kept = shared_spanish(
             [row for row in rows if row["field"] == "name"],
-            names_below(store.layout, layer, below), kept)
+            names_below(store.layout, layer, below), kept,
+            english_names(store.layout, layer, strings))
         report.findings += shared
         report.mentions = mention_report(store, layer, rows, below)
     else:

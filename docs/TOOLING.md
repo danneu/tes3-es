@@ -3717,3 +3717,11 @@ Rule: a head's `[mod] before` may name a rider (`in_parent`). Every layer the bu
 Why: Rebirth's readme (5.7) loads those plugins after its own files. Loaded before them, `rebirth-patch` hid the sentence and the topic link that Entertainers adds to Dulnea Ralaal's Greeting 7 (171343168140283456).
 
 Rejected: leaving that one line out of `rebirth-patch`, or keeping the order: the owner chose the readme's order for all of them (2026-12-23), since both alternatives leave every other shared record in an order the English game does not have; a new load position for the add-ons in every install, which would change the bundle's order.
+
+## TOOL-0916. A record the mod renames shares a Spanish name under its new English (2026-12-23, extends TOOL-0671)
+
+Rule: before `lint` groups the names that share one Spanish, it drops an ancestor's row whose record the layer, or a nearer mod ancestor, restates under other English words. The English comes from the last build's strings report (`tools/terms/glossary.py#english_names`). A record restated under its old name keeps its row.
+
+Why: a `names` row holds no record id, so TOOL-0671 could not see that a core record was the layer's. Each record Rebirth only renames was judged against its own old English, a name its game never shows: 341 findings, nearly all of them false.
+
+Rejected: a `shared-names-keep` row for each, which says two names are one thing where the game has one name; dropping every restated record, which hides a real pair: Rebirth keeps core's "Hlervu Locket" (exquisite_amulet_hlervu1) beside "Hlervu's Locket".

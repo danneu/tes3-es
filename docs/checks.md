@@ -110,7 +110,8 @@ and **Rule** (the log entry that holds the why).
   record's (`tools/mods/widths.py`); a string it takes from an ancestor
   is judged in that ancestor's run. A mod layer's own name that shares its
   Spanish with another English name of the layer or its ancestors, in one
-  family, is a name issue (`tools/terms/glossary.py#shared_spanish`).
+  family, is a name issue (`tools/terms/glossary.py#shared_spanish`); a
+  record the layer renames is judged by its new English alone (TOOL-0916).
   A term's `matching.wrong_spanish_forms` ("la factor") fails where its
   English matches, though the text holds an accepted form. On the root
   layer, the legacy term ledger must still match its archive and name live
@@ -161,7 +162,7 @@ and **Rule** (the log entry that holds the why).
   `Type:id` and the name's Spanish as the miss prints it, so a rename
   leaves the row stale.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822, TOOL-0843.
+  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822, TOOL-0843, TOOL-0916.
 
 ### `cell-names`
 
