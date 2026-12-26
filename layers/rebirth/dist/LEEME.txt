@@ -1,0 +1,192 @@
+Morrowind Rebirth en español, para tes3-es
+Versión @VERSION@ (para Morrowind Rebirth @MOD_VERSION:rebirth@, de Trancemaster_1988)
+
+QUÉ ES
+
+La versión en español de Morrowind Rebirth @MOD_VERSION:rebirth@ para tes3-es, la
+traducción de Morrowind para OpenMW. Rebirth rehace ciudades y paisajes,
+cambia el equilibrio del juego y añade mazmorras, criaturas, objetos y
+personajes. Los textos del mod salen en español, con los de tes3-es. Dos
+dibujos de sus libros traen palabras en inglés: un mapa de Sadrith Mora y
+las partes de una espada.
+
+Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya
+instalado y Morrowind Rebirth @MOD_VERSION:rebirth@ en inglés, descargado e instalado.
+Este zip trae el archivo Morrowind Rebirth [Main] (es).esp, que se carga
+encima del mod en inglés y pone sus textos en español, y sus correcciones
+extra (ver CORRECCIONES EXTRA). Trae también, apagados, los archivos para
+el parche y los módulos de Rebirth (ver PARCHE Y MÓDULOS). El mod en
+inglés se queda instalado: sus mallas, texturas, iconos y sonidos salen
+de esa descarga.
+
+Este archivo está hecho para Morrowind Rebirth @MOD_VERSION:rebirth@. Con otra versión
+del mod en inglés, OpenMW arranca igual, pero puede faltar diálogo y
+quedar texto en inglés. Tampoco sirve para el plugin de su carpeta
+"Alternate Version", que se llama igual: con él, los límites al crear
+hechizos y encantar y el oro de dos comerciantes vuelven a ser los del
+plugin principal.
+
+LO QUE NO SE USA CON REBIRTH
+
+Antes de instalar, desactiva estos mods si los tienes, en inglés y en
+español:
+
+- Patch for Purists. Rebirth trae su propio parche, que lo reemplaza (ver
+  PARCHE Y MÓDULOS).
+- Expansion Delay. Rebirth ya retrasa los ataques de la Hermandad Oscura.
+- El plugin oficial Siege at Firemoth. Rebirth trae su propia versión (ver
+  PARCHE Y MÓDULOS). Los demás plugins oficiales sí se pueden usar.
+- Tamriel Rebuilt y Tamriel_Data. El autor de Rebirth no recomienda
+  jugarlos juntos, y sus versiones en español no están hechas para
+  cargarse con esta.
+
+La carpeta tes3-es-completo trae activados los dos primeros. Con Rebirth,
+usa la carpeta tes3-es.
+
+Rebirth tampoco se lleva bien con otros mods que cambian el paisaje, las
+ciudades, los árboles o las rocas, como Beautiful Cities of Morrowind. La
+lista completa está en el apartado 5.7.3 de su Readme.
+
+INSTALACIÓN
+
+1. Instala Morrowind Rebirth @MOD_VERSION:rebirth@ en inglés como dice su autor y
+   déjalo activado: su línea content=Morrowind Rebirth [Main].ESP se queda
+   en tu openmw.cfg. Rebirth pide empezar una partida nueva.
+
+2. Descomprime el zip en cualquier lugar. Se crea la carpeta
+   morrowind-rebirth-es.
+
+3. Abre el lanzador de OpenMW. En la pestaña "Data Directories", pulsa
+   "Append" y elige la carpeta morrowind-rebirth-es. Tiene que quedar
+   debajo de tes3-es.
+
+4. En la pestaña "Content Files", marca
+   "Morrowind Rebirth [Main] - correcciones extra (es).esp".
+   "Morrowind Rebirth [Main] (es).esp" se marca solo.
+
+5. ¿Tienes activado el parche o algún módulo de Rebirth en inglés? Marca
+   también sus archivos (es). PARCHE Y MÓDULOS dice cuáles son.
+
+6. Comprueba que los archivos quedan como en ORDEN DE CARGA. Si no,
+   arrástralos.
+
+7. Inicia OpenMW.
+
+INSTALACIÓN MANUAL (AVANZADO)
+
+Si prefieres editar openmw.cfg a mano, haz esto en vez de los pasos 3 a
+6. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
+no arranca.
+
+1. Abre pegar-en-openmw.cfg (está dentro de la carpeta
+   morrowind-rebirth-es), copia todo su contenido y pégalo al final de tu
+   openmw.cfg, después del bloque o de las líneas de tes3-es.
+
+2. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+   ruta completa de la carpeta morrowind-rebirth-es, entre comillas.
+
+3. ¿Tienes activado el parche o algún módulo de Rebirth en inglés? Quita
+   el # de sus líneas (es) en el bloque que pegaste. Si tiene dos, de las
+   dos.
+
+4. Si usas plugins oficiales en español, mueve sus líneas debajo de las de
+   este bloque.
+
+5. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
+   morrowind-rebirth-es queda antes de las líneas de tes3-es o antes de la
+   línea content=Morrowind Rebirth [Main].ESP, OpenMW se niega a arrancar
+   y dice qué archivo falta o está fuera de orden.
+
+PARCHE Y MÓDULOS
+
+Esta carpeta trae en español, apagados, el parche de Rebirth, sus módulos
+con texto y su versión de Siege at Firemoth. A la izquierda, el plugin en
+inglés:
+
+@OPTIONAL@
+
+- ¿Tienes alguno activado en inglés? Marca también su archivo (es) en el
+  lanzador, o quita el # de su línea en el bloque que pegaste. Si tiene
+  dos, los dos. Si no lo haces, parte de ese plugin sale en inglés o
+  pierde sus cambios.
+- ¿No lo tienes activado en inglés? Deja su archivo (es) sin marcar, o su
+  línea con el #: sin el plugin en inglés, OpenMW no arranca.
+- Los módulos "Game Settings" y "Skills" no tienen texto. Úsalos en
+  inglés; no necesitan archivo (es).
+- El parche y Siege at Firemoth están en la carpeta "Compability Patches"
+  de la descarga de Rebirth. En inglés, el parche se carga antes de
+  Morrowind Rebirth [Main].ESP. Siege at Firemoth necesita además los
+  archivos del plugin oficial.
+- Los demás archivos de esa carpeta no tienen versión en español.
+
+ORDEN DE CARGA
+
+En inglés, el orden es el que pide Rebirth: el parche, el plugin principal
+y después los módulos. Los archivos en español van debajo de todos los
+que están en inglés, en este orden. Pon solo los que uses:
+
+  content=Morrowind (es).esp
+  content=Tribunal (es).esp
+  content=Bloodmoon (es).esp
+  content=Morrowind - correcciones extra (es).esp
+  content=Morrowind Patch Project v1.6.6 [For Rebirth] (es).esp
+  content=Morrowind Patch Project v1.6.6 [For Rebirth] - correcciones extra (es).esp
+  content=Morrowind Rebirth [Main] (es).esp
+  content=Morrowind Rebirth [Main] - correcciones extra (es).esp
+
+Después, los módulos y Siege at Firemoth, en el orden de la lista de
+PARCHE Y MÓDULOS. Al final, los plugins oficiales en español:
+
+  content=adamantiumarmor (es).esp
+  content=AreaEffectArrows (es).esp
+  content=bcsounds (es).esp
+  content=EBQ_Artifact (es).esp
+  content=EBQ_Artifact - correcciones extra (es).esp
+  content=entertainers (es).esp
+  content=entertainers - correcciones extra (es).esp
+  content=LeFemmArmor (es).esp
+  content=master_index (es).esp
+
+@LATE@
+
+CORRECCIONES EXTRA
+
+Los archivos que terminan en "correcciones extra (es).esp" llevan a
+Rebirth, a su parche y a su módulo de mercenarios los arreglos de errores
+del juego original que trae Morrowind - correcciones extra (es).esp.
+Donde el mod ya arregló un error a su manera, se mantiene su arreglo.
+
+Si prefieres jugar sin ellas, borra de tu openmw.cfg todas las líneas
+content= que terminan en "correcciones extra (es).esp", la de tes3-es y
+las de esta carpeta, o desmarca la de tes3-es en el lanzador de OpenMW:
+estas no se cargan sin ella.
+
+CRÉDITOS
+
+Morrowind Rebirth es obra de Trancemaster_1988 y de la comunidad de
+Morrowind:
+  https://www.moddb.com/mods/morrowind-rebirth
+  https://www.nexusmods.com/morrowind/mods/37795
+Su parche parte del Morrowind Patch Project, de Thepal y Quarn, y
+Siege at Firemoth es de Bethesda. Todo lo que el mod hace es trabajo de
+sus autores; esta versión solo cambia sus textos por los de tes3-es.
+
+ACTUALIZAR Y DESINSTALAR
+
+El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
+borra la carpeta morrowind-rebirth-es y descomprime la nueva en el mismo
+lugar. Si actualizas también el mod en inglés, usa la versión que nombra
+el nuevo LEEME.txt.
+
+Actualiza esta carpeta a la vez que tes3-es: las dos llevan el mismo
+número en su archivo VERSION. Con un tes3-es más nuevo que esta carpeta,
+las frases del mod pierden sus enlaces a los temas de conversación de
+tes3-es.
+
+Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya), las del parche y los módulos en español si las tienes, y
+después la carpeta morrowind-rebirth-es:
+
+@LINES@
+
+El mod en inglés se queda como estaba.

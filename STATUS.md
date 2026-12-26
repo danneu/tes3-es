@@ -259,6 +259,14 @@ download's `Data Files`: the whole download holds two files of that name.
 Before the layer leaves draft:
 
 - Look at it in the game; nothing here has been played.
+- Two of Rebirth's book images hold English words (plan/261113-1846/FU1):
+  `BookArt/treasuremap_377_253.dds`, a map of Sadrith Mora, and
+  `BookArt/TIC/tic_swordparts1.dds`, the parts of a sword. Draw Spanish
+  ones or leave them; `layers/rebirth/dist/LEEME.txt` and the page draft
+  say they are in English.
+- Move the parts of `layers/core/nexus/rebirth-draft.bbcode` (the page's
+  Rebirth and compatibility sections, core's two LEEME notes) to the places
+  they name, add the README's table row, and delete the draft.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
