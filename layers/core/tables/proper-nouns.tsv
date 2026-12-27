@@ -730,7 +730,6 @@ Timsa-Viene	other	2	prose 0U/0l	Container:flora_plant_03  Flores Timsa-Viene	no 
 Utchoo	other	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Xyr	other	2	prose 7U/0l	Book:bookskill_destruction1  El Horror del Castillo Xyr	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	DECIDED 2026-09-04 (DEC-0030), keeps its capital: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
-Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	DECIDED 2026-09-04 (DEC-0030), keeps its capital: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
 Ahnissi	other	1	prose 0U/0l	Book:bk_wordsclanmother  Palabras Madre Clan Ahnissi	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Akavir	other	1	prose 5U/0l	Book:bk_MysteriousAkavir  El Misterioso Akavir	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Ald'ruhn	other	1	prose 426U/0l	Book:bk_guide_to_ald_ruhn  Guía de Ald'ruhn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -939,8 +938,7 @@ Almalexia la Guardiana	deity	8	phrase	DialogueInfo:23400124302873729725	"Blessed
 Vivec el Poeta	deity	8	phrase	DialogueInfo:16285227431144530493	"Lord Vivec the Poet", the god's byname, as "Sotha Sil el Mago"
 San Nerevar el Capitán	person	7	phrase	DialogueInfo:2365823626664218951	"Saint Nerevar the Captain", the saint's byname, so a rank-word sweep keeps "el Capitán" (DEC-0244)
 San Veloth el Peregrino	person	8	phrase	DialogueInfo:4282270025255243	"Saint Veloth the Pilgrim", the saint's byname (DEC-0244)
-el Lord y el Mago	deity	1	phrase	Book:BookSkill_Block1	the ALMSIVI named by epithet, "la Madre, el Lord y el Mago"
-el Lord, y el Mago	deity	1	phrase	Book:bk_poisonsong5	the same triad, second spelling
+el Señor y el Mago	deity	3	phrase	Book:BookSkill_Block1	the ALMSIVI named by epithet, "la Madre, el Señor y el Mago", also in bk_poisonsong5 (owner, 2026-12-26: "el Señor", not the loan "el Lord", as the birthsign "El Señor")
 la Madre, y el Mago	deity	1	phrase	Book:bk_poisonsong2	the same triad, third spelling
 Lord, Madre y Mago	deity	1	phrase	Book:BookSkill_Medium Armor2	the same triad as an oath, "¡Lord, Madre y Mago!" (DEC-0342)
 Señores y Gobernadores	deity	6	phrase	Book:bk_indreledeed	the ALMSIVI's title in the land deeds, "Señores y Gobernadores de Todo"

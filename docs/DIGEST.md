@@ -128,14 +128,14 @@ cites.
 - Greetings keep register: Hello "Hola", Greetings "Saludos", Hail "Salve". (DEC-0520)
 - A Khajiit's bare "Khajiit" for itself is "Khajiita", its "this one" for itself "este"/"esta" by the speaker's sex ("quien te habla" in a line any Khajiit says), its "it" for the player neuter "eso"; the race stays "los khajiitas". (DEC-0571, DEC-0573, DEC-0883)
 - No gender the English does not mark, and no English capital on a common noun. (DEC-0295, DEC-0306)
-- "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence, capitalized in a signature or at a sentence start. (DEC-0299, DEC-0378)
+- "muthsera", "serjo", "kena", "sera", "ser" and "sedura" are lower case as vocatives and before a name mid-sentence, capitalized in a signature or at a sentence start. (DEC-0299, DEC-0378)
 
 ## Names
 
 - Record names use sentence case; demonyms and race adjectives are lower case in names and prose, save in an organization's or place's name ("Legión Imperial"). (DEC-0026, DEC-0030)
 - "aedra" is lower case like "daedra"; the art is "nigromancia"/"nigromántico", never "necromancia". (DEC-0030, DEC-0862)
 - Ranks, classes, titles and member nouns are lower case in prose, before a name and in the vocative, save DEC-0046's list. A hyphen is no sentence boundary: "lord-mago". (DEC-0046, DEC-0233, DEC-0298)
-- A rank greeting names the Faction record's rank, lower case after a comma; Morag Tong is feminine; Redoran's ranks are "Padre/Hermano/Primo de la Casa de Redoran". (DEC-0219)
+- A rank greeting names the Faction record's rank, lower case after a comma; Morag Tong is feminine; Redoran's ranks are "Padre/Hermano/Primo de la Casa Redoran". (DEC-0219)
 - An NPC label keeps a leading title's capital ("Duque Vedam Dren"); prose lowers it. Generic labels are sentence case and follow the female flag. (DEC-0046, DEC-0155)
 - "Lord X" and "Lady X" are titles with no article; "lord" as a common noun or house rank is lower case; "the Lord and Lady" alone is "el señor y la señora". (DEC-0009, DEC-0046, DEC-0313, DEC-0317)
 - "The Most Blessed Lady Almalexia" is "La Santísima Almalexia"; "Bendita" before Almalexia is a capitalized title, with the article in running prose, not in a list or title. (DEC-0253, DEC-0317)

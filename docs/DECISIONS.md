@@ -799,11 +799,13 @@ Rejected:
 
 ## DEC-0219. Rank greetings use the Faction record's rank (2026-09-23)
 
-Rule: A greeting names the speaker's rank as the Faction record has it, lower case after a comma and capitalized only at a sentence start. The Morag Tong is feminine ("la Morag Tong") and its thralls are "esclavo", "esclavo blanco" and "esclavo ciego"; Redoran's House Father, Brother and Cousin are "Padre/Hermano/Primo de la Casa de Redoran".
+Rule: A greeting names the speaker's rank as the Faction record has it, lower case after a comma and capitalized only at a sentence start. The Morag Tong is feminine ("la Morag Tong") and its thralls are "esclavo", "esclavo blanco" and "esclavo ciego"; Redoran's House Father, Brother and Cousin are "Padre/Hermano/Primo de la Casa Redoran", the House's name as every other Redoran rank greeting says it (owner, 2026-12-26).
 
-Why: The rank in a greeting must match the rank the faction gives. "Casa Redoran" would link the House Redoran topic in greetings whose speakers do not answer it.
+Why: The rank in a greeting must match the rank the faction gives.
 
-Rejected: "Siervo" or another word for the thralls: the greeting would name a rank the faction does not have.
+Rejected:
+- "Siervo" or another word for the thralls: the greeting would name a rank the faction does not have.
+- "de la Casa de Redoran": its reason, a House Redoran topic link the plain name would make, ended with DEC-0720, where only markers link.
 
 ## DEC-0220. Devil is "diabólico", Fiend "maligno" (2026-09-23)
 
@@ -1315,7 +1317,7 @@ Rejected:
 
 ## DEC-0378. Honorifics are lower case before a name (2026-10-20)
 
-Rule: "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence ("serjo Salyn Sarethi", "sedura Iachilla Xyr"). A sentence start or a signature line keeps the capital. The `typography` gate's honorific rule enforces it.
+Rule: "muthsera", "serjo", "kena", "sera", its male form "ser", and "sedura" are lower case as vocatives and before a name mid-sentence ("serjo Salyn Sarethi", "sedura Iachilla Xyr", "Sí, ser %PCName", "ser Ralen"; "ser" by the owner, 2026-12-26). A sentence start or a signature line keeps the capital. The `typography` gate's honorific rule enforces it; for "ser" it finds only a capital before a name, since the lower-case title reads as the verb.
 
 Why: Spanish writes a title of address in lower case ("el señor García", "sir Lancelot").
 

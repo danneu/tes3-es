@@ -332,13 +332,19 @@ earlier owner call go to the owner.
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
   obscure.
-- **House Cousin greetings: "Casa de Redoran" or "Casa Redoran"?** (owner).
-  Hello lines 1641213955310482285, 226041041265723271,
-  29689312641009010913 and 3226012030751624658, and their F twins, say
-  "Primo/Prima de la Casa de Redoran", as DEC-0219 rules. Their Father and
-  Brother siblings say "de la Casa Redoran" since RUN-A422. DEC-0219's
-  reason, a topic link in the greeting, no longer holds (DEC-0720: only
-  markers link). Changing them drops eight clips to voice again.
+- **Lines to voice again** (owner). Their clips no longer said the text
+  and were dropped (DEC-0399): the House Cousin greetings, Tribunal
+  Hello 1641213955310482285 (clip tHlo_IF034), 226041041265723271
+  (tHlo_IM038), 29689312641009010913 (tHlo_DM148) and
+  3226012030751624658 (tHlo_DF120), each with its F twin's own clip,
+  now "Primo/Prima de la Casa Redoran" (DEC-0219).
+- **"¡Lord, Madre y Mago!"** (owner). DEC-0342 keeps the ALMSIVI oath
+  "Lord, Mother and Wizard" as "Lord, Madre y Mago", a proper-nouns row,
+  while the epithet "Mother, Lord, and Wizard" is now "la Madre, el
+  Señor y el Mago" (owner, 2026-12-26). Say whether the oath follows:
+  core and pfp Books "BookSkill_Medium Armor2" and bk_poisonsong2, core
+  DialogueInfo 245311060310745346 and tamriel-data Book
+  T_Bk_GospelOfSaintFelmsTR.
 
 ### Open for the orchestrator
 

@@ -62,10 +62,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              Muerto"); a capitalized epithet or a poem's named thing takes
              a keep row.
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
-             no sentence starts, alone or before a name, and "Sera" so
-             before a name (DEC-0299, DEC-0378: titles of address are
-             lower case; a bare "Sera" may be another word). A line start, so a
-             signature, keeps the capital.
+             no sentence starts, alone or before a name, "Sera" so before
+             a name, and "Ser" before a name or a %PC tag (DEC-0299, DEC-0378:
+             titles of address are lower case; a bare "Sera" may be another
+             word, and a lower-case "ser" is also the verb, so only the
+             capital title is found). A line start, so a signature, keeps
+             the capital.
   numbers    a numeral outside the tags written "1.000" or "1,000", five or
              more digits with no grouping, or four digits split by a space
              (DEC-0217: up to four digits bare, five or more in groups
@@ -385,7 +387,7 @@ AH_QUESTION = re.compile(r'¿[Aa]h,')
 # `LINE_BREAK`).
 WORD_START = r'(?:\b|(?<=\\n))'
 SIGNED = re.compile(WORD_START + r'Firmado,[ \t]*(?=<\s*(?:br|p)\b|\r?\n|\\r\\n|\\n)', re.IGNORECASE)
-HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
+HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])|\bSer\b(?= [A-ZÁÉÍÓÚÑ%])')
 
 
 @dataclass(frozen=True)

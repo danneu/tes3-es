@@ -154,6 +154,11 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Mi señor, sedura kena Telvanni Hordalf Xyr. —Sedura, antes.'), [])
         self.assertEqual(rules('habla con serjo Avon Oran, y con kena Gafrisi.'), [])
         self.assertEqual(rules('saluda a sera Synnolian. Sera es otra palabra aquí: la Sera.'), [])
+        # DEC-0378: the male "ser" too; only its capital is found, since
+        # the lower-case title reads as the verb.
+        self.assertEqual(rules('Sí, Ser %PCName. Donde Ser Ralen murió.'),
+                         ['honorific', 'honorific'])
+        self.assertEqual(rules('Sí, ser %PCName. Ser Ralen murió. Debes de ser Ralen.'), [])
 
     def test_numbers(self) -> None:
         # DECISIONS 217: four digits bare, five or more grouped by a plain space.
