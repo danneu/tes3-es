@@ -567,7 +567,6 @@ Eddard	place	1	cell,prose 0U/0l	Spell:bm_draugr_curse  Furia de Eddard
 Erabenimsun	place	1	cell,prose 203U/0l	Clothing:seizing  El Agarre de los Erabenimsun	
 Fadathram	place	1	cell,prose 0U/0l	MiscItem:key_Fadathram_tomb  Llave de la tumba de Fadathram	
 Fel	place	1	cell,prose 87U/0l	Activator:active_sign_dagon_fel_01  Dagon Fel	added after the sentence_case.py dry run; the inventory missed it
-Fell	place	1	cell,prose 24U/0l	Activator:active_sign_dagon_fell_01  Dagon Fell	added after the sentence_case.py dry run; the inventory missed it
 Felsaad	place	1	region,prose 0U/0l	Region:Felsaad Coast Region  Solstheim, Región Costa Felsaad	
 Galom	place	1	cell,prose 20U/0l	MiscItem:key_Galom_Daeus  Llave de Galom Daeus	
 Grazelands	place	1	region,prose 63U/0l	Region:Grazelands Region  Región de las Grazelands	
@@ -771,7 +770,6 @@ Ravila	other	1	prose 0U/0l	Book:bk_ravilamemorial  En Memoria de Ravila	no recor
 Senilius	other	1	prose 0U/0l	Book:bk_seniliasreport  Informe de Senilius	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Sentinel	other	1	prose 0U/0l	Book:bookskill_blunt weapon3  Cae la Noche En Sentinel	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Sethans	other	1	prose 0U/0l	Activator:furn_banner_tavern_a4_01  Tienda de Sethans	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Sheorgorath	other	1	prose 0U/0l	Activator:talker_dae_sheogorath  Estatua Parlante de Sheorgorath	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Varner	other	1	prose 0U/0l	Container:contain_dead_mehrunes00  Cadáver de Varner Hleras	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, now retired.
 Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, now retired.

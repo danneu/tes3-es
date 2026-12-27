@@ -4854,19 +4854,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "dwemer-coherer.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "40628024154631030",
-          "field": "text",
-          "topic": "Karstangz-Bcharn",
-          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DEC-0214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Matches its sibling \"Powered Dwemer Coherer\" -> Cohesor Dwemer Alimentado."
       ],
@@ -31041,7 +31029,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "ancestor-s-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "2937221880291901628",
+          "field": "text",
+          "topic": "Dagoth Tanis",
+          "reason": "the ring is Irer Nervion's own, Expensive_Ring_01_HRDT, named \"Anillo ancestral Nervion\" (DEC-0154), which the player has not brought back; it is not the reward item \"Ancestor's Ring\". Its sibling lines (1494729842903330463, 30217207392335810237) say \"ancestor ring\" and \"anillo ancestral\" too.",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -31396,7 +31396,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Anillo cruel de relampagueo",
+        "preferred": "Anillo cruel de rayos",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -31407,19 +31407,24 @@
           "Cruel Sparkbolt Ring"
         ],
         "forward_spanish_forms": [
-          "Anillo cruel de relampagueo"
+          "Anillo cruel de rayos"
         ]
       },
-      "rationale": "Same rung-word fix; matches 'Anillo horrendo de relampagueo' and 'Anillo de relampagueo'.",
+      "rationale": "Family word: every Spark item says 'de rayos' (Weapon spark_bolt 'Virote de rayos', 'Anillo de rayos', 'Anillo horrendo de rayos'); 'relampagueo' was the outlier. The rung word 'cruel' stays, over 'brutal', as for the other cruel items.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Anillo brutal de relampagueo",
           "reason": "Same rung-word fix; matches 'Anillo horrendo de relampagueo' and 'Anillo de relampagueo'."
+        },
+        {
+          "form": "Anillo cruel de relampagueo",
+          "reason": "the Spark family says 'de rayos' (DEC-0156); 'relampagueo' was the outlier."
         }
       ],
       "decision_refs": [
-        "DEC-0156"
+        "DEC-0156",
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],

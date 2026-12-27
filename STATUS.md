@@ -332,6 +332,13 @@ earlier owner call go to the owner.
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
   obscure.
+- **House Cousin greetings: "Casa de Redoran" or "Casa Redoran"?** (owner).
+  Hello lines 1641213955310482285, 226041041265723271,
+  29689312641009010913 and 3226012030751624658, and their F twins, say
+  "Primo/Prima de la Casa de Redoran", as DEC-0219 rules. Their Father and
+  Brother siblings say "de la Casa Redoran" since RUN-A422. DEC-0219's
+  reason, a topic link in the greeting, no longer holds (DEC-0720: only
+  markers link). Changing them drops eight clips to voice again.
 
 ### Open for the orchestrator
 
