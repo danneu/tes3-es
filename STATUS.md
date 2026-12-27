@@ -338,22 +338,19 @@ earlier owner call go to the owner.
   (tHlo_IM038), 29689312641009010913 (tHlo_DM148) and
   3226012030751624658 (tHlo_DF120), each with its F twin's own clip,
   now "Primo/Prima de la Casa Redoran" (DEC-0219).
-- **Commodore Rone: "comodoro" or "comodora"?** (owner). TR lines
-  25468224262755915965, 734513746971529485, 138549977198613969 and
-  19730141051989726006 say "la comodora Rone"; 1200468961314725130 and a
-  button say "la comodoro". The `named-sex` check takes "la comodoro
-  Rone" only with keep rows.
-- **"Duchess' Guard Silver Cuirass"** (owner; tamriel-data names). It
-  reads "Coraza de plata de duquesa", without the guard. The full
-  "Coraza de plata de guardia de la duquesa" is over the weapon and
-  armor budget (DEC-0025). Its row's note still says core's twin drops
-  the guard, which core no longer does.
-- **TR_m3_AimrahIC6_Sermon28Revised** (owner; in variety-keep). The full
-  read found "Pajas doradas se pegaron rápidamente por la mítica
-  epidermis" for "Golden straws were quickly stuck through the mythic
-  epidermal": they were stuck through it, not glued on.
 
 ### Open for the orchestrator
+
+- **Nine stale verdict notes** (orchestrator; tamriel-rebuilt). The
+  notes of nine `player-sex-reviewed.tsv` rows (2432479163191224986,
+  1222193731250126762, 1091220809107867723, 29048300262981417112,
+  16883202554620582, 117652165099457038, 32464254181489024343,
+  13611110791201632695, 25323253452156513709) still give the twin
+  "las de tu clase/calaña", now "los" (DEC-0443). Their lines are split
+  by player sex, which `player_sex_review` refuses, and no supported
+  command renews or drops such a row; the table is never typed by hand.
+  The rows fail nothing. Fix: let the review tool rewrite or drop a split
+  line's row.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
