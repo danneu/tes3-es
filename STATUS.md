@@ -239,8 +239,9 @@ about 31 s, against 277 on master (the plan's PO9 result).
 ### Morrowind Rebirth
 
 Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
-tooling changed). `layers/rebirth/` is a draft for the main plugin alone.
-The Birthsigns, Races and Tools add-ons have draft layers of their own,
+tooling changed). Its seven layers left draft on 2026-12-27 (owner), and the
+next release ships them. `layers/rebirth/` is the main plugin alone.
+The Birthsigns, Races and Tools add-ons have layers of their own,
 every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
 takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
 plugin's layer, `rebirth-patch`, takes `pfp`'s Spanish and needs none for
@@ -256,17 +257,15 @@ topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`, the
 patch plugin `docs/briefs/20261223-rebirth-patch-brief.md`. A
 fresh clone needs `just mod-fetch rebirth` with the plugin of the
 download's `Data Files`: the whole download holds two files of that name.
-Before the layer leaves draft:
+Before the release:
 
 - Look at it in the game; nothing here has been played.
+- After it, drop "(from the next release)" from the README's Rebirth row.
 - Two of Rebirth's book images hold English words (plan/261113-1846/FU1):
   `BookArt/treasuremap_377_253.dds`, a map of Sadrith Mora, and
   `BookArt/TIC/tic_swordparts1.dds`, the parts of a sword. Draw Spanish
-  ones or leave them; `layers/rebirth/dist/LEEME.txt` and the page draft
+  ones or leave them; `layers/rebirth/dist/LEEME.txt` and the Nexus page
   say they are in English.
-- Move the parts of `layers/core/nexus/rebirth-draft.bbcode` (the page's
-  Rebirth and compatibility sections, core's two LEEME notes) to the places
-  they name, add the README's table row, and delete the draft.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.
@@ -282,8 +281,6 @@ Open:
 - danmw-inspect (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until it is fixed and
   `flake.nix` pins the fix.
-- When the layer leaves draft, its speakers judge 11 core link rows no
-  vanilla actor can say (TOOL-0899): prune or keep each then.
 - Slips of core the patch's runs met, none changed: "¡Muere nigromante!"
   lacks its comma (nigromancia 28261116062223115087); "nueva cara Nórdica"
   has a capital (Greeting 1 875715130223979614, 30651148481191013316);

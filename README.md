@@ -27,9 +27,9 @@ OpenMW 0.51 or later. It doesn't work on the original engine
 | [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3 | `expansion-delay-es` |
 | [Tamriel_Data](https://www.nexusmods.com/morrowind/mods/44537) 26.08 | `tamriel-data-es` |
 | [Tamriel Rebuilt](https://www.nexusmods.com/morrowind/mods/42145) 26.11.19 | `tamriel-rebuilt-es` |
+| [Morrowind Rebirth](https://www.nexusmods.com/morrowind/mods/37795) 7.2 (from the next release) | `morrowind-rebirth-es` |
 
-[Morrowind Rebirth](https://www.moddb.com/mods/morrowind-rebirth) 7.2 is in
-testing.
+Play Rebirth without the other mods in the table: it brings its own patch.
 
 - Everything loads on top of the English game and mods, which stay installed.
 - The mod zips are optional and need `tes3-es`. Use the exact mod version
