@@ -90,7 +90,9 @@ WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 # No module of this repository writes either, so this module names them.
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
 # The file the macOS Finder leaves in any folder it shows. Git ignores it
-# and nothing reads it, so no folder's entries hold it (`entries`).
+# and nothing reads it, so no folder's entries hold it (`entries`) and a
+# probe of its kind, as a walk of a folder makes, is no input
+# (`Recorder.tables`).
 FINDER = '.DS_Store'
 # The variable that gives a check run's processes a byte code folder of
 # their own (tools/checks/cache.py#private_byte_code).
@@ -366,6 +368,8 @@ class Recorder:
             elif kind == 'reads' and not ignored(full):
                 found[kind].setdefault(full, stamp)
                 (code if imported else data).add(full)
+            elif kind == 'probed' and os.path.basename(full) == FINDER:
+                pass
             elif kind == 'probed' and own_byte_code(full):
                 pass
             elif kind == 'probed' and full.endswith('.pyc') and STORE_PART not in full:

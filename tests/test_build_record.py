@@ -64,6 +64,16 @@ class RecordTests(ModLayer):
         write(folder / 'Zz.json', '[]')
         self.assertNotEqual(record.listing(str(folder)), before)
 
+    def test_a_walk_past_the_finders_file_records_nothing(self) -> None:
+        # TOOL-0919: `rglob` then `is_file` asks the kind of every entry.
+        folder = str(self.root / 'Vo')
+        finder, clip = f'{folder}/.DS_Store', f'{folder}/a.mp3'
+        recorder = trace.Recorder(str(self.root / 'record'))
+        recorder.events = [('probed', path, 'stat:file') for path in (finder, clip)]
+        self.assertEqual(list(recorder.tables()['probed']), [clip])
+        recorder.mark('reads', finder)
+        self.assertEqual(list(recorder.tables()['reads']), [finder])
+
     def test_replaced_output_cannot_prove_generation(self) -> None:
         replace = os.replace
         for target in (generate.built_json(self.tree, 'ed'),

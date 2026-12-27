@@ -3744,9 +3744,9 @@ Rejected: new words for men, which the clips do not say; an `audience-keep` row,
 
 ## TOOL-0919. The Finder's own file is no folder entry (2026-12-23, extends TOOL-0854)
 
-Rule: `tools/checks/trace.py#entries` leaves `.DS_Store` out of each folder it lists, so a folder's listing in a build record or a check key is the same with or without one. A step that opens or probes the file by its path still records it: that costs a rebuild in the snapshot, never a failed check.
+Rule: `tools/checks/trace.py#entries` leaves `.DS_Store` out of each folder it lists, so a folder's listing in a build record or a check key is the same with or without one. A walk that only asks whether the file is one records nothing (`tools/checks/trace.py#Recorder.tables`). A step that opens it still records it.
 
-Why: git ignores the file, so a check run's snapshot has none while the checkout may. A layer built in the checkout then read as stale in the snapshot ("layers gained, lost or renamed an entry"), and one built in the snapshot as stale in the checkout, though no input differed.
+Why: git ignores the file, so a check run's snapshot has none while the checkout may. A layer built in the checkout then read as stale in the snapshot ("layers gained, lost or renamed an entry"), and one built in the snapshot as stale in the checkout, though no input differed. A walk of the voice clips asked the kind of each entry, so a Rebirth build made in the checkout stopped core's `linkmap`, which reads that build and cannot make it (2026-12-27).
 
 Rejected: deleting the file, which the Finder writes again; leaving out every file git ignores, since a build may read one.
 
