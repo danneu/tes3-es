@@ -11,20 +11,17 @@
 The working board: what is in flight, queued and deferred. A run's
 commit subject ends in its `RUN-A###` token.
 
-## Current position (2026-12-19)
+## Current position (2026-12-27)
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). The UI texts cover OpenMW 0.51 and 0.52 (TOOL-0920); the new
 0.52 ones have not been seen in the game. Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.1.0 (tag `v0.1.0`) is the current one; the builds once
-numbered 0.0.11 were never published (owner, 2026-12-17). It is on GitHub
-and on Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the
-core zip as the main file and the mod zips as optional files; the
+Release 0.2.0 (tag `v0.2.0`) is the current one, on GitHub since
+2026-12-27: it adds Morrowind Rebirth and the OpenMW 0.52 menu texts. Its
+Nexus Mods upload waits for the owner; 0.1.0 is the last one known there
+(https://www.nexusmods.com/morrowind/mods/60800), the core zip as the main file and the mod zips as optional files; the
 `tes3-es-completo` bundle is on GitHub only. Every layer shares one version (TOOL-0532).
-0.2.0 is built and recorded, not published (owner, 2026-12-27): it adds
-Morrowind Rebirth and the OpenMW 0.52 menu texts. It waits for the push,
-the GitHub draft and the owner's look at Rebirth in the game.
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -243,8 +240,8 @@ about 31 s, against 277 on master (the plan's PO9 result).
 ### Morrowind Rebirth
 
 Started 2026-12-22 (plan/261113-1846, whose Status says what the Tamriel
-tooling changed). Its seven layers left draft on 2026-12-27 (owner), and the
-next release ships them. `layers/rebirth/` is the main plugin alone.
+tooling changed). Its seven layers left draft on 2026-12-27 (owner), and
+0.2.0 ships them. `layers/rebirth/` is the main plugin alone.
 The Birthsigns, Races and Tools add-ons have layers of their own,
 every name in Spanish. So does Rebirth's copy of Siege at Firemoth, which
 takes nearly all its Spanish from `firemoth` (TOOL-0904). The patch
@@ -261,10 +258,10 @@ topic ids and prose `docs/briefs/20261223-rebirth-prose-brief.md`, the
 patch plugin `docs/briefs/20261223-rebirth-patch-brief.md`. A
 fresh clone needs `just mod-fetch rebirth` with the plugin of the
 download's `Data Files`: the whole download holds two files of that name.
-Before the release:
+Open:
 
-- Look at it in the game; nothing here has been played.
-- After it, drop "(from the next release)" from the README's Rebirth row.
+- Play more of it: the owner has confirmed only its two book pictures
+  in the game.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.

@@ -27,7 +27,7 @@ OpenMW 0.51 or later. It doesn't work on the original engine
 | [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3 | `expansion-delay-es` |
 | [Tamriel_Data](https://www.nexusmods.com/morrowind/mods/44537) 26.08 | `tamriel-data-es` |
 | [Tamriel Rebuilt](https://www.nexusmods.com/morrowind/mods/42145) 26.11.19 | `tamriel-rebuilt-es` |
-| [Morrowind Rebirth](https://www.nexusmods.com/morrowind/mods/37795) 7.2 (from the next release) | `morrowind-rebirth-es` |
+| [Morrowind Rebirth](https://www.nexusmods.com/morrowind/mods/37795) 7.2 | `morrowind-rebirth-es` |
 
 Play Rebirth without the other mods in the table: it brings its own patch.
 
