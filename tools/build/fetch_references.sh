@@ -18,7 +18,9 @@ else
         echo "Refusing to update $destination: unexpected origin." >&2
         exit 1
     fi
-    if [[ -n "$(git -C "$destination" status --porcelain --untracked-files=all)" ]]; then
+    # Untracked files, such as an editor's `.import` files, are safe: git's
+    # checkout refuses to overwrite one.
+    if [[ -n "$(git -C "$destination" status --porcelain --untracked-files=no)" ]]; then
         echo "Refusing to update $destination: save or remove local changes first." >&2
         exit 1
     fi

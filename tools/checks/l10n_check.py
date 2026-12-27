@@ -20,13 +20,16 @@ The English comes from the pinned OpenMW checkout (`just
 fetch-references`). An OpenMW upgrade that adds or renames keys leaves
 the new ones in English until the Spanish follows; refreshing the
 references makes this check report a new key as missing and a
-renamed one as missing and extra.
+renamed one as missing and extra. A key the upgrade drops moves to
+`RETIRED` with its English while the release still supports an OpenMW that
+shows it.
 
 Errors (exit 1), each reported as `<file>: <key>: <what>`:
 
   parse       the file is not valid YAML, or a key appears twice
-  missing     a key of the English file is absent
-  extra       a key the English file does not have
+  missing     a key of the English file, or a retired one, is absent
+  extra       a key neither the English file nor `RETIRED` has
+  retired     a key of `RETIRED` that the English file has: drop its row
   order       the keys are not in the English file's order
   placeholder the ICU placeholders differ from the English: a different
               argument name, format or plural skeleton. This is the one that
@@ -60,6 +63,34 @@ from tools.repo import ROOT  # noqa: E402
 HERE = str(ROOT)
 DEF_REFERENCE = os.path.join(HERE, "references/openmw/files/data/l10n")
 DEF_GMST = os.path.join(HERE, "references/openmw/files/data-mw/l10n")
+
+# Context -> key -> English of the texts the pinned OpenMW no longer has and
+# an older one the release supports still shows. Drop a row, and its Spanish,
+# when the release stops supporting that version.
+RETIRED: dict[str, dict[str, str]] = {
+    # Last in openmw-0.51.0.
+    "OMWEngine": {
+        "AnisotropyValue": "Anisotropy ({value})",
+        "LightingMethod": "Lighting Method",
+        "LightingMethodShaders": "Shaders",
+        "LightingMethodShadersCompatibility": "Shaders (compatibility)",
+        "LightsBoundingSphereMultiplier": "Bounding Sphere Multiplier",
+        "LightsBoundingSphereMultiplierValue":
+            "Bounding Sphere Multiplier ({value, number, ::.00})",
+        "LightsBoundingSphereMultiplierTooltip":
+            "Default: 1.65\nMultiplier for bounding sphere of lights.\n"
+            "Higher numbers allows for smooth falloff but require an increase in "
+            "number of max lights.\n\n"
+            "Does not effect the illumination or strength of lights.",
+        "LightsLightingMethodTooltip":
+            "Set the internal handling of light sources.\n\n "
+            "\"Shaders (compatibility)\" It is recommended to use this with older "
+            "hardware and a light limit closer to 8.\n\n "
+            "\"Shaders\" carries all of the benefits that \"Shaders (compatibility)\" "
+            "does, but uses a modern approach that allows for a higher max lights "
+            "count with little to no performance penalties on modern hardware.",
+    },
+}
 
 KEY_RE = re.compile(r"^([A-Za-z0-9_]+):")
 GMST_TOKEN_RE = re.compile(r"\{gmst:([A-Za-z0-9_]+)\}")
@@ -284,10 +315,13 @@ def gmst_expected(mapping: object, settings: dict[str, str]) -> Optional[str]:
 # --- the check --------------------------------------------------------------
 
 def check_file(path: str, reference_dir: str, gmst_dir: Optional[str],
-               settings: dict[str, str]) -> list[Problem]:
+               settings: dict[str, str],
+               retired: Optional[dict[str, str]] = None) -> list[Problem]:
     """The problems of one `<context>/es.yaml` against
     `<reference_dir>/<context>/en.yaml`; with no `gmst_dir` (a mod's Lua
-    context, which no GameSetting backs) the gmst warning is not judged."""
+    context, which no GameSetting backs) the gmst warning is not judged.
+    `retired` is the context's `RETIRED` rows: English keys an older OpenMW
+    has, held to the same rules but the order."""
     context = os.path.basename(os.path.dirname(path))
     problems: list[Problem] = []
 
@@ -313,11 +347,17 @@ def check_file(path: str, reference_dir: str, gmst_dir: Optional[str],
         seen.add(key)
 
     english_order = key_order(english_path)
-    for key in english_order:
+    older = retired or {}
+    for key in older:
+        if key in english:
+            problems.append(Problem(path, key, "retired",
+                                    "en.yaml has it: drop its RETIRED row"))
+    sources: dict[str, object] = {**older, **english}
+    for key in sources:
         if key not in spanish:
             problems.append(Problem(path, key, "missing", "not translated"))
     for key in order:
-        if key not in english:
+        if key not in sources:
             problems.append(Problem(path, key, "extra",
                                     "not a key of en.yaml"))
     shared_here = [k for k in order if k in english]
@@ -337,10 +377,9 @@ def check_file(path: str, reference_dir: str, gmst_dir: Optional[str],
         loaded, _ = load_yaml(gmst_path)
         gmst_map = loaded or {}
 
-    for key in english_order:
+    for key, source in sources.items():
         if key not in spanish:
             continue
-        source = english[key]
         target = spanish[key]
         if not isinstance(source, str) or not isinstance(target, str):
             continue
@@ -401,7 +440,9 @@ def main() -> int:
                                          for d in layout.plugin_dirs(item.id)])
     problems: list[Problem] = []
     for path in files:
-        problems.extend(check_file(path, args.reference, args.gmst, settings))
+        problems.extend(check_file(
+            path, args.reference, args.gmst, settings,
+            RETIRED.get(os.path.basename(os.path.dirname(path)))))
 
     errors = [p for p in problems if p.is_error]
     warnings = [p for p in problems if not p.is_error]

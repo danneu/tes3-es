@@ -64,7 +64,6 @@ TimePlayed: "Tiempo jugado"
 ActorsProcessingRange: "Alcance del procesado de personajes"
 ActorsProcessingRangeValue: "Alcance del procesado de personajes ({value, number, :: group-off})"
 Anisotropy: "Anisotropía"
-AnisotropyValue: "Anisotropía ({value})"
 Audio: "Audio"
 AudioEffects: "Efectos"
 AudioFootsteps: "Pasos"
@@ -128,20 +127,24 @@ InvertXAxis: "Invertir eje X"
 InvertYAxis: "Invertir eje Y"
 Language: "Idioma"
 LanguageNote: "Nota: estas opciones no afectan a los textos de los archivos ESM."
-LightingMethod: "Método de iluminación"
-LightingMethodShaders: "Shaders"
-LightingMethodShadersCompatibility: "Shaders (compatibilidad)"
-LightingResetToDefaults: "Se restablecerán los valores por defecto, ¿quieres continuar? Cambiar el método de iluminación exige reiniciar."
+LightsClusteredLighting: "Iluminación por clústeres"
+LightingResetToDefaults: "Se restablecerán los valores por defecto, ¿quieres continuar?"
 Lights: "Luces"
-LightsBoundingSphereMultiplier: "Multiplicador de la esfera envolvente"
-LightsBoundingSphereMultiplierValue: "Multiplicador de la esfera envolvente ({value, number, ::.00})"
-LightsBoundingSphereMultiplierTooltip: "Por defecto: 1.65\nMultiplicador de la esfera envolvente de las luces.\nLos valores altos permiten una atenuación suave, pero exigen aumentar el número máximo de luces.\n\nNo afecta a la iluminación ni a la intensidad de las luces."
+LightRadiusMultiplier: "Multiplicador del radio"
+LightRadiusMultiplierValue: "Multiplicador del radio ({value, number, ::.00})"
+LightRadiusMultiplierTooltip: "Por defecto: 1.75\nMultiplicador del radio de las luces puntuales. Los valores altos aumentan su alcance."
 LightsFadeStartMultiplier: "Multiplicador del inicio del desvanecimiento"
 LightsFadeStartMultiplierValue: "Multiplicador del inicio del desvanecimiento ({value, number, ::.00})"
 LightsFadeStartMultiplierTooltip: "Por defecto: 0.85\nFracción de la distancia máxima a la que las luces empiezan a desvanecerse.\n\nUsa un valor bajo para transiciones más lentas o uno alto para transiciones más rápidas."
-LightsLightingMethodTooltip: "Define cómo se manejan internamente las fuentes de luz.\n\n
-    \"Shaders (compatibilidad)\": se recomienda con hardware antiguo y un límite de luces cercano a 8.\n\n
-    \"Shaders\": ofrece todas las ventajas de \"Shaders (compatibilidad)\", pero con un enfoque moderno que permite un máximo de luces más alto con poca o ninguna penalización de rendimiento en hardware moderno."
+LightsClusteredLightingTooltip: |-
+    Activa la iluminación por clústeres.
+    Divide la pantalla en regiones para asignar las luces, sin límite de luces por objeto.
+
+    Las opciones de atenuación clásica y de máximo de luces no se aplican en este modo.
+
+    Añade los reflejos especulares de las luces puntuales sobre el agua si el shader del agua está activado.
+
+    Es muy recomendable usarla con la iluminación por píxel, porque la iluminación por vértice puede provocar cambios bruscos de luz en los bordes de la pantalla.
 LightsMaximumDistance: "Distancia máxima de las luces"
 LightsMaximumDistanceValue: "Distancia máxima de las luces ({value, number, :: group-off})"
 LightsMaximumDistanceTooltip: "Por defecto: 8192\nDistancia máxima a la que aparecen las luces (medida en unidades).\n\nUsa 0 para no limitar la distancia."
@@ -156,10 +159,13 @@ MatchSunlightToSunTooltip: |-
     Esta opción hace que la posición de la fuente de luz solar coincida con la del sol.
 MaxLights: "Máximo de luces"
 MaxLightsValue: "Máximo de luces ({value, number, :: group-off})"
-MaxLightsTooltip: "Por defecto: 8\nNúmero máximo de luces por objeto.\n\nUn número bajo, cercano al valor por defecto, provoca cambios bruscos de luz parecidos a los de Morrowind."
+MaxLightsTooltip: "Por defecto: 16\nNúmero máximo de luces por objeto.\n\nUn número bajo, cercano al valor por defecto, provoca cambios bruscos de luz parecidos a los de Morrowind."
 MenuHelpDelay: "Retraso de ayuda del menú"
 MenuTransparency: "Transparencia del menú"
 MouseAndKeyboard: "Ratón/Teclado"
+MouseEmulationCursor: "Cursor de ratón con el control"
+ParticlePointLighting: "Iluminación puntual de partículas"
+ParticlePointLightingTooltip: "Permite que las luces puntuales iluminen los sistemas de partículas."
 PostProcessing: "Posprocesado"
 PostProcessingIsNotEnabled: "El posprocesado no está activado"
 PostProcessingTooltip: "Se ajusta desde el HUD de posprocesado; consulta las asignaciones de teclas."
@@ -222,6 +228,30 @@ WindowModeWindowed: "En ventana"
 WindowModeWindowedFullscreen: "Ventana sin bordes"
 WobblyShores: "Orillas ondulantes"
 
+# Shadow settings
+
+Shadows: "Sombras"
+ActorShadows: "Activar sombras de personajes"
+ActorShadowsTooltip: "Activa las sombras de los personajes y las criaturas, salvo las del jugador. Puede afectar un poco al rendimiento."
+PlayerShadows: "Activar sombras del jugador"
+PlayerShadowsTooltip: "Activa las sombras solo para el personaje del jugador. Puede afectar mínimamente al rendimiento."
+TerrainShadows: "Activar sombras del terreno"
+TerrainShadowsTooltip: "Activa las sombras del terreno, incluido el lejano. Puede afectar mucho al rendimiento y a la calidad de las sombras."
+ObjectShadows: "Activar sombras de objetos"
+ObjectShadowsTooltip: "Activa las sombras de los objetos, en su mayoría inanimados. Puede afectar mucho al rendimiento."
+IndoorShadows: "Activar sombras en interiores"
+IndoorShadowsTooltip: "Debido a las limitaciones de los datos de Morrowind, en interiores solo los personajes y las criaturas pueden proyectar sombras, lo que puede distraer a algunos jugadores. No tiene efecto si están desactivadas tanto las sombras de personajes como las del jugador."
+ShadowPlanesComputationMethod: "Método de cálculo de los planos de sombra"
+ShadowPlanesComputationMethodTooltip: |-
+    Define cómo se calculan los límites de la escena. "Límites" (por defecto) equilibra el rendimiento y la calidad de las sombras. "Primitivas" mejora el aspecto de las sombras y "Ninguno" desactiva el cálculo.
+ShadowPlanesComputationMethodBounds: "Límites"
+ShadowPlanesComputationMethodPrimitives: "Primitivas"
+ShadowPlanesComputationMethodNone: "Ninguno"
+ShadowPlanesComputationMethodWarning: "El método de primitivas reduce considerablemente el rendimiento. No se recomienda para el juego normal."
+ShadowMapResolution: "Resolución de los mapas de sombras"
+ShadowMapResolutionTooltip: "La resolución de cada mapa de sombras. Aumentarla mejora mucho la calidad de las sombras, pero puede afectar un poco al rendimiento."
+ShadowsMaxDistanceValue: "Distancia máxima de las sombras ({value, number, :: group-off})"
+ShadowsMaxDistanceTooltip: "Distancia de la cámara a la que las sombras desaparecen por completo. Usa 0 para no limitar la distancia."
 
 # Controller button names
 
@@ -232,3 +262,17 @@ JournalShowAll: "Mostrar todo"
 LoadingSelectCharacter: "Cambiar de personaje"
 RechargeSelect: "Recargar"
 RepairTool: "Herramienta"
+
+
+# Texts only an older OpenMW shows (tools/checks/l10n_check.py#RETIRED)
+
+AnisotropyValue: "Anisotropía ({value})"
+LightingMethod: "Método de iluminación"
+LightingMethodShaders: "Shaders"
+LightingMethodShadersCompatibility: "Shaders (compatibilidad)"
+LightsBoundingSphereMultiplier: "Multiplicador de la esfera envolvente"
+LightsBoundingSphereMultiplierValue: "Multiplicador de la esfera envolvente ({value, number, ::.00})"
+LightsBoundingSphereMultiplierTooltip: "Por defecto: 1.65\nMultiplicador de la esfera envolvente de las luces.\nLos valores altos permiten una atenuación suave, pero exigen aumentar el número máximo de luces.\n\nNo afecta a la iluminación ni a la intensidad de las luces."
+LightsLightingMethodTooltip: "Define cómo se manejan internamente las fuentes de luz.\n\n
+    \"Shaders (compatibilidad)\": se recomienda con hardware antiguo y un límite de luces cercano a 8.\n\n
+    \"Shaders\": ofrece todas las ventajas de \"Shaders (compatibilidad)\", pero con un enfoque moderno que permite un máximo de luces más alto con poca o ninguna penalización de rendimiento en hardware moderno."

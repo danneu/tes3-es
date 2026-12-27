@@ -3749,3 +3749,11 @@ Rule: `tools/checks/trace.py#entries` leaves `.DS_Store` out of each folder it l
 Why: git ignores the file, so a check run's snapshot has none while the checkout may. A layer built in the checkout then read as stale in the snapshot ("layers gained, lost or renamed an entry"), and one built in the snapshot as stale in the checkout, though no input differed.
 
 Rejected: deleting the file, which the Finder writes again; leaving out every file git ignores, since a build may read one.
+
+## TOOL-0920. The menu texts serve every OpenMW the release supports (2026-12-27)
+
+Rule: `l10n` holds the engine's `es.yaml` files to the newest OpenMW's English, plus the keys that OpenMW dropped and an older supported one still shows (`tools/checks/l10n_check.py#RETIRED`). A retired key must have its Spanish and its placeholders, in any place of the file; one the pinned English has again fails. Where both versions share a key and its English changed, the Spanish follows the newer.
+
+Why: OpenMW 0.52 dropped eight lighting texts that 0.51 shows, and the release supports both. Held to 0.52 alone, the check would have made us delete them, and a 0.51 player would read English.
+
+Rejected: a second pinned OpenMW checkout, for a few texts; letting any extra key pass, which hides a misspelled one.

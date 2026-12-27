@@ -414,8 +414,9 @@ and **Rule** (the log entry that holds the why).
   A mod layer's catalogs, for its mod's Lua contexts, are its build's.
 - Report: none. Warnings are recorded, not gates.
 - Fix: edit the YAML; refresh the English with `just fetch-references`.
-- Keep: none.
-- Rule: DEC-0145.
+- Keep: `tools/checks/l10n_check.py#RETIRED`, the keys a newer OpenMW
+  dropped and a supported older one still shows.
+- Rule: DEC-0145, TOOL-0920.
 
 ### `linkmap`
 

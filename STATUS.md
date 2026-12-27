@@ -14,7 +14,8 @@ commit subject ends in its `RUN-A###` token.
 ## Current position (2026-12-19)
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
-DEC-0147). Every spoken line, Say clip and video line is voiced in
+DEC-0147). The UI texts cover OpenMW 0.51 and 0.52 (TOOL-0920); the new
+0.52 ones have not been seen in the game. Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
 Release 0.1.0 (tag `v0.1.0`) is the current one; the builds once
 numbered 0.0.11 were never published (owner, 2026-12-17). It is on GitHub

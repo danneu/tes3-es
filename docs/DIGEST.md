@@ -283,7 +283,7 @@ cites.
 ## UI and l10n
 
 - Engine UI strings, in the l10n `es.yaml` files, take common Spanish software-menu forms, exempt from the plugins' LatAm target; file location draws the line. (DEC-0145)
-- A malformed l10n file drops its context to English. `just l10n` checks the files against the pinned en.yaml; `just spell` and `lint` read their values, `variety` does not. (DEC-0145)
+- A malformed l10n file drops its context to English. `just l10n` checks the files against the pinned en.yaml, plus the `RETIRED` keys an older supported OpenMW still shows; `just spell` and `lint` read their values, `variety` does not. (DEC-0145, TOOL-0920)
 - A GMST-covered l10n key copies its GameSetting's Spanish, others take sentence case; other renderings are DEC-0147's. `sDifficulty`, `sEasy` and `sHard` must exist as GameSettings, else OpenMW shows English. (DEC-0145, DEC-0147)
 - A mod's Lua `l10n/<Context>/en.yaml` joins its pin's `[files]`; the mod layer's build fails, draft too, when its `es.yaml` misses, adds or reorders a key or changes or renames a placeholder; the folder ships it loose and `lint` reads the mod's English. (TOOL-0774)
 - The TR set's head folder ships a Lua menu script that warns when a loaded English file of the set differs from its pin (size, Adler-32 of a plugin's header or a whole file), an English plugin loads without its Spanish one, or the Spanish plugins break the install's order; its text is the layer's own l10n context, English beside Spanish. (TOOL-0775)

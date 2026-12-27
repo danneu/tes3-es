@@ -50,10 +50,11 @@ class L10nCheckTests(unittest.TestCase):
             json.dumps(records), encoding='utf-8')
         self.settings = l10n_check.gamesettings([str(self.src)])
 
-    def check(self, spanish: str) -> list[l10n_check.Problem]:
+    def check(self, spanish: str,
+              retired: dict[str, str] | None = None) -> list[l10n_check.Problem]:
         return l10n_check.check_file(self.write_spanish(spanish),
                                      str(self.reference), str(self.gmst),
-                                     self.settings)
+                                     self.settings, retired)
 
     def kinds(self, problems: list[l10n_check.Problem]) -> list[tuple[str, str]]:
         return [(p.key, p.kind) for p in problems]
@@ -94,6 +95,30 @@ class L10nCheckTests(unittest.TestCase):
         """YAML reads bare On/Off/Yes/No as booleans; the keys are words."""
         self.write_english('On: "On"\nOff: "Off"\n')
         self.assertEqual(self.check('On: "Activo"\nOff: "Inactivo"\n'), [])
+
+    # --- texts only an older OpenMW shows ------------------------------------
+
+    def test_a_retired_key_is_kept_anywhere_in_the_file(self) -> None:
+        self.write_english('One: "Water"\nTwo: "Lights"\n')
+        self.assertEqual(self.check('One: "Agua"\nOld: "Viejo"\nTwo: "Luces"\n',
+                                    {'Old': 'Old'}), [])
+
+    def test_a_retired_key_without_spanish_is_an_error(self) -> None:
+        self.write_english('One: "Water"\n')
+        self.assertEqual(self.kinds(self.check('One: "Agua"\n', {'Old': 'Old'})),
+                         [('Old', 'missing')])
+
+    def test_a_retired_key_keeps_its_placeholders(self) -> None:
+        self.write_english('One: "Water"\n')
+        self.assertEqual(self.kinds(self.check('One: "Agua"\nOld: "Viejo"\n',
+                                               {'Old': 'Old ({value})'})),
+                         [('Old', 'placeholder')])
+
+    def test_a_retired_key_the_english_has_is_an_error(self) -> None:
+        self.write_english('One: "Water"\n')
+        problems = self.check('One: "Agua"\n', {'One': 'Water'})
+        self.assertEqual(self.kinds(problems), [('One', 'retired')])
+        self.assertTrue(problems[0].is_error)
 
     # --- placeholders -------------------------------------------------------
 
