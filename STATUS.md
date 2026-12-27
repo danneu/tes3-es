@@ -338,14 +338,6 @@ earlier owner call go to the owner.
   (tHlo_IM038), 29689312641009010913 (tHlo_DM148) and
   3226012030751624658 (tHlo_DF120), each with its F twin's own clip,
   now "Primo/Prima de la Casa Redoran" (DEC-0219).
-- **"¡Lord, Madre y Mago!"** (owner). DEC-0342 keeps the ALMSIVI oath
-  "Lord, Mother and Wizard" as "Lord, Madre y Mago", a proper-nouns row,
-  while the epithet "Mother, Lord, and Wizard" is now "la Madre, el
-  Señor y el Mago" (owner, 2026-12-26). Say whether the oath follows:
-  core and pfp Books "BookSkill_Medium Armor2" and bk_poisonsong2, core
-  DialogueInfo 245311060310745346 and tamriel-data Book
-  T_Bk_GospelOfSaintFelmsTR.
-
 - **Commodore Rone: "comodoro" or "comodora"?** (owner). TR lines
   25468224262755915965, 734513746971529485, 138549977198613969 and
   19730141051989726006 say "la comodora Rone"; 1200468961314725130 and a

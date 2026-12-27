@@ -52161,6 +52161,102 @@
       ],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "draggle-tail.plant",
+      "english": {
+        "canonical": "draggle-tail",
+        "aliases": [
+          "Draggle-Tail"
+        ],
+        "inflections": [],
+        "sense": "The primitive plant of the Bitter Coast the coda flower and the ampoule pod grow on: the Container name of the harvestable plant (flora_bc_podplant_01 to 04) and the plant the alchemy book, the coda flower and ampoule pod topics and TR's alchemy quiz name."
+      },
+      "spanish": {
+        "preferred": "colarrastrada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "draggle-tail"
+        ],
+        "forward_spanish_forms": [
+          "colarrastrada"
+        ]
+      },
+      "rationale": "Owner ruling 2026-12-26: a transparent coinage takes a Spanish coinage on a native pattern (verb + noun, as Rompehechizos), so the plant has a name of its own and the quiz answer no longer repeats \"coda\" from its question. Lower case in prose, as \"verdeamarga\"; \"Colarrastrada\" as a name. \"flor de coda\", \"vaina de ampolla\" and the ingredient names stay.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "planta de coda",
+          "reason": "names the plant after its flower: the quiz answer gave itself away, and the name Draggle-Tail was lost."
+        },
+        {
+          "form": "planta rastrera",
+          "reason": "a gloss, not a name; \"colarrastrada\" carries the trailing sense."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "beginning-place.place",
+      "english": {
+        "canonical": "Beginning Place",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The mythic place where the gods first formed, before the world (Lorkhan, Akatosh and creation lore, the 36 Lessons, the Tamriel_Data Fascicles). Only text whose English names that place: \"in the beginning\" as a time and \"the Void of the Beginning\" keep their own wording."
+      },
+      "spanish": {
+        "preferred": "Lugar del Principio",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Beginning Place"
+        ],
+        "forward_spanish_forms": [
+          "Lugar del Principio"
+        ]
+      },
+      "rationale": "Owner ruling 2026-12-26: one name everywhere, core, pfp, tamriel-data, tamriel-rebuilt and every layer, as most Tamriel_Data books already wrote it. A proper name with its article in prose (\"del Lugar del Principio\", \"en el Lugar del Principio\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lugar Inicial",
+          "reason": "an inherited rendering; one name for the place."
+        },
+        {
+          "form": "Lugar de Origen",
+          "reason": "an inherited rendering; one name for the place."
+        },
+        {
+          "form": "Lugar Primigenio",
+          "reason": "an inherited rendering; one name for the place."
+        },
+        {
+          "form": "en el Principio",
+          "reason": "drops \"Place\" and reads as a time, \"in the beginning\"."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -1223,12 +1223,13 @@ Rejected:
 
 ## DEC-0342. Small grammar calls from the audits (2026-10-16)
 
-Rule: A blessing takes the subjunctive ("Que los dioses te concedan justicia", "Que los Nueve te concedan sabiduría"). "dónde" with a verb of motion is accepted ("¿Dónde vas?"). "¡Lord, Madre y Mago!" is the ALMSIVI oath, a phrase row of `layers/core/tables/proper-nouns.tsv`.
+Rule: A blessing takes the subjunctive ("Que los dioses te concedan justicia", "Que los Nueve te concedan sabiduría"). "dónde" with a verb of motion is accepted ("¿Dónde vas?"). "¡Señor, Madre y Mago!" is the ALMSIVI oath "Lord, Mother, and Wizard", a phrase row of `layers/core/tables/proper-nouns.tsv` (owner, 2026-12-26).
 
-Why: A wish takes the subjunctive in Spanish; "¿dónde vas?" is accepted usage, so changing it is a style preference.
+Why: A wish takes the subjunctive in Spanish; "¿dónde vas?" is accepted usage, so changing it is a style preference. The oath names the same triad as the epithet "la Madre, el Señor y el Mago", so it takes the same "Señor".
 
 Rejected:
 - "¿Adónde vas?" as a correction.
+- "¡Lord, Madre y Mago!": the loan reads as a title before a name, and the epithet already says "el Señor".
 - A proper-nouns row to capitalize "Club del Shalk Negro" in prose: prose may name a place in lower case, and the name drift audit advised no edit.
 
 ## DEC-0347. "señor" for Dagoth Ur; "la facción %Faction" (2026-10-19)
@@ -1418,7 +1419,7 @@ Rejected: leaving the patterns vanilla. Swapping a ladder's values. Capping a la
 
 ## DEC-0443. A group said to the player counts her (2026-10-22, extends DEC-0388)
 
-Rule: (1) A plural noun or adjective with "como tú" (or "como usted") said to the player counts her in the group and agrees with her, in a remark or an insult alike ("las forasteras como tú", "aventureras como tú"). (2) So does a group the line places her in ("de esas amantes del lagarto", "de las nuestras"). (3) A line that adds her to the speaker's mixed following keeps the masculine ("te cuento entre los míos"). (4) Advice to the listener with an adjective on "te" ("te vuelve rápido y estúpido") gets a twin.
+Rule: (1) A plural noun or adjective with "como tú" (or "como usted") said to the player counts her in the group and agrees with her, in a remark or an insult alike ("las forasteras como tú", "aventureras como tú"). (2) So does a group the line places her in ("de esas amantes del lagarto", "de las nuestras"), except "your kind" meaning her people as a whole, which stays "los de tu clase" (or "los de tu calaña"): the phrase names a people, and "las" reads as "women of your sort" (owner, 2026-12-26). (3) A line that adds her to the speaker's mixed following keeps the masculine ("te cuento entre los míos"). (4) Advice to the listener with an adjective on "te" ("te vuelve rápido y estúpido") gets a twin.
 
 Why: a woman told "aventureros como tú" hears herself grouped as men.
 
