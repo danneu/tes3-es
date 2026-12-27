@@ -22,8 +22,9 @@ numbered 0.0.11 were never published (owner, 2026-12-17). It is on GitHub
 and on Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the
 core zip as the main file and the mod zips as optional files; the
 `tes3-es-completo` bundle is on GitHub only. Every layer shares one version (TOOL-0532).
-0.2.0 is being prepared (owner, 2026-12-27): it adds Morrowind Rebirth and
-the OpenMW 0.52 menu texts.
+0.2.0 is built and recorded, not published (owner, 2026-12-27): it adds
+Morrowind Rebirth and the OpenMW 0.52 menu texts. It waits for the push,
+the GitHub draft and the owner's look at Rebirth in the game.
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
