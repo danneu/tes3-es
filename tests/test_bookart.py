@@ -4,6 +4,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.build import bookart
 from tools.layout import tree
@@ -133,6 +134,27 @@ class ClearTests(unittest.TestCase):
             alpha = bytearray([255] * (width * height))
             bookart.clear(alpha, width, height, [bookart.Row('m', kind, (1, 1, 2, 2), '', 'x', 1)])
             self.assertEqual(sum(1 for a in alpha if a == 0), 4, kind)
+
+
+class SvgTests(unittest.TestCase):
+    def test_each_svg_renders_to_its_own_path_in_a_size_that_fits_its_shape(self) -> None:
+        calls: list[tuple[str, ...]] = []
+        sizes: list[tuple[int, int]] = []
+
+        def render(source: str, size: tuple[int, int], scratch: Path, name: str) -> Path:
+            sizes.append(size)
+            return scratch / f'{name}.png'
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'svg/TIC').mkdir(parents=True)
+            (root / 'svg/TIC/sword_es.svg').write_text('<svg viewBox="0 0 1000 1000"/>')
+            with mock.patch.object(bookart, 'render', render), \
+                    mock.patch.object(bookart, 'run', lambda *args: calls.append(args) or b''):
+                drawn = bookart.draw_svgs(root / 'svg', root / 'out', root)
+            self.assertEqual(drawn, [('TIC/sword_es.dds', (214, 214))])
+            self.assertEqual(sizes, [(512, 512)])
+            self.assertEqual(calls[0][-1], str(root / 'out/TIC/sword_es.dds'))
 
 
 class ArchiveTests(unittest.TestCase):

@@ -335,6 +335,7 @@ def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[
             copy_companions(layout, item.id, plugin, folder)
         mod_release.copy_audio(layout, item.id, folder)
         mod_release.copy_l10n(layout, item.id, folder)
+        mod_release.copy_pictures(layout, item.id, folder)
         found.append((str(item.mod), plugins))
     return found
 
@@ -375,6 +376,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
             (tail if at > last else content).append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
         mod_release.copy_l10n(layout, item.id, folder)
+        mod_release.copy_pictures(layout, item.id, folder)
     riders = copy_riders(layout, root.id, folder)
     example(layout)
     write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders, after=tail)

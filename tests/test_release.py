@@ -544,6 +544,21 @@ class BundleTests(unittest.TestCase):
         self.assertTrue((release.stage_bundle(self.tree, 'core-completo').folder
                          / catalog).is_file())
 
+    def test_a_mod_layers_book_pictures_ship_in_its_folder_the_bundle_and_play(self) -> None:
+        # TOOL-0921: the tracked pictures ship; a stray one does not.
+        picture = write(self.tree.place('pfp', 'pictures') / 'TIC' / 'a_es.dds', 'dds')
+        write(self.tree.place('pfp', 'pictures') / 'stray.dds', 'x')
+        subprocess.run(['git', 'add', str(picture)], cwd=self.root, check=True,
+                       capture_output=True)
+        folder = release.stage(self.tree, 'pfp').folder
+        self.assertTrue((folder / 'Bookart/TIC/a_es.dds').is_file())
+        self.assertFalse((folder / 'Bookart/stray.dds').exists())
+        self.assertTrue((release.stage_bundle(self.tree, 'core-completo').folder
+                         / 'Bookart/TIC/a_es.dds').is_file())
+        with patch.object(playtest.fallback, 'lines', return_value=[]):
+            self.assertIn(f'data="{self.tree.place("pfp", "assets")}"',
+                          playtest.profile(self.tree, '', self.root / 'p').splitlines())
+
     def test_a_folder_that_holds_an_english_mods_plugin_name_is_refused(self) -> None:
         # plan/261111-1152/I5: it would take the English file's place.
         self.assertTrue((release.stage(self.tree, 'pfp').folder / 'P (es).esp').is_file())

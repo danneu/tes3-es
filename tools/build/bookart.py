@@ -20,6 +20,12 @@ on each side: UI images have no mipmaps (the same loadFromFile), so a much
 larger one breaks thin lines when shrunk, and a Retina screen shows two
 pixels per unit.
 
+A mod layer has no table: its pictures are SVG drawings in its
+`picture-svg` part, their words already outlines of our font. Drawing the
+layer renders each to the same path in its `pictures` part (`draw_svgs`,
+TOOL-0921) and needs only rsvg-convert and magick; its book tags are
+written by hand, with the box it prints.
+
 Usage: python3 -m tools.build.bookart [--layer ID] [--check] [--only MAP] [--preview DIR]
                                       [--table TSV] [--draft]
 
@@ -607,6 +613,26 @@ def draw(stem: str, rows: list[Row], data: Path, font: Font, target: Path, scrat
     return box
 
 
+def draw_svgs(source: Path, target: Path, scratch: Path) -> list[tuple[str, tuple[int, int]]]:
+    """Render each SVG under `source` to a DDS on the same path under
+    `target`; returns each one's path and the largest box of its shape that
+    fits a scroll."""
+    out: list[tuple[str, tuple[int, int]]] = []
+    for path in sorted(source.rglob('*.svg')):
+        text = path.read_text(encoding='utf-8')
+        x, y, w, h = (int(n) for n in (attribute(text, 'viewBox') or '').split())
+        box = fit((x, y, w, h))
+        png = render(text, texture_size(box), scratch, 'picture')
+        made = target / path.relative_to(source).with_suffix('.dds')
+        made.parent.mkdir(parents=True, exist_ok=True)
+        # Uncompressed: DXT5 blocks leave specks of other colors in a thin
+        # colored stroke, as the treasure map's X.
+        run('magick', str(png), '-define', 'dds:compression=none', '-define', 'dds:mipmaps=0',
+            str(made))
+        out.append((made.relative_to(target).as_posix(), box))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--layer', default=None)
@@ -629,6 +655,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f'bookart: {problem}', file=sys.stderr)
         print(f'bookart: {len(found)} problems, {len(maps)} maps')
         return 1 if found else 0
+    if layout.has(layer, 'picture-svg'):
+        with tempfile.TemporaryDirectory() as folder_name:
+            for name, box in draw_svgs(layout.path(layer, 'picture-svg'),
+                                       layout.place(layer, 'pictures'), Path(folder_name)):
+                print(f'bookart: {name} drawn, its box {box[0]}x{box[1]}')
+        return 0
     maps = read_table(args.table or layout.path(layer, 'bookart'))
     missing = [tool for tool in ('potrace', 'rsvg-convert', 'magick') if shutil.which(tool) is None]
     if missing:

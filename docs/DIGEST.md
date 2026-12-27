@@ -387,6 +387,7 @@ cites.
 - `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
+- A mod layer's book pictures are SVG in its `bookart` folder; `bookart --layer` renders them, under names of their own ending in `_es`, and they ship with it. (TOOL-0921)
 - `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)
 - danmw-inspect gets a mended copy of a plugin with a topic type not one byte long; a check whose program fails prints no summary, so a draft fails too. (TOOL-0898)
 - A variety lexicon row needs no code change; "achís" is on the vosotros stop list. (DEC-0194)

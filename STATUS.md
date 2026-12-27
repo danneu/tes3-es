@@ -265,11 +265,6 @@ Before the release:
 
 - Look at it in the game; nothing here has been played.
 - After it, drop "(from the next release)" from the README's Rebirth row.
-- Two of Rebirth's book images hold English words (plan/261113-1846/FU1):
-  `BookArt/treasuremap_377_253.dds`, a map of Sadrith Mora, and
-  `BookArt/TIC/tic_swordparts1.dds`, the parts of a sword. Draw Spanish
-  ones or leave them; `layers/rebirth/dist/LEEME.txt` and the Nexus page
-  say they are in English.
 - The patch's bk_redorancookingsecrets holds the book twice, and so does ours.
 - The patch plays Vo\Misc\BILL_assantus.mp3 (Script assantusScript), which
   has no Spanish clip.

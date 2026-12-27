@@ -98,6 +98,10 @@ PARTS: dict[str, Part] = {
                       shown=Unlisted('built from `ini-source`, which `ini` lists')),
     'audio': Part('assets/Sound/Vo', shown=Unlisted('recorded clips, not text')),
     'l10n': Part('assets/l10n', shown=Shown(YAML)),
+    # The book pictures the layer ships, and the SVG a mod layer's are drawn
+    # from (tools/build/bookart.py; core's come from its `bookart` table).
+    'pictures': Part('assets/Bookart', shown=Unlisted('drawn from `bookart` or `picture-svg`')),
+    'picture-svg': Part('bookart', shown=Unlisted('drawings whose words are outlines')),
     # A set head's OpenMW Lua scripts, its in-game warning (tools/mods/guard.py).
     'scripts': Part('assets/scripts', shown=Shown(LINES)),
     # The default font's MyGUI resource; its stem is the Fonts_Font_0 value,
@@ -313,7 +317,7 @@ DOCS: dict[str, str] = {
 # audio holds (tools/mods/renames.py#Maps.spanish_clips), and its checks are
 # never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
-    'assets', 'ini-built', 'audio', 'voices', 'voice-tones',
+    'assets', 'pictures', 'picture-svg', 'ini-built', 'audio', 'voices', 'voice-tones',
     'voice-progress', 'leeme', 'leeme-bundle', 'nexus', 'term-ledger',
     'migration-report', 'releases'})
 

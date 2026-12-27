@@ -14,7 +14,8 @@ clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
 sits on a path only the layer's
 lines play, so none shadows one of core's (tools/checks/voice_text.py),
 and the layer's Spanish catalogs for its mod's Lua contexts, the tracked
-files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11). The head of
+files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11), and its
+Spanish book pictures (`copy_pictures`, TOOL-0921). The head of
 a set outside the bundle's also ships its set's in-game warning, an OpenMW
 Lua menu script, whose `.omwscripts` file its block loads after its
 plugins (tools/mods/guard.py, plan/261126-1044/D13). A mod layer of such a
@@ -258,6 +259,7 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
                          if guard.ships(layout, item.id) else [])
     copy_audio(layout, item.id, folder)
     copy_l10n(layout, item.id, folder)
+    copy_pictures(layout, item.id, folder)
     # The mod layers that ship inside this folder, switched off, as
     # Tamriel Rebuilt's Factions ships in Mainland's (plan/261126-1044/D13).
     riders = copy_riders(layout, item.id, folder)
@@ -302,6 +304,13 @@ def copy_l10n(layout: Tree, layer: str, folder: Path) -> list[Path]:
     finds them in any data folder, and return them; a file already there
     is a ValueError, as for `copy_audio`."""
     return copy_tracked(layout, layer, 'l10n', folder)
+
+
+def copy_pictures(layout: Tree, layer: str, folder: Path) -> list[Path]:
+    """Copy the layer's tracked book pictures into `folder` under their data
+    path (`Bookart/...`) and return them; a file already there is a
+    ValueError, as for `copy_audio`."""
+    return copy_tracked(layout, layer, 'pictures', folder)
 
 
 def copy_tracked(layout: Tree, layer: str, part: str, folder: Path) -> list[Path]:

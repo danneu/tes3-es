@@ -71,7 +71,7 @@ class ProfileTests(unittest.TestCase):
                          + [line for m in mods for line in (
                              [f'data="{layout.place(m.id, "assets")}"']
                              if any(layout.place(m.id, part).is_dir()
-                                for part in ('audio', 'l10n')) else []
+                                for part in ('audio', 'l10n', 'pictures')) else []
                          ) + [f'data="{layout.out(m.id)}"'] + (
                              [f'data="/p/guard/{m.id}"'] if guard.ships(layout, m.id) else [])])
         # Each English mod loads before core, the player's own line of it

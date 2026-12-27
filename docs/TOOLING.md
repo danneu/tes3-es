@@ -3757,3 +3757,11 @@ Rule: `l10n` holds the engine's `es.yaml` files to the newest OpenMW's English, 
 Why: OpenMW 0.52 dropped eight lighting texts that 0.51 shows, and the release supports both. Held to 0.52 alone, the check would have made us delete them, and a 0.51 player would read English.
 
 Rejected: a second pinned OpenMW checkout, for a few texts; letting any extra key pass, which hides a misspelled one.
+
+## TOOL-0921. A mod layer ships its own book pictures, drawn from SVG (2026-12-27, extends TOOL-0517)
+
+Rule: a mod layer's Spanish book pictures are SVG files in its `picture-svg` part, their words outlines of our font. `tools/build/bookart.py` with `--layer` renders each to its `pictures` part. They ship in the layer's folder, in the folder that holds a rider and in the bundle (`tools/mods/release.py#copy_pictures`), and `just play` loads them. A picture takes its own file name, the mod's with `_es`, and the layer's book tag names it.
+
+Why: Rebirth shows two pictures with English words. One is Bethesda's Sadrith Mora map with an X, so its drawing is core's map; the other is a painting no trace can hold. A mod layer's folder copied only clips and catalogs, so a picture would have been left out unseen. Under the mod's own name, the English one would win in a game that loads the mod's folder after ours, squeezed into our map's box.
+
+Rejected: rows in core's `bookart` table (its check reads core's books and Bethesda's archives); reading the mod's texture at build time (the painting has to be redrawn anyway).
