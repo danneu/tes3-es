@@ -346,6 +346,21 @@ earlier owner call go to the owner.
   DialogueInfo 245311060310745346 and tamriel-data Book
   T_Bk_GospelOfSaintFelmsTR.
 
+- **Commodore Rone: "comodoro" or "comodora"?** (owner). TR lines
+  25468224262755915965, 734513746971529485, 138549977198613969 and
+  19730141051989726006 say "la comodora Rone"; 1200468961314725130 and a
+  button say "la comodoro". The `named-sex` check takes "la comodoro
+  Rone" only with keep rows.
+- **"Duchess' Guard Silver Cuirass"** (owner; tamriel-data names). It
+  reads "Coraza de plata de duquesa", without the guard. The full
+  "Coraza de plata de guardia de la duquesa" is over the weapon and
+  armor budget (DEC-0025). Its row's note still says core's twin drops
+  the guard, which core no longer does.
+- **TR_m3_AimrahIC6_Sermon28Revised** (owner; in variety-keep). The full
+  read found "Pajas doradas se pegaron rápidamente por la mítica
+  epidermis" for "Golden straws were quickly stuck through the mythic
+  epidermal": they were stuck through it, not glued on.
+
 ### Open for the orchestrator
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
