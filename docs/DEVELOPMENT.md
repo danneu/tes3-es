@@ -251,7 +251,10 @@ Only when the owner asks. Every layer shares core's version.
    an optional file. Its title is its plugin's name ("Patch for Purists
    (es)", "Expansion Delay (es)"), as the page description and core's
    `LEEME.txt` call it; Nexus Mods takes no "ñ" in a name. The bundle
-   stays on the GitHub release (plan/261111-1152/D9).
+   stays on the GitHub release (plan/261111-1152/D9). Then set each
+   optional file's file-to-file requirements on Nexus Mods: the English
+   mod at the version we translate, and our own files it loads on at the
+   new version.
 
 ## The release folder
 

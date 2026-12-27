@@ -17,10 +17,10 @@ Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). The UI texts cover OpenMW 0.51 and 0.52 (TOOL-0920); the new
 0.52 ones have not been seen in the game. Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.2.0 (tag `v0.2.0`) is the current one, on GitHub since
-2026-12-27: it adds Morrowind Rebirth and the OpenMW 0.52 menu texts. Its
-Nexus Mods upload waits for the owner; 0.1.0 is the last one known there
-(https://www.nexusmods.com/morrowind/mods/60800), the core zip as the main file and the mod zips as optional files; the
+Release 0.2.0 (tag `v0.2.0`) is the current one since 2026-12-27: it adds
+Morrowind Rebirth and the OpenMW 0.52 menu texts. It is on GitHub and on
+Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core zip
+as the main file and the mod zips as optional files; the
 `tes3-es-completo` bundle is on GitHub only. Every layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
