@@ -28,8 +28,8 @@ In the tree, not released:
 
 ## In flight
 
-Nothing. Left of the project review (`tmp/audit2/project-results.md`):
-`just play` from the staged folders, and the owner's questions.
+The December character and theme read (`tmp/audit3/characters.js`): its fixes
+are not applied yet.
 
 ## Waiting on the owner
 

@@ -540,7 +540,7 @@ The live rules of both logs by topic; the logs hold the why.
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s or core's. (TOOL-0486, TOOL-0491, TOOL-0492, TOOL-0619)
 - A set's head names in `before` the bundle layers loading after its set; a layer loads after what its mod ancestors do. `layer-clash` judges a layer against earlier installed layers outside its chain and bundle layers after its set. (TOOL-0655)
 - `before` may name riders of the parent's folder with every layer after them; the set's block and `@LATE@` bullet tell players to move their lines below. (TOOL-0915)
-- A set's head names in `without` the bundle layers its players cannot load; they and their dependents leave its installs and checks. `just play` and the Nexus example omit the set; `just game=<layer> play` plays it. (TOOL-0896, TOOL-0902)
+- A set's head names in `without` the bundle layers its players cannot load; they and their dependents leave its installs and checks. `just play` and the Nexus example omit the set; `just game=<layer> play` plays it, and `just play --release` plays the staged release folders. (TOOL-0896, TOOL-0902, TOOL-0930)
 - A mod layer whose English mod masters no mod of a set joins it by `set`, loads after its head, and with `in_parent` ships in its folder. (TOOL-0903)
 - A mod layer's `donors` (same-parent layers) give their own Spanish for the same record, field and English when it and the parent have none; donors join no set or load order. (TOOL-0904)
 - A layer may load before its set's head when the head's `after` names it; `leaves_to` gives a later layer the records both English mods write. (TOOL-0905)

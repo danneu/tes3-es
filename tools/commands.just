@@ -502,12 +502,19 @@ playtest-build:
 # without `--new-game` bypasses it), and `just play --` opens the menu.
 # `just game=<layer> play` plays the set that layer heads, for one that
 # cannot load with the rest, in a profile and saves of its own.
+# A first argument `--release` plays the folders the zips hold instead,
+# staged afresh, and stops when they lack a file.
 # Play every layer's fresh build together in OpenMW, in a separate profile
 [positional-arguments]
 play *args: playtest-build
     #!/usr/bin/env bash
     set -euo pipefail
-    dir=$(python3 -m tools.build.playtest --layer "{{game}}")
+    release=()
+    if [ "${1:-}" = "--release" ]; then
+        release=(--release)
+        shift
+    fi
+    dir=$(python3 -m tools.build.playtest --layer "{{game}}" ${release[@]+"${release[@]}"})
     echo "play: $dir/openmw.cfg"
     if [ $# -eq 0 ]; then
         set -- --skip-menu --start "Seyda Neen"

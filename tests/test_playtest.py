@@ -1,7 +1,9 @@
 """Behavioral coverage for the playtest profile (tools/build/playtest.py)."""
 
 from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
 from tools.build import playtest
 from tools.layout import tree
@@ -136,6 +138,44 @@ class ProfileTests(unittest.TestCase):
         layout = tree()
         line = f'fallback=Fonts_Font_0,{layout.path(None, "font").stem}'
         self.assertIn(line, layout.path(None, 'leeme').read_text(encoding='utf-8'))
+
+
+class ReleaseTests(unittest.TestCase):
+    """`--release`: the folders the zips hold in place of the working ones."""
+
+    def test_release_folders_replace_the_working_ones_in_the_same_order(self) -> None:
+        layout = tree()
+        mods = playtest.order(layout)
+        folders = {layout.root_id: Path('/r/core')}
+        folders |= {m.id: Path('/r', m.id) for m in mods if not m.in_parent}
+        with mock.patch.object(playtest, 'released', return_value=mods):
+            text = playtest.profile(layout, USER_CFG, Path('/p'), folders=folders)
+        working = playtest.profile(layout, USER_CFG, Path('/p'))
+
+        def content(found: str) -> list[str]:
+            return [line for line in found.splitlines() if line.startswith('content=')]
+        self.assertEqual(content(text), content(working))
+        data = [line for line in text.splitlines() if line.startswith('data=')]
+        self.assertEqual(data, ['data="/games/Data Files"']
+                         + [f'data="{layout.source(m.id)}"' for m in mods]
+                         + [f'data="{folder}"' for folder in folders.values()])
+
+    def test_a_file_no_release_folder_holds_is_named(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            assets, out, shipped = (Path(temp) / name for name in ('assets', 'out', 'shipped'))
+            for path in (assets / 'Sound/a.mp3', assets / 'Sound/b.mp3', assets / '.DS_Store',
+                         assets / 'Morrowind.ini', out / 'X (es).esp', out / 'x.bsa',
+                         out / 'x.bsa.note.json', shipped / 'sound/A.mp3', shipped / 'X (es).esp'):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('x', encoding='utf-8')
+            self.assertEqual(playtest.left_behind([assets, out], [shipped]), ['Sound/b.mp3'])
+
+    def test_a_paste_block_offers_its_switched_off_plugins_too(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            (Path(temp) / 'pegar-en-openmw.cfg').write_text(
+                '# --- x: inicio ---\ndata="/x"\ncontent=A (es).esp\n#content=B (es).esp\n',
+                encoding='utf-8')
+            self.assertEqual(playtest.offered(Path(temp)), {'A (es).esp', 'B (es).esp'})
 
 
 if __name__ == '__main__':

@@ -3480,3 +3480,11 @@ Rule: `typography`'s `choice-infinitive` fails a dialogue Choice that opens with
 Why: DEC-0888 and DEC-0894 had no check, and some forty wordings had slipped through in core and the mods.
 
 Rejected: a `calque-lexicon` row: it reads every text, and a row cannot name a field.
+
+## TOOL-0930. `just play --release` plays the folders the zips hold (2026-12-28, extends TOOL-0515, TOOL-0902)
+
+Rule: `tools/build/playtest.py --release` stages each release folder afresh and plays those in place of the working folders. It stops on a plugin no paste block offers and on a working file no release folder holds.
+
+Why: `just play` reads the working folders, so a file a zip lacked passed every playtest, as Rebirth's six donor clips did (TOOL-0922).
+
+Rejected: loading the paste blocks as written (a tester has every English mod, and the blocks leave the optional ones switched off).
