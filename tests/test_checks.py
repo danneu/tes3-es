@@ -1271,7 +1271,10 @@ class ChecksDocTests(unittest.TestCase):
     an agent meeting a failure finds its fix and keep path there."""
 
     ENTRY = re.compile(r'^### `([^`]+)`$', re.MULTILINE)
-    LABELS: tuple[str, ...] = ('Guards', 'Report', 'Fix', 'Keep', 'Rule')
+    # An entry may leave out the last three: the guide says a missing field
+    # means none.
+    REQUIRED: tuple[str, ...] = ('Guards', 'Fix')
+    LABELS: tuple[str, ...] = (*REQUIRED, 'Report', 'Keep', 'Rule')
 
     def entries(self) -> dict[str, str]:
         text = (ROOT / 'docs' / 'checks.md').read_text(encoding='utf-8')
@@ -1289,11 +1292,13 @@ class ChecksDocTests(unittest.TestCase):
         self.assertEqual(sorted(names - documented), [], 'checks with no entry')
         self.assertEqual(sorted(documented - names), [], 'entries naming no check')
 
-    def test_every_entry_gives_each_label(self) -> None:
+    def test_every_entry_gives_the_required_labels_and_no_unknown_one(self) -> None:
         for name, body in self.entries().items():
             with self.subTest(check=name):
-                for label in self.LABELS:
-                    self.assertRegex(body, rf'(?m)^- {label}: ')
+                found = re.findall(r'(?m)^- (\w+): ', body)
+                self.assertEqual(set(self.REQUIRED) - set(found), set(), 'missing')
+                self.assertEqual(set(found) - set(self.LABELS), set(), 'unknown')
+                self.assertEqual(len(found), len(set(found)), 'a label is repeated')
 
 
 if __name__ == '__main__':
