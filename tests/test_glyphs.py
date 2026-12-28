@@ -94,6 +94,17 @@ class GlyphsTest(unittest.TestCase):
         self.assertEqual(len(problems), 1, problems)
         self.assertIn('DialogueInfo q U+007F', problems[0])
 
+    def test_a_mod_layers_lua_catalog_is_read(self) -> None:
+        from types import SimpleNamespace
+        from unittest import mock
+        from tools.mods import store
+        tree = build(self.root / 'mods', Declared('core', masters=['M'], plugins=[('core', 'M')]),
+                     Declared('mod', parent='core', mod='Mod.esp'))
+        write(tree.place('mod', 'l10n') / 'ModLua' / 'es.yaml', '# nota\nKey: "Valor"\n')
+        with layout.override(tree), mock.patch.object(store, 'own_texts', return_value=[]), \
+                mock.patch.object(store, 'read', return_value=SimpleNamespace(records=[])):
+            self.assertEqual([text for _, text in glyphs.texts('mod')], ['Key: "Valor"'])
+
     def test_a_changed_ttf_makes_the_table_stale(self) -> None:
         self.records({'type': 'Book', 'id': 'b', 'text': 'bien'})
         self.ttf.write_bytes(b'other')

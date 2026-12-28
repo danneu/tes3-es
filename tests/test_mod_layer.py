@@ -3916,7 +3916,7 @@ class RunnerTests(Fixture):
 
 
 class DonorTests(Fixture):
-    """TOOL-0904 (docs/plans/wip/261113-1846-rebirth-layers.md D4, PO3):
+    """TOOL-0904 (docs/plans/impl/261113-1846-rebirth-layers.md D4, PO3):
     `ed` takes the own Spanish of its donor `gv`, a sibling on core, for a
     string neither its store nor core gives."""
 

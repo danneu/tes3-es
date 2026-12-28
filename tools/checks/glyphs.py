@@ -44,7 +44,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
-from tools.layout import tree
+from tools.layout import Tree, tree
 from tools.tree import cell_table, markers, shared
 
 EXEMPT: frozenset[str] = frozenset(' \t\r\n')
@@ -150,6 +150,7 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
         # Its own Spanish cell names, which its `.cel` shows (TOOL-0635).
         for where, text in cell_table.texts(layer):
             yield where, default_face(text)
+        yield from l10n_texts(layout, layer)
         return
     files: list[Path] = []
     for directory in layout.plugin_dirs(layer):
@@ -170,11 +171,17 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
     # plan/261112-1915/D2).
     for where, text in cell_table.texts(layer):
         yield where, default_face(text)
-    if layout.has(layer, 'l10n'):
-        for path in sorted(p for p in layout.path(layer, 'l10n').rglob('*') if p.is_file()):
-            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-                if not line.lstrip().startswith('#'):
-                    yield f'{path.relative_to(root).as_posix()}:{number}', line
+    yield from l10n_texts(layout, layer)
+
+
+def l10n_texts(layout: Tree, layer: str) -> Iterator[tuple[str, str]]:
+    """(where, line) of the layer's Lua catalogs, less their comments."""
+    if not layout.has(layer, 'l10n'):
+        return
+    for path in sorted(p for p in layout.path(layer, 'l10n').rglob('*') if p.is_file()):
+        for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            if not line.lstrip().startswith('#'):
+                yield f'{path.relative_to(layout.root).as_posix()}:{number}', line
 
 
 def read_coverage(table: Path, font_dir: Path) -> tuple[set[int], list[str]]:

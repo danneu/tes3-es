@@ -38,11 +38,11 @@ first (owner, 2026-11-26), then Morrowind Rebirth; the rest wait for D1.
 
 ## A. Morrowind Rebirth (D1, D5, F7, F9)
 
-- [ ] A1. A plan for the Rebirth layer or layers, covering the main
+- [x] A1. A plan for the Rebirth layer or layers, covering the main
   plugin, the add-ons and the bundled patch plugin (D5). Observable: a
   plan under `docs/plans/` that says what each Rebirth file is for, which
   of our layers a Rebirth player loads and which not, and the done test.
-  Waits on T8.
+  Done: `docs/plans/impl/261113-1846-rebirth-layers.md`.
 - [ ] A2. The layer the plan describes. Observable: with the English
   Rebirth 7.2 loaded as its readme says and our files on top, a
   Rebirth-only NPC, book, cell and dialogue line show Spanish in game.

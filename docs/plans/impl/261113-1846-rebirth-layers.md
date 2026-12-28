@@ -1,7 +1,7 @@
 # Spanish for Morrowind Rebirth 7.2
 
-Status: draft (2026-11-13), started 2026-12-22 with the `rebirth` layer
-alone. The Tamriel Rebuilt work (plan/261126-1044) has since built much of
+Status: done (2026-12-27): 0.2.0 ships its layers. PO8 and PO9 have no
+recorded result. The Tamriel Rebuilt work (plan/261126-1044) has since built much of
 the tooling below, so read these first:
 
 - `rebirth` heads a set of its own by `[mod] bundle = false` (TOOL-0647)
@@ -467,7 +467,7 @@ Ordering constraints, not commit slices (slice-plan sets those).
 
 ## Follow-ups
 
-- FU1. Read Rebirth's book-art images; any with English words goes
+- FU1. Done (TOOL-0921). Read Rebirth's book-art images; any with English words goes
   through `layers/<layer>/tables/bookart.tsv` as core's do.
 
 ## Implementation discretion

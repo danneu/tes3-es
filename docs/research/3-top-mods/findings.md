@@ -320,7 +320,7 @@
 - Status: recorded from the planner's report; its scripts were not rerun.
 - Date and investigator: 2026-11-13, a planning subagent.
 - Commands, inputs, or reproduction: the plan's evidence section,
-  `docs/plans/wip/261113-1846-rebirth-layers.md`.
+  `docs/plans/impl/261113-1846-rebirth-layers.md`.
 - Observation:
   - Of the 50 records in which the two main plugins differ (F10), the 21
     NPCs differ only in a mesh value OpenMW reads alike. Six differ in
