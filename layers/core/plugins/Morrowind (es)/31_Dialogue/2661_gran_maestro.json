@@ -82,7 +82,7 @@
     "flags": "",
     "id": "20465231451806230869",
     "prev_id": "3187325367112827359F",
-    "next_id": "8128213271705412308",
+    "next_id": "20465231451806230869F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MT_Grandmaster 110\r\nPCRaiseRank\r\nPlayer->ModReputation 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20465231451806230869F",
+    "prev_id": "20465231451806230869",
+    "next_id": "8128213271705412308",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que así sea. Me iré pronto de aquí. La nueva gran maestra de la @Morag Tong# eres tú. No pierdas nunca de vista a la @Hermandad Oscura#, porque estoy seguro de que pronto intentarán recuperar lo que les has quitado aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MT_Grandmaster 110\r\nPCRaiseRank\r\nPlayer->ModReputation 3"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8128213271705412308",
-    "prev_id": "20465231451806230869",
+    "prev_id": "20465231451806230869F",
     "next_id": "888737321202418321",
     "data": {
       "dialogue_type": "Topic",

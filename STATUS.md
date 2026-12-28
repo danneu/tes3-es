@@ -63,9 +63,6 @@ In the tree, not released:
   lines, and its folder leaves their Spanish clips out.
 - **danmw-inspect** (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until `flake.nix` pins a fix.
-- **Slips to fix.** Core 53667529148037731 says "Empeño de Falvilo" and
-  pfp's copy "Empeño de Falvillo" for the ship "Conato de Falvillo";
-  26351180222618218171 (Mantle of Woe) drops "Tymvaul".
 - **Nine stale verdict notes** in tamriel-rebuilt's
   `player-sex-reviewed.tsv` (2432479163191224986, 1222193731250126762,
   1091220809107867723, 29048300262981417112, 16883202554620582,
