@@ -1,6 +1,7 @@
 """The release's decision, record and zip step (tools/build/release.py)."""
 from __future__ import annotations
 
+from collections.abc import Iterator
 import contextlib
 from dataclasses import replace
 import io
@@ -34,6 +35,16 @@ def english_mod(tree: layout.Tree, layer: str, version: str = '1.0') -> None:
     fx.write_source(tree, layer, [fx.header([])])
     pin = mod_source.pin_of(tree, layer)
     mod_source.write_pin(tree.place(layer, 'mod-source'), replace(pin, version=version))
+
+
+@contextlib.contextmanager
+def settled(loose: list[str] | None = None, tagged: bool = False) -> Iterator[None]:
+    """Git as `release.main` reads it, for a fixture that is no repository:
+    at commit abc, with `loose` uncommitted."""
+    with patch.object(release, 'uncommitted', return_value=loose or []), \
+            patch.object(release, 'head', return_value='abc'), \
+            patch.object(release, 'tagged', return_value=tagged):
+        yield
 
 
 def tes3(count: int) -> bytes:
@@ -227,12 +238,55 @@ class ReleaseTests(unittest.TestCase):
             calls.append(layer)
             return 1
 
-        with layout.override(self.tree), patch.object(release, 'stage') as stage, \
+        with layout.override(self.tree), settled(), patch.object(release, 'stage') as stage, \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(release.main([], checks=failing), 1)
             self.assertEqual(release.main(['mod'], checks=failing), 1)
         stage.assert_not_called()
         self.assertEqual(calls, ['core', 'mod'])
+
+    def test_a_dirty_tree_is_refused_before_the_checks_and_its_files_named(self) -> None:
+        # TOOL-0924: the checks take minutes, and a new row needs a clean tree.
+        shown = io.StringIO()
+        with layout.override(self.tree), settled(['a.md']), contextlib.redirect_stderr(shown):
+            self.assertEqual(release.main([], checks=lambda _l: self.fail('checked')), 1)
+        self.assertIn('core, mod would be new', shown.getvalue())
+        self.assertIn('  a.md', shown.getvalue())
+
+    def test_a_commit_made_during_the_run_stops_it(self) -> None:
+        shown = io.StringIO()
+        with layout.override(self.tree), settled(), \
+                patch.object(release, 'head', side_effect=['abc', 'def']), \
+                patch.object(release, 'stage', side_effect=lambda _t, name: name), \
+                patch.object(release, 'publish') as publish, contextlib.redirect_stderr(shown):
+            self.assertEqual(release.main([], checks=lambda _l: 0), 1)
+        publish.assert_not_called()
+        self.assertIn('made during the run', shown.getvalue())
+
+    def test_an_unchanged_row_moves_to_the_commit_of_a_new_one(self) -> None:
+        # A fix to one layer before the release goes out: publish.py sends
+        # one commit, and the other layer's content is the same there.
+        core, mod = self.staged('core', 'x'), self.staged('mod', 'y')
+        for restamp, notes in ((False, ['built from x', 'built from abc']),
+                               (True, ['built from abc'] * 2)):
+            with self.subTest(restamp=restamp):
+                write(self.table, HEADER)
+                self.record(core, core.digest)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(release.publish(self.tree, [core, mod], True, False, 'abc',
+                                                     restamp), 0)
+                rows = release.read_table(self.table)
+                self.assertEqual([row.note for row in rows.values()], notes)
+                self.assertEqual([row.sha256 for row in rows.values()],
+                                 [core.digest, mod.digest])
+
+    def test_rows_of_one_commit_are_left_as_they_are(self) -> None:
+        item = self.staged('core', 'x')
+        self.record(item, item.digest)
+        before = self.table.read_text()
+        with contextlib.redirect_stdout(io.StringIO()):
+            release.publish(self.tree, [item], True, False, 'abc', True)
+        self.assertEqual(self.table.read_text(), before)
 
     def test_a_full_release_checks_the_set_of_each_head(self) -> None:
         # plan/261126-1044/D13: core's run leaves the TR set out, so the
@@ -247,7 +301,8 @@ class ReleaseTests(unittest.TestCase):
             calls.append(layer)
             return 0 if layer == 'core' else 1
 
-        with layout.override(tree), patch.object(release, 'stage') as stage, \
+        write(tree.place('core', 'releases'), HEADER)
+        with layout.override(tree), settled(), patch.object(release, 'stage') as stage, \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(release.main([], checks=checks), 1)
         stage.assert_not_called()
@@ -282,9 +337,7 @@ class ReleaseTests(unittest.TestCase):
         with layout.override(tree), \
                 patch.object(release, 'stage', side_effect=lambda _tree, name: name), \
                 patch.object(release, 'publish', return_value=0) as publish, \
-                patch.object(release, 'tree_is_clean', return_value=True), \
-                patch.object(release, 'head', return_value='abc'), \
-                contextlib.redirect_stdout(io.StringIO()) as shown:
+                settled(), contextlib.redirect_stdout(io.StringIO()) as shown:
             self.assertEqual(release.main([], checks=checks), 0)
         # A draft head's set ships nothing, so its checks do not run.
         self.assertEqual(calls, ['core'])
@@ -653,9 +706,7 @@ class BundleTests(unittest.TestCase):
         with layout.override(tree), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(release.main(['off'], checks=lambda _layer: self.fail('checked')), 1)
             # The draft rider does not stop the bare form.
-            with patch.object(release, 'tree_is_clean', return_value=True), \
-                    patch.object(release, 'head', return_value='abc'), \
-                    contextlib.redirect_stdout(io.StringIO()):
+            with settled(), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(release.main([], checks=lambda _layer: 0), 0)
         self.assertNotIn('off', [key for key, _ in release.read_records(self.table)])
 
@@ -892,9 +943,7 @@ class BundleTests(unittest.TestCase):
             release.example(self.tree)
 
     def test_the_bare_form_releases_the_bundle_with_its_own_row(self) -> None:
-        with layout.override(self.tree), patch.object(release, 'tree_is_clean',
-                                                      return_value=True), \
-                patch.object(release, 'head', return_value='abc'), \
+        with layout.override(self.tree), settled(), \
                 contextlib.redirect_stdout(io.StringIO()) as shown:
             self.assertEqual(release.main([], checks=lambda _layer: 0), 0)
             self.assertEqual(release.main(['core'], checks=lambda _layer: 0), 0)
@@ -984,14 +1033,14 @@ class CleanTreeTests(unittest.TestCase):
             write(root / 'kept.txt', 'a')
             git('add', '.')
             git('commit', '-q', '-m', 'start')
-            self.assertTrue(release.tree_is_clean(root, table, env))
+            self.assertEqual(release.uncommitted(root, table, env), [])
             write(table, HEADER + 'core\t1\tx\tn\n')
-            self.assertTrue(release.tree_is_clean(root, table, env))
+            self.assertEqual(release.uncommitted(root, table, env), [])
             write(root / 'new' / 'untracked.txt', 'n')
-            self.assertFalse(release.tree_is_clean(root, table, env))
+            self.assertEqual(release.uncommitted(root, table, env), ['new/untracked.txt'])
             (root / 'new' / 'untracked.txt').unlink()
             write(root / 'kept.txt', 'b')
-            self.assertFalse(release.tree_is_clean(root, table, env))
+            self.assertEqual(release.uncommitted(root, table, env), ['kept.txt'])
 
 
 if __name__ == '__main__':

@@ -73,6 +73,9 @@ OPTIONAL_NOTE = ('# Plugins oficiales: si tienes uno activado en inglés, quita 
                  'línea.')
 MODULE_NOTE = ('# Módulos opcionales: si tienes uno activado en inglés, quita el # de su '
                'línea.')
+# Over the files that load before the layer's own plugins: Rebirth's patch.
+AHEAD_NOTE = ('# Van antes del plugin principal: si tienes uno activado en inglés, quita el # '
+              'de sus líneas.')
 
 
 def commented(riders: list[tuple[str, list[str]]], below: list[str] | None = None,
@@ -197,7 +200,7 @@ def block(name: str, version: str, plugins: list[str], parent: str, mod: str,
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
         *moved,
         f'data="/ruta/completa/a/{name}"',
-        *commented(ahead or [], note=MODULE_NOTE),
+        *commented(ahead or [], note=AHEAD_NOTE),
         *(f'content={plugin}' for plugin in plugins),
         *commented(riders or [], note=MODULE_NOTE),
         f'# --- {name}: fin ---',

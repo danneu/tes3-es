@@ -20,8 +20,10 @@ layer.toml's. It refuses, naming the reason, unless:
 
 Then it copies the notes to the root layer's tmp folder and runs
 `gh release create v<version> --draft --target <commit> --title <version>
---notes-file <notes> <zips>`, and prints the draft's URL. The owner
-publishes the draft by hand; the tag is made then, on that commit.
+--notes-file <notes> <zips>`, asks GitHub which files the draft holds and
+prints its URL. A failed upload can leave a draft with some of the zips: it
+says how to delete that one and deletes nothing itself (TOOL-0924). The
+owner publishes the draft by hand; the tag is made then, on that commit.
 """
 from __future__ import annotations
 
@@ -37,6 +39,9 @@ from tools.build import release
 from tools.layout import Tree, tree
 
 BUILT = re.compile(rf'^{release.BUILT_FROM}([0-9a-f]{{7,40}})$')
+
+# How to start over after a draft that lacks a zip.
+AGAIN = 'delete it with `gh release delete {tag} --yes`, then run this again'
 
 Run = Callable[[Sequence[str]], subprocess.CompletedProcess[str]]
 
@@ -180,6 +185,16 @@ def main(argv: list[str] | None = None, git: Run | None = None, gh: Run | None =
     done = gh(draft.argv(notes_path))
     if done.returncode != 0:
         print(f'publish: gh release create failed: {done.stderr.strip()}', file=sys.stderr)
+        if gh(['release', 'view', draft.tag]).returncode == 0:
+            print(f'publish: GitHub kept a part of the draft; {AGAIN.format(tag=draft.tag)}',
+                  file=sys.stderr)
+        return 1
+    held = gh(['release', 'view', draft.tag, '--json', 'assets', '--jq', '.assets[].name'])
+    sent = sorted(path.name for path in draft.zips)
+    if held.returncode != 0 or sorted(held.stdout.split()) != sent:
+        print(f'publish: the draft {done.stdout.strip()} does not show the {len(sent)} zips '
+              f'sent: {held.stdout.split() or held.stderr.strip()}. Look at it; if a zip is '
+              f'missing, {AGAIN.format(tag=draft.tag)}', file=sys.stderr)
         return 1
     print(f'publish: draft {draft.tag} for {draft.commit[:12]}: {done.stdout.strip()}')
     return 0

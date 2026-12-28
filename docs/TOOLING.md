@@ -3464,3 +3464,11 @@ Rule: `typography` fails "y" before an i sound, "o" before an o sound and an ell
 Why: the December audit found each slip by eye, more than once, though DEC-0384 already settled "e" and "u".
 
 Rejected: a row for "al este de" said of a place inside a town: it would need about as many exceptions as it guards lines.
+
+## TOOL-0924. A release fails early and stays on one commit (2026-12-28)
+
+Rule: `just release` refuses a dirty tree before the checks and names the files, and refuses if a commit or an edit was made while it ran. Until the version is tagged, a full run moves the rows of unchanged layers to the commit of a new row. `just publish` compares the draft's files with the zips it sent; for a partial draft it prints the command that deletes it.
+
+Why: 0.2.0 found the dirty tree only after the full checks, and a late fix to one layer left rows naming two commits, which needed hand edits. A failed `gh release create --draft` keeps what it uploaded.
+
+Rejected: `just publish` deleting the partial draft itself: nothing of ours deletes on GitHub unasked. Restamping after the tag: the row would no longer name what was released.

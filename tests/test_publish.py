@@ -30,9 +30,16 @@ class FakeGh:
         self.view = view
         self.create = create
         self.calls: list[list[str]] = []
+        # What the release holds once `create` ran: None for the zips sent.
+        self.held: list[str] | None = None
 
     def __call__(self, args: Sequence[str]) -> subprocess.CompletedProcess[str]:
         self.calls.append(list(args))
+        made = next((call for call in self.calls[:-1] if call[1] == 'create'), None)
+        if args[:2] == ['release', 'view'] and made is not None:
+            names = [Path(name).name for name in made if name.endswith('.zip')] \
+                if self.held is None else self.held
+            return subprocess.CompletedProcess(list(args), 0, '\n'.join(names), '')
         code, text = self.view if args[:2] == ['release', 'view'] else self.create
         return subprocess.CompletedProcess(list(args), code, text if code == 0 else '',
                                            '' if code == 0 else text)
@@ -143,7 +150,8 @@ class PublishTests(unittest.TestCase):
             ['release', 'view', 'v1.0.0'],
             ['release', 'create', 'v1.0.0', '--draft', '--target', self.commit,
              '--title', '1.0.0', '--notes-file', str(notes),
-             str(self.zips['core']), str(self.zips['mod'])]])
+             str(self.zips['core']), str(self.zips['mod'])],
+            ['release', 'view', 'v1.0.0', '--json', 'assets', '--jq', '.assets[].name']])
         self.assertEqual(notes.read_text(encoding='utf-8'),
                          '## core 1.0.0\n\n- Arreglado el «diario».\n')
         self.assertIn('https://github.com/o/r/releases/tag/v1', out)
@@ -164,7 +172,7 @@ class PublishTests(unittest.TestCase):
         self.rewrite_rows('0' * 64, release.content_hash(folder))
         code, _, err, fake = self.main('--notes-file', self.notes)
         self.assertEqual(code, 0, err)
-        self.assertEqual(fake.calls[-1][-3:],
+        self.assertEqual(fake.calls[-2][-3:],
                          [str(self.zips['core']), str(self.zips['mod']), str(bundle)])
 
     def test_a_tag_on_the_commit_is_no_refusal(self) -> None:
@@ -250,6 +258,16 @@ class PublishTests(unittest.TestCase):
         code, _, err, _ = self.main('--notes-file', self.notes, gh=FakeGh(create=(1, 'boom')))
         self.assertEqual(code, 1)
         self.assertIn('gh release create failed: boom', err)
+        self.assertIn('gh release delete v1.0.0 --yes', err)
+
+    def test_a_draft_that_lacks_a_zip_fails(self) -> None:
+        # TOOL-0924: the owner would publish it with a file missing.
+        fake = FakeGh()
+        fake.held = [self.zips['core'].name]
+        code, _, err, _ = self.main('--notes-file', self.notes, gh=fake)
+        self.assertEqual(code, 1)
+        self.assertIn('does not show the 2 zips sent', err)
+        self.assertNotIn('delete', [call[1] for call in fake.calls])
 
 
 if __name__ == '__main__':

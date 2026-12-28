@@ -217,9 +217,12 @@ def write_zip(folder: Path, target: Path) -> None:
 
 
 def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool,
-            commit: str) -> int:
+            commit: str, restamp: bool = False) -> int:
     """Decide every staged layer, then, unless one is refused, write each
-    zip and append each clean row. Prints one line per layer; 1 on a
+    zip and append each clean row. With `restamp`, where the rows would then
+    name different commits, each unchanged one is said to be built from
+    `commit` too: its content is the same there, and tools/build/publish.py
+    sends one commit (TOOL-0924). Prints one line per layer; 1 on a
     refusal."""
     table = layout.path(layout.root_id, 'releases')
     records = read_records(table)
@@ -246,6 +249,11 @@ def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool
             text = table.read_text(encoding='utf-8')
             with table.open('a', encoding='utf-8') as stream:
                 stream.write(('' if not text or text.endswith('\n') else '\n') + ''.join(rows))
+        written = read_table(table)
+        keys = {(item.layer, item.version) for item, _ in decisions}
+        if restamp and len({written[key].note for key in keys}) > 1:
+            stamp(table, keys, commit)
+            print(f'release: every row of this version now names {commit}')
     for item, decision in decisions:
         shown = f'release/{decision.archive}' if decision.archive else 'no zip written'
         if refused and decision.status != REFUSED:
@@ -256,6 +264,17 @@ def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool
         print('release: a layer was refused, so no zip and no record was written')
         return 1
     return 0
+
+
+def stamp(table: Path, keys: set[tuple[str, str]], commit: str) -> None:
+    """Rewrite the note of each (layer, version) row in `keys` as built from
+    `commit`."""
+    lines = table.read_text(encoding='utf-8').splitlines()
+    for at, line in enumerate(lines):
+        cells = line.split('\t')
+        if tuple(cells[:2]) in keys:
+            lines[at] = '\t'.join([*cells[:3], f'{BUILT_FROM}{commit}'])
+    table.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def copy_built(layout: Tree, built: Path, folder: Path) -> None:
@@ -596,14 +615,26 @@ def units(layout: Tree) -> list[tuple[str, str]]:
     return found + ([(bundle, bundle)] if bundle else [])
 
 
-def tree_is_clean(root: Path, table: Path, env: dict[str, str] | None = None) -> bool:
-    """Whether git shows nothing uncommitted, untracked files included,
-    except the release table."""
+def uncommitted(root: Path, table: Path, env: dict[str, str] | None = None) -> list[str]:
+    """Each path git shows as uncommitted, untracked files included, except
+    the release table."""
     status = subprocess.run(['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all',
                              '--no-renames'], cwd=root, env=env, capture_output=True,
                             check=True).stdout.decode('utf-8', 'surrogateescape')
     allowed = table.relative_to(root).as_posix()
-    return all(entry[3:] == allowed for entry in status.split('\0') if entry)
+    return [entry[3:] for entry in status.split('\0') if entry and entry[3:] != allowed]
+
+
+def tagged(root: Path, version: str) -> bool:
+    """Whether the version's tag exists here or on origin; an origin that
+    cannot be read counts as holding it."""
+    ref = f'refs/tags/v{version}'
+    if subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref], cwd=root,
+                      capture_output=True).returncode == 0:
+        return True
+    # `git ls-remote --exit-code` exits 2 where no ref matches.
+    return subprocess.run(['git', 'ls-remote', '--exit-code', 'origin', ref], cwd=root,
+                          capture_output=True).returncode != 2
 
 
 def head(root: Path) -> str:
@@ -659,18 +690,34 @@ def main(argv: list[str] | None = None,
             layout.root_id, *(item.id for item in layout.mods()
                               if layout.head(item.id) == item.id
                               and unreleased(layout, item.id) is None)]
-        if any(checks(head) != 0 for head in heads):
+        table = layout.path(layout.root_id, 'releases')
+        bundle = None if args.layer else layout.bundle()
+        commit, loose = head(layout.root), uncommitted(layout.root, table)
+        records = read_records(table)
+        keys = [item.id for item in selected] + ([bundle] if bundle else [])
+        new = [key for key in keys if (key, layout.layer().version) not in records]
+        if loose and new and not args.dirty:
+            print(f'release: refused: {", ".join(new)} would be new, and the tree has '
+                  'uncommitted changes (commit them, move them away, or pass --dirty):',
+                  *(f'  {path}' for path in loose), sep='\n', file=sys.stderr)
+            return 1
+        if any(checks(name) != 0 for name in heads):
             print('release: the check set failed, so nothing was released', file=sys.stderr)
             return 1
         staged = [stage(layout, item.id) for item in selected]
-        bundle = layout.bundle()
-        if bundle and not args.layer:
+        if bundle:
             staged.append(stage_bundle(layout, bundle))
+        # The rows name `commit`, so nothing may change while the run builds.
+        if not args.dirty and (head(layout.root), uncommitted(layout.root, table)) != (
+                commit, loose):
+            print('release: a commit or an edit was made during the run, so nothing was '
+                  'released; run it again', file=sys.stderr)
+            return 1
         for item, why in skipped:
             print(f'release: {item.id} {item.version} {SKIPPED}: {why}')
-        table = layout.path(layout.root_id, 'releases')
-        return publish(layout, staged, tree_is_clean(layout.root, table), args.dirty,
-                       head(layout.root))
+        restamp = not args.layer and not loose and not tagged(layout.root,
+                                                              layout.layer().version)
+        return publish(layout, staged, not loose, args.dirty, commit, restamp)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         print(f'release: {error}', file=sys.stderr)
         return 1

@@ -236,7 +236,9 @@ Only when the owner asks. Every layer shares core's version.
 1. Bump `version` in `layers/core/layer.toml`; run the full `just check`,
    not `just precommit`; commit.
 2. `just release` runs the full set again and reuses nothing: every layer
-   and the `tes3-es-completo` bundle must come out `clean`. A draft mod
+   and the `tes3-es-completo` bundle must come out `clean`, or
+   `unchanged` after a late fix to another layer. It refuses a dirty tree
+   first and names the files. A draft mod
    layer, and one on a draft, is `skipped` and named instead (TOOL-0648).
    It stops if the Nexus description's example load order is not the
    install of every set (TOOL-0616). Commit the `releases.tsv` rows it

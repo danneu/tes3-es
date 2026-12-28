@@ -483,6 +483,7 @@ The live rules of both logs by topic; the logs hold the why.
 
 ## Release
 
+- `just release` refuses a dirty tree before the checks and any change during the run; before the tag, a full run puts every row of the version on one commit. `just publish` checks the draft's files and never deletes one. (TOOL-0924)
 - `just release` ships loose files: `LEEME.txt`, `pegar-en-openmw.cfg`, core's launcher `pegar-textos-y-fuente.cfg`; no BSA, `openmw.cfg` or `config=` chaining (TOOL-0638). Mod clips ship with their plugin, and a donor's where the lines say its words (TOOL-0569, TOOL-0922). `fallback=` covers only the ini text keys, all required.
 - `just font` builds default font `TES3ES_Cards.*` (last pasted `fallback=`) and bitmap `*_Vanilla.*`; `just glyphs` needs each text character outside Daedric spans in cmap and Codes. Never drop "¿" or "¡". (TOOL-0374, TOOL-0563)
 - Every layer takes core's `layer.toml` version; a release starts with a bump and writes `release/<release>-<version>.zip`, folder unversioned. (TOOL-0369)
