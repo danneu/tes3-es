@@ -46,13 +46,17 @@ class GuardTests(unittest.TestCase):
                           Declared('tr', parent='td', mod='R.esm'))
         self.catalog = self.pin('td', plugin(b'T v1', 2), {'l10n/TCtx/en.yaml': 'K: "k"\n'})
         self.pin('tr', plugin(b'R v1', 3))
-        self.menu = write(self.tree.place('td', 'assets') / guard.MENU, '-- menu\n')
-        write(self.tree.place('td', 'assets') / guard.GUARD, '-- guard\n')
+        self.warn('td')
         env = isolated_git_env()
         for args in (['init', '-q'], ['add', '.']):
             subprocess.run(['git', *args], cwd=self.root, env=env, check=True,
                            capture_output=True)
         self.enterContext(patch.dict(os.environ, env, clear=True))
+
+    def warn(self, layer: str, name: str = 'Tes3EsT') -> None:
+        """Give the layer a warning's text, which makes it ship one."""
+        for language in ('en', 'es'):
+            write(self.tree.place(layer, 'l10n') / name / f'{language}.yaml', 'Title: "T"\n')
 
     def pin(self, layer: str, data: bytes, files: dict[str, str] | None = None,
             version: str = '1.0') -> Path:
@@ -126,18 +130,29 @@ class GuardTests(unittest.TestCase):
         folder = self.root / 'folder'
         written = guard.write(self.tree, 'td', folder)
         self.assertEqual(sorted(p.relative_to(folder).as_posix() for p in written),
-                         sorted([guard.MENU, guard.GUARD, guard.PINS, 'T (es).omwscripts']))
-        self.assertEqual((folder / 'T (es).omwscripts').read_text(), f'MENU: {guard.MENU}\n')
-        self.assertTrue((folder / guard.PINS).read_text().startswith('-- The pins'))
+                         sorted([*(f'scripts/tes3es/Tes3EsT/{name}' for name in
+                                   (guard.MENU, guard.GUARD, guard.PINS)), 'T (es).omwscripts']))
+        self.assertEqual((folder / 'T (es).omwscripts').read_text(),
+                         'MENU: scripts/tes3es/Tes3EsT/menu.lua\n')
+        home = folder / guard.script_dir('Tes3EsT')
+        self.assertTrue((home / guard.PINS).read_text().startswith('-- The pins'))
+        # The shared script asks for this head's own files and text.
+        menu = (home / guard.MENU).read_text()
+        self.assertIn("require('scripts.tes3es.Tes3EsT.pins')", menu)
+        self.assertIn("core.l10n('Tes3EsT')", menu)
+        self.assertNotIn(guard.CONTEXT_MARK, menu)
 
-    def test_only_a_set_head_with_both_scripts_tracked_ships_them(self) -> None:
-        write(self.tree.place('pfp', 'assets') / guard.MENU, '-- menu\n')
+    def test_only_a_set_head_with_one_warning_text_ships_it(self) -> None:
+        self.assertEqual([item.id for item in self.tree.mods()
+                          if guard.ships(self.tree, item.id)], ['td'])
+        self.warn('pfp')
         with self.assertRaisesRegex(ValueError, 'heads no set outside the bundle'):
             guard.write(self.tree, 'pfp', self.root / 'a')
-        subprocess.run(['git', 'rm', '-q', '--cached', str(self.menu)], cwd=self.root,
-                       check=True, capture_output=True)
-        with self.assertRaisesRegex(ValueError, 'must both be tracked'):
-            guard.write(self.tree, 'td', self.root / 'b')
+        with self.assertRaisesRegex(ValueError, 'holds no warning text'):
+            guard.write(self.tree, 'tr', self.root / 'b')
+        self.warn('td', 'Tes3EsU')
+        with self.assertRaisesRegex(ValueError, 'two warning texts: Tes3EsT, Tes3EsU'):
+            guard.ships(self.tree, 'td')
 
     def test_the_folders_block_loads_the_omwscripts_after_the_plugin(self) -> None:
         # plan/261126-1044/D13: enabled through the documented install.
@@ -150,7 +165,7 @@ class GuardTests(unittest.TestCase):
                          ['content=T (es).esp', 'content=T (es).omwscripts'])
         self.assertIn('  content=T (es).omwscripts', (folder / 'LEEME.txt').read_text())
         for name in (guard.MENU, guard.GUARD, guard.PINS):
-            self.assertTrue((folder / name).is_file(), name)
+            self.assertTrue((folder / guard.script_dir('Tes3EsT') / name).is_file(), name)
         # A member below the head ships none of it.
         write(self.tree.out('tr') / 'R (es).esp', 'x')
         write(self.tree.place('tr', 'leeme'), 'tr\n')
@@ -208,7 +223,7 @@ class GuardTests(unittest.TestCase):
         write(held / 'stale.lua', 'x')
         guard.rewrite(self.tree, 'td', held)
         self.assertFalse((held / 'stale.lua').exists())
-        self.assertTrue((held / guard.PINS).is_file())
+        self.assertTrue((held / guard.script_dir('Tes3EsT') / guard.PINS).is_file())
 
     def test_play_loads_the_folder_an_unpacked_download_keeps_its_files_in(self) -> None:
         # The pins hold a catalog under `Data/`, as `00 Data Files/`; without

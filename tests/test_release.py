@@ -891,7 +891,7 @@ class BundleTests(unittest.TestCase):
         for layer in ('off', 'td', 'tr', 'trf'):
             english_mod(tree, layer)
             write(tree.out(layer) / str(tree.layer(layer).overlay), 'x')
-        write(tree.place('td', 'assets') / guard.MENU, '')
+        write(tree.place('td', 'l10n') / 'Tes3EsT' / 'en.yaml', '')
         write(tree.place('core', 'leeme'), 'core @VERSION@\n@OPTIONAL@\n@BELOW@\n')
         page = tree.place('core', 'nexus') / 'description.bbcode'
         english = ['M.esm', 'O.esp', 'P.esm', 'T.esm', 'R.esm', 'F.esp', 'T.omwscripts',

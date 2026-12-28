@@ -12,11 +12,11 @@ también los dibujos de sus libros.
 Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya
 instalado y Morrowind Rebirth @MOD_VERSION:rebirth@ en inglés, descargado e instalado.
 Este zip trae el archivo Morrowind Rebirth [Main] (es).esp, que se carga
-encima del mod en inglés y pone sus textos en español, y sus correcciones
-extra (ver CORRECCIONES EXTRA). Trae también, apagados, los archivos para
-el parche y los módulos de Rebirth (ver PARCHE Y MÓDULOS). El mod en
-inglés se queda instalado: sus mallas, texturas, iconos y sonidos salen
-de esa descarga.
+encima del mod en inglés y pone sus textos en español, sus correcciones
+extra (ver CORRECCIONES EXTRA) y un aviso en el menú principal (ver EL
+AVISO). Trae también, apagados, los archivos para el parche y los módulos
+de Rebirth (ver PARCHE Y MÓDULOS). El mod en inglés se queda instalado:
+sus mallas, texturas, iconos y sonidos salen de esa descarga.
 
 Este archivo está hecho para Morrowind Rebirth @MOD_VERSION:rebirth@. Con otra versión
 del mod en inglés, OpenMW arranca igual, pero puede faltar diálogo y
@@ -60,7 +60,8 @@ INSTALACIÓN
    debajo de tes3-es.
 
 4. En la pestaña "Content Files", marca
-   "Morrowind Rebirth [Main] - correcciones extra (es).esp".
+   "Morrowind Rebirth [Main] - correcciones extra (es).esp" y
+   "Morrowind Rebirth [Main] (es).omwscripts".
    "Morrowind Rebirth [Main] (es).esp" se marca solo.
 
 5. ¿Tienes activado el parche o algún módulo de Rebirth en inglés? Marca
@@ -132,6 +133,7 @@ que están en inglés, en este orden. Pon solo los que uses:
   content=Morrowind Patch Project v1.6.6 [For Rebirth] - correcciones extra (es).esp
   content=Morrowind Rebirth [Main] (es).esp
   content=Morrowind Rebirth [Main] - correcciones extra (es).esp
+  content=Morrowind Rebirth [Main] (es).omwscripts
 
 Después, los módulos y Siege at Firemoth, en el orden de la lista de
 PARCHE Y MÓDULOS. Al final, los plugins oficiales en español:
@@ -147,6 +149,19 @@ PARCHE Y MÓDULOS. Al final, los plugins oficiales en español:
   content=master_index (es).esp
 
 @LATE@
+
+EL AVISO
+
+Morrowind Rebirth [Main] (es).omwscripts muestra un aviso en el menú
+principal de OpenMW si algo no encaja:
+
+- un archivo en inglés de Rebirth no es de la versión para la que se hizo
+  la traducción, o es el de la carpeta "Alternate Version";
+- un plugin en inglés de Rebirth está activado sin su archivo en español;
+- los archivos (es).esp no cargan en el orden de este LEEME.
+
+El aviso sale en español si en las opciones de OpenMW elegiste "Spanish"
+en "Primary Language", como dice el LEEME de tes3-es.
 
 CORRECCIONES EXTRA
 

@@ -15,14 +15,16 @@ menu script that warns at the main menu on each:
   (tools/layout.py#Tree.installed), one of them a member's, load in the
   other order than the install's, the one order the checks judge (D14, Q7).
 
-The script's logic is tracked in the head's `scripts` part: `MENU`, the
-menu script, and the pure `guard.lua` it calls. `write` puts them in a
-folder with what the pins decide: `PINS`, a Lua table of each member's
-files and markers and the install's order, and the `.omwscripts` file that
-registers `MENU`, named after the head's plugin (`omwscripts`). Both come
-from the pins whenever a folder is written, so neither can drift from them.
-The warning text is the head's own l10n context `CONTEXT`, in Spanish and
-English (tools/mods/catalogs.py#own).
+A head ships the warning when it holds the warning's text: an l10n
+context of its own, in Spanish and English, whose name starts with
+`CONTEXT_START` (`context`). Every head shares one copy of the scripts,
+`SCRIPTS`: `menu.lua`, which shows the warnings, and the pure `guard.lua`
+it calls. `write` puts them in a folder of the context's name
+(`script_dir`), so two sets never share a path, with what the pins decide:
+`pins.lua`, a table of each member's files and markers and the install's
+order, and the `.omwscripts` file that registers the menu script, named
+after the head's plugin (`omwscripts`). All of it is written from its
+source with the folder, so none can drift.
 
 A file's markers are its size and the Adler-32 of its bytes: of a plugin,
 its header record alone, which holds its description and record count; of
@@ -43,16 +45,14 @@ import shutil
 import zlib
 
 from tools.layout import Tree
-from tools.mods import source as mod_source
+from tools.mods import catalogs, source as mod_source
 
-# The tracked scripts, by their path in the head's assets folder, which is
-# their path in its player folder.
-MENU = 'scripts/tes3es/tr/menu.lua'
-GUARD = 'scripts/tes3es/tr/guard.lua'
-# What `write` adds beside them.
-PINS = 'scripts/tes3es/tr/pins.lua'
-# The l10n context of the warning text.
-CONTEXT = 'Tes3EsTR'
+# The scripts every head ships; `CONTEXT_MARK` in them stands for its context.
+SCRIPTS = Path(__file__).parent / 'lua'
+MENU, GUARD, PINS = 'menu.lua', 'guard.lua', 'pins.lua'
+CONTEXT_MARK = '@CONTEXT@'
+# How the l10n context of a warning's text starts.
+CONTEXT_START = 'Tes3Es'
 # A plugin's record head: its tag, its body's size, then eight bytes.
 RECORD_HEAD = 16
 PLUGIN_TAG = b'TES3'
@@ -81,8 +81,22 @@ class Member:
 
 
 def ships(layout: Tree, layer: str) -> bool:
-    """Whether the layer ships the warning: its assets hold `MENU`."""
-    return layout.has(layer, 'assets') and (layout.place(layer, 'assets') / MENU).is_file()
+    """Whether the layer ships the warning: it holds its text."""
+    return context(layout, layer) is not None
+
+
+def context(layout: Tree, layer: str) -> str | None:
+    """The l10n context of the layer's warning, None for a layer without
+    one; two are a ValueError."""
+    found = [name for name in catalogs.own(layout, layer) if name.startswith(CONTEXT_START)]
+    if len(found) > 1:
+        raise ValueError(f'layer {layer} holds two warning texts: {", ".join(found)}')
+    return found[0] if found else None
+
+
+def script_dir(name: str) -> str:
+    """The data path of the scripts of the warning whose context is `name`."""
+    return f'scripts/tes3es/{name}'
 
 
 def omwscripts(layout: Tree, layer: str) -> str:
@@ -155,23 +169,25 @@ def pins_text(layout: Tree, layer: str) -> str:
 
 def write(layout: Tree, layer: str, folder: Path) -> list[Path]:
     """Write the layer's warning into `folder` under its data paths: the
-    tracked scripts (tools/mods/release.py#copy_tracked), `PINS` and the
-    `.omwscripts` file; return what it wrote. A layer that heads no set
-    outside the bundle's is a ValueError: no other one's player installs a
-    set by hand."""
+    scripts, `PINS` and the `.omwscripts` file; return what it wrote. A
+    layer with no warning text, or that heads no set outside the bundle's,
+    is a ValueError: no other one's player installs a set by hand."""
+    name = context(layout, layer)
+    if name is None:
+        raise ValueError(f'layer {layer} holds no warning text')
     if layout.head(layer) != layout.layer(layer).id or layer == layout.root_id \
             or layout.layer(layer).overlay is None:
-        raise ValueError(f'layer {layer} ships {MENU} but heads no set outside the bundle\'s')
-    pins = pins_text(layout, layer)
-    # Imported here: tools/mods/release.py imports this module.
-    from tools.mods.release import copy_tracked
-    written = copy_tracked(layout, layer, 'scripts', folder)
-    if folder / MENU not in written or folder / GUARD not in written:
-        raise ValueError(f'layer {layer}: {MENU} and {GUARD} must both be tracked')
-    for name, text in ((PINS, pins), (omwscripts(layout, layer), f'MENU: {MENU}\n')):
-        target = folder / name
+        raise ValueError(f'layer {layer} holds {name} but heads no set outside the bundle\'s')
+    home = script_dir(name)
+    files = {f'{home}/{script}': (SCRIPTS / script).read_text(encoding='utf-8').replace(
+        CONTEXT_MARK, name) for script in (MENU, GUARD)}
+    files[f'{home}/{PINS}'] = pins_text(layout, layer)
+    files[omwscripts(layout, layer)] = f'MENU: {home}/{MENU}\n'
+    written: list[Path] = []
+    for path, text in files.items():
+        target = folder / path
         if target.exists():
-            raise ValueError(f'{name} is shipped by layer {layer} and another file')
+            raise ValueError(f'{path} is shipped by layer {layer} and another file')
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding='utf-8')
         written.append(target)

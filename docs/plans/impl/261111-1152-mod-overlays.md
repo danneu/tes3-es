@@ -384,8 +384,8 @@ same numbers.
 
 - [ ] FU1. A startup warning when the English mod is not the version an
   overlay is built for (AR7). TOOL-0775 does this for the Tamriel Rebuilt
-  set by reading the English files' headers; left: Patch for Purists,
-  Expansion Delay and the Rebirth set.
+  and Rebirth sets by reading the English files' headers; left: Patch for
+  Purists and Expansion Delay.
 - [ ] FU2. The errata as an optional file on the `tes3-es` page, which D9
   leaves out of the first release: it masters both overlays, so it needs
   install text and its own notes once the errata's shape settles (STATUS

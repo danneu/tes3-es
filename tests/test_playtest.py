@@ -103,7 +103,9 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(content, ['Morrowind.esm', 'mine.esp', 'after.esp']
                          + [str(m.mod) for m in mods]
                          + layout.shipped(layout.root_id)
-                         + [n for m in mods for n in layout.shipped(m.id)])
+                         + [n for m in mods for n in layout.shipped(m.id) + (
+                             [guard.omwscripts(layout, m.id)] if guard.ships(layout, m.id)
+                             else [])])
         self.assertIn('Morrowind Rebirth [Main] (es).esp', content)
         # The patch's donor is not in this game, so its clips come beside it.
         self.assertIn('data="/p/donor-clips/rebirth-patch"', playtest.profile(

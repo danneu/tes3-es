@@ -1,7 +1,7 @@
--- tes3-es: what the warning of the Tamriel Rebuilt set finds
--- (tools/mods/guard.py). Pure: it takes the pins, the content list and a
--- file opener, and returns each warning as a catalog key of the Tes3EsTR
--- context with its arguments, so it needs no game to run.
+-- tes3-es: what the warning of a set of mods finds (tools/mods/guard.py).
+-- Pure: it takes the pins, the content list and a file opener, and returns
+-- each warning as a key of the set's catalog with its arguments, so it
+-- needs no game to run.
 
 local M = {}
 

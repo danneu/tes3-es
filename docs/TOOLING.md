@@ -2439,9 +2439,9 @@ Why: a mod release may change only these files, and a bad catalog drops its whol
 
 Rejected: OpenMW's `l10n` check (its English holds no mod context); copying the English into the layer.
 
-## TOOL-0775. The TR set's folder warns in game on a wrong pin, partner or order (2026-12-10, extends TOOL-0774)
+## TOOL-0775. A set's folder warns in game on a wrong pin, partner or order (2026-12-10, extends TOOL-0774)
 
-Rule: the head of a set outside the bundle ships a Lua menu script (`tools/mods/guard.py`) warning when a member's English file differs from its pin, a member's English plugin loads without its Spanish one, or Spanish plugins break the install's order.
+Rule: the head of a set outside the bundle ships a Lua menu script (`tools/mods/guard.py`) once it holds the warning's text, an l10n context of its own; every head shares one copy of the scripts and one popup. It warns when a member's English file differs from its pin, a member's English plugin loads without its Spanish one, or Spanish plugins break the install's order.
 
 Why: two TR releases' Mainland differ only in header text.
 

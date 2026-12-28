@@ -22,6 +22,9 @@ In the tree, not released:
   Rebirth's Skills add-on. In 0.2.0 core undoes that add-on and Game
   Settings.
 - The player notes say to load untranslated mods below the (es) files.
+- Rebirth's in-game warning. With the release, add its file to the
+  description's Rebirth step 4 and to its example load order; the live
+  page must not name it before, since 0.2.0 has no such file.
 
 ## In flight
 
@@ -59,9 +62,6 @@ In the tree, not released:
 
 ## Open for the orchestrator
 
-- **Rebirth's in-game warning.** Its folder ships no TOOL-0775 guard, so
-  nothing warns of the Alternate main plugin, a missing partner or a wrong
-  order.
 - **danmw-inspect** (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until `flake.nix` pins a fix.
 - **Nine stale verdict notes** in tamriel-rebuilt's

@@ -1007,7 +1007,7 @@ class UnitKeyTests(unittest.TestCase):
                      layout.place(core, 'ratchet'), layout.place(core, 'deviations')):
             with self.subTest(path=path):
                 self.assertIn(str(path.relative_to(layout.root)), present)
-        self.assertTrue(any(path.endswith(guard.MENU) for path in present))
+        self.assertTrue(any(f'/{guard.CONTEXT_START}' in path for path in present))
         self.assertTrue(any(path.endswith('.dds') for path in present))
 
     def test_new_button_art_changes_the_key(self) -> None:

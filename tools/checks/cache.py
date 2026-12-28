@@ -607,9 +607,9 @@ def layer_files(root: Path) -> list[str]:
         # The layout itself, which `tools/layout.py#tree` reads in most
         # tests; tests/test_check_esm_reverts.py: the live DEV ids.
         found += [layer.home / DECLARATION, layout.place(layer.id, 'deviations'),
-                  # tests/test_playtest.py: a TR warning script puts its
+                  # tests/test_playtest.py: a set's warning text puts its
                   # `.omwscripts` in the profile.
-                  layout.place(layer.id, 'assets') / guard.MENU,
+                  *layout.place(layer.id, 'l10n').glob(f'{guard.CONTEXT_START}*/*'),
                   # tests/test_release.py: what each folder's notes tell.
                   layout.place(layer.id, 'leeme')]
         if layer.mod is not None:

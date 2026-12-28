@@ -284,7 +284,7 @@ The live rules of both logs by topic; the logs hold the why.
 - A malformed l10n file drops its context to English; `just l10n` checks the files against the pinned en.yaml and the `RETIRED` keys an older supported OpenMW still shows. (DEC-0145, TOOL-0920)
 - A GMST-covered l10n key copies its GameSetting's Spanish, others take sentence case; other renderings are DEC-0147's. `sDifficulty`, `sEasy` and `sHard` must exist as GameSettings, else OpenMW shows English. (DEC-0145, DEC-0147)
 - A mod's Lua `l10n/<Context>/en.yaml` joins its pin's `[files]`; the mod layer's build fails, draft too, when its `es.yaml` misses, adds or reorders a key or changes or renames a placeholder. (TOOL-0774)
-- The TR set's head folder ships a Lua script that warns of a mismatched install; its text is the layer's own l10n context, English beside Spanish. (TOOL-0775)
+- A set's head ships a Lua script that warns of a mismatched install once it holds the text, an l10n context named `Tes3Es...`, English beside Spanish; the scripts are shared. (TOOL-0775)
 - A set head's run builds and judges its members', core's and the bundle's erratas; an `in_parent` layer may ride such a set's mod layer, switched off in its folder and listed at `@OPTIONAL@`. (TOOL-0776)
 - GameSetting strings take sentence case, a sentence ending in a period; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` shows as "Tierra salvaje". (DEC-0184, DEC-0499)
 - Persuasion and refusal titles ("s" + topic id) are Spanish. (DEC-0178)
