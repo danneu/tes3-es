@@ -1849,3 +1849,11 @@ Rule: A dialogue Choice that states what the player does with an item or person,
 Why: The owner's decision. The narrative form keeps the dialogue's second person.
 
 Rejected: the infinitive (a menu voice inside dialogue); leaving a mix of both forms.
+
+## DEC-0925. Salyn Sarethi's riddle answers rhyme (2026-12-28)
+
+Rule: The right answers in Salyn's contest (topic "acertijo") and in `bk_redbookofriddles` rhyme with their riddle's second line, as in English: "un draque reluciente" with "serpiente", "un golpe sonado" with "lados", "¿De poesía? ¡No lo es!" with "ya ves". Other verse still follows DEC-0049.
+
+Why: The owner's decision. Salyn demands a rhyme, so an answer without one breaks the contest's own rule.
+
+Rejected: "¡Vaya golpe me has dado!" (Spain's perfect, and it loses the pun: a "great hit" is a blow and a success); rhyming the riddles' other lines, which nothing in the scene asks for.
