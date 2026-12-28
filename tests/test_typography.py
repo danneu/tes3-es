@@ -25,6 +25,39 @@ def calques(es: str, en: str | None = None) -> list[str]:
             if p.rule == 'calque']
 
 
+def choice(es: str, en: str | None = None, record: str = 'DialogueInfo:1') -> bool:
+    found = problems_of(Text(record, 'script_text:script[0]', es, en))
+    return 'choice-infinitive' in [p.rule for p in found]
+
+
+class ChoiceInfinitiveTest(unittest.TestCase):
+    def test_a_choice_that_opens_with_an_infinitive_fails(self) -> None:
+        for line in ('Unirme al Templo', 'Pagar 500 de oro.', 'No pagar', 'Negarse',
+                     'Oír la doctrina', '(Mentir) Encontré el cuerpo.', 'Mostrarle el anillo'):
+            self.assertTrue(choice(line), line)
+
+    def test_speech_acts_and_kept_menus_pass(self) -> None:
+        for line in ('Quiero unirme al Templo', 'Pagas 500 de oro.', 'No pagas',
+                     'Resistirse al arresto.', 'Pagar el oro.', 'Ir a la cárcel.',
+                     'Abrir las esposas de esclavo.', 'Abrirle las esposas.',
+                     'Restaurar suerte, por favor.', '[Dialogar] En Bosmora sospechan.',
+                     'Afer Flaccus.', 'Advierte a Bedal Alen, y déjalo escapar.',
+                     'Suerte con eso.', '¡Muerte al Imperio!', '¿Recordarte qué?'):
+            self.assertFalse(choice(line), line)
+
+    def test_an_infinitive_as_the_subject_passes(self) -> None:
+        self.assertFalse(choice('Liberar a una vampira es mala idea.',
+                                'Freeing a vampire is a bad idea.'))
+        self.assertTrue(choice('Liberar a la vampira.', 'Free the vampire.'))
+
+    def test_a_name_that_opens_both_texts_passes(self) -> None:
+        self.assertFalse(choice('Nerevar sigue fuerte.', 'Nerevar remains strong.'))
+        self.assertFalse(choice('¡Zenithar te maldecirá!', 'Zenithar will curse you!'))
+
+    def test_only_a_line_of_dialogue_is_read(self) -> None:
+        self.assertFalse(choice('Continuar', record='Script:x'))
+
+
 class MarksTest(unittest.TestCase):
     def test_the_fixed_lines_pass(self) -> None:
         for line in ('¿Y quién eres tú? Hice algo terrible. ¿Puedes...? ¡Cuidado! ¡Detrás de ti!',

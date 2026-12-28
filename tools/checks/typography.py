@@ -108,6 +108,14 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              English never meets a row that names one. The finding names
              the row's id. A new fixed calque is a row, not code
              (GUIDELINES "No calques").
+  choice-infinitive  a dialogue Choice that opens with an infinitive
+             ("Unirme al Templo", "No pagar", "(Mentir) ..."): it is what
+             the player says or does ("Quiero unirme al Templo", "Pagas",
+             DEC-0888, DEC-0894). The arrest, shackle and spell menus are
+             labels (`MENU_LABELS`, DEC-0926). A sentence whose subject is
+             an infinitive ("Liberar a una vampira es mala idea") is told
+             by its English, which does not open with a bare verb
+             (`NOT_AN_ORDER`).
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -195,7 +203,8 @@ NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'signature',
                           'magicka', 'member', 'breed', 'daedra', 'honorific', 'lake-river',
-                          'ah-question', 'conjunction', 'glued-ellipsis', 'signed', 'calque', 'numbers', 'gold', 'months', 'lord',
+                          'ah-question', 'conjunction', 'glued-ellipsis', 'signed', 'calque', 'choice-infinitive',
+                          'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -632,6 +641,37 @@ def breeds(text: str) -> list[int]:
     return sorted(found)
 
 
+# A Choice that opens with an infinitive, a pronoun joined or not; no
+# infinitive ends in "-ier" or "-uer" ("Advierte", "Suerte"), and a question
+# ("¿Compartir cama?") echoes.
+CHOICE_INFINITIVE = re.compile(
+    r'(?!¿)\W*(?:No )?([^\W\d_]*(?:[ai]r|(?<![iu])er|ír)(?:l[aeo]s?|se|te|me|nos)?)(?=\W|$)', re.IGNORECASE)
+# The menus that stay labels (DEC-0926).
+MENU_LABELS = re.compile(
+    r'(?:Resistirse al arresto|Pagar (?:el oro|la multa|la indemnización)|Ir a la cárcel'
+    r'|Entregar el Armisticio e ir a la cárcel|Presentar los mandatos|Rendirse|Pelear'
+    r'|Abrir(?:le)? las? esposas?(?: .+)?|Liberarla con la llave de esclavos'
+    r'|Poner en libertad a .+|Restaurar .+, por favor'
+    # "[Dialogar]" names the skill the player uses; the names answer who.
+    r'|\[Dialogar\].*|(?:Afer|Holmar|Variner)\b.*)\.?')
+# Openings of an English sentence that is no bare order: "Freeing her is",
+# "It is", a name or a question.
+NOT_AN_ORDER = re.compile(r"\W*(?:\w+ing|It|It's|The|To)\b|.*\?$")
+
+
+def infinitive_choice(text: Text) -> bool:
+    """Whether a Choice of a line's result script opens with an infinitive
+    that no kept menu holds."""
+    if not (text.record.startswith('DialogueInfo:') and text.field.startswith('script_text')):
+        return False
+    opening = CHOICE_INFINITIVE.match(text.es)
+    return (opening is not None
+            # A name reads the same in both ("Nerevar sigue fuerte").
+            and not (text.en or '').lstrip('[¡').startswith(opening.group(1))
+            and MENU_LABELS.fullmatch(text.es) is None
+            and not (text.en and NOT_AN_ORDER.match(text.en)))
+
+
 def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Problem]:
     """The text's problems; the `calque` rule reads `lexicon`, by default
     the root layer's table (`calque_rows`)."""
@@ -685,6 +725,8 @@ def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Pro
         for m in row.pattern.finditer(bare_links):
             found.append(Problem('calque', text.record, text.field,
                                  f'{row.id} {snippet(bare_links, m.start())!r}'))
+    if infinitive_choice(text):
+        add('choice-infinitive', 0)
     bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())

@@ -1857,3 +1857,27 @@ Rule: The right answers in Salyn's contest (topic "acertijo") and in `bk_redbook
 Why: The owner's decision. Salyn demands a rhyme, so an answer without one breaks the contest's own rule.
 
 Rejected: "¡Vaya golpe me has dado!" (Spain's perfect, and it loses the pun: a "great hit" is a blow and a success); rhyming the riddles' other lines, which nothing in the scene asks for.
+
+## DEC-0926. A few repeated Choice menus stay labels (2026-12-28)
+
+Rule: The arrest menus, unlocking or freeing a slave and the spell menu "Restaurar ..., por favor" (info 29834119271760117125) keep the infinitive. Every other Choice follows DEC-0888 (speech: "Quiero unirme al Templo") or DEC-0894 (an act: "Pagas 500 de oro."). `typography`'s `choice-infinitive` lists the kept menus.
+
+Why: The owner's decision. The player meets these menus over and over, as fixed labels; a one-off button reads as part of the talk.
+
+Rejected: rewording the menus too (hundreds of buttons for no gain); leaving the one-offs (they read as a menu, DEC-0888).
+
+## DEC-0927. The shared quality words are "Bajo", "Medio", "Alto" (2026-12-28)
+
+Rule: `sLow`, `sMedium` and `sHigh` read "Bajo", "Medio" and "Alto", and OpenMW's water setting is "Tamaño de las texturas".
+
+Why: The owner's decision. One word serves every menu, and "Medio" is also the armor class, so it cannot turn feminine. The setting is the size of the reflection textures. "Campo de visión" now agrees; "Sensibilidad" does not, and the owner accepted that.
+
+Rejected: "Baja/Medio/Alta" under "Calidad de las texturas", which never agreed.
+
+## DEC-0928. A place inside a town is "en el lado oeste de la ciudad" (2026-12-28)
+
+Rule: "On the western side of the city" of a place within it is "en el lado oeste de la ciudad". "Al oeste de la ciudad" is for a place outside.
+
+Why: The owner's decision. "Al oeste de" sends the player out of town.
+
+Rejected: a check, for the reason TOOL-0923 gives.

@@ -3472,3 +3472,11 @@ Rule: `just release` refuses a dirty tree before the checks and names the files,
 Why: 0.2.0 found the dirty tree only after the full checks, and a late fix to one layer left rows naming two commits, which needed hand edits. A failed `gh release create --draft` keeps what it uploaded.
 
 Rejected: `just publish` deleting the partial draft itself: nothing of ours deletes on GitHub unasked. Restamping after the tag: the row would no longer name what was released.
+
+## TOOL-0929. A Choice does not open with an infinitive (2026-12-28)
+
+Rule: `typography`'s `choice-infinitive` fails a dialogue Choice that opens with an infinitive, but for the menus of DEC-0926.
+
+Why: DEC-0888 and DEC-0894 had no check, and some forty wordings had slipped through in core and the mods.
+
+Rejected: a `calque-lexicon` row: it reads every text, and a row cannot name a field.
