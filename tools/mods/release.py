@@ -13,6 +13,7 @@ before core's plugins or the English mod, and the layer's own voice
 clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
 sits on a path only the layer's
 lines play, so none shadows one of core's (tools/checks/voice_text.py),
+with the donor clips that say its lines (`donor_clips`),
 and the layer's Spanish catalogs for its mod's Lua contexts, the tracked
 files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11), and its
 Spanish book pictures (`copy_pictures`, TOOL-0921). The head of
@@ -31,6 +32,7 @@ release there (tools/build/release.py#unreleased).
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 import shutil
@@ -294,8 +296,60 @@ def copy_audio(layout: Tree, layer: str, folder: Path) -> list[Path]:
     """Copy the layer's tracked voice clips into `folder` under their data
     path (`Sound/Vo/...`) and return them. A file already there is a
     ValueError: in the bundle, which copies every layer into one folder, it
-    would silently replace another layer's clip."""
-    return copy_tracked(layout, layer, 'audio', folder)
+    would silently replace another layer's clip. The clips of `donor_clips`
+    go with them."""
+    copied = copy_tracked(layout, layer, 'audio', folder)
+    if absent_donors(layout, layer):
+        copied += copy_donor_clips(layout, layer, folder)
+    return copied
+
+
+def absent_donors(layout: Tree, layer: str) -> list[str]:
+    """The layer's donors (tools/layout.py#Layer.donors) that no install of
+    it loads, so its player has none of their clips."""
+    here = {item.id for item in layout.installed(layer)}
+    return [name for name in layout.layer(layer).donors if name not in here]
+
+
+def donor_clips(layout: Tree, layer: str) -> dict[str, Path]:
+    """Data path -> each tracked clip of an absent donor (`absent_donors`)
+    that lines of the layer's current build play, all of them saying the
+    words it was recorded from (tools/voice/voice_stale.py#recorded_texts).
+    A clip the layer or its parent ships itself is left out (TOOL-0922)."""
+    # Imported here: these are heavy, and few layers have donors.
+    from tools.mods import generate
+    from tools.voice.ui.catalog import normalize_voice_text
+    from tools.voice.voice_stale import clip_key, recorded_texts
+    generate.current(layout, layer)
+    said: dict[str, set[str]] = {}
+    for rec in json.loads(generate.built_json(layout, layer).read_text(encoding='utf-8')):
+        if rec['type'] == 'DialogueInfo' and rec.get('sound_path'):
+            said.setdefault(clip_key(rec['sound_path']).lower(), set()).add(
+                normalize_voice_text(rec['text']))
+
+    def clips(name: str) -> dict[str, tuple[str, Path]]:
+        return {clip_key(str(Path(file).relative_to('Sound'))).lower(): (file, source)
+                for file, source in tracked(layout, name, 'audio')}
+    parent = layout.layer(layer).parent
+    taken = {key for name in (layer, parent) if name for key in clips(name)}
+    found: dict[str, Path] = {}
+    for donor in absent_donors(layout, layer):
+        texts = recorded_texts(json.loads(
+            layout.place(donor, 'voice-provenance').read_text(encoding='utf-8'))
+            if layout.has(donor, 'voice-provenance') else {})
+        for key, (file, source) in clips(donor).items():
+            if key not in taken and key in texts and said.get(key) == {
+                    normalize_voice_text(texts[key][0])}:
+                found[file] = source
+                taken.add(key)
+    return found
+
+
+def copy_donor_clips(layout: Tree, layer: str, folder: Path) -> list[Path]:
+    """Copy the `donor_clips` into `folder` and return them; a file already
+    there is a ValueError, as for `copy_audio`."""
+    return [copy_file(source, folder, name, layer)
+            for name, source in sorted(donor_clips(layout, layer).items())]
 
 
 def copy_l10n(layout: Tree, layer: str, folder: Path) -> list[Path]:
@@ -316,22 +370,29 @@ def copy_pictures(layout: Tree, layer: str, folder: Path) -> list[Path]:
 def copy_tracked(layout: Tree, layer: str, part: str, folder: Path) -> list[Path]:
     """Copy the tracked files of the layer's folder `part`, which sits in
     its assets, into `folder` under their path there and return them."""
+    return [copy_file(source, folder, name, layer)
+            for name, source in tracked(layout, layer, part)]
+
+
+def tracked(layout: Tree, layer: str, part: str) -> list[tuple[str, Path]]:
+    """(path in the layer's assets, file) of each tracked file of its
+    folder `part`."""
     place = layout.place(layer, part)
     if not place.is_dir():
         return []
     assets = layout.place(layer, 'assets')
     listed = subprocess.run(['git', 'ls-files', '-z', '--', str(place.relative_to(assets))],
                             cwd=assets, capture_output=True, check=True).stdout.decode('utf-8')
-    copied: list[Path] = []
-    for name in filter(None, listed.split('\0')):
-        source = assets / name
-        # `git ls-files` still names a file deleted but not yet staged.
-        if not source.is_file():
-            continue
-        target = folder / name
-        if target.exists():
-            raise ValueError(f'{name} is shipped by layer {layer} and another layer')
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        copied.append(target)
-    return copied
+    # `git ls-files` still names a file deleted but not yet staged.
+    return [(name, assets / name) for name in filter(None, listed.split('\0'))
+            if (assets / name).is_file()]
+
+
+def copy_file(source: Path, folder: Path, name: str, layer: str) -> Path:
+    """Copy `source` to the path `name` of `folder`, where no file may be."""
+    target = folder / name
+    if target.exists():
+        raise ValueError(f'{name} is shipped by layer {layer} and another layer')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    return target

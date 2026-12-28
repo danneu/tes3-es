@@ -12,6 +12,7 @@ import marshal
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -32,6 +33,7 @@ from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
 from tools.mods import (batch, catalogs, cells, dialogue, generate, merge, overrides, pack,
                         renames, source as mod_source_lib, source_cache, store as mod_store)
+from tools.mods import release as mod_release
 from tools.mods.renames import Maps
 from tools.terms import glossary
 from tools.repo import ROOT
@@ -3966,6 +3968,36 @@ class DonorTests(Fixture):
             self.assertEqual(found[key][0], generate.DONATED, key)
         # Its text is judged in this game, which the donor's checks never see.
         self.assertIn('k2', linkmap.own_texts(generate.read_strings(self.tree, 'ed')))
+
+    def test_a_donors_clip_ships_where_our_lines_say_its_words(self) -> None:
+        # TOOL-0922. Without `absent` the two load in one game, so the
+        # player has the donor's clip already.
+        def ships(recorded: str, ours: bool = False, tracked: bool = True,
+                  absent: bool = True) -> list[str]:
+            records = fx.source()
+            records[8].update(text=self.CHANGED, sound_path='Vo\\a\\m\\X9.mp3')
+            self.make_pair([self.line()], records=records)
+            self.passes()
+            clip = self.tree.place('gv', 'audio') / 'a/m/x9.mp3'
+            write(clip, 'donor')
+            if ours:
+                write(self.tree.place('ed', 'audio') / 'a/m/X9.mp3', 'own')
+            write(self.tree.place('gv', 'voice-provenance'), json.dumps(
+                {'a/m/x9.mp3': {'tool': 'elevenlabs', 'text': recorded}}))
+            subprocess.run(['git', 'init', '-q'], cwd=self.tree.root, check=True)
+            if tracked:
+                subprocess.run(['git', 'add', '.'], cwd=self.tree.root, check=True,
+                               capture_output=True)
+            folder = self.tree.root / 'folder'
+            with (patch.object(mod_release, 'absent_donors', return_value=['gv'])
+                  if absent else contextlib.nullcontext()):
+                mod_release.copy_audio(self.tree, 'ed', folder)
+            return sorted(p.read_text() for p in folder.rglob('*') if p.is_file())
+        self.assertEqual(ships('Dos, donado.'), ['donor'])
+        self.assertEqual(ships('Otra cosa.'), [])
+        self.assertEqual(ships('Dos, donado.', ours=True), ['own'])
+        self.assertEqual(ships('Dos, donado.', tracked=False), [])
+        self.assertEqual(ships('Dos, donado.', absent=False), [])
 
     def test_another_english_key_or_field_gives_nothing(self) -> None:
         for given in (self.line(english='Kept two, otherwise.'), self.line(rid='k1'),

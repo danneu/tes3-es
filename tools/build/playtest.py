@@ -41,7 +41,7 @@ from pathlib import Path, PurePosixPath
 
 from tools.build import fallback
 from tools.layout import Layer, Tree, tree
-from tools.mods import guard, source as mod_source
+from tools.mods import guard, release as mod_release, source as mod_source
 
 USER_CONFIG = Path.home() / 'Library/Preferences/openmw'
 COPIED = ('settings.cfg', 'input_v3.xml')
@@ -133,6 +133,9 @@ def profile(layout: Tree, user_cfg: str, out: Path,
         # and its book pictures (TOOL-0921).
         if any(layout.place(layer.id, part).is_dir() for part in ('audio', 'l10n', 'pictures')):
             lines.append(f'data={quoted(layout.place(layer.id, "assets"))}')
+        # The donor clips its zip carries (TOOL-0922).
+        if mod_release.absent_donors(layout, layer.id):
+            lines.append(f'data={quoted(donated(out, layer))}')
         lines.append(f'data={quoted(layout.out(layer.id))}')
         lines += [f'content={name}' for name in layout.shipped(layer.id)]
         if guard.ships(layout, layer.id):
@@ -172,6 +175,12 @@ def guarded(out: Path, layer: Layer) -> Path:
     return out / 'guard' / layer.id
 
 
+def donated(out: Path, layer: Layer) -> Path:
+    """Where the profile at `out` holds the clips the layer takes from its
+    donors (tools/mods/release.py#donor_clips)."""
+    return out / 'donor-clips' / layer.id
+
+
 def write(layout: Tree, user: Path, out: Path, layer_id: str | None = None) -> list[str]:
     """Write the profile of the game `layer_id` picks (`order`); return the
     problems that stop a test."""
@@ -199,6 +208,11 @@ def write(layout: Tree, user: Path, out: Path, layer_id: str | None = None) -> l
             nested[layer.id] = nested_folders(layout, layer.id)
             if guard.ships(layout, layer.id):
                 guard.rewrite(layout, layer.id, guarded(out, layer))
+            if mod_release.absent_donors(layout, layer.id):
+                clips = donated(out, layer)
+                shutil.rmtree(clips, ignore_errors=True)
+                clips.mkdir(parents=True)
+                mod_release.copy_donor_clips(layout, layer.id, clips)
         except ValueError as error:  # a SourceError too
             problems.append(f'{layer.id}: {error}')
     if problems:

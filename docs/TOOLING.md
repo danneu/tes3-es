@@ -3448,3 +3448,11 @@ Rule: a mod layer's Spanish book pictures are SVGs in its `picture-svg` part, wo
 Why: under the mod's name, the English picture wins when the mod's folder loads after ours.
 
 Rejected: core's `bookart` table, whose check reads core's books and Bethesda's archives; reading the mod's texture at build time, since a painting must be redrawn anyway.
+
+## TOOL-0922. A donor's clip ships where a mod's lines say its words (2026-12-28)
+
+Rule: a mod layer's folder and the test profile also carry each clip of a donor its player never has, when every line of the layer on that sound path says the words the clip was recorded from (`tools/mods/release.py#donor_clips`). The clip stays in the donor's folder alone; none is made or edited.
+
+Why: Rebirth's patch has Patch for Purists' lines, but its player cannot load that layer, so they heard the English under Spanish text.
+
+Rejected: a second tracked copy (the two would drift); going by which layer gave the text, since core and the patch hold some of the same words.

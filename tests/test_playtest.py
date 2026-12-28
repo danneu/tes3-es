@@ -105,6 +105,9 @@ class ProfileTests(unittest.TestCase):
                          + layout.shipped(layout.root_id)
                          + [n for m in mods for n in layout.shipped(m.id)])
         self.assertIn('Morrowind Rebirth [Main] (es).esp', content)
+        # The patch's donor is not in this game, so its clips come beside it.
+        self.assertIn('data="/p/donor-clips/rebirth-patch"', playtest.profile(
+            layout, user, Path('/p'), layer='rebirth').splitlines())
 
     def test_cores_errata_loads_right_after_cores_plugins(self) -> None:
         # plan/261111-1730/D2: before any mod layer's plugin, whatever the

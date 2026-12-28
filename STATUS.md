@@ -25,8 +25,8 @@ In the tree, not released:
 
 ## In flight
 
-- The second audit (quests, characters, themes; `tmp/audit2/`): judge its
-  verdicts, then apply. The project review's confirmed findings are in
+- The second audit's 12 unfinished themes run again (`tmp/audit3/`): judge
+  the verdicts, then apply. The project review's confirmed findings are in
   `tmp/audit2/project-results.md`.
 
 ## Waiting on the owner
@@ -36,6 +36,9 @@ In the tree, not released:
   in-game checks PO6, PO10 and PO11 of plan/261126-1044, which have no
   recorded result; names that OpenMW clips with no ellipsis (repair,
   recharge, quick-key magic, magic menu; DEC-0025).
+- **Voices are the owner's.** The owner makes and edits every clip; no
+  session does, or offers to. The entries on clips here are the owner's list.
+- **Clips still English in the Tamriel mods**: about 285.
 - **Lines to voice again.** The House Cousin greetings, Tribunal Hello
   1641213955310482285 (tHlo_IF034), 226041041265723271 (tHlo_IM038),
   29689312641009010913 (tHlo_DM148) and 3226012030751624658 (tHlo_DF120),
@@ -59,8 +62,6 @@ In the tree, not released:
 - **Rebirth's in-game warning.** Its folder ships no TOOL-0775 guard, so
   nothing warns of the Alternate main plugin, a missing partner or a wrong
   order.
-- **Rebirth's donor clips.** `rebirth-patch` takes six of `pfp`'s voiced
-  lines, and its folder leaves their Spanish clips out.
 - **danmw-inspect** (another repository) refuses a topic type of four bytes
   that OpenMW skips; TOOL-0898 mends a copy until `flake.nix` pins a fix.
 - **Nine stale verdict notes** in tamriel-rebuilt's
