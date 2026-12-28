@@ -28,9 +28,8 @@ In the tree, not released:
 
 ## In flight
 
-- The second audit's 12 unfinished themes run again (`tmp/audit3/`): judge
-  the verdicts, then apply. The project review's confirmed findings are in
-  `tmp/audit2/project-results.md`.
+Nothing. Left of the project review (`tmp/audit2/project-results.md`):
+`just play` from the staged folders, and the owner's questions.
 
 ## Waiting on the owner
 
