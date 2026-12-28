@@ -320,6 +320,21 @@ class MarkupTest(unittest.TestCase):
         # A tag question after a comma is another shape and passes.
         self.assertEqual(rules('¿Qué tal el frío?, ¿eh?'), [])
 
+    def test_y_and_o_go_by_sound(self) -> None:
+        # DEC-0384.
+        for text in ('Padre y hijo.', 'La sala. Y @Ivul Hleryn# paga.', 'siete o ocho',
+                     'dice "kana", o "Hoja de Revis"', 'Vino y (Ibar)'):
+            with self.subTest(text=text):
+                self.assertEqual(rules(text), ['conjunction'])
+        for text in ('Padre e hijo.', '¿Y invocó un scrib?', 'agua y hielo', 'y Ius te lo dará',
+                     'volúmenes I, II y III', 'siete u ocho', 'uno o dos', '¿Uno o...?'):
+            with self.subTest(text=text):
+                self.assertEqual(rules(text), [])
+
+    def test_an_ellipsis_takes_a_space_before_the_next_word(self) -> None:
+        self.assertEqual(rules('Ah...hola. Ah…hola.'), ['glued-ellipsis'] * 2)
+        self.assertEqual(rules('Ah... hola. ...hola. ¿Puedes...?'), [])
+
     def test_a_signature_takes_a_colon(self) -> None:
         # The English "Signed," before the signer's line (TR_m3_OE_DukePermission).
         self.assertEqual(rules('Firmado,<BR>\r\n<BR>\r\nSu Excelencia Phyrios Mattimus'),
@@ -380,6 +395,11 @@ class MarkupTest(unittest.TestCase):
         # One hit and one near miss for each row of core's table.
         for es, en, row in (
                 ('Bueno, reglas son reglas.', None, 'rules-are-rules'),
+                ('una @guardia rojo# que entrena', None, 'redguard-woman'),
+                ('la @mercader# @guardia rojo# @Jeanne#', None, 'redguard-woman'),
+                ('Aquí, toma estos 500 draques.', None, 'here-take'),
+                ('¡Muere nigromante!', None, 'vocative-comma'),
+                ('Bien. Gracias %PCName.', None, 'vocative-comma'),
                 ('Si cae en manos equivocadas, ardemos.', None, 'wrong-hands'),
                 ('Afirmó haberla logrado con éxito, sobre todo.', None, 'success-redundant'),
                 ('La cama es tuya por el día.', 'The bed is yours for the day.', 'for-the-day'),

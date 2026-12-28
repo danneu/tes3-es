@@ -90,6 +90,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              such case takes a keep row.
   ah-question  "¿Ah," opening a question: the interjection stays outside
              the marks ("Ah, ¿sí?", DEC-0841).
+  conjunction  "y" before an i sound or "o" before an o sound: the word goes
+             by sound, "e hijos", "u hoja" (DEC-0384), across a quote mark
+             too. A question's opening "¿Y" stays ("¿Y Inés?"), as do a
+             diphthong ("y hielo") and a Roman numeral ("II y III").
+  glued-ellipsis  an ellipsis with a letter on both sides ("Ah...hola"):
+             Spanish puts a space after it.
   signed     "Firmado," before a line break: a Spanish signature line
              takes a colon ("Firmado:<BR>"), not the English comma of
              "Signed,". "Firmado, sellado y lacrado" runs on and passes.
@@ -189,7 +195,7 @@ NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'signature',
                           'magicka', 'member', 'breed', 'daedra', 'honorific', 'lake-river',
-                          'ah-question', 'signed', 'calque', 'numbers', 'gold', 'months', 'lord',
+                          'ah-question', 'conjunction', 'glued-ellipsis', 'signed', 'calque', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -382,6 +388,10 @@ KEPT_PLACES = re.compile(r'\b(?:' + '|'.join(KEPT_PLACE_NAMES) + r')\b')
 LABEL_FIELDS = frozenset({'name', 'id'})
 # An interjection opening a question stays outside its marks (DEC-0841).
 AH_QUESTION = re.compile(r'¿[Aa]h,')
+CONJUNCTION = re.compile(
+    r"""(?<!¿)\b[Yy] ["'(]*[Hh]?[IiÍí](?![aeouáéóú])(?<![IVXLC](?=[IVXLC]*\b))"""
+    r"""|\b[Oo] ["'(]*[Hh]?[OoÓó](?=\w)""")
+GLUED_ELLIPSIS = re.compile(r'(?<=[^\W\d_])(?:\.\.\.|…)(?=[^\W\d_])')
 # A word start, also after a script literal's escaped break ("\\nFirmado"),
 # and a line break as a book or a script literal writes it (`LINE_TAG`,
 # `LINE_BREAK`).
@@ -661,9 +671,14 @@ def problems_of(text: Text, lexicon: Sequence[Calque] | None = None) -> list[Pro
             add('lake-river', at)
     for m in AH_QUESTION.finditer(prose):
         add('ah-question', m.start())
+    for m in GLUED_ELLIPSIS.finditer(prose):
+        add('glued-ellipsis', m.start())
     for m in SIGNED.finditer(prose):
         add('signed', m.start())
     bare_links = prose.replace('@', '').replace('#', '')
+    for m in CONJUNCTION.finditer(bare_links):
+        found.append(Problem('conjunction', text.record, text.field,
+                             repr(snippet(bare_links, m.start()))))
     for row in calque_rows() if lexicon is None else lexicon:
         if row.english is not None and (not text.en or row.english.search(text.en) is None):
             continue

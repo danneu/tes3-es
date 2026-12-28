@@ -412,6 +412,7 @@ The live rules of both logs by topic; the logs hold the why.
 - `typography`'s `series` holds a Book name to its English numbering (bare, ", vol. N", ", volumen N", a Spanish word), and a series sharing a Spanish stem to one shape, ancestors included. (TOOL-0824)
 - `typography`'s `single-quotes` fails a single-quoted span of four or more words in a Book's or line's text; script literals and spans inside double quotes pass. (TOOL-0825)
 - `typography`'s `signed` fails "Firmado," before a line break (use a colon); "otro/otra X o dos", a calque of "another X or two" ("una o dos X más"), is a `calque-lexicon` row. (TOOL-0851)
+- `typography`'s `conjunction` fails "y" before an i sound and "o" before an o sound (a question's "¿Y" passes); `glued-ellipsis` fails "Ah...hola". (TOOL-0923)
 - `typography`'s `calque` fails a match of a `calque-lexicon.tsv` row: a Spanish regex, plus an optional English one. Add a new calque as a row and a test; keep an exception with a `typography-keep` row. (TOOL-0865)
 - `typography`'s `signature` fails a single hyphen before a signer; a signature is "—Name" (DEC-0313). Hyphen lines side by side are a list. (TOOL-0852)
 - `twins` passes an unfiltered copy beside a sex split when it keeps the clauses the halves share and their sentence count, or, sharing none, their first and last words. (TOOL-0786, TOOL-0787)

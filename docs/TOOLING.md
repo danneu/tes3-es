@@ -3456,3 +3456,11 @@ Rule: a mod layer's folder and the test profile also carry each clip of a donor 
 Why: Rebirth's patch has Patch for Purists' lines, but its player cannot load that layer, so they heard the English under Spanish text.
 
 Rejected: a second tracked copy (the two would drift); going by which layer gave the text, since core and the patch hold some of the same words.
+
+## TOOL-0923. Conjunctions go by sound and an ellipsis takes a space (2026-12-28)
+
+Rule: `typography` fails "y" before an i sound, "o" before an o sound and an ellipsis with a letter on both sides; its docstring gives the bounds. Three `calque-lexicon` rows fail "una guardia rojo", a hand-over "Aquí, toma" and an address with no comma ("Gracias %PCName").
+
+Why: the December audit found each slip by eye, more than once, though DEC-0384 already settled "e" and "u".
+
+Rejected: a row for "al este de" said of a place inside a town: it would need about as many exceptions as it guards lines.
