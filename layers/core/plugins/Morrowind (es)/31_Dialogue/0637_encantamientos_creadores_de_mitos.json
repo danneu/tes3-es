@@ -1899,7 +1899,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Bien! ¡Muy bien! ¡Has encontrado los \"@Diarios de Kagrenac#\"! Ahora debes encontrar también el \"@Libro de planos de Kagrenac#\" y traerme los dos antes de que pueda intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "¡Bien! ¡Muy bien! ¡Has encontrado los \"@Diarios de Kagrenac#\"! Ahora debes encontrar también el \"@Libro de planos de Kagrenac#\" y traerme los dos para que pueda intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -2214,7 +2214,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí no se trata de un beneficio personal. Se trata del bien y del mal, del riesgo de causar daño... y de la duda que me queda sobre tus motivaciones y tu personalidad.",
+    "text": "Aquí no se trata de un beneficio personal. Se trata del bien y del mal, del riesgo de causar daño... y de la duda que me queda sobre tus motivaciones y tu carácter.",
     "filters": [
       {
         "index": 0,
@@ -2308,7 +2308,7 @@
         }
       }
     ],
-    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; item = Vivecs_Plan; item = Dagoth_Urs_Plans; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Le suplico en base a mi reputación.\" 4 \"Le enseño el 'Plan para derrotar a Dagoth Ur' y 'Los planes de Dagoth Ur'.\" 5"
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; item = Vivecs_Plan; item = Dagoth_Urs_Plans; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Apelo a mi reputación.\" 4 \"Le enseño el 'Plan para derrotar a Dagoth Ur' y 'Los planes de Dagoth Ur'.\" 5"
   },
   {
     "type": "DialogueInfo",
@@ -2355,7 +2355,7 @@
         }
       }
     ],
-    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Le suplico en base a mi reputación.\" 4"
+    "script_text": ";Yagrum Bagarn; item = misc_wraithguard_no_equip; CHOICE 2; \r\nChoice \"Me ofrezco a pagarle o prestarle servicio.\" 3 \"Apelo a mi reputación.\" 4"
   },
   {
     "type": "DialogueInfo",

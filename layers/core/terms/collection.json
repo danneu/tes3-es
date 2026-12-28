@@ -4625,6 +4625,10 @@
             "pattern": "\\bdrake\\b|Sea-Drake|MOON DRAKE",
             "reason": "the dragon (lowercase drake, the Sea-Drake) and the Moon Drake cipher, not the coin",
             "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\bdrake's fire\\b",
+            "reason": "the fire-breathing dragon of the Imperial shirt (\"el fuego del dragón\"), not the coin."
           }
         ]
       },
@@ -9582,7 +9586,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "monarch.legacy",
+          "direction": "forward",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "11777269863031127978",
+          "field": "text",
+          "topic": "Greeting 5",
+          "reason": "\"matriarca\": the quest takes only a Matriarch's soul, as the record's note says (DEC-0058).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "No live record left; kept so the term stays decided."
       ],

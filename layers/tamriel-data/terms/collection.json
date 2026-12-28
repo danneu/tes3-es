@@ -3967,7 +3967,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "cabinet.object",
+          "direction": "forward",
+          "scope": "tamriel-data",
+          "type": "Book",
+          "id": "T_Bk_MaskAndMirrorPC_V2",
+          "field": "text",
+          "topic": "",
+          "reason": "a bedroom piece that holds the mirror, later \"the dresser\": \"cómoda\", not a kitchen \"alacena\".",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

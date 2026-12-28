@@ -246,6 +246,7 @@ The live rules of both logs by topic; the logs hold the why.
 - A Choice that gives or keeps something narrates the act ("Le das la poción."); only the arrest, slave-shackle and "Restaurar ..., por favor" menus keep the infinitive. (DEC-0894, DEC-0926)
 - `sLow`/`sMedium`/`sHigh` are "Bajo"/"Medio"/"Alto" in every menu. (DEC-0927)
 - A place inside a town is "en el lado oeste de la ciudad"; "al oeste de" is outside it. (DEC-0928)
+- One building keeps its cell's name ("Feudo del Consejo Hlaalu", never "Sala"); a sign or cell's article is lower case in prose ("en la Última Gota"). (DEC-0931)
 - Blessings take the subjunctive ("Que los Nueve te concedan sabiduría"); "¿Dónde vas?" is accepted. (DEC-0342)
 - Idioms: "sino que" for "but rather", "rumbo a" not "camino de", no Rioplatense "igual" or "te hablo"; "me agradeció que" and "me dio las gracias por" both fine. (DEC-0128, DEC-0139, DEC-0141)
 - Fixed formulas and character lines are settled in their entries and hold in every copy. (DEC-0053, DEC-0055, DEC-0056, DEC-0062, DEC-0063, DEC-0066, DEC-0073, DEC-0074, DEC-0077, DEC-0078, DEC-0128, DEC-0258)

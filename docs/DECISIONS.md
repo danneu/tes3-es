@@ -1881,3 +1881,11 @@ Rule: "On the western side of the city" of a place within it is "en el lado oest
 Why: The owner's decision. "Al oeste de" sends the player out of town.
 
 Rejected: a check, for the reason TOOL-0923 gives.
+
+## DEC-0931. One building keeps the name its cell shows; an inn's article is lower case in prose (2026-12-28)
+
+Rule: (1) Where the English names one building two ways, the Spanish uses the cell's name: Balmora's "Hlaalu Council Hall" is "Feudo del Consejo Hlaalu", as the cell "Hlaalu Council Manor" is. (2) The article of a sign or cell name is lower case in running prose ("en la Última Gota"); the cell and the sign keep "La".
+
+Why: A player sent to a "Sala" finds no such door on the map. DEC-0697 already writes "del Guar Alado" for the cell "El Guar Alado".
+
+Rejected: following the English split; "en La Última Gota".

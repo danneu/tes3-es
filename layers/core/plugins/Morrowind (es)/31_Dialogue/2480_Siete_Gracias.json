@@ -422,7 +422,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de @peregrinaje#. Cuando hayas completado estas @peregrinaciones#, vuelve a hablar conmigo. Debo advertirte: aunque la mayoría son sencillas, las @peregrinaciones# de la @Puerta Espiritual# y la del Hombre Rubicundo son más difíciles. Tal vez prefieras dejarlas para el final.",
+    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de @peregrinaje#. Cuando hayas completado estas @peregrinaciones#, vuelve a hablar conmigo. Debo advertirte: aunque la mayoría son sencillas, las @peregrinaciones# de la @Puerta Espiritual# y del Hombre Rubicundo son más difíciles. Tal vez prefieras dejarlas para el final.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Ghostgate\"\r\nShowMap \"Koal Cave Entrance\"\r\nShowMap \"Fields of Kummu\""
   },

@@ -28,8 +28,9 @@ In the tree, not released:
 
 ## In flight
 
-The December character and theme read (`tmp/audit3/characters.js`): its fixes
-are not applied yet.
+The Spanish-only read (a reader sees only the Spanish; a second one and Codex
+challenge each finding) covered every book and the main game's dialogue. Next:
+the dialogue of Tamriel Rebuilt and Rebirth (`tmp/audit4/spanish.js`).
 
 ## Waiting on the owner
 

@@ -213,7 +213,7 @@
         }
       }
     ],
-    "script_text": "ModDisposition -5\r\nModFight 2\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros son eliminados por mortales.\" 10"
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros mueren a manos de mortales.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -260,7 +260,7 @@
         }
       }
     ],
-    "script_text": "ModDisposition -7\r\nModFight 5\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros son eliminados por mortales.\" 10"
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nJournal \"VA_VampRich\" 60\r\nChoice \"¡No sabes nada!\" 9 \"Muchos vampiros mueren a manos de mortales.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -727,6 +727,6 @@
         }
       }
     ],
-    "script_text": "Choice \"Eres un chico necio.\" 1 \"¿Crees que esto te proporcionará respeto?\" 2"
+    "script_text": "Choice \"Eres un chico necio.\" 1 \"¿Crees que así te ganarás respeto?\" 2"
   }
 ]
