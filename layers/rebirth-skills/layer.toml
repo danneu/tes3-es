@@ -1,0 +1,22 @@
+# Morrowind Rebirth's add-on with its skill rates (es)
+# (plan/261113-1846). layers/rebirth/layer.toml explains the keys.
+#
+# The add-on has no text of its own, but core's Skill records carry the
+# Spanish descriptions and load after it, so without this layer they put
+# the game's rates back (research/3/D8).
+#
+# parent   core: the add-on masters only the game's files.
+# set      it plays in Rebirth's game, after it (TOOL-0903).
+# in_parent  it ships in Rebirth's folder, switched off (plan/261113-1846/D3).
+
+id = "rebirth-skills"
+parent = "core"
+masters = []
+plugins = []
+deviations = "MRS"
+
+[mod]
+plugin = "Morrowind Rebirth - Skills [Addon].ESP"
+set = "rebirth"
+after = ["rebirth"]
+in_parent = true

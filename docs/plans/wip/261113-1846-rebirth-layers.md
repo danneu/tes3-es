@@ -55,7 +55,8 @@ only the English masters (E1).
 | `Morrowind Rebirth - Tools [Addon].ESP` | renames 36 tools to sort by kind | `rebirth-tools` |
 | `Morrowind Rebirth - Races [Addon].esp` | race powers: 31 new spells | `rebirth-races` |
 | `Morrowind Rebirth - Birthsigns [Addon].ESP` | sign powers: 9 new spells | `rebirth-birthsigns` |
-| `... Game Settings [Addon].ESP`, `... Skills [Addon].ESP` | values only, no text | none (research/3/D8) |
+| `... Game Settings [Addon].ESP` | values only, no text | none (research/3/D8) |
+| `... Skills [Addon].ESP` | 19 skills' rates; core restates the records | `rebirth-skills` (since 2026-12-28) |
 | `Siege at Firemoth [For Rebirth].esp` | replaces the official plugin for Rebirth players | `rebirth-firemoth` (research/3/D9) |
 
 Which of our layers a Rebirth player loads: core; the layers above
@@ -329,7 +330,7 @@ uncommitted edits. Dumps by tes3conv of the owner's copy, keyed by
 - OOS1. The "[For Rebirth]" replacements of Project Cyrodiil, Skyrim Home
   of the Nords, Uvirith's Legacy and both Julan versions.
 - OOS2. Tamriel Rebuilt and Tamriel_Data (roadmap B).
-- OOS3. The Game Settings and Skills add-ons: no text (research/3/D8).
+- OOS3. The Game Settings add-on: no text (research/3/D8).
 - OOS4. Rebirth's optional archive (music, icons; readme 4.03).
 - OOS5. Spanish voice for Rebirth's lines: it ships no voice file. A
   line on a vanilla clip takes the clip's Spanish, as today

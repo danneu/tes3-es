@@ -25,7 +25,8 @@ What is compared:
              record no master defines is a finding;
   cells      the root layer's plugins hold no Cell, PathGrid, Landscape or
              Region record and no CELL_GMSTS setting, live, DELETED or
-             equal to its master (DEC-0634);
+             equal to its master (DEC-0634), and no number GameSetting
+             (DEC-0202);
   dialogue   each info against the master info of the same id with the
              fewest differences, cells left out, across topics (or the one
              refit_keys pairs a re-created info with; a female twin
@@ -666,20 +667,27 @@ def check_records(masters: list[Layer], plugins: list[Layer],
 #
 # Core ships no cell record (DEC-0634), and a record that only restates its
 # master is not translation (DEC-0348(3)): its plugins hold none of these.
+# A number GameSetting has no text, and a copy of the master's value undoes
+# every mod that tunes the setting and loads above core (DEC-0202).
 
 ROOT_HELD = WORLD | {"Region"}
 
 
 def held(plugins: list[Layer]) -> list[Finding]:
     """A `<held>` finding for each ROOT_HELD record in `plugins`, live or
-    DELETED, and each CELL_GMSTS setting, even one equal to its master. A
+    DELETED, each CELL_GMSTS setting and each number GameSetting, even one
+    equal to its master. A
     record is shown by its id, else its name, else its grid."""
     out: list[Finding] = []
     for layer in plugins:
         for rec in layer.records:
             kind = str(rec.get("type"))
+            why = "core holds no world record (DEC-0634)"
+            data = (rec.get("value") or {}).get("data") if kind == "GameSetting" else None
             if kind == "GameSetting" and engine_fold(str(rec.get("id", ""))) in CELL_GMSTS:
-                name: Any = (rec.get("value") or {}).get("data")
+                name: Any = data
+            elif isinstance(data, (int, float)):
+                name, why = data, "core holds no number setting (DEC-0202)"
             elif kind in ROOT_HELD:
                 name = rec.get("grid") if kind == "Landscape" \
                     else rec.get("cell" if kind == "PathGrid" else "name")
@@ -688,8 +696,7 @@ def held(plugins: list[Layer]) -> list[Finding]:
             grid = rec.get("grid") or (rec.get("data") or {}).get("grid") or [0, 0]
             label = engine_fold(str(rec.get("id") or "")) or str(rec.get("cell") or rec.get("name") or "") \
                 or "%s,%s" % tuple(grid)
-            out.append(Finding(kind, label, "<held>", show(name),
-                               "core holds no world record (DEC-0634)"))
+            out.append(Finding(kind, label, "<held>", show(name), why))
     return out
 
 

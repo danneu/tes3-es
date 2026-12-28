@@ -62,7 +62,7 @@ Ideas the owner wants to think about later. None is decided.
 
 ## Owner
 
-Owner and other blocked items live in STATUS.md#open-owner-calls.
+Owner and other blocked items live in STATUS.md.
 
 Not planned: an Obsidian-style wiki (the knowledge is structured and
 should be queryable by scripts; generate a browsable view from the store

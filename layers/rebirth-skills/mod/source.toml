@@ -1,0 +1,32 @@
+# The pinned English source of this mod layer (tools/mods/source.py).
+# Put the file in place with `python3 -m tools.mods.source fetch`;
+# `records` holds one fingerprint per record, by record key.
+
+file = "Morrowind Rebirth - Skills [Addon].ESP"
+page = "https://www.moddb.com/mods/morrowind-rebirth"
+version = "7.2"
+sha256 = "a0ed02348ee5ac5faf95708302bad5a8d399ad662ce1c50d06aef37a6908c73d"
+size = 5069
+readme = ""
+
+[records]
+"Header" = "8e8592a5d41d9691"
+"Skill:Block" = "941febaf43002887"
+"Skill:Armorer" = "c32081ea399120e3"
+"Skill:MediumArmor" = "0e977c5d46889bde"
+"Skill:HeavyArmor" = "c9c0a9c7b9344897"
+"Skill:BluntWeapon" = "baae2a4e5228d531"
+"Skill:LongBlade" = "f9ce84ad3f8ec3fe"
+"Skill:Axe" = "d26de59df3013a27"
+"Skill:Spear" = "2f065c9ef5826673"
+"Skill:Athletics" = "12f9ea1266798031"
+"Skill:Enchant" = "2a4bfa6680a7e524"
+"Skill:Alchemy" = "f34dd0443258da1b"
+"Skill:Unarmored" = "d0b0bacdd8504d22"
+"Skill:Security" = "bab097b1da64ccda"
+"Skill:Sneak" = "750a59d4a9fb3d50"
+"Skill:Acrobatics" = "7a9f46b4a6007fd2"
+"Skill:LightArmor" = "e906b64f56022ef2"
+"Skill:Marksman" = "555be3f77d6e5ed2"
+"Skill:Mercantile" = "1944237710f4c719"
+"Skill:Speechcraft" = "c3380bbeeaa9e7c6"

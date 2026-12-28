@@ -741,9 +741,9 @@ Rejected: dropping the reverted records (most carry a Spanish name); recompiling
 
 ## DEC-0202. Which plugin overrides a record; journal ids and titles (2026-09-11)
 
-Rule: Only the Morrowind plugin overrides a record that vanilla defines only in Morrowind.esm. It also keeps the expansion-only GameSettings, which need no master. A live journal or info id never changes, and quest titles sit on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin. Records byte-identical to their last English master stay until coverage is settled (STATUS "No-op records"), except DEC-0634's.
+Rule: Only the Morrowind plugin overrides a record that vanilla defines only in Morrowind.esm. It also keeps the expansion-only String GameSettings, which need no master. A live journal or info id never changes, and quest titles sit on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin. Records byte-identical to their last English master stay until coverage is settled (STATUS "No-op records"), except DEC-0634's and the number GameSettings: no plugin of core holds a Float or Integer one (owner, 2026-12-28).
 
-Why: a second copy translates nothing and drifts. Saved games find a journal entry by its id, and the engine finds a title by its Name flag (references/openmw f4bec414, `apps/openmw/mwdialogue/quest.cpp`). `just coverage` pairs records field by field, so a deleted copy reads as untranslated.
+Why: a second copy translates nothing and drifts. Saved games find a journal entry by its id, and the engine finds a title by its Name flag (references/openmw f4bec414, `apps/openmw/mwdialogue/quest.cpp`). `just coverage` pairs records field by field, so a deleted copy reads as untranslated. It never reads a number setting, and a copy of one undoes every mod that tunes it and loads above core, as Rebirth's Game Settings add-on does.
 
 Rejected: titles in the Bloodmoon plugin only (a Tribunal-only install loses them).
 Teaching `coverage.py` that a record identical to its master needs no override (it would miss an absent untranslated name).

@@ -44,14 +44,15 @@ La [url=https://www.nexusmods.com/morrowind/mods/60800?tab=logs]pestaña "Logs"[
 [*][b]Patch for Purists:[/b] Rebirth trae su propio parche, que lo reemplaza.
 [*][b]Expansion Delay:[/b] Rebirth ya retrasa los ataques de la Hermandad Oscura.
 [*][b]El plugin oficial Siege at Firemoth:[/b] Rebirth trae su propia versión.
-[*][b]Tamriel Rebuilt y Tamriel_Data:[/b] el autor de Rebirth no recomienda jugarlos juntos, y nuestras versiones en español no están hechas para cargarse a la vez.
+[*][b]Tamriel Rebuilt:[/b] el autor de Rebirth no recomienda jugarlos juntos.
+[*][b]Tamriel_Data (es) y TR_Mainland (es):[/b] no están hechas para cargarse con Morrowind Rebirth (es).
 [*][b]Mods que cambian el paisaje, las ciudades, los árboles o las rocas[/b], como Beautiful Cities of Morrowind.
 [/list]
 [b]Otros mods en inglés:[/b]
 [list]
 [*][b]Solo cambian texturas, modelos o sonidos:[/b] no chocan con los textos de tes3-es.
-[*][b]Añaden cosas nuevas:[/b] suelen funcionar, pero sus textos salen en inglés.
-[*][b]Cambian diálogos, objetos o personajes del juego original:[/b] si no tienen versión en español en esta página, chocan con tes3-es. Cargados antes, pierden cambios. Cargados después, devuelven textos al inglés.
+[*][b]Traen un plugin y no tienen versión en español en esta página:[/b] ponlos debajo de todos los archivos [font=Courier New](es)[/font]. Así funcionan sus cambios, y lo que el mod cambia sale en inglés. Si quedan encima, tes3-es deshace parte de sus cambios sin avisar.
+[*][b]Añaden frases a conversaciones del juego original:[/b] no funcionan del todo en ningún orden.
 [/list]
 
 [size=5][b]Instalación[/b][/size]
@@ -68,7 +69,7 @@ La [url=https://www.nexusmods.com/morrowind/mods/60800?tab=logs]pestaña "Logs"[
 [/list]
 [*]Añade esta línea al final de tu [font=Courier New]openmw.cfg[/font] y guarda. Sin ella no se ven "¿", "¡", "Ñ" ni las mayúsculas con tilde.
 [code]fallback=Fonts_Font_0,TES3ES_Cards[/code]
-Mejor: en vez de esa línea, pega todo el contenido de [font=Courier New]pegar-textos-y-fuente.cfg[/font]. Trae la misma línea y también los textos de subir de nivel y las preguntas de la creación del personaje, que si no salen en inglés.
+Mejor: en vez de esa línea, pega todo el contenido de [font=Courier New]pegar-textos-y-fuente.cfg[/font]. Trae la misma línea y también los textos de subir de nivel y las preguntas de la creación del personaje, que, si no, salen en inglés.
 [*]Inicia OpenMW. Para ver en español también sus menús, ve a Opciones, pestaña "Language", y en "Primary Language" elige "Spanish".
 [/list]
 
@@ -217,9 +218,9 @@ A mano: pega al final de tu [font=Courier New]openmw.cfg[/font] el bloque de [fo
 Si juegas con [url=https://www.nexusmods.com/morrowind/mods/37795]Morrowind Rebirth[/url] 7.2, descarga también [b]Morrowind Rebirth (es)[/b]. Está en los archivos opcionales de esta página. Trae en español:
 [list]
 [*]El plugin principal, [font=Courier New]Morrowind Rebirth [Main].ESP[/font]: ciudades, objetos, criaturas, personajes, misiones, libros y diálogos.
-[*]Apagados, su parche ([font=Courier New]Morrowind Patch Project v1.6.6 [For Rebirth].esm[/font]), sus módulos Birthsigns, Races, Tools y Mercenaries, y su versión de Siege at Firemoth.
+[*]Apagados, su parche ([font=Courier New]Morrowind Patch Project v1.6.6 [For Rebirth].esm[/font]), sus módulos Birthsigns, Races, Tools, Skills y Mercenaries, y su versión de Siege at Firemoth.
 [/list]
-Los módulos Game Settings y Skills no tienen texto: úsalos en inglés. El plugin de la carpeta "Alternate Version" no es compatible.
+El módulo Game Settings no tiene texto: úsalo en inglés. El plugin de la carpeta "Alternate Version" no es compatible.
 
 [b]Cómo se instala:[/b]
 [list=1]
@@ -227,7 +228,7 @@ Los módulos Game Settings y Skills no tienen texto: úsalos en inglés. El plug
 [*]Instala Morrowind Rebirth en inglés como dice su autor y déjalo activado. El archivo en español no lo reemplaza. Rebirth pide empezar una partida nueva.
 [*]Descomprime el archivo en español. En el lanzador, pestaña "Data Directories", pulsa "Append" y elige [font=Courier New]morrowind-rebirth-es[/font]. Tiene que quedar debajo de [font=Courier New]tes3-es[/font].
 [*]En "Content Files", marca [font=Courier New]Morrowind Rebirth [Main] - correcciones extra (es).esp[/font]. [font=Courier New]Morrowind Rebirth [Main] (es).esp[/font] se marca solo.
-[*]¿Tienes activado el parche o algún módulo en inglés? Marca también su archivo [font=Courier New](es)[/font]. Si tiene dos, los dos. Si no lo tienes en inglés, déjalo sin marcar: OpenMW no arranca.
+[*]¿Tienes activado el parche o algún módulo en inglés? Marca también su archivo [font=Courier New](es)[/font]. Si tiene dos, los dos. Si no lo tienes en inglés, déjalo sin marcar: sin el plugin en inglés, OpenMW no arranca.
 [*]Comprueba el orden de los archivos en español y arrástralos si hace falta: primero los de tes3-es, luego los del parche, los de [font=Courier New]Morrowind Rebirth [Main][/font], los módulos y Siege at Firemoth, y al final los plugins oficiales.
 [/list]
 A mano: pega el bloque de [font=Courier New]pegar-en-openmw.cfg[/font] al final de tu [font=Courier New]openmw.cfg[/font], después del de tes3-es, y pon la ruta de la carpeta en su línea [font=Courier New]data=[/font]. Quita el # de las líneas del parche y los módulos que uses, y mueve los plugins oficiales en español debajo del bloque.

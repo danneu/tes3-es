@@ -101,8 +101,9 @@
 - Evidence used: F10.
 - Selected direction: Mercenaries, Tools, Races and Birthsigns each get a
   Spanish plugin that loads only beside its English add-on, shipped
-  switched off as an `in_parent` layer is (TOOL-0620). Game Settings and
-  Skills have no text and get none.
+  switched off as an `in_parent` layer is (TOOL-0620). Game Settings has
+  no text and gets none. Skills has none either, but core's Skill records
+  would undo it, so it has one (`rebirth-skills`; owner, 2026-12-28).
 - Rejected: folding the add-ons' text into the main layer, which would
   make each add-on a master of it.
 

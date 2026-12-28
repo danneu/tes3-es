@@ -123,4 +123,4 @@ on 2026-10-30 until the OpenMW translation has players (STATUS.md).
 
 ## Deferred
 
-Deferred and blocked work lives in STATUS.md#open-owner-calls.
+Deferred and blocked work lives in STATUS.md.

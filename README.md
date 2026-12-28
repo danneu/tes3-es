@@ -34,7 +34,8 @@ Play Rebirth without the other mods in the table: it brings its own patch.
 - Everything loads on top of the English game and mods, which stay installed.
 - The mod zips are optional and need `tes3-es`. Use the exact mod version
   listed, and update all the zips together.
-- `tes3-es-completo` has every zip in one folder (GitHub only).
+- `tes3-es-completo` puts `tes3-es`, `patch-for-purists-es` and
+  `expansion-delay-es` in one folder (GitHub only).
 
 ## Voice acting
 

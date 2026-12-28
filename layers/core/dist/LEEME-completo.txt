@@ -124,6 +124,16 @@ MORROWIND REBIRTH
 activa Patch for Purists y Expansion Delay, que no se usan con Rebirth.
 Instala tes3-es y morrowind-rebirth-es.
 
+OTROS MODS EN INGLÉS
+
+Si usas un mod sin versión en español que trae un plugin (.esp, .esm,
+.omwaddon), pon su línea content= debajo de todas las (es). Así funcionan
+sus cambios, y lo que cambia sale en inglés. Si queda encima, la traducción
+deshace parte de sus cambios sin avisar. Un mod que añade frases a
+conversaciones del juego original no funciona del todo en ningún orden.
+Los mods que solo cambian texturas, modelos o sonidos no chocan con la
+traducción.
+
 LA FUENTE
 
 El bloque también cambia la fuente del juego por la del proyecto,
@@ -197,8 +207,11 @@ que un personaje vuelva a nombrarlos. Las misiones y el diario no cambian.
 
 DESINSTALAR
 
-Borra estas líneas de tu openmw.cfg (la ruta de data= será la tuya) y
-después la carpeta tes3-es-completo:
+Si usas Tamriel_Data (es) o TR_Mainland (es), desinstálalos antes:
+necesitan tes3-es-completo. Después borra estas líneas de tu openmw.cfg
+(la ruta de data= será la tuya), las de los plugins oficiales en español
+si las tienes (ver PLUGINS OFICIALES), y por último la carpeta
+tes3-es-completo:
 
 @LINES@
 

@@ -539,7 +539,7 @@ and **Rule** (the log entry that holds the why).
   equals the master's in the same slot. Core's plugins hold no Cell,
   PathGrid, Landscape or Region record and no `sDefaultCellname` or
   `sStartCell` setting, even one equal to its master; a mod layer's
-  equal its source's. No layer renames a cell (DEC-0634, TOOL-0635).
+  equal its source's. Core's hold no number GameSetting either (DEC-0202). No layer renames a cell (DEC-0634, TOOL-0635).
   A mod layer's line it splits by speaker sex itself, and its copy, are
   held to the source line with exactly the sex the row gives each
   (TOOL-0895).

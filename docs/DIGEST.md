@@ -309,7 +309,7 @@ cites.
 - A layer's cells show each English name part (split at ", ") as their chain does, a cell with no row its English; a difference in kind is a `cell-parts-keep` row; a cell split otherwise is not judged. (TOOL-0650)
 ## Build and tooling
 
-- An overridden record starts from the last master's and changes only translatable text, never bytecode; a script edit changes only `Script.text` literals and names, each line within 512 bytes. Only the Morrowind plugin overrides a base-game record; live journal and info ids never change. (DEC-0200, DEC-0202, DEC-0316, TOOL-0560)
+- An overridden record starts from the last master's and changes only translatable text, never bytecode; a script edit changes only `Script.text` literals and names, each line within 512 bytes. Only the Morrowind plugin overrides a base-game record; core holds no number GameSetting; live journal and info ids never change. (DEC-0200, DEC-0202, DEC-0316, TOOL-0560)
 - `layers/core/plugins/` is the only source; git (fc08b69d) holds the upstream plugins; parity is with the GOG masters. (TOOL-0358)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids in a second topic. (DEC-0045)
 - Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent; a mod layer may sit on its English mod's master's layer; `[mod] bundle = false` heads a set the bundle and core's checks leave out; a changed field takes the child's term scope. (TOOL-0369, TOOL-0643, TOOL-0647)

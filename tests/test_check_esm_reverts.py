@@ -451,6 +451,14 @@ class RootHoldsNoWorldTests(unittest.TestCase):
             ('GameSetting', 'sstartcell', '<held>')])
         self.assertEqual(run_records([master('Morrowind.esm', en)], [region] + settings), [])
 
+    def test_a_number_setting_equal_to_its_master_is_held(self) -> None:
+        en = [gmst('fBarterGoldResetDelay', 24.0), gmst('iCrimeAttack', 40),
+              gmst('sYes', 'Yes')]
+        es = en[:2] + [gmst('sYes', 'Sí')]
+        found = drift.check([master('Morrowind.esm', en)], [plugin(es)], {}, {})
+        self.assertEqual(fields(found), [('GameSetting', 'fbartergoldresetdelay', '<held>'),
+                                         ('GameSetting', 'icrimeattack', '<held>')])
+
     def test_a_deleted_world_record_is_held(self) -> None:
         en = [interior('Eggmine', [])]
         found = drift.check([master('Morrowind.esm', en)],

@@ -33,7 +33,7 @@ INSTALACIÓN
    Mejor: en vez de esa línea, pega todo el contenido de
    pegar-textos-y-fuente.cfg (está dentro de la carpeta tes3-es). Trae
    la misma línea y también los textos de subir de nivel y las preguntas
-   de la creación del personaje, que si no salen en inglés.
+   de la creación del personaje, que, si no, salen en inglés.
 
 7. Inicia OpenMW. Para ver en español también sus menús, ve a Opciones,
    pestaña "Language", y en "Primary Language" elige "Spanish" (aparece
@@ -120,6 +120,16 @@ en Nexus Mods y trae su propio LEEME.
 No uses Rebirth junto con Patch for Purists, Expansion Delay, Tamriel
 Rebuilt ni el plugin oficial Siege at Firemoth. Su LEEME dice por qué.
 
+OTROS MODS EN INGLÉS
+
+Si usas un mod sin versión en español que trae un plugin (.esp, .esm,
+.omwaddon), ponlo debajo de todos los archivos (es) en la pestaña "Content
+Files". Así funcionan sus cambios, y lo que cambia sale en inglés. Si queda
+encima, la traducción deshace parte de sus cambios sin avisar. Un mod que
+añade frases a conversaciones del juego original no funciona del todo en
+ningún orden. Los mods que solo cambian texturas, modelos o sonidos no
+chocan con la traducción.
+
 PLUGINS OFICIALES
 
 Esta carpeta trae en español los plugins oficiales de Bethesda, apagados.
@@ -201,8 +211,10 @@ que un personaje vuelva a nombrarlos. Las misiones y el diario no cambian.
 
 DESINSTALAR
 
-Borra estas líneas de tu openmw.cfg (la ruta de data= será la tuya) y
-después la carpeta tes3-es:
+Si usas versiones en español de mods, desinstálalas antes: necesitan
+tes3-es. Después borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya), las de los plugins oficiales en español si las tienes (ver
+PLUGINS OFICIALES), y por último la carpeta tes3-es:
 
 @LINES@
 
