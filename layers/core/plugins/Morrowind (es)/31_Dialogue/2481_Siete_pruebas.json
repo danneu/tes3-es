@@ -83,7 +83,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han nombrado @adalid Redoran#, @adalid Hlaalu# y @adalid Telvanni#, y has superado la @quinta prueba#. Ahora cada una de las tribus debe proclamarte @Nerevarine#: @Urshilaku#, @Ahemmusa#, @Zainab# y @Erabenimsun#.",
+    "text": "Te han nombrado @adalid Redoran#, @adalid Hlaalu# y @adalid Telvanni#, y has superado la @cuarta prueba#. Ahora cada una de las tribus debe proclamarte @Nerevarine#: @Urshilaku#, @Ahemmusa#, @Zainab# y @Erabenimsun#.",
     "filters": [
       {
         "index": 1,
@@ -108,7 +108,9 @@
         }
       }
     ],
-    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50;"
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50;",
+    "_note": "The English says \"Fifth Trial\", a slip: three Houses naming you Hortator is the Fourth Trial (journal B8_All_Hortator 50); the Ashlander tribes are the Fifth (DEC-0067).",
+    "_note_pin": "3be7ed14d8cd"
   },
   {
     "type": "DialogueInfo",
