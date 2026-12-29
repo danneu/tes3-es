@@ -13462,7 +13462,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "dye.substance",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "24671313611881322369",
+          "field": "text",
+          "topic": "tr_m1_fw_atighterfit",
+          "reason": "the English \"dye\" is a slip for Telyn's Reagent, \"Reactivo de Telyn\" (DEC-0067)."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

@@ -28,9 +28,8 @@ In the tree, not released:
 
 ## In flight
 
-The Spanish-only read (a reader sees only the Spanish; a second one and Codex
-challenge each finding) covered every book and the main game's dialogue. Next:
-the dialogue of Tamriel Rebuilt and Rebirth (`tmp/audit4/spanish.js`).
+Nothing. The Spanish-only read (a reader sees only the Spanish; a second one and
+Codex challenge each finding) covered every book and all dialogue.
 
 ## Waiting on the owner
 
