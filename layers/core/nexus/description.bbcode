@@ -10,6 +10,7 @@ Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y su
 [size=5][b]Cambios principales[/b][/size]
 La [url=https://www.nexusmods.com/morrowind/mods/60800?tab=logs]pestaña "Logs"[/url] de esta página trae la lista completa de cambios. Aquí va lo principal de cada versión:
 [list]
+[*][b]0.2.1:[/b] Morrowind Rebirth: arreglados los módulos Skills y Game Settings, que perdían sus cambios, y un aviso nuevo si la instalación está mal. Unos 2000 textos pulidos en el juego y los mods.
 [*][b]0.2.0:[/b] nuevo: Morrowind Rebirth en español, en los archivos opcionales. Los menús nuevos de OpenMW 0.52, también en español.
 [*][b]0.1.0:[/b] nuevo: primera versión en español de Tamriel Rebuilt y Tamriel_Data, en los archivos opcionales. Los temas de conversación se enlazan solo donde el inglés los enlaza. Unas 3900 frases pulidas.
 [*][b]0.0.10:[/b] arreglada la misión principal: Caius Cosades ya ofrece "órdenes".
@@ -227,11 +228,13 @@ El módulo Game Settings no tiene texto: úsalo en inglés. El plugin de la carp
 [*]Mira la sección "Compatibilidad" y desactiva lo que no se usa con Rebirth.
 [*]Instala Morrowind Rebirth en inglés como dice su autor y déjalo activado. El archivo en español no lo reemplaza. Rebirth pide empezar una partida nueva.
 [*]Descomprime el archivo en español. En el lanzador, pestaña "Data Directories", pulsa "Append" y elige [font=Courier New]morrowind-rebirth-es[/font]. Tiene que quedar debajo de [font=Courier New]tes3-es[/font].
-[*]En "Content Files", marca [font=Courier New]Morrowind Rebirth [Main] - correcciones extra (es).esp[/font]. [font=Courier New]Morrowind Rebirth [Main] (es).esp[/font] se marca solo.
+[*]En "Content Files", marca [font=Courier New]Morrowind Rebirth [Main] - correcciones extra (es).esp[/font] y [font=Courier New]Morrowind Rebirth [Main] (es).omwscripts[/font]. [font=Courier New]Morrowind Rebirth [Main] (es).esp[/font] se marca solo.
 [*]¿Tienes activado el parche o algún módulo en inglés? Marca también su archivo [font=Courier New](es)[/font]. Si tiene dos, los dos. Si no lo tienes en inglés, déjalo sin marcar: sin el plugin en inglés, OpenMW no arranca.
 [*]Comprueba el orden de los archivos en español y arrástralos si hace falta: primero los de tes3-es, luego los del parche, los de [font=Courier New]Morrowind Rebirth [Main][/font], los módulos y Siege at Firemoth, y al final los plugins oficiales.
 [/list]
 A mano: pega el bloque de [font=Courier New]pegar-en-openmw.cfg[/font] al final de tu [font=Courier New]openmw.cfg[/font], después del de tes3-es, y pon la ruta de la carpeta en su línea [font=Courier New]data=[/font]. Quita el # de las líneas del parche y los módulos que uses, y mueve los plugins oficiales en español debajo del bloque.
+
+[b]El aviso:[/b] [font=Courier New]Morrowind Rebirth [Main] (es).omwscripts[/font] muestra un aviso en el menú principal si usas otra versión de Rebirth, si falta un archivo en español o si el orden está mal.
 
 El [font=Courier New]LEEME.txt[/font] trae los pasos completos y el orden de carga línea por línea.
 

@@ -22,9 +22,10 @@ In the tree, not released:
   Rebirth's Skills add-on. In 0.2.0 core undoes that add-on and Game
   Settings.
 - The player notes say to load untranslated mods below the (es) files.
-- Rebirth's in-game warning. With the release, add its file to the
-  description's Rebirth step 4 and to its example load order; the live
-  page must not name it before, since 0.2.0 has no such file.
+- Rebirth's in-game warning, named on the Nexus page.
+- About 2000 texts the December reads corrected.
+
+0.2.1 is being prepared from this tree.
 
 ## In flight
 
